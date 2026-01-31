@@ -1,0 +1,447 @@
+import 'package:edutech/Batch/View/BatchAllViewStudent.dart';
+import 'package:edutech/Course/View/CourseDetailsPage.dart';
+import 'package:flutter/material.dart';
+
+class CourseDashboard extends StatefulWidget {
+  const CourseDashboard({super.key});
+
+  @override
+  State<CourseDashboard> createState() => _CourseDashboardState();
+}
+
+class _CourseDashboardState extends State<CourseDashboard> {
+  //  SEARCH CONTROLLER
+  final TextEditingController searchCtrl = TextEditingController();
+
+  // COURSE DATA
+  final List<String> allCourses = [
+    "Mastering Fintech UI",
+    "Quantum Algorithms",
+    "UI/UX Design Fundamentals",
+    "Data Structures in C++",
+  ];
+
+  List<String> filteredCourses = [];
+
+  @override
+  void initState() {
+    super.initState();
+    filteredCourses = allCourses;
+  }
+
+  void onSearch(String value) {
+    setState(() {
+      filteredCourses = allCourses
+          .where((e) => e.toLowerCase().contains(value.toLowerCase()))
+          .toList();
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: Color.fromARGB(255, 241, 248, 244),
+
+      appBar: AppBar(
+        backgroundColor: Color.fromARGB(255, 241, 248, 244),
+        surfaceTintColor: Color.fromARGB(255, 241, 248, 244),
+        elevation: 0,
+        leading: IconButton(
+          onPressed: () => Navigator.pop(context),
+          icon: Icon(Icons.arrow_back_ios_new, color: Colors.black),
+        ),
+        title: header(),
+      ),
+      body: SingleChildScrollView(
+        padding: const EdgeInsets.symmetric(horizontal: 16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const SizedBox(height: 18),
+            searchBar(),
+            const SizedBox(height: 18),
+            dailyGoal(),
+            const SizedBox(height: 22),
+            stats(),
+            const SizedBox(height: 26),
+            section("Recommended for You", action: "VIEW ALL"),
+            const SizedBox(height: 14),
+            recommended(),
+            const SizedBox(height: 26),
+            section("Suggested Workshops"),
+            const SizedBox(height: 14),
+            workshop(),
+            const SizedBox(height: 26),
+            section("Recent Lessons"),
+            const SizedBox(height: 14),
+            lesson(
+              title: "UI/UX Design Fundamentals",
+              author: "SARAH JENKINS",
+              progress: "45% Completed",
+            ),
+            const SizedBox(height: 12),
+            lesson(
+              title: "Data Structures in C++",
+              author: "DR. AMIT VERMA",
+              progress: "12% Completed",
+            ),
+            const SizedBox(height: 30),
+          ],
+        ),
+      ),
+    );
+  }
+
+  // 🔹 HEADER
+  Widget header() {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: [
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: const [
+            Text(
+              "ACADEMIC PORTAL",
+              style: TextStyle(
+                fontSize: 11,
+                letterSpacing: 1.2,
+                color: Colors.grey,
+              ),
+            ),
+            SizedBox(height: 4),
+            Text(
+              "CCLMS Edutech",
+              style: TextStyle(fontSize: 22, fontWeight: FontWeight.w700),
+            ),
+          ],
+        ),
+        Stack(
+          children: [
+            const CircleAvatar(
+              radius: 22,
+              backgroundColor: Color(0xffE9F7EF),
+              child: Icon(Icons.person, color: Colors.green),
+            ),
+            Positioned(
+              right: 0,
+              top: 0,
+              child: CircleAvatar(
+                radius: 7,
+                backgroundColor: Colors.red,
+                child: const Text(
+                  "2",
+                  style: TextStyle(fontSize: 9, color: Colors.white),
+                ),
+              ),
+            ),
+          ],
+        ),
+      ],
+    );
+  }
+
+  Widget stats() {
+    return Row(
+      children: [
+        statCard("04", "ENROLLED COURSES", Icons.menu_book),
+        const SizedBox(width: 14),
+        statCard("02", "CERTIFICATES", Icons.emoji_events),
+      ],
+    );
+  }
+
+  Widget searchBar() {
+    return Container(
+      height: 52,
+      padding: const EdgeInsets.symmetric(horizontal: 16),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(14),
+      ),
+      child: TextField(
+        controller: searchCtrl,
+        onChanged: onSearch,
+        decoration: const InputDecoration(
+          icon: Icon(Icons.search),
+          hintText: "Search courses, lessons, tutors...",
+          border: InputBorder.none,
+        ),
+      ),
+    );
+  }
+
+  // DAILY GOAL
+  Widget dailyGoal() {
+    int completedDays = 4;
+    int totalDays = 5;
+
+    return Container(
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(18),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: const [
+              Row(
+                children: [
+                  Icon(Icons.flash_on, color: Colors.green),
+                  SizedBox(width: 6),
+                  Text(
+                    "DAILY GOAL",
+                    style: TextStyle(fontWeight: FontWeight.w600),
+                  ),
+                ],
+              ),
+              Text("4/5 Days", style: TextStyle(color: Colors.grey)),
+            ],
+          ),
+
+          const SizedBox(height: 14),
+
+          // SEGMENTED BAR
+          Row(
+            children: List.generate(totalDays, (index) {
+              return Expanded(
+                child: Container(
+                  height: 8,
+                  margin: const EdgeInsets.only(right: 6),
+                  decoration: BoxDecoration(
+                    color: index < completedDays
+                        ? Colors.green
+                        : Colors.grey.shade300,
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                ),
+              );
+            }),
+          ),
+
+          const SizedBox(height: 10),
+          const Text(
+            "1 more lesson to maintain your weekly streak!",
+            style: TextStyle(color: Colors.blue, fontSize: 12),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget statCard(String count, String label, IconData icon) {
+    return Expanded(
+      child: Container(
+        padding: const EdgeInsets.all(18),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(18),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Icon(icon, color: Colors.blue),
+            const SizedBox(height: 14),
+            Text(
+              count,
+              style: const TextStyle(fontSize: 26, fontWeight: FontWeight.bold),
+            ),
+            Text(
+              label,
+              style: const TextStyle(fontSize: 11, color: Colors.grey),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  //  SECTION TITLE
+  Widget section(String title, {String action = ""}) {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: [
+        Text(
+          title,
+          style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700),
+        ),
+        if (action.isNotEmpty)
+          Text(action, style: const TextStyle(color: Colors.blue)),
+      ],
+    );
+  }
+
+  //  RECOMMENDED
+  Widget recommended() {
+    return SizedBox(
+      height: 210,
+      child: ListView(
+        scrollDirection: Axis.horizontal,
+        children: [
+          courseCard("Mastering Fintech UI", "12 Modules • 4.9 ★"),
+          courseCard("Quantum Algorithms", "08 Modules • 4.8 ★"),
+        ],
+      ),
+    );
+  }
+
+  Widget courseCard(String title, String subtitle) {
+    return InkWell(
+      borderRadius: BorderRadius.circular(18),
+      onTap: () {
+        Navigator.of(
+          context,
+        ).push(MaterialPageRoute(builder: (_) => CourseDetailsPage()));
+      },
+
+      child: Container(
+        width: 200,
+        margin: const EdgeInsets.only(right: 14),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(18),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Container(
+              height: 110,
+              decoration: const BoxDecoration(
+                color: Colors.black,
+                borderRadius: BorderRadius.vertical(top: Radius.circular(18)),
+              ),
+              child: const Center(
+                child: Text("LESSON", style: TextStyle(color: Colors.white)),
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.all(12),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    title,
+                    style: const TextStyle(fontWeight: FontWeight.w600),
+                  ),
+                  const SizedBox(height: 6),
+                  Text(subtitle, style: const TextStyle(color: Colors.grey)),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  //  WORKSHOP
+  Widget workshop() {
+    return Container(
+      padding: const EdgeInsets.all(18),
+      decoration: BoxDecoration(
+        color: const Color(0xff0B4AA1),
+        borderRadius: BorderRadius.circular(22),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+            decoration: BoxDecoration(
+              color: Colors.green,
+              borderRadius: BorderRadius.circular(20),
+            ),
+            child: const Text(
+              "UPCOMING",
+              style: TextStyle(color: Colors.white, fontSize: 12),
+            ),
+          ),
+          const SizedBox(height: 12),
+          const Text(
+            "Industry Expert Workshop: AI Ethics",
+            style: TextStyle(
+              color: Colors.white,
+              fontSize: 18,
+              fontWeight: FontWeight.w700,
+            ),
+          ),
+          const SizedBox(height: 8),
+          const Text(
+            "Learn the future of responsible AI with lead designers.",
+            style: TextStyle(color: Colors.white70),
+          ),
+          const SizedBox(height: 14),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              const Text(
+                "Oct 24, 2023 • 05:00 PM",
+                style: TextStyle(color: Colors.white),
+              ),
+              ElevatedButton(
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: Colors.white,
+                  foregroundColor: Colors.blue,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(20),
+                  ),
+                ),
+                onPressed: () {},
+                child: const Text("Register Now"),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+
+  //  LESSON
+  Widget lesson({
+    required String title,
+    required String author,
+    required String progress,
+  }) {
+    return Container(
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(18),
+      ),
+      child: Row(
+        children: [
+          Container(
+            width: 54,
+            height: 54,
+            decoration: BoxDecoration(
+              color: Colors.black,
+              borderRadius: BorderRadius.circular(14),
+            ),
+            child: const Center(
+              child: Text("E1", style: TextStyle(color: Colors.white)),
+            ),
+          ),
+          const SizedBox(width: 14),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  title,
+                  style: const TextStyle(fontWeight: FontWeight.w600),
+                ),
+                const SizedBox(height: 4),
+                Text(author, style: const TextStyle(color: Colors.grey)),
+                const SizedBox(height: 6),
+                Text(progress, style: const TextStyle(color: Colors.blue)),
+              ],
+            ),
+          ),
+          const Icon(Icons.play_circle_fill, color: Colors.blue, size: 30),
+        ],
+      ),
+    );
+  }
+}

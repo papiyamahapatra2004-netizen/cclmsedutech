@@ -1,0 +1,260 @@
+import 'package:flutter/material.dart';
+
+class Twofactorpage extends StatefulWidget {
+  const Twofactorpage({super.key});
+
+  @override
+  State<Twofactorpage> createState() => _TwofactorpageState();
+}
+
+class _TwofactorpageState extends State<Twofactorpage> {
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: Colors.white,
+      appBar: AppBar(
+        backgroundColor: Colors.white,
+        elevation: 0,
+        leading: IconButton(
+          onPressed: () => Navigator.pop(context),
+          icon: Icon(Icons.arrow_back_ios_new, color: Colors.black),
+        ),
+        centerTitle: true,
+        title: const Text(
+          "Security Settings",
+          style: TextStyle(
+            color: Colors.indigo,
+            fontWeight: FontWeight.w600,
+            fontSize: 18,
+          ),
+        ),
+      ),
+
+      body: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 22),
+        child: SingleChildScrollView(
+          physics: AlwaysScrollableScrollPhysics(),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const SizedBox(height: 20),
+
+              /// Title
+              const Text(
+                "Email-Only 2FA",
+                style: TextStyle(
+                  fontSize: 30,
+                  fontWeight: FontWeight.w700,
+                  color: Color(0xFF0C2D6B),
+                  fontFamily: 'Serif',
+                ),
+              ),
+
+              const SizedBox(height: 8),
+
+              /// Green underline
+              Container(
+                height: 6,
+                width: 46,
+                decoration: BoxDecoration(
+                  color: Color(0xFFB7E94B),
+                  borderRadius: BorderRadius.circular(20),
+                ),
+              ),
+
+              const SizedBox(height: 18),
+
+              /// Description
+              RichText(
+                text: const TextSpan(
+                  style: TextStyle(
+                    fontSize: 15.5,
+                    height: 1.5,
+                    color: Colors.black87,
+                  ),
+                  children: [
+                    TextSpan(
+                      text:
+                          "To maintain the highest standards of academic integrity, CCLMS EDUTECH requires mandatory Two-Factor Authentication. Security codes will be managed exclusively through your ",
+                    ),
+                    TextSpan(
+                      text: "registered institutional email address.",
+                      style: TextStyle(
+                        color: Color(0xFF1D4ED8),
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+
+              const SizedBox(height: 26),
+
+              /// Card
+              Container(
+                width: double.infinity,
+                padding: const EdgeInsets.all(22),
+                decoration: BoxDecoration(
+                  color: const Color(0xFFF7FAFF),
+                  borderRadius: BorderRadius.circular(20),
+                  border: Border.all(color: Colors.blue.shade100),
+                  boxShadow: [
+                    BoxShadow(
+                      color: Colors.blue.withOpacity(.08),
+                      blurRadius: 18,
+                      offset: const Offset(0, 10),
+                    ),
+                  ],
+                ),
+                child: Column(
+                  children: [
+                    /// Icon stack
+                    Stack(
+                      alignment: Alignment.bottomRight,
+                      children: [
+                        Container(
+                          height: 90,
+                          width: 90,
+                          decoration: BoxDecoration(
+                            color: const Color(0xFFEFF4FF),
+                            borderRadius: BorderRadius.circular(18),
+                          ),
+                          child: const Icon(
+                            Icons.email_outlined,
+                            size: 46,
+                            color: Color(0xFF1D4ED8),
+                          ),
+                        ),
+                        Container(
+                          height: 36,
+                          width: 36,
+                          decoration: BoxDecoration(
+                            color: const Color(0xFFB7E94B),
+                            borderRadius: BorderRadius.circular(10),
+                          ),
+                          child: const Icon(
+                            Icons.lock,
+                            size: 18,
+                            color: Colors.black,
+                          ),
+                        ),
+                      ],
+                    ),
+
+                    const SizedBox(height: 22),
+
+                    const Text(
+                      "Institutional Email",
+                      style: TextStyle(
+                        fontSize: 22,
+                        fontWeight: FontWeight.w700,
+                        color: Color(0xFF0C2D6B),
+                        fontFamily: 'Serif',
+                      ),
+                    ),
+
+                    const SizedBox(height: 12),
+
+                    const Text(
+                      "Each time you log in from a new device, a secure 6-digit verification code will be sent to your primary student mailbox. This ensures only you can access your academic records.",
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                        fontSize: 14.5,
+                        height: 1.5,
+                        color: Colors.black87,
+                      ),
+                    ),
+
+                    const SizedBox(height: 20),
+
+                    /// Mail image placeholder
+                    Container(
+                      height: 100,
+                      width: 100,
+                      decoration: BoxDecoration(
+                        color: const Color(0xFF3E6E73),
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                      child: const Icon(
+                        Icons.mail_outline,
+                        color: Colors.white,
+                        size: 44,
+                      ),
+                    ),
+
+                    const SizedBox(height: 22),
+
+                    /// Encrypted delivery pill
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 20,
+                        vertical: 10,
+                      ),
+                      decoration: BoxDecoration(
+                        color: Colors.white,
+                        borderRadius: BorderRadius.circular(30),
+                        boxShadow: [
+                          BoxShadow(
+                            color: Colors.blue.withOpacity(.15),
+                            blurRadius: 10,
+                          ),
+                        ],
+                      ),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: const [
+                          Icon(Icons.verified, color: Colors.blue, size: 18),
+                          SizedBox(width: 8),
+                          Text(
+                            "ENCRYPTED DELIVERY",
+                            style: TextStyle(
+                              letterSpacing: 1,
+                              fontSize: 12,
+                              fontWeight: FontWeight.w700,
+                              color: Colors.blue,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+
+              const Text(
+                "Verification emails are sent instantly. Please ensure your institutional account is active and accessible.",
+                textAlign: TextAlign.center,
+                style: TextStyle(fontSize: 12.5, color: Colors.grey),
+              ),
+
+              const SizedBox(height: 16),
+            ],
+          ),
+        ),
+      ),
+      bottomNavigationBar: Padding(
+        padding: const EdgeInsets.all(18),
+        child: SizedBox(
+          height: 56,
+          child: ElevatedButton(
+            style: ElevatedButton.styleFrom(
+              backgroundColor: const Color(0xFF1D4ED8),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(14),
+              ),
+            ),
+            onPressed: () {},
+            child: const Text(
+              "Enable 2FA",
+              style: TextStyle(
+                fontSize: 18,
+                fontWeight: FontWeight.w600,
+                color: Colors.white,
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
