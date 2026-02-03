@@ -20,13 +20,11 @@ class AttendanceController {
         
       );
       final attendanceData = await jsonDecode(attendanceResponse.body);
-      log("attendanceData:" + attendanceData.toString());
       if (attendanceResponse.statusCode == 200 && attendanceData["status"]) {
         if (attendanceData['data'] != null) {
           AttendanceData.userAttendance = AttendanceModel.fromJson(
             attendanceData,
           );
-          log("Attendance:" + AttendanceData.userAttendance.toString());
         }
       }
     } catch (err) {

@@ -1,3 +1,4 @@
+import 'package:edutech/core/User_data.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
@@ -72,7 +73,7 @@ class _StudentprofileState extends State<Studentprofile> {
             const SizedBox(height: 16),
 
             Text(
-              'Alex Johnson',
+              UserData.user!.stdName,
               style: GoogleFonts.playfairDisplay(
                 fontSize: 28,
                 fontWeight: FontWeight.w600,
@@ -81,7 +82,7 @@ class _StudentprofileState extends State<Studentprofile> {
             ),
             const SizedBox(height: 6),
             Text(
-              'ID: CCLMS-2024-089',
+              UserData.user!.stdId,
               style: GoogleFonts.inter(
                 fontSize: 14,
                 color: Colors.grey.shade600,
@@ -178,7 +179,7 @@ class _StudentprofileState extends State<Studentprofile> {
                 Expanded(
                   child: _infoTile(
                     title: 'BATCH',
-                    value: 'WD-2024-JAN',
+                    value: UserData.user!.batchName,
                     context: context,
                   ),
                 ),
@@ -186,7 +187,7 @@ class _StudentprofileState extends State<Studentprofile> {
                 Expanded(
                   child: _infoTile(
                     title: 'ENROLLED',
-                    value: 'Jan 12, 2024',
+                    value: UserData.user!.admissionDate,
                     context: context,
                   ),
                 ),
@@ -198,28 +199,27 @@ class _StudentprofileState extends State<Studentprofile> {
             _infoTile(
               icon: Icons.email,
               title: 'EMAIL ADDRESS',
-              value: 'alex.johnson@cclms.edu',
+              value: UserData.user!.emailId,
               trailing: Icons.copy,
               context: context,
             ),
             _infoTile(
               icon: Icons.group,
               title: 'GUARDIAN NAME',
-              value: 'Robert Johnson',
+              value: UserData.user!.guardianName,
               context: context,
             ),
             _infoTile(
               icon: Icons.phone,
               title: 'PRIMARY PHONE',
-              value: '+1 (555) 902-3481',
+              value: UserData.user!.stdMobile,
               actions: true,
               context: context,
             ),
             _infoTile(
               icon: Icons.location_on,
               title: 'HOME ADDRESS',
-              value:
-                  '742 Evergreen Terrace, Suite 100\nSan Francisco, CA 94105',
+              value: UserData.user!.address,
               context: context,
             ),
             const SizedBox(height: 40),
