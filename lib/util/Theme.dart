@@ -28,36 +28,33 @@ class Appcolor {
   static const ColorScheme dark = ColorScheme(
     brightness: Brightness.dark,
     primary: Color.fromRGBO(9, 12, 19, 1), //Used for: AppBar,
-
     onPrimary: Color(0xFF8DFF1A), //used for icon
-
     secondary: Colors.grey,
-
     onSecondary: Colors.green,
-
     error: Colors.red, //Used for: error text, validation, alerts
-
     onError: Colors.redAccent, //Text/icon color shown on error background
-
     surface: Color.fromRGBO(9, 12, 19, 1), //background
-
     onSurface: Color(0xFF2A2E34), //this is also use for container and button
-
     scrim: Colors.grey, //Used for: modal background dim, drawer shadow
     onTertiary: Colors.white,
     primaryContainer: Color(0xFF2A2E34), //for container or card
-
     tertiary: Color(0xFF8DFF1A), //Used for: extra highlights, special UI parts
   );
   static final ThemeData lightthem = ThemeData(
     useMaterial3: true,
     colorScheme: light,
     scaffoldBackgroundColor: light.surface,
+    appBarTheme: AppBarThemeData(
+      iconTheme: IconThemeData(color: light.onTertiary, size: 25),
+    ),
+    // iconTheme: IconThemeData(color: dark.onTertiary, size: 25),
   );
   static final ThemeData darkthem = ThemeData(
     useMaterial3: true,
     colorScheme: dark,
     scaffoldBackgroundColor: dark.surface,
-    iconTheme: IconThemeData(color: dark.onSurface, size: 25),
+    appBarTheme: AppBarThemeData(
+      iconTheme: IconThemeData(color: dark.onTertiary, size: 25),
+    ),
   );
 }

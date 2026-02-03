@@ -245,8 +245,12 @@ class _SecuritypageState extends State<Securitypage> {
             ),
 
             const SizedBox(height: 12),
-            _sessionTile("iPhone 15 Pro", "London, UK • Active Now"),
-            _sessionTile("MacBook Pro M3", "Manchester, UK • 2 hours ago"),
+            _sessionTile("iPhone 15 Pro", "London, UK • Active Now", context),
+            _sessionTile(
+              "MacBook Pro M3",
+              "Manchester, UK • 2 hours ago",
+              context,
+            ),
 
             const SizedBox(height: 32),
             const Center(
@@ -373,7 +377,9 @@ class _SecuritypageState extends State<Securitypage> {
     );
   }
 
-  Widget _sessionTile(String device, String location) {
+  Widget _sessionTile(String device, String location, BuildContext context) {
+    final theme = Theme.of(context);
+    final colorScheme = theme.colorScheme;
     return Container(
       margin: const EdgeInsets.only(bottom: 12),
       padding: const EdgeInsets.all(16),
@@ -391,7 +397,7 @@ class _SecuritypageState extends State<Securitypage> {
           ),
           ElevatedButton(
             style: ElevatedButton.styleFrom(
-              backgroundColor: Colors.black,
+              backgroundColor: colorScheme.tertiary,
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(20),
               ),
