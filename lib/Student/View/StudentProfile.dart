@@ -76,7 +76,7 @@ class _StudentprofileState extends State<Studentprofile> {
               style: GoogleFonts.playfairDisplay(
                 fontSize: 28,
                 fontWeight: FontWeight.w600,
-                color: const Color(0xFF0B1C2D),
+                color: colorScheme.tertiary,
               ),
             ),
             const SizedBox(height: 6),
@@ -166,7 +166,7 @@ class _StudentprofileState extends State<Studentprofile> {
 
             const SizedBox(height: 28),
 
-            _sectionTitle('Academic Information'),
+            _sectionTitle('Academic Information', context),
             _infoTile(
               icon: Icons.school,
               title: 'CURRENT COURSE',
@@ -194,7 +194,7 @@ class _StudentprofileState extends State<Studentprofile> {
             ),
 
             const SizedBox(height: 28),
-            _sectionTitle('Personal & Contact'),
+            _sectionTitle('Personal & Contact', context),
             _infoTile(
               icon: Icons.email,
               title: 'EMAIL ADDRESS',
@@ -229,7 +229,7 @@ class _StudentprofileState extends State<Studentprofile> {
     );
   }
 
-  Widget _sectionTitle(String text) {
+  Widget _sectionTitle(String text, BuildContext context) {
     return Align(
       alignment: Alignment.centerLeft,
       child: Padding(

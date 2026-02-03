@@ -83,31 +83,25 @@ class _SettingState extends State<Setting> {
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
     return Scaffold(
-      //backgroundColor: Color.fromARGB(255, 241, 248, 244),
       appBar: AppBar(
-        //backgroundColor: Color.fromARGB(255, 241, 248, 244),
         surfaceTintColor: Colors.transparent,
-        title: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text(
-                "Settings",
-                style: TextStyle(
-                  fontSize: 18,
-                  fontWeight: FontWeight.w600,
-                  color: colorScheme.onTertiary,
-                ),
-              ),
-              Icon(Icons.search, size: 20, color: colorScheme.onTertiary),
-            ],
+        centerTitle: true,
+        title: Text(
+          "Settings",
+          style: TextStyle(
+            fontSize: 25,
+            fontWeight: FontWeight.w600,
+            color: colorScheme.onTertiary,
           ),
         ),
-        leading: IconButton(
-          onPressed: () => Navigator.pop(context),
-          icon: Icon(Icons.arrow_back_ios_new, color: colorScheme.onTertiary),
-        ),
+        actions: [
+          Icon(Icons.search, size: 20, color: colorScheme.onTertiary),
+          SizedBox(width: 30),
+        ],
+        // leading: IconButton(
+        //   onPressed: () => Navigator.pop(context),
+        //   icon: Icon(Icons.arrow_back_ios_new, color: colorScheme.onTertiary),
+        // ),
       ),
       body: Column(
         children: [

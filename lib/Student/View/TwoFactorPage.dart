@@ -10,22 +10,21 @@ class Twofactorpage extends StatefulWidget {
 class _TwofactorpageState extends State<Twofactorpage> {
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final colorScheme = theme.colorScheme;
     return Scaffold(
-      backgroundColor: Colors.white,
       appBar: AppBar(
-        backgroundColor: Colors.white,
         elevation: 0,
         leading: IconButton(
           onPressed: () => Navigator.pop(context),
-          icon: Icon(Icons.arrow_back_ios_new, color: Colors.black),
+          icon: Icon(Icons.arrow_back_ios_new),
         ),
         centerTitle: true,
-        title: const Text(
+        title: Text(
           "Security Settings",
           style: TextStyle(
-            color: Colors.indigo,
+            color: colorScheme.onTertiary,
             fontWeight: FontWeight.w600,
-            fontSize: 18,
           ),
         ),
       ),
@@ -95,7 +94,7 @@ class _TwofactorpageState extends State<Twofactorpage> {
                 width: double.infinity,
                 padding: const EdgeInsets.all(22),
                 decoration: BoxDecoration(
-                  color: const Color(0xFFF7FAFF),
+                  color: colorScheme.primaryContainer,
                   borderRadius: BorderRadius.circular(20),
                   border: Border.all(color: Colors.blue.shade100),
                   boxShadow: [
@@ -155,13 +154,14 @@ class _TwofactorpageState extends State<Twofactorpage> {
 
                     const SizedBox(height: 12),
 
-                    const Text(
+                    Text(
                       "Each time you log in from a new device, a secure 6-digit verification code will be sent to your primary student mailbox. This ensures only you can access your academic records.",
                       textAlign: TextAlign.center,
                       style: TextStyle(
                         fontSize: 14.5,
                         height: 1.5,
-                        color: Colors.black87,
+                        color: colorScheme.onTertiary,
+                        // color: Colors.black87,
                       ),
                     ),
 
