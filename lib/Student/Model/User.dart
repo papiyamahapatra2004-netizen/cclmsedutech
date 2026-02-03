@@ -24,8 +24,11 @@ class UserModel {
   final String approveDate;
   final String courseName;
   final String batchName;
+  final String theoryWeekday;
   final String theoryStartTime;
   final String theoryEndTime;
+  final String practicalDay;
+  final String practicalTime;
   final String two_factor_key;
   UserModel({
     required this.id,
@@ -53,8 +56,11 @@ class UserModel {
     required this.approveDate,
     required this.courseName,
     required this.batchName,
+    required this.theoryWeekday,
     required this.theoryStartTime,
     required this.theoryEndTime,
+    required this.practicalDay,
+    required this.practicalTime,
     required this.two_factor_key,
   });
 
@@ -105,8 +111,11 @@ class UserModel {
       courseName: json['course_name']?.toString() ?? "",
       batchName: json['batch_name']?.toString() ?? "",
 
+      theoryWeekday: json['theory_weekday']?.toString() ?? "",
       theoryStartTime: json['theory_start_time']?.toString() ?? "",
       theoryEndTime: json['theory_end_time']?.toString() ?? "",
+      practicalDay: json['practical_day']?.toString() ?? "",
+      practicalTime: json['practicalTime']?.toString() ?? "",
       two_factor_key: json['two_factor_key']?.toString() ?? "",
     );
   }

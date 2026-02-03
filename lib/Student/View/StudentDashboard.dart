@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:edutech/Batch/View/BatchAllViewStudent.dart';
 import 'package:edutech/Course/View/CourseDashboard.dart';
 import 'package:edutech/Student/View/AttendanceView.dart';
@@ -6,10 +8,12 @@ import 'package:edutech/Student/View/PaymentDetails.dart';
 import 'package:edutech/Student/View/Setting.dart';
 import 'package:edutech/Student/View/StudentProfile.dart';
 import 'package:edutech/Student/View/StudentResultView.dart';
+import 'package:edutech/core/Attendance_data.dart';
 import 'package:edutech/core/User_data.dart';
 import 'package:edutech/getController/getxController.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:intl/intl.dart';
 
 class StudentDashboard extends StatefulWidget {
   const StudentDashboard({super.key});
@@ -23,6 +27,7 @@ class _StudentDashboardState extends State<StudentDashboard> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context).colorScheme;
+
     return Scaffold(
       backgroundColor: theme.surface,
       appBar: AppBar(
@@ -272,7 +277,7 @@ class _StudentDashboardState extends State<StudentDashboard> {
       children: [
         _statCard(
           "ATTENDANCE",
-          "92%",
+          "${getTotalAttendancePercentageInt(AttendanceData.userAttendance?.data)}%",
           "STABLE",
           Colors.green,
           Icons.calendar_month,
@@ -440,6 +445,11 @@ class _StudentDashboardState extends State<StudentDashboard> {
   //  Deadlines
   Widget _deadlines() {
     final theme = Theme.of(context).colorScheme;
+    final theoryDays = UserData.user!.theoryWeekday.split(",");
+    final theoryStartTime = UserData.user!.theoryStartTime.split(",");
+    final theoryEndTime = UserData.user!.theoryEndTime.split(",");
+    final practicalDays = UserData.user!.practicalDay.split(",");
+    final practicalTime = UserData.user!.practicalTime.split(",");
     return Column(
       children: [
         Row(
@@ -463,14 +473,72 @@ class _StudentDashboardState extends State<StudentDashboard> {
           ],
         ),
         const SizedBox(height: 14),
-        _deadlineItem(
-          "Tuesday",
-          "Theory",
-          "Lab Complex · 11:30 AM",
-          "Today",
-          Colors.green,
+        // ======= Theroy ===========
+        ListView.builder(
+          shrinkWrap: true,
+          itemCount: theoryDays.length,
+          itemBuilder: (context, index) {
+            DateTime today = DateTime.now(); // Current date & time
+            //  Day name
+            String dayName = DateFormat('EEEE').format(today);
+
+            final day = theoryDays[index];
+            DateTime startingTime = DateFormat(
+              "HH:mm:ss",
+            ).parse(theoryStartTime[index]);
+            DateTime endingTime = DateFormat(
+              "HH:mm:ss",
+            ).parse(theoryEndTime[index]);
+            // ============== Check if the Student Attend or Not ==============
+            return _deadlineItem(
+              day.toString(),
+              "Theory",
+              "Start- ${DateFormat('hh:mm a').format(startingTime)}\t End- ${DateFormat('hh:mm a').format(endingTime)}",
+              dayName.toLowerCase() == day.toLowerCase()
+                  ? "Today"
+                  : isMondayAlreadyPassed()
+                  ? currentWeekIsMondayAttended()
+                        ? "Attend"
+                        : "Not Attend"
+                  : "PENDING",
+
+              dayName.toLowerCase() == day.toLowerCase()
+                  ? Colors.green
+                  : isMondayAlreadyPassed()
+                  ? currentWeekIsMondayAttended()
+                        ? Colors.blue
+                        : Colors.red
+                  : Colors.orange,
+            );
+          },
         ),
         const SizedBox(height: 10),
+
+        // ======= Practical ===========
+        // ListView.builder(
+        //   shrinkWrap: true,
+        //   itemCount: practicalDays.length,
+        //   itemBuilder: (context, index) {
+        //     DateTime today = DateTime.now(); // Current date & time
+        //     //  Day name
+        //     String dayName = DateFormat('EEEE').format(today);
+
+        //     final day = theoryDays[index];
+        //     DateTime labTime = DateFormat(
+        //       "HH:mm:ss",
+        //     ).parse(practicalTime[index]);
+
+        //     return _deadlineItem(
+        //       day.toString(),
+        //       "Lab",
+        //       "Lab Complex - ${labTime}",
+        //       dayName.toLowerCase() == day.toLowerCase() ? "Today" : "PENDING",
+        //       dayName.toLowerCase() == day.toLowerCase()
+        //           ? Colors.green
+        //           : Colors.orange,
+        //     );
+        //   },
+        // ),
         _deadlineItem(
           "Friday",
           "Lab",
@@ -689,3 +757,74 @@ class _NavItem extends StatelessWidget {
     );
   }
 }
+
+bool isMondayAlreadyPassed() {
+  DateTime today = DateTime.now();
+
+ 
+  DateTime monday = today.subtract(Duration(days: today.weekday - 1));
+
+  
+  return today.isAfter(monday);
+}
+
+bool currentWeekIsMondayAttended() {
+  DateTime today = DateTime.now();
+
+  // 👉 যদি আজ Monday হয়, তাহলে check করবে না
+  if (today.weekday == DateTime.monday) {
+    return false;
+  }
+
+  // Current month (e.g. February 2026)
+  String currentMonth = DateFormat('MMMM yyyy').format(today);
+
+  // Current week Monday
+  DateTime weekMonday =
+      today.subtract(Duration(days: today.weekday - 1));
+
+  // 🔹 Find current month data safely
+  Map<String, dynamic>? monthData;
+
+  try {
+    monthData = AttendanceData.userAttendance!.data.firstWhere(
+      (m) => m['month'] == currentMonth,
+    );
+  } catch (e) {
+    monthData = null;
+  }
+
+  if (monthData == null || monthData['dates'] == null) {
+    return false;
+  }
+
+  // 🔹 Check Monday attendance
+  bool isMondayPresent = monthData['dates'].any((d) {
+    DateTime dt = DateTime.parse(d['date']);
+    return dt.year == weekMonday.year &&
+        dt.month == weekMonday.month &&
+        dt.day == weekMonday.day &&
+        d['status'] == "Present";
+  });
+
+  return isMondayPresent;
+}
+
+int getTotalAttendancePercentageInt(List<dynamic>? attendanceJson) {
+  if (attendanceJson == null || attendanceJson.isEmpty) {
+    return 0;
+  }
+  log(AttendanceData.userAttendance!.data.toString());
+  int totalPresent = 0;
+  int totalClasses = 0;
+
+  for (var month in attendanceJson) {
+    totalPresent += (month['total_present'] as num?)?.toInt() ?? 0;
+    totalClasses += (month['total_classes'] as num?)?.toInt() ?? 0;
+  }
+
+  if (totalClasses == 0) return 0;
+
+  return ((totalPresent * 100) / totalClasses).round();
+}
+
