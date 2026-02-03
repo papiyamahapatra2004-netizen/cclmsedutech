@@ -57,21 +57,23 @@ class _ChangepasswordState extends State<Changepassword> {
 
   @override
   Widget build(BuildContext context) {
+    final cs = Theme.of(context).colorScheme.onTertiary;
+    final TextFormFieldcolor = Theme.of(context).colorScheme.primaryContainer;
+
     return Scaffold(
-      backgroundColor: const Color(0xFFFFFFFF),
       appBar: AppBar(
         elevation: 0,
-        backgroundColor: Colors.white,
+
         leading: IconButton(
           onPressed: () => Navigator.pop(context),
-          icon: Icon(Icons.arrow_back_ios_new, color: Colors.black),
+          icon: Icon(Icons.arrow_back_ios_new),
         ),
-        title: const Text(
+        title: Text(
           "Change Password",
           style: TextStyle(
             fontSize: 18,
             fontWeight: FontWeight.w600,
-            color: Colors.black,
+            color: cs,
           ),
         ),
         centerTitle: true,
@@ -123,9 +125,10 @@ class _ChangepasswordState extends State<Changepassword> {
             Text.rich(
               TextSpan(
                 text: "Strength: ",
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 13,
                   fontWeight: FontWeight.w500,
+                  color: cs,
                 ),
                 children: [
                   TextSpan(
@@ -156,7 +159,7 @@ class _ChangepasswordState extends State<Changepassword> {
             Container(
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
-                color: const Color(0xFFF8FAFC),
+                color: TextFormFieldcolor,
                 borderRadius: BorderRadius.circular(14),
               ),
               child: Column(
@@ -168,6 +171,7 @@ class _ChangepasswordState extends State<Changepassword> {
                       fontSize: 13,
                       fontWeight: FontWeight.w700,
                       letterSpacing: 0.5,
+                      color: cs,
                     ),
                   ),
                   SizedBox(height: 12),
@@ -255,10 +259,13 @@ class _ChangepasswordState extends State<Changepassword> {
     required bool visible,
     required VoidCallback onTap,
   }) {
+    final TextFormFieldcolor = Theme.of(context).colorScheme.primaryContainer;
+    final cs = Theme.of(context).colorScheme.onTertiary;
     return Container(
       height: 52,
       padding: const EdgeInsets.symmetric(horizontal: 14),
       decoration: BoxDecoration(
+        color: TextFormFieldcolor,
         border: Border.all(color: const Color(0xFFE4E7EC)),
         borderRadius: BorderRadius.circular(26),
       ),
@@ -268,6 +275,8 @@ class _ChangepasswordState extends State<Changepassword> {
           const SizedBox(width: 10),
           Expanded(
             child: TextField(
+              style: TextStyle(color: cs),
+              cursorColor: cs,
               controller: hint == "Enter new password"
                   ? newPasswordCtrl
                   : hint == "Confirm new password"
@@ -283,7 +292,7 @@ class _ChangepasswordState extends State<Changepassword> {
               decoration: InputDecoration(
                 border: InputBorder.none,
                 hintText: hint,
-                hintStyle: const TextStyle(color: Color(0xFF98A2B3)),
+                hintStyle: TextStyle(color: cs),
               ),
             ),
           ),
@@ -322,6 +331,7 @@ class _Requirement extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final cs = Theme.of(context).colorScheme.onTertiary;
     return Padding(
       padding: const EdgeInsets.only(bottom: 10),
       child: Row(
@@ -332,7 +342,9 @@ class _Requirement extends StatelessWidget {
             color: done ? const Color(0xFF6EDC00) : const Color(0xFFCBD2D9),
           ),
           const SizedBox(width: 10),
-          Expanded(child: Text(text, style: const TextStyle(fontSize: 14))),
+          Expanded(
+            child: Text(text, style: TextStyle(fontSize: 14, color: cs)),
+          ),
         ],
       ),
     );

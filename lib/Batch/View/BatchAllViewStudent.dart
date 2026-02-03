@@ -19,21 +19,21 @@ class _AllBatchesPageState extends State<AllBatchesPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: bgWhite,
+      // backgroundColor: bgWhite,
 
       /// APP BAR
       appBar: AppBar(
         elevation: 0,
-        backgroundColor: bgWhite,
+        // backgroundColor: bgWhite,
         surfaceTintColor: bgWhite,
         leading: IconButton(
           onPressed: () => Navigator.pop(context),
-          icon: Icon(Icons.arrow_back_ios_new, color: darkText),
+          icon: Icon(Icons.arrow_back_ios_new),
         ),
         title: Text(
           "All Batches",
           style: TextStyle(
-            color: darkText,
+            color: Theme.of(context).colorScheme.onTertiary,
             fontWeight: FontWeight.w700,
             fontSize: 18,
           ),
@@ -90,7 +90,7 @@ class _AllBatchesPageState extends State<AllBatchesPage> {
                   style: TextStyle(
                     fontSize: 18,
                     fontWeight: FontWeight.w700,
-                    color: darkText,
+                    color: Theme.of(context).colorScheme.onTertiary,
                   ),
                 ),
                 Text(
@@ -98,7 +98,7 @@ class _AllBatchesPageState extends State<AllBatchesPage> {
                   style: TextStyle(
                     fontSize: 11,
                     letterSpacing: 1,
-                    color: greyText,
+                    color: Theme.of(context).colorScheme.onTertiary,
                   ),
                 ),
               ],
@@ -109,7 +109,7 @@ class _AllBatchesPageState extends State<AllBatchesPage> {
             /// ACTIVE CARD
             Container(
               decoration: BoxDecoration(
-                color: bgWhite,
+                color: Theme.of(context).colorScheme.primaryContainer,
                 borderRadius: BorderRadius.circular(22),
                 boxShadow: [
                   BoxShadow(
@@ -170,13 +170,15 @@ class _AllBatchesPageState extends State<AllBatchesPage> {
                           style: TextStyle(
                             fontSize: 18,
                             fontWeight: FontWeight.w700,
-                            color: darkText,
+                            color: Theme.of(context).colorScheme.onTertiary,
                           ),
                         ),
                         const SizedBox(height: 6),
                         Text(
                           "👤 Dr. Sarah Jenkins",
-                          style: TextStyle(color: greyText),
+                          style: TextStyle(
+                            color: Theme.of(context).colorScheme.onTertiary,
+                          ),
                         ),
                         const SizedBox(height: 10),
                         Row(
@@ -187,7 +189,12 @@ class _AllBatchesPageState extends State<AllBatchesPage> {
                               color: accentGreen,
                             ),
                             const SizedBox(width: 6),
-                            const Text("Mon, Wed, Fri"),
+                            Text(
+                              "Mon, Wed, Fri",
+                              style: TextStyle(
+                                color: Theme.of(context).colorScheme.onTertiary,
+                              ),
+                            ),
                             const SizedBox(width: 16),
                             Icon(
                               Icons.access_time,
@@ -195,7 +202,12 @@ class _AllBatchesPageState extends State<AllBatchesPage> {
                               color: accentGreen,
                             ),
                             const SizedBox(width: 6),
-                            const Text("06:00 PM EST"),
+                            Text(
+                              "06:00 PM EST",
+                              style: TextStyle(
+                                color: Theme.of(context).colorScheme.onTertiary,
+                              ),
+                            ),
                           ],
                         ),
                       ],
@@ -212,10 +224,18 @@ class _AllBatchesPageState extends State<AllBatchesPage> {
                       children: [
                         Text(
                           "ACTIVE LESSON",
-                          style: TextStyle(fontSize: 12, color: greyText),
+                          style: TextStyle(
+                            fontSize: 12,
+                            color: Theme.of(context).colorScheme.onTertiary,
+                          ),
                         ),
                         const SizedBox(height: 6),
-                        const Text("Lesson 14: Design Tokens"),
+                        Text(
+                          "Lesson 14: Design Tokens",
+                          style: TextStyle(
+                            color: Theme.of(context).colorScheme.onTertiary,
+                          ),
+                        ),
                         const SizedBox(height: 10),
                         ClipRRect(
                           borderRadius: BorderRadius.circular(10),
@@ -272,7 +292,7 @@ class _AllBatchesPageState extends State<AllBatchesPage> {
               style: TextStyle(
                 fontSize: 18,
                 fontWeight: FontWeight.w700,
-                color: darkText,
+                color: Theme.of(context).colorScheme.onTertiary,
               ),
             ),
 
@@ -302,13 +322,17 @@ class _AllBatchesPageState extends State<AllBatchesPage> {
       margin: const EdgeInsets.only(right: 10),
       padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 8),
       decoration: BoxDecoration(
-        color: active ? chipDark : chipLight,
+        color: active
+            ? chipDark
+            : Theme.of(context).colorScheme.primaryContainer,
         borderRadius: BorderRadius.circular(30),
       ),
       child: Text(
         text,
         style: TextStyle(
-          color: active ? Colors.white : darkText,
+          color: active
+              ? Colors.white
+              : Theme.of(context).colorScheme.onTertiary,
           fontWeight: FontWeight.w600,
         ),
       ),
@@ -325,7 +349,7 @@ class _AllBatchesPageState extends State<AllBatchesPage> {
       margin: const EdgeInsets.only(bottom: 14),
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: bgWhite,
+        color: Theme.of(context).colorScheme.primaryContainer,
         borderRadius: BorderRadius.circular(18),
         boxShadow: [BoxShadow(color: cardShadow, blurRadius: 14)],
       ),
@@ -350,19 +374,33 @@ class _AllBatchesPageState extends State<AllBatchesPage> {
                   children: [
                     Text(
                       title,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontWeight: FontWeight.w700,
                         fontSize: 15,
+                        color: Theme.of(context).colorScheme.onTertiary,
                       ),
                     ),
                     const SizedBox(height: 4),
-                    Text("👤 $teacher", style: TextStyle(color: greyText)),
+                    Text(
+                      "👤 $teacher",
+                      style: TextStyle(
+                        color: Theme.of(context).colorScheme.onTertiary,
+                      ),
+                    ),
                     const SizedBox(height: 6),
                     Text(
                       "CURRENT LESSON",
-                      style: TextStyle(fontSize: 11, color: greyText),
+                      style: TextStyle(
+                        fontSize: 11,
+                        color: Theme.of(context).colorScheme.onTertiary,
+                      ),
                     ),
-                    Text(lesson),
+                    Text(
+                      lesson,
+                      style: TextStyle(
+                        color: Theme.of(context).colorScheme.onTertiary,
+                      ),
+                    ),
                   ],
                 ),
               ),
@@ -371,7 +409,12 @@ class _AllBatchesPageState extends State<AllBatchesPage> {
           const SizedBox(height: 6),
           Row(
             children: [
-              Text(time, style: TextStyle(color: greyText)),
+              Text(
+                time,
+                style: TextStyle(
+                  color: Theme.of(context).colorScheme.onTertiary,
+                ),
+              ),
               Spacer(),
               ElevatedButton(
                 onPressed: () {},
