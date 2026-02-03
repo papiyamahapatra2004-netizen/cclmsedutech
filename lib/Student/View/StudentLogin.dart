@@ -1,5 +1,3 @@
-import 'dart:math';
-
 import 'package:edutech/Student/Controller/LoginController.dart';
 import 'package:flutter/material.dart';
 
@@ -7,10 +5,10 @@ class Studentlogin extends StatefulWidget {
   const Studentlogin({super.key});
 
   @override
-  State<Studentlogin> createState() => _StudentloginState();
+  State<Studentlogin> createState() => _Studentlogin();
 }
 
-class _StudentloginState extends State<Studentlogin> {
+class _Studentlogin extends State<Studentlogin> {
   late LoginController controller;
   @override
   void initState() {
@@ -26,51 +24,359 @@ class _StudentloginState extends State<Studentlogin> {
 
   @override
   Widget build(BuildContext context) {
+    double screenwidth = MediaQuery.of(context).size.width;
+    double screenheight = MediaQuery.of(context).size.height;
     return Scaffold(
-      backgroundColor: const Color(0xFFF9FAFB),
+      backgroundColor: const Color(0xFFF8FBFF),
       body: Stack(
         children: [
-          _dottedBackground(),
-          SafeArea(
+          // TOP RIGHT CURVE
+          Positioned(
+            top: -120,
+            right: -120,
+            child: Container(
+              width: 300,
+              height: 300,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: const Color(0xFFDFF0C8),
+              ),
+            ),
+          ),
+
+          // BOTTOM LEFT CURVE
+          Positioned(
+            bottom: -160,
+            left: -160,
+            child: Container(
+              width: 360,
+              height: 360,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: const Color(0xFFD6E6EA),
+              ),
+            ),
+          ),
+
+          // MAIN CONTENT
+          Container(
+            height: screenheight,
+            padding: const EdgeInsets.only(top: 50),
             child: SingleChildScrollView(
-              padding: const EdgeInsets.symmetric(horizontal: 28),
               child: Column(
-                crossAxisAlignment: CrossAxisAlignment.center,
+                spacing: 50,
                 children: [
-                  const SizedBox(height: 60),
+                  Column(
+                    spacing: 5,
+                    children: [
+                      // LOGO
+                      Container(
+                        width: 103,
+                        height: 103,
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          color: Colors.white,
+                          border: Border.all(
+                            color: const Color(0xFF9ACD32),
+                            width: 2,
+                          ),
+                          boxShadow: [
+                            BoxShadow(
+                              color: Colors.black.withOpacity(0.08),
+                              blurRadius: 20,
+                              offset: const Offset(0, 8),
+                            ),
+                          ],
+                        ),
+                        child: Center(
+                          child: Container(
+                            width: 90,
+                            height: 90,
+                            decoration: BoxDecoration(
+                              shape: BoxShape.circle,
 
-                  _logo(),
-                  const SizedBox(height: 22),
+                              border: Border.all(
+                                color: const Color(0xFF9ACD32),
+                                width: 2,
+                              ),
+                            ),
+                            child: const Center(
+                              child: Icon(
+                                Icons.school,
+                                color: Color(0xFF9ACD32),
+                                size: 50,
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                      // TITLE
+                      RichText(
+                        text: const TextSpan(
+                          children: [
+                            TextSpan(
+                              text: "CCLMS ",
+                              style: TextStyle(
+                                fontSize: 30,
+                                fontWeight: FontWeight.bold,
+                                color: Color(0xFF0A57A4),
+                              ),
+                            ),
+                            TextSpan(
+                              text: "EDUTECH",
+                              style: TextStyle(
+                                fontSize: 30,
+                                fontWeight: FontWeight.bold,
+                                color: Color(0xFF9ACD32),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      // SUB TITLE
+                      const Padding(
+                        padding: EdgeInsets.symmetric(horizontal: 30),
+                        child: Text(
+                          "Empowering your future",
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            fontSize: 15,
+                            color: Colors.black54,
+                            fontStyle: FontStyle.italic,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                  Container(
+                    padding: EdgeInsets.all(20),
+                    margin: EdgeInsets.symmetric(horizontal: 30),
+                    decoration: BoxDecoration(
+                      boxShadow: [
+                        BoxShadow(
+                          offset: Offset(0, 0),
+                          blurRadius: 8,
+                          color: Colors.black38,
+                        ),
+                      ],
+                      color: Colors.white,
+                      borderRadius: BorderRadius.circular(20),
+                    ),
+                    child: Form(
+                      key: controller.formKey,
+                      child: Column(
+                        spacing: 8,
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Text(
+                                "STUDENT LOGIN",
+                                style: TextStyle(
+                                  fontSize: 20,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                            ],
+                          ),
+                          Text(
+                            "STUDENT ID",
+                            style: TextStyle(
+                              fontSize: 15,
+                              fontWeight: FontWeight.w500,
+                              color: Colors.black54,
+                            ),
+                          ),
+                          TextFormField(
+                            onTapOutside: (event) =>
+                                FocusManager.instance.primaryFocus!.unfocus(),
+                            controller: controller.usernameCtrl,
+                            autovalidateMode:
+                                AutovalidateMode.onUserInteraction,
+                            validator: (v) => v == null || v.isEmpty
+                                ? "Username required"
+                                : null,
+                            keyboardType: TextInputType.number,
+                            cursorColor: Colors.black,
+                            decoration: InputDecoration(
+                              filled: true,
+                              fillColor: Color(0xffF9FAFC),
+                              border: OutlineInputBorder(
+                                borderRadius: BorderRadius.circular(15),
+                                borderSide: BorderSide(color: Colors.black38),
+                              ),
+                              enabledBorder: OutlineInputBorder(
+                                borderRadius: BorderRadius.circular(15),
+                                borderSide: BorderSide(color: Colors.black38),
+                              ),
+                              focusedBorder: OutlineInputBorder(
+                                borderRadius: BorderRadius.circular(15),
+                                borderSide: BorderSide(color: Colors.black38),
+                              ),
+                              prefixIcon: Icon(
+                                Icons.person,
+                                color: Colors.black38,
+                              ),
+                              hintText: "Enter your ID",
+                              hintStyle: TextStyle(color: Colors.black45),
+                            ),
+                          ),
+                          SizedBox(height: 10),
+                          Text(
+                            "PASSWORD",
+                            style: TextStyle(
+                              fontSize: 15,
+                              fontWeight: FontWeight.w500,
+                              color: Colors.black54,
+                            ),
+                          ),
+                          TextFormField(
+                            onTapOutside: (event) =>
+                                FocusManager.instance.primaryFocus!.unfocus(),
+                            obscureText: controller.obscurePassword,
+                            controller: controller.passwordCtrl,
+                            autofillHints: [AutofillHints.password],
+                            autovalidateMode:
+                                AutovalidateMode.onUserInteraction,
+                            validator: (value) {
+                              if (value == '') {
+                                return 'Please enter password';
+                              } else if (value!.length < 6) {
+                                return "Minimum 6 characters";
+                              }
+                              return null;
+                            },
+                            keyboardType: TextInputType.visiblePassword,
+                            cursorColor: Colors.black,
+                            decoration: InputDecoration(
+                              filled: true,
+                              fillColor: Color(0xffF9FAFC),
+                              border: OutlineInputBorder(
+                                borderRadius: BorderRadius.circular(15),
+                                borderSide: BorderSide(color: Colors.black38),
+                              ),
+                              enabledBorder: OutlineInputBorder(
+                                borderRadius: BorderRadius.circular(15),
+                                borderSide: BorderSide(color: Colors.black38),
+                              ),
+                              focusedBorder: OutlineInputBorder(
+                                borderRadius: BorderRadius.circular(15),
+                                borderSide: BorderSide(color: Colors.black38),
+                              ),
 
-                  _brandText(),
-                  const SizedBox(height: 48),
-
-                  _title(),
-                  const SizedBox(height: 10),
-
-                  _subtitle(),
-                  const SizedBox(height: 46),
-
-                  Form(
-                    key: controller.formKey,
+                              prefixIcon: Icon(
+                                Icons.lock,
+                                color: Colors.black38,
+                              ),
+                              hintText: "* * * * * *",
+                              hintStyle: TextStyle(color: Colors.black45),
+                              suffixIcon: InkWell(
+                                onTap: () {
+                                  setState(() {
+                                    controller.togglePassword();
+                                  });
+                                },
+                                child: Icon(
+                                  controller.obscurePassword
+                                      ? Icons.visibility_off
+                                      : Icons.visibility,
+                                  color: Colors.black38,
+                                ),
+                              ),
+                            ),
+                          ),
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.end,
+                            children: [
+                              TextButton(
+                                onPressed: () {},
+                                child: Text(
+                                  "Forgot Password?",
+                                  style: TextStyle(
+                                    color: Color(0xff015697),
+                                    fontSize: 16,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                          ElevatedButton(
+                            style: ElevatedButton.styleFrom(
+                              backgroundColor: Color(0xff015697),
+                              shape: ContinuousRectangleBorder(
+                                borderRadius: BorderRadiusGeometry.circular(20),
+                              ),
+                              fixedSize: Size(screenheight - 50, 50),
+                            ),
+                            onPressed: () async {
+                              if (controller.isLoading) return;
+                              setState(() {});
+                              await controller.login(context);
+                              setState(() {});
+                            },
+                            child: controller.isLoading
+                                ? const CircularProgressIndicator(
+                                    color: Colors.white,
+                                  )
+                                : Row(
+                                    spacing: 5,
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    children: [
+                                      Text(
+                                        "SIGN IN",
+                                        style: TextStyle(
+                                          fontSize: 15,
+                                          fontWeight: FontWeight.bold,
+                                          color: Colors.white,
+                                        ),
+                                      ),
+                                      Icon(
+                                        Icons.arrow_forward,
+                                        color: Colors.white,
+                                        size: 20,
+                                      ),
+                                    ],
+                                  ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                  SizedBox(
+                    width: screenwidth / 1.5,
                     child: Column(
+                      spacing: 8,
                       children: [
-                        _inputLabel("ACCOUNT IDENTIFIER"),
-                        _usernameField(),
-                        const SizedBox(height: 26),
-
-                        _inputLabel("ACCESS KEY"),
-                        _passwordField(),
-                        const SizedBox(height: 14),
+                        Text(
+                          "UNDER SARADA DEVI EDUCATION  CHARITABLE TRUST",
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            color: Colors.black54,
+                            fontWeight: FontWeight.w500,
+                          ),
+                        ),
+                        Row(
+                          spacing: 5,
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            CircleAvatar(
+                              radius: 5,
+                              backgroundColor: Color(0xffAED983),
+                            ),
+                            CircleAvatar(
+                              radius: 5,
+                              backgroundColor: Color(0xff7399B7),
+                            ),
+                            CircleAvatar(
+                              radius: 5,
+                              backgroundColor: Color(0xffAED983),
+                            ),
+                          ],
+                        ),
                       ],
                     ),
                   ),
-
-                  _recovery(),
-                  const SizedBox(height: 34),
-
-                  _primaryButton(),
-                  const SizedBox(height: 46),
                 ],
               ),
             ),
@@ -79,172 +385,4 @@ class _StudentloginState extends State<Studentlogin> {
       ),
     );
   }
-
-  // ===================== UI PARTS =====================
-
-  Widget _logo() {
-    return Container(
-      width: 72,
-      height: 72,
-      decoration: BoxDecoration(
-        color: const Color.fromARGB(255, 14, 0, 139),
-        borderRadius: BorderRadius.circular(18),
-      ),
-      child: const Center(
-        child: Text(
-          "C",
-          style: TextStyle(
-            fontSize: 34,
-            fontWeight: FontWeight.w600,
-            color: Colors.white,
-            fontFamily: 'Georgia',
-          ),
-        ),
-      ),
-    );
-  }
-
-  Widget _brandText() {
-    return const Text(
-      "CCLMS EDUTECH",
-      style: TextStyle(
-        letterSpacing: 2,
-        fontSize: 13,
-        fontWeight: FontWeight.w600,
-        color: Colors.black87,
-      ),
-    );
-  }
-
-  Widget _title() {
-    return const Text(
-      "Welcome back",
-      style: TextStyle(
-        fontSize: 28,
-        fontWeight: FontWeight.w700,
-        color: Colors.black,
-      ),
-    );
-  }
-
-  Widget _subtitle() {
-    return const Text(
-      "Please enter your credentials to continue",
-      textAlign: TextAlign.center,
-      style: TextStyle(fontSize: 14.5, color: Colors.black54),
-    );
-  }
-
-  Widget _inputLabel(String text) {
-    return Align(
-      alignment: Alignment.centerLeft,
-      child: Text(
-        text,
-        style: const TextStyle(
-          fontSize: 12,
-          letterSpacing: 1,
-          fontWeight: FontWeight.w600,
-          color: Colors.black54,
-        ),
-      ),
-    );
-  }
-
-  Widget _usernameField() {
-    return TextFormField(
-      controller: controller.usernameCtrl,
-      validator: (v) => v == null || v.isEmpty ? "Username required" : null,
-    );
-  }
-
-  Widget _passwordField() {
-    return Row(
-      children: [
-        Expanded(
-          child: TextFormField(
-            controller: controller.passwordCtrl,
-            obscureText: controller.obscurePassword,
-            // validator: (v) =>
-            //     v == null || v.length < 6 ? "Minimum 6 characters" : null,
-          ),
-        ),
-        IconButton(
-          icon: Icon(
-            controller.obscurePassword
-                ? Icons.visibility_off
-                : Icons.visibility,
-          ),
-          onPressed: () {
-            setState(() {
-              controller.togglePassword();
-            });
-          },
-        ),
-      ],
-    );
-  }
-
-  Widget _recovery() {
-    return Align(
-      alignment: Alignment.centerRight,
-      child: TextButton(
-        onPressed: () {},
-        child: const Text(
-          "Forgot password?",
-          style: TextStyle(color: Colors.black87),
-        ),
-      ),
-    );
-  }
-
-  Widget _primaryButton() {
-    return SizedBox(
-      width: double.infinity,
-      height: 56,
-      child: ElevatedButton(
-        onPressed: () async {
-          if (controller.isLoading) return;
-          setState(() {});
-          await controller.login(context);
-          setState(() {});
-        },
-        child: controller.isLoading
-            ? const CircularProgressIndicator(color: Colors.white)
-            : const Text("SIGN IN"),
-      ),
-    );
-  }
-
-  // ===================== BACKGROUND =====================
-
-  Widget _dottedBackground() {
-    return Positioned.fill(child: CustomPaint(painter: _DotPainter()));
-  }
-}
-
-// ===================== DOT PAINTER =====================
-
-class _DotPainter extends CustomPainter {
-  @override
-  void paint(Canvas canvas, Size size) {
-    final paint = Paint()
-      ..color = Colors.black.withOpacity(0.04)
-      ..style = PaintingStyle.fill;
-
-    const double gap = 28;
-    const double radius = 1.4;
-
-    for (double x = 0; x < size.width; x += gap) {
-      for (double y = 0; y < size.height; y += gap) {
-        canvas.drawCircle(
-          Offset(x + Random().nextDouble() * 6, y),
-          radius,
-          paint,
-        );
-      }
-    }
-  }
-
-  @override
-  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
 }
