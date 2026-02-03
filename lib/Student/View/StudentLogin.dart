@@ -1,7 +1,6 @@
 import 'dart:math';
 
 import 'package:edutech/Student/Controller/LoginController.dart';
-import 'package:edutech/Student/View/StudentDashboard.dart';
 import 'package:flutter/material.dart';
 
 class Studentlogin extends StatefulWidget {
@@ -204,16 +203,10 @@ class _StudentloginState extends State<Studentlogin> {
       height: 56,
       child: ElevatedButton(
         onPressed: () async {
+          if (controller.isLoading) return;
           setState(() {});
-          final success = await controller.login(context);
+          await controller.login(context);
           setState(() {});
-
-          if (success) {
-            Navigator.pushReplacement(
-              context,
-              MaterialPageRoute(builder: (_) => const StudentDashboard()),
-            );
-          }
         },
         child: controller.isLoading
             ? const CircularProgressIndicator(color: Colors.white)

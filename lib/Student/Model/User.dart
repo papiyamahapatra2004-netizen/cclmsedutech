@@ -26,7 +26,7 @@ class UserModel {
   final String batchName;
   final String theoryStartTime;
   final String theoryEndTime;
-
+  final String two_factor_key;
   UserModel({
     required this.id,
     required this.status,
@@ -55,37 +55,59 @@ class UserModel {
     required this.batchName,
     required this.theoryStartTime,
     required this.theoryEndTime,
+    required this.two_factor_key,
   });
 
   factory UserModel.fromJson(Map<String, dynamic> json) {
     return UserModel(
-      id: json['id'],
-      status: json['status'],
-      stdId: json['std_id'],
-      stdName: json['std_name'],
-      gender: json['gender'],
-      guardianName: json['guardian_name'],
-      stdMobile: json['std_mobile'],
-      guardianMob: json['guardian_mob'],
-      batchId: json['batch_id'],
-      courseId: json['course_id'],
-      sem: json['sem'],
-      address: json['address'],
-      caste: json['caste'],
-      totalFees: json['total_fees'],
-      discount: json['discount'],
-      payableAmount: json['payble_amount'],
-      admissionDate: json['admission_date'],
-      paymentType: json['payment_type'],
-      wilNo: json['wil_no'],
-      image: json['image'],
-      emailId: json['email_id'] ?? "",
-      approveStatus: json['approve_status'],
-      approveDate: json['approve_date'],
-      courseName: json['course_name'],
-      batchName: json['batch_name'],
-      theoryStartTime: json['theory_start_time'],
-      theoryEndTime: json['theory_end_time'],
+      id: json['id'] != null ? int.parse(json['id'].toString()) : 0,
+      status: json['status'] != null ? int.parse(json['status'].toString()) : 0,
+
+      stdId: json['std_id']?.toString() ?? "",
+      stdName: json['std_name']?.toString() ?? "",
+      gender: json['gender']?.toString() ?? "",
+      guardianName: json['guardian_name']?.toString() ?? "",
+      stdMobile: json['std_mobile']?.toString() ?? "",
+      guardianMob: json['guardian_mob']?.toString() ?? "",
+
+      batchId: json['batch_id'] != null
+          ? int.parse(json['batch_id'].toString())
+          : 0,
+      courseId: json['course_id'] != null
+          ? int.parse(json['course_id'].toString())
+          : 0,
+
+      sem: json['sem']?.toString() ?? "",
+      address: json['address']?.toString() ?? "",
+      caste: json['caste']?.toString() ?? "",
+
+      totalFees: json['total_fees'] != null
+          ? int.parse(json['total_fees'].toString())
+          : 0,
+      discount: json['discount'] != null
+          ? int.parse(json['discount'].toString())
+          : 0,
+      payableAmount: json['payble_amount'] != null
+          ? int.parse(json['payble_amount'].toString())
+          : 0,
+
+      admissionDate: json['admission_date']?.toString() ?? "",
+      paymentType: json['payment_type']?.toString() ?? "",
+      wilNo: json['wil_no']?.toString() ?? "",
+      image: json['image']?.toString() ?? "",
+      emailId: json['email_id']?.toString() ?? "",
+
+      approveStatus: json['approve_status'] != null
+          ? int.parse(json['approve_status'].toString())
+          : 0,
+      approveDate: json['approve_date']?.toString() ?? "",
+
+      courseName: json['course_name']?.toString() ?? "",
+      batchName: json['batch_name']?.toString() ?? "",
+
+      theoryStartTime: json['theory_start_time']?.toString() ?? "",
+      theoryEndTime: json['theory_end_time']?.toString() ?? "",
+      two_factor_key: json['two_factor_key']?.toString() ?? "",
     );
   }
 }

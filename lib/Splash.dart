@@ -1,8 +1,8 @@
 import 'dart:async';
 import 'dart:convert';
 import 'package:edutech/Student/Model/User.dart';
-import 'package:edutech/Student/View/StudentDashboard.dart';
 import 'package:edutech/Student/View/StudentLogin.dart';
+import 'package:edutech/Student/View/Student_main_layout.dart';
 import 'package:edutech/core/User_data.dart';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -22,7 +22,7 @@ class _SplashState extends State<Splash> {
   @override
   void initState() {
     super.initState();
-
+    _clear2FADialogFlag();
     _dotTimer = Timer.periodic(const Duration(milliseconds: 200), (timer) {
       if (!mounted) return;
       setState(() {
@@ -33,8 +33,15 @@ class _SplashState extends State<Splash> {
     _checkLoginAndNavigate();
   }
 
+  Future<void> _clear2FADialogFlag() async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.remove('2fa_dialog_dismissed');
+  }
+
   Future<void> _checkLoginAndNavigate() async {
     await Future.delayed(const Duration(seconds: 2));
+
+    if (!mounted) return;
 
     final prefs = await SharedPreferences.getInstance();
     final token = prefs.getString("token");
@@ -46,16 +53,22 @@ class _SplashState extends State<Splash> {
       UserData.user = UserModel.fromJson(jsonDecode(userJson));
 
       // GO TO DASHBOARD
-      Navigator.pushReplacement(
-        context,
-        MaterialPageRoute(builder: (_) => const StudentDashboard()),
-      );
+      if (mounted) {
+        Navigator.pushReplacement(
+          context,
+          MaterialPageRoute(
+            builder: (_) => const StudentMainLayout(currentIndex: 0),
+          ),
+        );
+      }
     } else {
       // GO TO LOGIN
-      Navigator.pushReplacement(
-        context,
-        MaterialPageRoute(builder: (_) => const Studentlogin()),
-      );
+      if (mounted) {
+        Navigator.pushReplacement(
+          context,
+          MaterialPageRoute(builder: (_) => const Studentlogin()),
+        );
+      }
     }
   }
 

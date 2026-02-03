@@ -1,2 +1,2 @@
 String mainurl = '';
-String studenturl = 'https://cclmsedu.in/edutech/public/api/student/';
+String studenturl = 'http://cclmsit.com/CCLMSEdutech_ERP/public/api/students/';

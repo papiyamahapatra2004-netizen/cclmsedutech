@@ -1,5 +1,10 @@
 import 'package:edutech/Student/View/SecurityPage.dart';
+import 'package:edutech/Student/View/StudentLogin.dart';
+import 'package:edutech/getController/getxController.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:get/get_state_manager/src/rx_flutter/rx_obx_widget.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class Setting extends StatefulWidget {
   const Setting({super.key});
@@ -9,29 +14,99 @@ class Setting extends StatefulWidget {
 }
 
 class _SettingState extends State<Setting> {
+  final controller = Get.find<GetController>();
+  void showLogoutDialog(BuildContext parentContext) {
+    showDialog(
+      context: parentContext,
+      barrierDismissible: false,
+      builder: (dialogContext) {
+        return AlertDialog(
+          backgroundColor: Color.fromARGB(255, 250, 255, 252),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(20),
+          ),
+          title: const Row(
+            children: [
+              Icon(Icons.warning_amber_rounded, color: Colors.red),
+              SizedBox(width: 8),
+              Text("Confirm Logout"),
+            ],
+          ),
+          content: const Text(
+            "Are you sure you want to logout?\nYou will be signed out from this session.",
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(dialogContext),
+              child: const Text("Cancel"),
+            ),
+            ElevatedButton(
+              style: ElevatedButton.styleFrom(backgroundColor: Colors.red),
+              onPressed: () async {
+                Navigator.pop(dialogContext);
+                await performLogout(parentContext);
+              },
+              child: const Text("OK"),
+            ),
+          ],
+        );
+      },
+    );
+  }
+
+  Future<void> performLogout(BuildContext context) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.clear();
+
+    // Show success snackbar
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(
+        content: Text("Logged out successfully"),
+        backgroundColor: Colors.green,
+        behavior: SnackBarBehavior.floating,
+      ),
+    );
+
+    await Future.delayed(const Duration(milliseconds: 200));
+
+    if (!context.mounted) return;
+
+    Navigator.pushAndRemoveUntil(
+      context,
+      MaterialPageRoute(builder: (_) => const Studentlogin()),
+      (route) => false,
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final colorScheme = theme.colorScheme;
     return Scaffold(
-      backgroundColor: Color.fromARGB(255, 241, 248, 244),
+      //backgroundColor: Color.fromARGB(255, 241, 248, 244),
       appBar: AppBar(
-        backgroundColor: Color.fromARGB(255, 241, 248, 244),
-        surfaceTintColor: Color.fromARGB(255, 241, 248, 244),
+        //backgroundColor: Color.fromARGB(255, 241, 248, 244),
+        surfaceTintColor: Colors.transparent,
         title: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: const [
+            children: [
               Text(
                 "Settings",
-                style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
+                style: TextStyle(
+                  fontSize: 18,
+                  fontWeight: FontWeight.w600,
+                  color: colorScheme.onTertiary,
+                ),
               ),
-              Icon(Icons.search, size: 20),
+              Icon(Icons.search, size: 20, color: colorScheme.onTertiary),
             ],
           ),
         ),
         leading: IconButton(
           onPressed: () => Navigator.pop(context),
-          icon: Icon(Icons.arrow_back_ios_new),
+          icon: Icon(Icons.arrow_back_ios_new, color: colorScheme.onTertiary),
         ),
       ),
       body: Column(
@@ -48,7 +123,7 @@ class _SettingState extends State<Setting> {
                     width: double.infinity,
                     padding: const EdgeInsets.all(20),
                     decoration: BoxDecoration(
-                      color: const Color(0xFFEFF6FF),
+                      color: colorScheme.primaryContainer,
                       borderRadius: BorderRadius.circular(20),
                     ),
                     child: Column(
@@ -83,11 +158,12 @@ class _SettingState extends State<Setting> {
                           ],
                         ),
                         const SizedBox(height: 14),
-                        const Text(
+                        Text(
                           "Dr. Alexander Chen",
                           style: TextStyle(
                             fontSize: 20,
                             fontWeight: FontWeight.w700,
+                            color: colorScheme.onTertiary,
                           ),
                         ),
                         const SizedBox(height: 4),
@@ -149,6 +225,7 @@ class _SettingState extends State<Setting> {
                     title: "Two-Factor Auth",
                     subtitle: "Protected session access",
                     value: true,
+                    onchange: (_) {},
                   ),
 
                   const SizedBox(height: 24),
@@ -161,6 +238,7 @@ class _SettingState extends State<Setting> {
                     title: "Academic Alerts",
                     subtitle: "Grades, deadlines & updates",
                     value: true,
+                    onchange: (_) {},
                   ),
 
                   SettingsTile(
@@ -174,16 +252,26 @@ class _SettingState extends State<Setting> {
 
                   // ================= SUPPORT =================
                   const SectionTitle(title: "SUPPORT & INFORMATION"),
-                  SettingsSwitchTile(
-                    icon: Icons.dark_mode,
-                    title: "Dark Mode",
-                    subtitle: "Switch to dark mode and experience the theme",
-                    value: true,
+                  Obx(
+                    () => SettingsSwitchTile(
+                      icon: Icons.dark_mode,
+                      title: "Dark Mode",
+                      subtitle: "Switch to dark mode and experience the theme",
+                      value: controller.isdarkMode.value,
+                      onchange: (_) {
+                        controller.isdarkMode.value =
+                            !controller.isdarkMode.value;
+                      },
+                    ),
                   ),
                   SettingsTile(
                     icon: Icons.help_outline,
                     title: "Knowledge Base",
-                    trailing: const Icon(Icons.open_in_new, size: 18),
+                    trailing: Icon(
+                      Icons.open_in_new,
+                      size: 18,
+                      color: colorScheme.onTertiary,
+                    ),
                   ),
 
                   SettingsTile(
@@ -194,28 +282,41 @@ class _SettingState extends State<Setting> {
 
                   const SizedBox(height: 32),
 
-                  // ================= LOGOUT =================
-                  Container(
-                    width: double.infinity,
-                    height: 52,
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(14),
-                      border: Border.all(color: Colors.black, width: 1.5),
-                    ),
-                    child: const Center(
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Icon(Icons.logout, size: 18),
-                          SizedBox(width: 8),
-                          Text(
-                            "Log Out of Session",
-                            style: TextStyle(
-                              fontSize: 16,
-                              fontWeight: FontWeight.w600,
+                  InkWell(
+                    onTap: () {
+                      showLogoutDialog(context);
+                    },
+
+                    child: Container(
+                      width: double.infinity,
+                      height: 52,
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(14),
+                        border: Border.all(
+                          color: colorScheme.scrim,
+                          width: 1.5,
+                        ),
+                      ),
+                      child: Center(
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Icon(
+                              Icons.logout,
+                              size: 18,
+                              color: colorScheme.onTertiary,
                             ),
-                          ),
-                        ],
+                            SizedBox(width: 8),
+                            Text(
+                              "Log Out of Session",
+                              style: TextStyle(
+                                fontSize: 16,
+                                fontWeight: FontWeight.w600,
+                                color: colorScheme.onTertiary,
+                              ),
+                            ),
+                          ],
+                        ),
                       ),
                     ),
                   ),
@@ -283,11 +384,13 @@ class SettingsTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final colorScheme = theme.colorScheme;
     return Container(
       margin: const EdgeInsets.only(bottom: 12),
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: colorScheme.primaryContainer,
         borderRadius: BorderRadius.circular(14),
       ),
       child: Row(
@@ -304,9 +407,10 @@ class SettingsTile extends StatelessWidget {
               children: [
                 Text(
                   title,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 15,
                     fontWeight: FontWeight.w600,
+                    color: colorScheme.onTertiary,
                   ),
                 ),
                 if (subtitle != null)
@@ -329,6 +433,7 @@ class SettingsSwitchTile extends StatelessWidget {
   final String title;
   final String subtitle;
   final bool value;
+  final ValueChanged<bool> onchange;
 
   const SettingsSwitchTile({
     super.key,
@@ -336,15 +441,18 @@ class SettingsSwitchTile extends StatelessWidget {
     required this.title,
     required this.subtitle,
     required this.value,
+    required this.onchange,
   });
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final colorScheme = theme.colorScheme;
     return Container(
       margin: const EdgeInsets.only(bottom: 12),
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: colorScheme.primaryContainer,
         borderRadius: BorderRadius.circular(14),
       ),
       child: Row(
@@ -361,7 +469,8 @@ class SettingsSwitchTile extends StatelessWidget {
               children: [
                 Text(
                   title,
-                  style: const TextStyle(
+                  style: TextStyle(
+                    color: colorScheme.onTertiary,
                     fontSize: 15,
                     fontWeight: FontWeight.w600,
                   ),
@@ -375,7 +484,7 @@ class SettingsSwitchTile extends StatelessWidget {
           ),
           Switch(
             value: value,
-            onChanged: (_) {},
+            onChanged: onchange,
             activeColor: const Color(0xFF22C55E),
           ),
         ],

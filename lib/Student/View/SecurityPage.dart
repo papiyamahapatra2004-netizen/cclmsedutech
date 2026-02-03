@@ -38,27 +38,31 @@ class _SecuritypageState extends State<Securitypage> {
   }
 
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final colorScheme = theme.colorScheme;
     return Scaffold(
-      backgroundColor: Color.fromARGB(255, 241, 248, 244),
       appBar: AppBar(
-        backgroundColor: Color.fromARGB(255, 241, 248, 244),
-        surfaceTintColor: Color.fromARGB(255, 241, 248, 244),
+        backgroundColor: colorScheme.primary,
+        surfaceTintColor: Colors.transparent,
         elevation: 0,
         leading: IconButton(
           onPressed: () => Navigator.pop(context),
-          icon: Icon(Icons.arrow_back_ios_new, color: Colors.black),
+          icon: Icon(Icons.arrow_back_ios_new, color: colorScheme.onTertiary),
         ),
         centerTitle: true,
-        title: const Text(
+        title: Text(
           "Privacy & Security",
-          style: TextStyle(color: Colors.black, fontWeight: FontWeight.w600),
+          style: TextStyle(
+            color: colorScheme.onTertiary,
+            fontWeight: FontWeight.w600,
+          ),
         ),
-        actions: const [
+        actions: [
           Padding(
             padding: EdgeInsets.only(right: 16),
             child: CircleAvatar(
-              backgroundColor: Color(0xFFF0F3F9),
-              child: Icon(Icons.verified_user, color: Colors.black),
+              backgroundColor: colorScheme.primaryContainer,
+              child: Icon(Icons.verified_user, color: colorScheme.onTertiary),
             ),
           ),
         ],
@@ -73,7 +77,7 @@ class _SecuritypageState extends State<Securitypage> {
             Container(
               width: double.infinity,
               padding: const EdgeInsets.symmetric(vertical: 24),
-              decoration: _cardDecoration(),
+              decoration: _cardDecoration(context),
               child: Column(
                 children: [
                   CircularPercentIndicator(
@@ -86,12 +90,13 @@ class _SecuritypageState extends State<Securitypage> {
                     progressColor: const Color(0xFF7CFC00),
                     center: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
-                      children: const [
+                      children: [
                         Text(
                           "85",
                           style: TextStyle(
                             fontSize: 32,
                             fontWeight: FontWeight.bold,
+                            color: colorScheme.onTertiary,
                           ),
                         ),
                         Text(
@@ -102,9 +107,13 @@ class _SecuritypageState extends State<Securitypage> {
                     ),
                   ),
                   const SizedBox(height: 12),
-                  const Text(
+                  Text(
                     "Account Safety: High",
-                    style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
+                    style: TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.w600,
+                      color: colorScheme.onTertiary,
+                    ),
                   ),
                   const SizedBox(height: 4),
                   const Text(
@@ -130,12 +139,14 @@ class _SecuritypageState extends State<Securitypage> {
                   Icons.lock_outline,
                   "Change Password",
                   "Update your login credentials",
+                  context: context,
                 ),
               ),
               _switchTile(
                 Icons.fingerprint,
                 "Biometric Unlock",
                 "Use FaceID or TouchID",
+                context: context,
                 biometricEnabled,
                 onChanged: (value) async {
                   if (value) {
@@ -179,6 +190,7 @@ class _SecuritypageState extends State<Securitypage> {
                 "Login Alerts",
                 "Get notified of new sign-ins",
                 true,
+                context: context,
               ),
               InkWell(
                 onTap: () {
@@ -192,6 +204,7 @@ class _SecuritypageState extends State<Securitypage> {
                   "Two-Factor Auth",
                   "Enabled (Authenticator)",
                   trailingGreen: true,
+                  context: context,
                 ),
               ),
             ]),
@@ -204,12 +217,15 @@ class _SecuritypageState extends State<Securitypage> {
                 Icons.shield,
                 "Privacy Shield",
                 "Anonymize usage statistics",
+
                 false,
+                context: context,
               ),
               _tile(
                 Icons.remove_red_eye_outlined,
                 "Profile Visibility",
                 "Visible to instructors only",
+                context: context,
               ),
             ]),
 
@@ -258,9 +274,12 @@ class _SecuritypageState extends State<Securitypage> {
 
   /// ---------- WIDGETS ----------
 
-  BoxDecoration _cardDecoration() {
+  BoxDecoration _cardDecoration(BuildContext context) {
+    final theme = Theme.of(context);
+    final colorScheme = theme.colorScheme;
     return BoxDecoration(
-      color: Colors.white,
+      color: colorScheme.primaryContainer,
+      // color: Colors.white,
       borderRadius: BorderRadius.circular(20),
       boxShadow: [
         BoxShadow(
@@ -289,7 +308,7 @@ class _SecuritypageState extends State<Securitypage> {
 
   Widget _settingsCard(List<Widget> children) {
     return Container(
-      decoration: _cardDecoration(),
+      decoration: _cardDecoration(context),
       child: Column(children: children),
     );
   }
@@ -299,13 +318,22 @@ class _SecuritypageState extends State<Securitypage> {
     String title,
     String subtitle, {
     bool trailingGreen = false,
+    required BuildContext context,
   }) {
+    final theme = Theme.of(context);
+    final colorScheme = theme.colorScheme;
     return ListTile(
       leading: CircleAvatar(
         backgroundColor: const Color(0xFFF0F3F9),
         child: Icon(icon, color: Colors.black),
       ),
-      title: Text(title, style: const TextStyle(fontWeight: FontWeight.w600)),
+      title: Text(
+        title,
+        style: TextStyle(
+          fontWeight: FontWeight.w600,
+          color: colorScheme.onTertiary,
+        ),
+      ),
       subtitle: Text(subtitle),
       trailing: trailingGreen
           ? const Text("Enabled", style: TextStyle(color: Colors.green))
@@ -319,13 +347,22 @@ class _SecuritypageState extends State<Securitypage> {
     String subtitle,
     bool value, {
     Function(bool)? onChanged,
+    required BuildContext context,
   }) {
+    final theme = Theme.of(context);
+    final colorScheme = theme.colorScheme;
     return ListTile(
       leading: CircleAvatar(
         backgroundColor: const Color(0xFFF0F3F9),
         child: Icon(icon, color: Colors.black),
       ),
-      title: Text(title, style: const TextStyle(fontWeight: FontWeight.w600)),
+      title: Text(
+        title,
+        style: TextStyle(
+          fontWeight: FontWeight.w600,
+          color: colorScheme.onTertiary,
+        ),
+      ),
       subtitle: Text(subtitle),
       trailing: Switch(
         value: value,
@@ -340,7 +377,7 @@ class _SecuritypageState extends State<Securitypage> {
     return Container(
       margin: const EdgeInsets.only(bottom: 12),
       padding: const EdgeInsets.all(16),
-      decoration: _cardDecoration(),
+      decoration: _cardDecoration(context),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [

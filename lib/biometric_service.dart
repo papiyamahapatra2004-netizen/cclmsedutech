@@ -1,3 +1,4 @@
+import 'dart:io';
 import 'package:local_auth/local_auth.dart';
 
 class BiometricService {
@@ -10,8 +11,8 @@ class BiometricService {
   Future<bool> authenticate() async {
     return await _auth.authenticate(
       localizedReason: 'Authenticate using fingerprint',
-      options: const AuthenticationOptions(
-        biometricOnly: true,
+      options: AuthenticationOptions(
+        biometricOnly: !Platform.isWindows,
         stickyAuth: true,
       ),
     );

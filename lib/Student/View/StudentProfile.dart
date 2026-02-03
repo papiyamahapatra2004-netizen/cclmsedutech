@@ -1,0 +1,334 @@
+import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
+
+class Studentprofile extends StatefulWidget {
+  const Studentprofile({super.key});
+
+  @override
+  State<Studentprofile> createState() => _StudentprofileState();
+}
+
+class _StudentprofileState extends State<Studentprofile> {
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final colorScheme = theme.colorScheme;
+    return Scaffold(
+      appBar: AppBar(
+        elevation: 0,
+        foregroundColor: const Color(0xFF0B1C2D),
+        centerTitle: true,
+        title: Text(
+          'Student Profile',
+          style: GoogleFonts.playfairDisplay(
+            fontSize: 22,
+            fontWeight: FontWeight.w600,
+            color: colorScheme.onTertiary,
+          ),
+        ),
+        actions: [
+          Padding(
+            padding: EdgeInsets.only(right: 16),
+            child: Icon(Icons.more_vert, color: colorScheme.onTertiary),
+          ),
+        ],
+      ),
+      body: SingleChildScrollView(
+        padding: const EdgeInsets.symmetric(horizontal: 20),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            const SizedBox(height: 16),
+
+            /// Avatar
+            Stack(
+              alignment: Alignment.bottomRight,
+              children: [
+                Container(
+                  padding: const EdgeInsets.all(4),
+                  decoration: const BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: Color(0xFF8CF400),
+                  ),
+                  child: CircleAvatar(
+                    radius: 52,
+                    backgroundImage: NetworkImage(
+                      'https://i.imgur.com/QCNbOAo.png',
+                    ),
+                  ),
+                ),
+                Container(
+                  width: 16,
+                  height: 16,
+                  decoration: BoxDecoration(
+                    color: const Color(0xFF8CF400),
+                    shape: BoxShape.circle,
+                    border: Border.all(color: Colors.white, width: 3),
+                  ),
+                ),
+              ],
+            ),
+
+            const SizedBox(height: 16),
+
+            Text(
+              'Alex Johnson',
+              style: GoogleFonts.playfairDisplay(
+                fontSize: 28,
+                fontWeight: FontWeight.w600,
+                color: const Color(0xFF0B1C2D),
+              ),
+            ),
+            const SizedBox(height: 6),
+            Text(
+              'ID: CCLMS-2024-089',
+              style: GoogleFonts.inter(
+                fontSize: 14,
+                color: Colors.grey.shade600,
+              ),
+            ),
+
+            const SizedBox(height: 14),
+
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 8),
+              decoration: BoxDecoration(
+                color: const Color(0xFF8CF400),
+                borderRadius: BorderRadius.circular(20),
+              ),
+              child: Text(
+                'ACTIVE STUDENT',
+                style: GoogleFonts.inter(
+                  fontWeight: FontWeight.w600,
+                  fontSize: 12,
+                ),
+              ),
+            ),
+
+            const SizedBox(height: 28),
+
+            /// 2FA Card
+            _card(
+              child: Row(
+                children: [
+                  Container(
+                    width: 42,
+                    height: 42,
+                    decoration: BoxDecoration(
+                      color: const Color(0xFFE9FFD4),
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                    child: const Icon(
+                      Icons.verified_user,
+                      color: Color(0xFF6AD100),
+                    ),
+                  ),
+                  const SizedBox(width: 14),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          'Two-Factor Authentication',
+                          style: GoogleFonts.inter(fontWeight: FontWeight.w600),
+                        ),
+                        const SizedBox(height: 4),
+                        Text(
+                          'ENABLED',
+                          style: GoogleFonts.inter(
+                            fontSize: 12,
+                            color: Colors.grey,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 16,
+                      vertical: 8,
+                    ),
+                    decoration: BoxDecoration(
+                      color: const Color(0xFF8CF400),
+                      borderRadius: BorderRadius.circular(20),
+                    ),
+                    child: Text(
+                      'MANAGE',
+                      style: GoogleFonts.inter(
+                        fontWeight: FontWeight.w600,
+                        fontSize: 12,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+
+            const SizedBox(height: 28),
+
+            _sectionTitle('Academic Information'),
+            _infoTile(
+              icon: Icons.school,
+              title: 'CURRENT COURSE',
+              value: 'Full Stack Web Development',
+              context: context,
+            ),
+            Row(
+              children: [
+                Expanded(
+                  child: _infoTile(
+                    title: 'BATCH',
+                    value: 'WD-2024-JAN',
+                    context: context,
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: _infoTile(
+                    title: 'ENROLLED',
+                    value: 'Jan 12, 2024',
+                    context: context,
+                  ),
+                ),
+              ],
+            ),
+
+            const SizedBox(height: 28),
+            _sectionTitle('Personal & Contact'),
+            _infoTile(
+              icon: Icons.email,
+              title: 'EMAIL ADDRESS',
+              value: 'alex.johnson@cclms.edu',
+              trailing: Icons.copy,
+              context: context,
+            ),
+            _infoTile(
+              icon: Icons.group,
+              title: 'GUARDIAN NAME',
+              value: 'Robert Johnson',
+              context: context,
+            ),
+            _infoTile(
+              icon: Icons.phone,
+              title: 'PRIMARY PHONE',
+              value: '+1 (555) 902-3481',
+              actions: true,
+              context: context,
+            ),
+            _infoTile(
+              icon: Icons.location_on,
+              title: 'HOME ADDRESS',
+              value:
+                  '742 Evergreen Terrace, Suite 100\nSan Francisco, CA 94105',
+              context: context,
+            ),
+            const SizedBox(height: 40),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _sectionTitle(String text) {
+    return Align(
+      alignment: Alignment.centerLeft,
+      child: Padding(
+        padding: const EdgeInsets.only(bottom: 12),
+        child: Text(
+          text,
+          style: GoogleFonts.playfairDisplay(
+            fontSize: 20,
+            fontWeight: FontWeight.w600,
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _card({required Widget child}) {
+    return Container(
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: const Color(0xFFF5FFE8),
+        borderRadius: BorderRadius.circular(20),
+      ),
+      child: child,
+    );
+  }
+
+  Widget _infoTile({
+    IconData? icon,
+    required String title,
+    required String value,
+    IconData? trailing,
+    bool actions = false,
+    required BuildContext context,
+  }) {
+    final theme = Theme.of(context);
+    final colorScheme = theme.colorScheme;
+    return Container(
+      margin: const EdgeInsets.only(bottom: 12),
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: colorScheme.primaryContainer,
+        borderRadius: BorderRadius.circular(20),
+        boxShadow: [
+          BoxShadow(color: Colors.black.withOpacity(0.04), blurRadius: 10),
+        ],
+      ),
+      child: Row(
+        children: [
+          if (icon != null)
+            Container(
+              width: 42,
+              height: 42,
+              decoration: BoxDecoration(
+                color: const Color(0xFFF1F5F9),
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: Icon(icon, size: 20),
+            ),
+          if (icon != null) const SizedBox(width: 14),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  title,
+                  style: GoogleFonts.inter(fontSize: 12, color: Colors.grey),
+                ),
+                const SizedBox(height: 6),
+                Text(
+                  value,
+                  style: GoogleFonts.inter(
+                    fontSize: 14,
+                    fontWeight: FontWeight.w600,
+                    color: colorScheme.onTertiary,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          if (trailing != null) Icon(trailing, size: 18, color: Colors.grey),
+          if (actions)
+            Row(
+              children: const [
+                SizedBox(width: 8),
+                CircleAvatar(
+                  radius: 16,
+                  backgroundColor: Color(0xFFE9FFD4),
+                  child: Icon(Icons.chat, size: 16),
+                ),
+                SizedBox(width: 8),
+                CircleAvatar(
+                  radius: 16,
+                  backgroundColor: Color(0xFF8CF400),
+                  child: Icon(Icons.call, size: 16),
+                ),
+              ],
+            ),
+        ],
+      ),
+    );
+  }
+}

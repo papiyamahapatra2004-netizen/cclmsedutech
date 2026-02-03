@@ -382,7 +382,10 @@ class _AllBatchesPageState extends State<AllBatchesPage> {
                     borderRadius: BorderRadius.circular(14),
                   ),
                 ),
-                child: const Text("Join Now"),
+                child: const Text(
+                  "Join Now",
+                  style: TextStyle(color: Colors.white),
+                ),
               ),
             ],
           ),
