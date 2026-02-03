@@ -244,8 +244,6 @@ class _Studentlogin extends State<Studentlogin> {
                             validator: (value) {
                               if (value == '') {
                                 return 'Please enter password';
-                              } else if (value!.length < 6) {
-                                return "Minimum 6 characters";
                               }
                               return null;
                             },

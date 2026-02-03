@@ -769,7 +769,7 @@ bool isMondayAlreadyPassed() {
 bool currentWeekIsMondayAttended() {
   DateTime today = DateTime.now();
 
-  // 👉 যদি আজ Monday হয়, তাহলে check করবে না
+  
   if (today.weekday == DateTime.monday) {
     return false;
   }

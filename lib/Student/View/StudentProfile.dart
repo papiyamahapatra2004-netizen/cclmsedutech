@@ -54,7 +54,7 @@ class _StudentprofileState extends State<Studentprofile> {
                   child: CircleAvatar(
                     radius: 52,
                     backgroundImage: NetworkImage(
-                      'https://i.imgur.com/QCNbOAo.png',
+                      'https://cdn-icons-png.flaticon.com/512/4537/4537019.png',
                     ),
                   ),
                 ),
