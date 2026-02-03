@@ -8,7 +8,7 @@ import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 
 class AttendanceController {
-  static Future<void> saveUserAttendence(AttendanceModel info) async {
+  static Future<void> saveUserAttendence(Map<String, dynamic> info) async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setString("attendence_info", jsonEncode(info));
   }
@@ -31,7 +31,7 @@ class AttendanceController {
           AttendanceData.userAttendance = AttendanceModel.fromJson(
             attendanceData,
           );
-          saveUserAttendence(AttendanceData.userAttendance!);
+          saveUserAttendence(attendanceData);
 
           log(
             name: 'attendence',
