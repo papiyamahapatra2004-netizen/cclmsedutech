@@ -1,8 +1,10 @@
 import 'dart:async';
 import 'dart:convert';
+import 'package:edutech/Student/Model/Attendance.dart';
 import 'package:edutech/Student/Model/User.dart';
 import 'package:edutech/Student/View/StudentLogin.dart';
 import 'package:edutech/Student/View/Student_main_layout.dart';
+import 'package:edutech/core/Attendance_data.dart';
 import 'package:edutech/core/User_data.dart';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -46,11 +48,18 @@ class _SplashState extends State<Splash> {
     final prefs = await SharedPreferences.getInstance();
     final token = prefs.getString("token");
     final userJson = prefs.getString("user_info");
+    final userAttendenceJson = prefs.getString("attendence_info");
 
     if (token != null && userJson != null) {
       // RESTORE GLOBAL USER
       UserData.token = token;
       UserData.user = UserModel.fromJson(jsonDecode(userJson));
+      // RESTOR ATTENDENCE DATA
+      if (userAttendenceJson != null) {
+        AttendanceData.userAttendance = AttendanceModel.fromJson(
+          jsonDecode(userAttendenceJson),
+        );
+      }
 
       // GO TO DASHBOARD
       if (mounted) {

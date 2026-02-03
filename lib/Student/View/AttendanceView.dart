@@ -1,3 +1,6 @@
+import 'dart:developer';
+
+import 'package:edutech/core/Attendance_data.dart';
 import 'package:flutter/material.dart';
 
 enum AttendanceStatus { present, late, absent }
@@ -40,6 +43,13 @@ class _AttendanceviewState extends State<Attendanceview> {
       "December",
     ];
     return months[month - 1];
+  }
+
+  @override
+  void initState() {
+    log(AttendanceData.userAttendance.toString());
+    // TODO: implement initState
+    super.initState();
   }
 
   @override
@@ -151,7 +161,7 @@ class _AttendanceviewState extends State<Attendanceview> {
         children: [
           _summaryCard(
             title: "Present",
-            value: "18",
+            value: 1,
             percent: "92%",
             bg: const Color(0xffEAF7E6),
             icon: Icons.check_circle,
@@ -160,7 +170,7 @@ class _AttendanceviewState extends State<Attendanceview> {
           const SizedBox(width: 12),
           _summaryCard(
             title: "Absent",
-            value: "2",
+            value: 2,
             percent: "",
             bg: const Color(0xffFFF0F0),
             icon: Icons.cancel,
@@ -169,7 +179,7 @@ class _AttendanceviewState extends State<Attendanceview> {
           const SizedBox(width: 12),
           _summaryCard(
             title: "Late",
-            value: "3",
+            value: 3,
             percent: "5%",
             bg: const Color(0xffEAF0FF),
             icon: Icons.schedule,
@@ -182,7 +192,7 @@ class _AttendanceviewState extends State<Attendanceview> {
 
   Widget _summaryCard({
     required String title,
-    required String value,
+    required int value,
     required String percent,
     required Color bg,
     required IconData icon,
@@ -213,7 +223,7 @@ class _AttendanceviewState extends State<Attendanceview> {
             ),
             const SizedBox(height: 14),
             Text(
-              value,
+              value.toString(),
               style: const TextStyle(fontSize: 28, fontWeight: FontWeight.w800),
             ),
             if (percent.isNotEmpty)
