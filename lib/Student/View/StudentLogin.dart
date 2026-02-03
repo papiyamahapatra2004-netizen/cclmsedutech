@@ -28,47 +28,49 @@ class _Studentlogin extends State<Studentlogin> {
     double screenheight = MediaQuery.of(context).size.height;
     return Scaffold(
       backgroundColor: const Color(0xFFF8FBFF),
-      body: Stack(
-        children: [
-          // TOP RIGHT CURVE
-          Positioned(
-            top: -120,
-            right: -120,
-            child: Container(
-              width: 300,
-              height: 300,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                color: const Color(0xFFDFF0C8),
+      body: SingleChildScrollView(
+        child: Stack(
+          children: [
+            // TOP RIGHT CURVE
+            Positioned(
+              top: -120,
+              right: -120,
+              child: Container(
+                width: 300,
+                height: 300,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: const Color(0xFFDFF0C8),
+                ),
               ),
             ),
-          ),
 
-          // BOTTOM LEFT CURVE
-          Positioned(
-            bottom: -160,
-            left: -160,
-            child: Container(
-              width: 360,
-              height: 360,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                color: const Color(0xFFD6E6EA),
+            // BOTTOM LEFT CURVE
+            Positioned(
+              bottom: -160,
+              left: -160,
+              child: Container(
+                width: 360,
+                height: 360,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: const Color(0xFFD6E6EA),
+                ),
               ),
             ),
-          ),
 
-          // MAIN CONTENT
-          Container(
-            height: screenheight,
-            padding: const EdgeInsets.only(top: 50),
-            child: SingleChildScrollView(
+            // MAIN CONTENT
+            Container(
+              height: screenheight,
+              padding: const EdgeInsets.symmetric(vertical: 10),
               child: Column(
-                spacing: 50,
+                // spacing: 50,
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Column(
                     spacing: 5,
                     children: [
+                      SizedBox(height: 40),
                       // LOGO
                       Container(
                         width: 103,
@@ -82,7 +84,7 @@ class _Studentlogin extends State<Studentlogin> {
                           ),
                           boxShadow: [
                             BoxShadow(
-                              color: Colors.black.withOpacity(0.08),
+                              color: Colors.black.withValues(alpha: 0.08),
                               blurRadius: 20,
                               offset: const Offset(0, 8),
                             ),
@@ -380,8 +382,8 @@ class _Studentlogin extends State<Studentlogin> {
                 ],
               ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
