@@ -2,7 +2,10 @@ import 'dart:convert';
 import 'dart:developer';
 import 'dart:io';
 import 'package:device_info_plus/device_info_plus.dart';
+import 'package:edutech/Student/Controller/AttendanceController.dart';
+import 'package:edutech/Student/Model/Attendance.dart';
 import 'package:edutech/Student/View/Student_main_layout.dart';
+import 'package:edutech/core/Attendance_data.dart';
 import 'package:edutech/url.dart';
 import 'package:edutech/Student/Model/User.dart';
 import 'package:edutech/core/User_data.dart';
@@ -90,6 +93,7 @@ class LoginController {
       log(device["device_name"]);
       log(location["longitude"].toString());
       log(device["device_id"]);
+      //========== Login Api Call Start=========
       final response = await http.post(
         Uri.parse("${studenturl}login"),
         headers: {"Content-Type": "application/json"},
@@ -110,12 +114,14 @@ class LoginController {
         _showError(context, "Invalid response from server");
         return false;
       }
-
-      if (response.statusCode == 200 && data['status'] == true) {
+      //========== Login Api Call End=========
+      if (response.statusCode == 200 && data['status']) {
         if (data['info'] != null) {
           UserData.user = UserModel.fromJson(data['info']);
+        await AttendanceController. fetchStudentAttendance( data['info']["id"]!,data['token']);
         }
         UserData.token = data['token']?.toString();
+        log("Token: ${data['token']?.toString()}");
         await saveUserSession(
           data['token']?.toString() ?? "",
           data['info'] ?? {},
