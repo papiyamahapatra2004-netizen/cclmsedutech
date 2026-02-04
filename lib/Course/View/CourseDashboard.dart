@@ -1,6 +1,12 @@
 import 'package:edutech/Batch/View/BatchAllViewStudent.dart';
 import 'package:edutech/Course/View/CourseDetailsPage.dart';
+import 'package:edutech/Course/controller/courseController.dart';
+import 'package:edutech/Course/model/courseModel.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get_core/src/get_main.dart';
+import 'package:get/get_instance/get_instance.dart';
+import 'package:get/get_state_manager/get_state_manager.dart';
+import 'package:get/route_manager.dart';
 
 class CourseDashboard extends StatefulWidget {
   const CourseDashboard({super.key});
@@ -12,6 +18,7 @@ class CourseDashboard extends StatefulWidget {
 class _CourseDashboardState extends State<CourseDashboard> {
   //  SEARCH CONTROLLER
   final TextEditingController searchCtrl = TextEditingController();
+  final courseController = Get.find<Coursecontroller>();
 
   // COURSE DATA
   final List<String> allCourses = [
@@ -19,7 +26,7 @@ class _CourseDashboardState extends State<CourseDashboard> {
     "Quantum Algorithms",
     "UI/UX Design Fundamentals",
     "Data Structures in C++",
-    ];
+  ];
 
   List<String> filteredCourses = [];
 
@@ -293,34 +300,50 @@ class _CourseDashboardState extends State<CourseDashboard> {
     );
   }
 
-  //  RECOMMENDED
+  //recommended
   Widget recommended() {
     return SizedBox(
       height: 210,
-      child: ListView(
-        scrollDirection: Axis.horizontal,
-        children: [
-          courseCard("Mastering Fintech UI", "12 Modules • 4.9 ★"),
-          courseCard("Quantum Algorithms", "08 Modules • 4.8 ★"),
-        ],
-      ),
+      child: Obx(() {
+        final shortdata = courseController.allData.value!.allCourses;
+        // if (lessons.isEmpty) {
+        //   return const Center(child: CircularProgressIndicator());
+        //Center(child: Text("No lessons found"));
+        // }
+        return ListView.builder(
+          scrollDirection: Axis.horizontal,
+          itemCount: courseController.allData.value!.allCourses.length,
+          itemBuilder: (context, index) {
+            final data = shortdata[index];
+            return GestureDetector(
+              onTap: () {
+                Get.to(() => CourseDetailsPage(arguments: data));
+              },
+              child: courseCard(
+                data['course_code'].toString(),
+                "Lesson ${data['total_lessons']}",
+              ),
+            );
+          },
+        );
+      }),
     );
   }
 
   Widget courseCard(String title, String subtitle) {
     return InkWell(
       borderRadius: BorderRadius.circular(18),
-      onTap: () {
-        Navigator.of(
-          context,
-        ).push(MaterialPageRoute(builder: (_) => CourseDetailsPage()));
-      },
+      // onTap: () {
+      //   Navigator.of(
+      //     context,
+      //   ).push(MaterialPageRoute(builder: (_) => CourseDetailsPage(arguments: data,)));
+      // },
 
       child: Container(
         width: 200,
         margin: const EdgeInsets.only(right: 14),
         decoration: BoxDecoration(
-          color: Theme.of(context).colorScheme.primaryContainer,
+          color: Colors.white,
           borderRadius: BorderRadius.circular(18),
         ),
         child: Column(
@@ -332,13 +355,8 @@ class _CourseDashboardState extends State<CourseDashboard> {
                 color: Colors.black,
                 borderRadius: BorderRadius.vertical(top: Radius.circular(18)),
               ),
-              child: Center(
-                child: Text(
-                  "LESSON",
-                  style: TextStyle(
-                    color: Theme.of(context).colorScheme.onTertiary,
-                  ),
-                ),
+              child: const Center(
+                child: Text("LESSON", style: TextStyle(color: Colors.white)),
               ),
             ),
             Padding(
@@ -348,10 +366,7 @@ class _CourseDashboardState extends State<CourseDashboard> {
                 children: [
                   Text(
                     title,
-                    style: TextStyle(
-                      fontWeight: FontWeight.w600,
-                      color: Theme.of(context).colorScheme.onTertiary,
-                    ),
+                    style: const TextStyle(fontWeight: FontWeight.w600),
                   ),
                   const SizedBox(height: 6),
                   Text(subtitle, style: const TextStyle(color: Colors.grey)),

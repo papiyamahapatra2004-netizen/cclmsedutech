@@ -3,7 +3,7 @@ import 'dart:developer';
 import 'package:edutech/core/Attendance_data.dart';
 import 'package:flutter/material.dart';
 
-enum AttendanceStatus { present, late, absent }
+enum AttendanceStatus { present, late, absent, extra, pending }
 
 class Attendanceview extends StatefulWidget {
   const Attendanceview({super.key});
@@ -43,13 +43,6 @@ class _AttendanceviewState extends State<Attendanceview> {
       "December",
     ];
     return months[month - 1];
-  }
-
-  @override
-  void initState() {
-    log(AttendanceData.userAttendance.toString());
-    // TODO: implement initState
-    super.initState();
   }
 
   @override
@@ -155,14 +148,19 @@ class _AttendanceviewState extends State<Attendanceview> {
   // ───────────────── SUMMARY CARDS ─────────────────
 
   Widget _summaryCards() {
+    var monthDatas = AttendanceData.userAttendance!.data;
+    var monthDuration = AttendanceData.userAttendance!.data.length;
+    bool isValidMonth = monthDuration > currentMonth.month - 1;
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16),
       child: Row(
         children: [
           _summaryCard(
             title: "Present",
-            value: 1,
-            percent: "92%",
+            value: isValidMonth
+                ? monthDatas[currentMonth.month - 1]['total_present']
+                : 0,
+            percent: "",
             bg: const Color(0xffEAF7E6),
             icon: Icons.check_circle,
             iconColor: const Color(0xff7ED957),
@@ -170,7 +168,10 @@ class _AttendanceviewState extends State<Attendanceview> {
           const SizedBox(width: 12),
           _summaryCard(
             title: "Absent",
-            value: 2,
+            value: isValidMonth
+                ? monthDatas[currentMonth.month - 1]['total_classes'] -
+                      monthDatas[currentMonth.month - 1]['total_present']
+                : 0,
             percent: "",
             bg: const Color(0xffFFF0F0),
             icon: Icons.cancel,
@@ -178,11 +179,13 @@ class _AttendanceviewState extends State<Attendanceview> {
           ),
           const SizedBox(width: 12),
           _summaryCard(
-            title: "Late",
-            value: 3,
-            percent: "5%",
+            title: "Extra",
+            value: isValidMonth
+                ? monthDatas[currentMonth.month - 1]['extra_classes']
+                : 0,
+            percent: "",
             bg: const Color(0xffEAF0FF),
-            icon: Icons.schedule,
+            icon: Icons.keyboard_double_arrow_up_outlined,
             iconColor: const Color(0xff3B6DFF),
           ),
         ],
@@ -261,7 +264,7 @@ class _AttendanceviewState extends State<Attendanceview> {
                 children: [
                   GestureDetector(
                     onTap: _prevMonth,
-                    child: const Icon(Icons.chevron_left),
+                    child: const Icon(Icons.chevron_left, color: Colors.grey),
                   ),
                   const SizedBox(width: 6),
                   Text(
@@ -274,7 +277,7 @@ class _AttendanceviewState extends State<Attendanceview> {
                   const SizedBox(width: 6),
                   GestureDetector(
                     onTap: _nextMonth,
-                    child: const Icon(Icons.chevron_right),
+                    child: const Icon(Icons.chevron_right, color: Colors.grey),
                   ),
                 ],
               ),
@@ -304,10 +307,16 @@ class _AttendanceviewState extends State<Attendanceview> {
         bgColor = const Color(0xff7ED957);
         break;
       case AttendanceStatus.late:
-        bgColor = Colors.amber;
+        bgColor = Colors.blue;
         break;
       case AttendanceStatus.absent:
         bgColor = const Color(0xffFF4D4F);
+        break;
+      case AttendanceStatus.extra:
+        bgColor = Colors.amber;
+        break;
+      case AttendanceStatus.pending:
+        bgColor = const Color.fromARGB(255, 193, 193, 193);
         break;
     }
 
@@ -353,6 +362,8 @@ class _AttendanceviewState extends State<Attendanceview> {
   }
 
   Widget _dateGrid() {
+    var monthDuration = AttendanceData.userAttendance!.data.length;
+    bool isValidMonth = monthDuration > currentMonth.month - 1;
     int daysInMonth = DateUtils.getDaysInMonth(
       currentMonth.year,
       currentMonth.month,
@@ -364,15 +375,26 @@ class _AttendanceviewState extends State<Attendanceview> {
       children: List.generate(daysInMonth, (i) {
         int day = i + 1;
 
-        AttendanceStatus status;
-        if (day == 3 || day == 10) {
-          status = AttendanceStatus.absent;
-        } else if (day == 5 || day == 12) {
-          status = AttendanceStatus.late;
-        } else {
-          status = AttendanceStatus.present;
+        AttendanceStatus status = AttendanceStatus.pending;
+        var dates = isValidMonth
+            ? AttendanceData.userAttendance!.data[currentMonth.month -
+                  1]['dates']
+            : [];
+        for (int i = 0; i < dates.length; i++) {
+          if (day == DateTime.parse(dates[i]['date']).day) {
+            switch (dates[i]['status']) {
+              case 'Present':
+                status = AttendanceStatus.present;
+                break;
+              case 'Absent':
+                status = AttendanceStatus.absent;
+                break;
+              case 'Extra':
+                status = AttendanceStatus.extra;
+                break;
+            }
+          }
         }
-
         return _dateItem(day, selected: day == 5, status: status);
       }),
     );
@@ -386,7 +408,7 @@ class _AttendanceviewState extends State<Attendanceview> {
         const SizedBox(width: 18),
         _legendDot(const Color(0xffFF4D4F), "ABSENT"),
         const SizedBox(width: 18),
-        _legendDot(const Color(0xff3B6DFF), "LATE"),
+        _legendDot(Colors.amber, "Extra Class"),
       ],
     );
   }
