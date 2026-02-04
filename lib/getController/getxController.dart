@@ -74,4 +74,23 @@ class GetController extends GetxController {
   }
 
   //=========Exam Protal Screen getxController End====================
+
+  // =========== ChangePassword Controller Start =============
+
+   // Observables for Visibility
+  RxBool showCurrent = false.obs;
+  RxBool showNew = false.obs;
+  RxBool showConfirm = false.obs;
+  // Observables for Real-time Text Tracking (Fixes the Crash)
+  RxString newPassText = ''.obs;
+  RxString confirmPassText = ''.obs;
+  // Validation Observables
+  RxBool hasMinLength = false.obs;
+  RxBool hasUppercase = false.obs;
+  RxBool hasNumber = false.obs;
+  RxBool hasSpecialChar = false.obs;
+  // Password Requirements Flag
+  RxBool passwordRequirementFlag = false.obs;
+
+  // =========== ChangePassword Controller End =============
 }

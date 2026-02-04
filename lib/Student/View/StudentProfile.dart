@@ -53,9 +53,9 @@ class _StudentprofileState extends State<Studentprofile> {
                   ),
                   child: CircleAvatar(
                     radius: 52,
-                    backgroundImage: NetworkImage(
-                      'https://cdn-icons-png.flaticon.com/512/4537/4537019.png',
-                    ),
+                    backgroundImage: UserData.user!.image == "no image"
+                        ? AssetImage("Assets/images/defaultProfileImg.png")
+                        : NetworkImage(UserData.user!.image),
                   ),
                 ),
                 Container(
@@ -135,7 +135,9 @@ class _StudentprofileState extends State<Studentprofile> {
                         ),
                         const SizedBox(height: 4),
                         Text(
-                          'ENABLED',
+                           UserData.user!.two_factor_key == ""
+                          ? "ENABLED"
+                          : 'MANAGE',
                           style: GoogleFonts.inter(
                             fontSize: 12,
                             color: Colors.grey,
@@ -150,11 +152,15 @@ class _StudentprofileState extends State<Studentprofile> {
                       vertical: 8,
                     ),
                     decoration: BoxDecoration(
-                      color: const Color(0xFF8CF400),
+                      color: UserData.user!.two_factor_key == ""
+                          ? const Color(0xFF8CF400)
+                          : Colors.blue,
                       borderRadius: BorderRadius.circular(20),
                     ),
                     child: Text(
-                      'MANAGE',
+                      UserData.user!.two_factor_key == ""
+                          ? "Enabled"
+                          : 'MANAGE',
                       style: GoogleFonts.inter(
                         fontWeight: FontWeight.w600,
                         fontSize: 12,
@@ -199,7 +205,7 @@ class _StudentprofileState extends State<Studentprofile> {
             _infoTile(
               icon: Icons.email,
               title: 'EMAIL ADDRESS',
-              value: UserData.user!.emailId,
+              value: UserData.user!.emailId == "" ? "No Email":UserData.user!.emailId,
               trailing: Icons.copy,
               context: context,
             ),

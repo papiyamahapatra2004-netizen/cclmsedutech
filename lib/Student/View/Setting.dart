@@ -1,5 +1,6 @@
 import 'package:edutech/Student/View/SecurityPage.dart';
 import 'package:edutech/Student/View/StudentLogin.dart';
+import 'package:edutech/core/User_data.dart';
 import 'package:edutech/getController/getxController.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -156,7 +157,7 @@ class _SettingState extends State<Setting> {
                         ),
                         const SizedBox(height: 14),
                         Text(
-                          "Dr. Alexander Chen",
+                          UserData.user!.stdName,
                           style: TextStyle(
                             fontSize: 20,
                             fontWeight: FontWeight.w700,
@@ -164,8 +165,10 @@ class _SettingState extends State<Setting> {
                           ),
                         ),
                         const SizedBox(height: 4),
-                        const Text(
-                          "alexander@cclms-edu.tech",
+                        Text(
+                          UserData.user!.emailId == ""
+                              ? "No Email"
+                              : UserData.user!.emailId,
                           style: TextStyle(fontSize: 14, color: Colors.grey),
                         ),
                         const SizedBox(height: 14),

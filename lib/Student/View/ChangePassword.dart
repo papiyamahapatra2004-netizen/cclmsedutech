@@ -1,6 +1,10 @@
 import 'dart:developer';
 
+import 'package:edutech/Student/Controller/settingsScreenController.dart';
+import 'package:edutech/Student/widget/snakebar.dart';
+import 'package:edutech/getController/getxController.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 
 class Changepassword extends StatefulWidget {
   const Changepassword({super.key});
@@ -10,63 +14,89 @@ class Changepassword extends StatefulWidget {
 }
 
 class _ChangepasswordState extends State<Changepassword> {
-  bool showCurrent = false;
-  bool showNew = false;
-  bool showConfirm = false;
-  bool canSubmit = false;
-  final TextEditingController newPasswordCtrl = TextEditingController();
-  final TextEditingController confirmPasswordCtrl = TextEditingController();
+  final _formKey = GlobalKey<FormState>();
+  final getx = Get.find<GetController>();
 
-  bool hasMinLength = false;
-  bool hasSpecialChar = false;
-  bool hasUppercase = false;
-  bool hasNumber = false;
+  final currentPassCtrl = TextEditingController();
+  final newPassCtrl = TextEditingController();
+  final confirmPassCtrl = TextEditingController();
 
-  int strength = 0;
-  String strengthLabel = "Weak";
-  void checkPassword(String value) {
-    setState(() {
-      hasMinLength = value.length >= 8;
-      hasUppercase = value.contains(RegExp(r'[A-Z]'));
-      hasNumber = value.contains(RegExp(r'[0-9]'));
-      hasSpecialChar = value.contains(RegExp(r'[!@#$%^&*(),.?":{}|<>]'));
+  // Strength Logic
+  int get strengthScore => [
+    getx.hasMinLength.value,
+    getx.hasUppercase.value,
+    getx.hasNumber.value,
+    getx.hasSpecialChar.value,
+  ].where((e) => e).length;
 
-      strength = [
-        hasMinLength,
-        hasUppercase,
-        hasNumber,
-        hasSpecialChar,
-      ].where((e) => e).length;
+  String get strengthLabel {
+    if (strengthScore <= 1) return "Weak";
+    if (strengthScore <= 3) return "Medium";
+    return "Strong";
+  }
 
-      if (strength <= 1) {
-        strengthLabel = "Weak";
-      } else if (strength == 2 || strength == 3) {
-        strengthLabel = "Medium";
-      } else {
-        strengthLabel = "Strong";
+  // Submit Button Enable Check
+  bool get canSubmit =>
+      getx.newPassText.value == getx.confirmPassText.value &&
+      strengthScore == 4;
+
+  void onNewPasswordChanged(String value) {
+    getx.newPassText.value = value;
+    // Strength Validation Logic
+    getx.hasMinLength.value = value.length >= 8;
+    getx.hasUppercase.value = value.contains(RegExp(r'[A-Z]'));
+    getx.hasNumber.value = value.contains(RegExp(r'[0-9]'));
+    getx.hasSpecialChar.value = value.contains(
+      RegExp(r'[!@#$%^&*(),.?":{}|<>]'),
+    );
+  }
+
+  void submitForm() async {
+    // Check form validation (Matched or not)
+    if (_formKey.currentState!.validate()) {
+      var result = await SettingsScreenController.changePasswordFun(
+        currentPassCtrl.text,
+        newPassCtrl.text,
+        confirmPassCtrl.text,
+      );
+      if (!result["status"]) {
+        currentPassCtrl.clear();
+        newPassCtrl.clear();
+        confirmPassCtrl.clear();
       }
+      showCustomSnackbar(
+        !result["status"] ? "Failed" : "Sucess",
+        result["message"],
+        result["status"] ? Colors.green : Colors.red,
+        result["status"]
+            ? Icon(Icons.check, color: Colors.blue, size: 30)
+            : Icon(Icons.info, color: Colors.orange, size: 30),
+      );
+    } else {
+      log("Form Invalid");
+    }
+  }
 
-      canSubmit =
-          strength == 4 && newPasswordCtrl.text == confirmPasswordCtrl.text;
-
-      log("New: ${newPasswordCtrl.text}");
-      log("Confirm: ${confirmPasswordCtrl.text}");
-      log("canSubmit: $canSubmit");
-    });
+  @override
+  void dispose() {
+    getx.hasMinLength.value = false;
+    getx.hasUppercase.value = false;
+    getx.hasNumber.value = false;
+    getx.hasSpecialChar.value = false;
+    super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme.onTertiary;
-    final TextFormFieldcolor = Theme.of(context).colorScheme.primaryContainer;
+    final fieldColor = Theme.of(context).colorScheme.primaryContainer;
 
     return Scaffold(
       appBar: AppBar(
         elevation: 0,
-
         leading: IconButton(
-          onPressed: () => Navigator.pop(context),
-          icon: Icon(Icons.arrow_back_ios_new),
+          onPressed: () => Get.back(),
+          icon: const Icon(Icons.arrow_back_ios_new),
         ),
         title: Text(
           "Change Password",
@@ -80,165 +110,243 @@ class _ChangepasswordState extends State<Changepassword> {
       ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.fromLTRB(20, 10, 20, 30),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            const SizedBox(height: 10),
-
-            const Text(
-              "To secure your account, please choose a strong\npassword that you haven't used before.",
-              style: TextStyle(
-                color: Color(0xFF7A869A),
-                fontSize: 14,
-                height: 1.6,
-              ),
-            ),
-
-            const SizedBox(height: 28),
-
-            _label("CURRENT PASSWORD"),
-            _passwordField(
-              hint: "Enter current password",
-              visible: showCurrent,
-              onTap: () => setState(() => showCurrent = !showCurrent),
-            ),
-
-            const SizedBox(height: 24),
-
-            _label("NEW PASSWORD"),
-            _passwordField(
-              hint: "Enter new password",
-              visible: showNew,
-              onTap: () => setState(() => showNew = !showNew),
-            ),
-
-            const SizedBox(height: 12),
-
-            Row(
-              children: List.generate(4, (index) {
-                return _strengthBar(active: index < strength);
-              }),
-            ),
-
-            const SizedBox(height: 6),
-
-            Text.rich(
-              TextSpan(
-                text: "Strength: ",
+        child: Form(
+          key: _formKey,
+          autovalidateMode: AutovalidateMode.onUserInteraction,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const SizedBox(height: 10),
+              const Text(
+                "To secure your account, please choose a strong\npassword that you haven't used before.",
                 style: TextStyle(
-                  fontSize: 13,
-                  fontWeight: FontWeight.w500,
-                  color: cs,
+                  color: Color(0xFF7A869A),
+                  fontSize: 14,
+                  height: 1.6,
                 ),
-                children: [
-                  TextSpan(
-                    text: strengthLabel,
-                    style: TextStyle(
-                      color: strength == 4
-                          ? const Color(0xFF6EDC00)
-                          : strength >= 2
-                          ? Colors.orange
-                          : Colors.red,
-                    ),
-                  ),
-                ],
               ),
-            ),
+              const SizedBox(height: 28),
 
-            const SizedBox(height: 24),
-
-            _label("CONFIRM NEW PASSWORD"),
-            _passwordField(
-              hint: "Confirm new password",
-              visible: showConfirm,
-              onTap: () => setState(() => showConfirm = !showConfirm),
-            ),
-
-            const SizedBox(height: 28),
-
-            Container(
-              padding: const EdgeInsets.all(16),
-              decoration: BoxDecoration(
-                color: TextFormFieldcolor,
-                borderRadius: BorderRadius.circular(14),
+              _label("CURRENT PASSWORD"),
+              Obx(
+                () => _buildTextField(
+                  controller: currentPassCtrl,
+                  hint: "Enter current password",
+                  isVisible: getx.showCurrent.value,
+                  onEyeClick: () => getx.showCurrent.toggle(),
+                  bgColor: fieldColor,
+                  textColor: cs,
+                  validator: (val) =>
+                      val!.isEmpty ? "Current password required" : null,
+                ),
               ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    "PASSWORD REQUIREMENTS",
-                    style: TextStyle(
-                      fontSize: 13,
-                      fontWeight: FontWeight.w700,
-                      letterSpacing: 0.5,
-                      color: cs,
-                    ),
-                  ),
-                  SizedBox(height: 12),
-                  _Requirement(
-                    text: "At least 8 characters long",
-                    done: hasMinLength,
-                  ),
-                  _Requirement(
-                    text: "Must contain one special character (@, #, \$, etc.)",
-                    done: hasSpecialChar,
-                  ),
-                  _Requirement(
-                    text: "Include at least one uppercase letter",
-                    done: hasUppercase,
-                  ),
-                  _Requirement(
-                    text: "Must contain at least one number",
-                    done: hasNumber,
-                  ),
-                ],
+
+              const SizedBox(height: 24),
+
+              // 2. NEW PASSWORD
+              _label("NEW PASSWORD"),
+              Obx(
+                () => _buildTextField(
+                  controller: newPassCtrl,
+                  hint: "Enter new password",
+                  isVisible: getx.showNew.value,
+                  onEyeClick: () => getx.showNew.toggle(),
+                  onChanged: onNewPasswordChanged,
+                  bgColor: fieldColor,
+                  textColor: cs,
+                  // validator: (val) {
+                  //   if (val == null || val.isEmpty)
+                  //     return "Please enter new password";
+                  //   if (strengthScore < 4) return "Password is too weak";
+                  //   return null;
+                  // },
+                ),
               ),
-            ),
 
-            const SizedBox(height: 40),
+              const SizedBox(height: 12),
 
-            Opacity(
-              opacity: canSubmit ? 1 : 0.5,
-              child: IgnorePointer(
-                ignoring: !canSubmit,
-                child: Container(
-                  height: 54,
-                  width: double.infinity,
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(28),
-                    gradient: const LinearGradient(
-                      colors: [Color(0xFF0B132B), Color(0xFF1C2541)],
-                    ),
-                  ),
-                  child: const Center(
-                    child: Text(
-                      "Update Password",
-                      style: TextStyle(
-                        color: Colors.white,
-                        fontSize: 16,
-                        fontWeight: FontWeight.w600,
+              // STRENGTH BARS
+              Obx(
+                () => Row(
+                  children: List.generate(
+                    4,
+                    (index) => Expanded(
+                      child: Container(
+                        margin: const EdgeInsets.only(right: 6),
+                        height: 4,
+                        decoration: BoxDecoration(
+                          color: index < strengthScore
+                              ? const Color(0xFF6EDC00)
+                              : const Color(0xFFE4E7EC),
+                          borderRadius: BorderRadius.circular(4),
+                        ),
                       ),
                     ),
                   ),
                 ),
               ),
-            ),
 
-            const Center(
-              child: Text(
-                "CCLMS EDUTECH",
-                style: TextStyle(
-                  fontSize: 12,
-                  letterSpacing: 3,
-                  color: Color(0xFFB0B7C3),
+              const SizedBox(height: 6),
+
+              // STRENGTH LABEL
+              Obx(
+                () => Row(
+                  children: [
+                    InkWell(
+                      onTap: () {
+                        getx.passwordRequirementFlag.value = true;
+                      },
+                      child: Icon(Icons.info)),
+                    Text.rich(
+                      TextSpan(
+                        text: "Strength: ",
+                        style: TextStyle(
+                          fontSize: 13,
+                          fontWeight: FontWeight.w500,
+                          color: cs,
+                        ),
+                        children: [
+                          TextSpan(
+                            text: strengthLabel,
+                            style: TextStyle(
+                              color: strengthScore == 4
+                                  ? const Color(0xFF6EDC00)
+                                  : strengthScore >= 2
+                                  ? Colors.orange
+                                  : Colors.red,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
                 ),
               ),
-            ),
-          ],
+
+              const SizedBox(height: 24),
+
+              // 3. CONFIRM PASSWORD
+              _label("CONFIRM NEW PASSWORD"),
+              Obx(
+                () => _buildTextField(
+                  controller: confirmPassCtrl,
+                  hint: "Confirm new password",
+                  isVisible: getx.showConfirm.value,
+                  onEyeClick: () => getx.showConfirm.toggle(),
+                  onChanged: (val) => getx.confirmPassText.value = val,
+                  bgColor: fieldColor,
+                  textColor: cs,
+                  // ==== MATCHING VALIDATOR HERE ====
+                  validator: (val) {
+                    if (val == null || val.isEmpty) return null;
+                    if (val != newPassCtrl.text) {
+                      return "Confirm Password not Matched";
+                    }
+                    return null;
+                  },
+                ),
+              ),
+
+              const SizedBox(height: 28),
+
+              // REQUIREMENTS
+              Container(
+                padding: const EdgeInsets.all(16),
+                decoration: BoxDecoration(
+                  color: fieldColor,
+                  borderRadius: BorderRadius.circular(14),
+                ),
+                child: Obx(
+                  () => Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        "PASSWORD REQUIREMENTS",
+                        style: TextStyle(
+                          fontSize: 13,
+                          fontWeight: FontWeight.w700,
+                          color: cs,
+                        ),
+                      ),
+                      const SizedBox(height: 12),
+                      _reqRow(
+                        "At least 8 characters long",
+                        getx.hasMinLength.value,
+                        cs,
+                      ),
+                      _reqRow(
+                        "Must contain one special character",
+                        getx.hasSpecialChar.value,
+                        cs,
+                      ),
+                      _reqRow(
+                        "Include at least one uppercase letter",
+                        getx.hasUppercase.value,
+                        cs,
+                      ),
+                      _reqRow(
+                        "Must contain at least one number",
+                        getx.hasNumber.value,
+                        cs,
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+
+              const SizedBox(height: 40),
+
+              // SUBMIT BUTTON
+              Obx(() {
+                bool enabled = canSubmit;
+                return InkWell(
+                  onTap: enabled ? submitForm : null,
+                  child: Container(
+                    height: 54,
+                    width: double.infinity,
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(28),
+                      gradient: enabled
+                          ? const LinearGradient(
+                              colors: [Color(0xFF5BC0BE), Color(0xFF3A86FF)],
+                            )
+                          : const LinearGradient(
+                              colors: [Color(0xFF0B132B), Color(0xFF1C2541)],
+                            ),
+                    ),
+                    child: const Center(
+                      child: Text(
+                        "Update Password",
+                        style: TextStyle(
+                          color: Colors.white,
+                          fontSize: 16,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ),
+                  ),
+                );
+              }),
+
+              const SizedBox(height: 20),
+              const Center(
+                child: Text(
+                  "CCLMS EDUTECH",
+                  style: TextStyle(
+                    fontSize: 12,
+                    letterSpacing: 3,
+                    color: Color(0xFFB0B7C3),
+                  ),
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );
   }
+
+  // --- Helper Methods ---
 
   Widget _label(String text) {
     return Padding(
@@ -254,84 +362,79 @@ class _ChangepasswordState extends State<Changepassword> {
     );
   }
 
-  Widget _passwordField({
+  Widget _buildTextField({
+    required TextEditingController controller,
     required String hint,
-    required bool visible,
-    required VoidCallback onTap,
+    required bool isVisible,
+    required VoidCallback onEyeClick,
+    required Color bgColor,
+    required Color textColor,
+    Function(String)? onChanged,
+    String? Function(String?)? validator,
   }) {
-    final TextFormFieldcolor = Theme.of(context).colorScheme.primaryContainer;
-    final cs = Theme.of(context).colorScheme.onTertiary;
-    return Container(
-      height: 52,
-      padding: const EdgeInsets.symmetric(horizontal: 14),
-      decoration: BoxDecoration(
-        color: TextFormFieldcolor,
-        border: Border.all(color: const Color(0xFFE4E7EC)),
-        borderRadius: BorderRadius.circular(26),
-      ),
-      child: Row(
-        children: [
-          const Icon(Icons.lock_outline, size: 18, color: Color(0xFF98A2B3)),
-          const SizedBox(width: 10),
-          Expanded(
-            child: TextField(
-              style: TextStyle(color: cs),
-              cursorColor: cs,
-              controller: hint == "Enter new password"
-                  ? newPasswordCtrl
-                  : hint == "Confirm new password"
-                  ? confirmPasswordCtrl
-                  : null,
-              obscureText: !visible,
-              onChanged: hint == "Enter new password"
-                  ? (val) => checkPassword(val)
-                  : hint == "Confirm new password"
-                  ? (val) => checkPassword(newPasswordCtrl.text)
-                  : null,
+    return TextFormField(
+      controller: controller,
+      validator: validator,
+      style: TextStyle(color: textColor),
+      obscureText: !isVisible,
+      onChanged: onChanged,
+      maxLength: 8,
+      cursorColor: Colors.blue,
+      decoration: InputDecoration(
+        filled: true,
+        counterText: "",
 
-              decoration: InputDecoration(
-                border: InputBorder.none,
-                hintText: hint,
-                hintStyle: TextStyle(color: cs),
-              ),
-            ),
-          ),
-          GestureDetector(
-            onTap: onTap,
-            child: Icon(
-              visible ? Icons.visibility : Icons.visibility_off,
-              size: 18,
-              color: const Color(0xFF98A2B3),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
+        fillColor: bgColor,
+        enabledBorder: OutlineInputBorder(
+          borderSide: const BorderSide(color: Color(0xFFE4E7EC)),
+          borderRadius: BorderRadius.circular(26),
+        ),
+        focusedBorder: OutlineInputBorder(
+          borderSide: const BorderSide(color: Color(0xFF3A86FF), width: 1),
+          borderRadius: BorderRadius.circular(26),
+        ),
+        errorBorder: OutlineInputBorder(
+          borderSide: const BorderSide(color: Colors.red),
+          borderRadius: BorderRadius.circular(26),
+        ),
+        focusedErrorBorder: OutlineInputBorder(
+          borderSide: const BorderSide(color: Colors.red),
+          borderRadius: BorderRadius.circular(26),
+        ),
+        prefixIcon: const Icon(
+          Icons.lock_outline,
+          size: 18,
+          color: Color(0xFF98A2B3),
+        ),
 
-  Widget _strengthBar({required bool active}) {
-    return Expanded(
-      child: Container(
-        margin: const EdgeInsets.only(right: 6),
-        height: 4,
-        decoration: BoxDecoration(
-          color: active ? const Color(0xFF6EDC00) : const Color(0xFFE4E7EC),
-          borderRadius: BorderRadius.circular(4),
+        // Hint Text
+        hintText: hint,
+        hintStyle: TextStyle(color: textColor.withOpacity(0.6)),
+        contentPadding: const EdgeInsets.symmetric(
+          vertical: 16,
+          horizontal: 20,
+        ),
+        isDense: true,
+        suffixIcon: IconButton(
+          onPressed: onEyeClick,
+          icon: Icon(
+            isVisible ? Icons.visibility : Icons.visibility_off,
+            size: 18,
+            color: const Color(0xFF98A2B3),
+          ),
+        ),
+
+        // Error Style
+        errorStyle: const TextStyle(
+          color: Colors.red,
+          fontSize: 12,
+          height: 1.2,
         ),
       ),
     );
   }
-}
 
-class _Requirement extends StatelessWidget {
-  final String text;
-  final bool done;
-
-  const _Requirement({required this.text, required this.done});
-
-  @override
-  Widget build(BuildContext context) {
-    final cs = Theme.of(context).colorScheme.onTertiary;
+  Widget _reqRow(String text, bool done, Color color) {
     return Padding(
       padding: const EdgeInsets.only(bottom: 10),
       child: Row(
@@ -343,7 +446,7 @@ class _Requirement extends StatelessWidget {
           ),
           const SizedBox(width: 10),
           Expanded(
-            child: Text(text, style: TextStyle(fontSize: 14, color: cs)),
+            child: Text(text, style: TextStyle(fontSize: 14, color: color)),
           ),
         ],
       ),
