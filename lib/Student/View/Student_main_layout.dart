@@ -44,6 +44,7 @@ class _StudentMainLayoutState extends State<StudentMainLayout> {
     return Scaffold(
       body: _pages[_selectedIndex],
       bottomNavigationBar: BottomAppBar(
+        
         shape: const CircularNotchedRectangle(),
         notchMargin: 8,
         child: Padding(

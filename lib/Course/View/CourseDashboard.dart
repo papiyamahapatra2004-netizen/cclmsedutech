@@ -73,7 +73,7 @@ class _CourseDashboardState extends State<CourseDashboard> {
             const SizedBox(height: 22),
             stats(),
             const SizedBox(height: 26),
-            section("Recommended for You", action: "VIEW ALL"),
+            section("Recommended for You"),
             const SizedBox(height: 14),
             recommended(),
             const SizedBox(height: 26),
@@ -191,8 +191,8 @@ class _CourseDashboardState extends State<CourseDashboard> {
 
   // DAILY GOAL
   Widget dailyGoal() {
-    int completedDays = 4;
-    int totalDays = 5;
+    int completedDays = 8;
+    int totalDays = 10;
 
     return Container(
       padding: const EdgeInsets.all(16),
@@ -208,45 +208,70 @@ class _CourseDashboardState extends State<CourseDashboard> {
             children: [
               Row(
                 children: [
-                  Icon(Icons.flash_on, color: Colors.green),
-                  SizedBox(width: 6),
-                  Text(
-                    "DAILY GOAL",
-                    style: TextStyle(
-                      fontWeight: FontWeight.w600,
-                      color: Theme.of(context).colorScheme.onTertiary,
+                  Container(
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(5),
+                      color: Color(0xff155735),
+                    ),
+                    child: Padding(
+                      padding: EdgeInsetsGeometry.all(5),
+                      child: Text(
+                        "CS101",
+                        style: TextStyle(color: Colors.white),
+                      ),
                     ),
                   ),
                 ],
               ),
-              Text("4/5 Days", style: TextStyle(color: Colors.grey)),
+              Text(
+                "${completedDays}/${totalDays} Days",
+                style: TextStyle(color: Colors.grey),
+              ),
             ],
           ),
-
           const SizedBox(height: 14),
-
-          // SEGMENTED BAR
-          Row(
-            children: List.generate(totalDays, (index) {
-              return Expanded(
-                child: Container(
-                  height: 8,
-                  margin: const EdgeInsets.only(right: 6),
-                  decoration: BoxDecoration(
-                    color: index < completedDays
-                        ? Colors.green
-                        : Colors.grey.shade300,
-                    borderRadius: BorderRadius.circular(10),
-                  ),
-                ),
-              );
-            }),
+          Text("Advanced Web", style: TextStyle(color: Colors.white)),
+          Text(
+            "nmbsbdsbcdsbcdsbcbdcjs dsnmdsbsbfhdfjvdfjsdfhgfyuetrewkehrewhklsdnkjbfjesfuesfdsjbfdsjbfjshgaagg",
+            style: TextStyle(color: Theme.of(context).colorScheme.scrim),
           ),
-
-          const SizedBox(height: 10),
-          const Text(
-            "1 more lesson to maintain your weekly streak!",
-            style: TextStyle(color: Colors.blue, fontSize: 12),
+          SizedBox(height: 10),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Column(
+                children: [
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Column(
+                        children: [
+                          Text("data", style: TextStyle(color: Colors.white)),
+                        ],
+                      ),
+                      Column(
+                        children: [
+                          Text("data", style: TextStyle(color: Colors.white)),
+                        ],
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+              Column(
+                children: [
+                  Container(
+                    width: 50,
+                    height: 50,
+                    decoration: BoxDecoration(
+                      color: Colors.green,
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                    child: Icon(Icons.alarm),
+                  ),
+                ],
+              ),
+            ],
           ),
         ],
       ),
@@ -297,8 +322,6 @@ class _CourseDashboardState extends State<CourseDashboard> {
             color: Theme.of(context).colorScheme.onTertiary,
           ),
         ),
-        if (action.isNotEmpty)
-          Text(action, style: const TextStyle(color: Colors.blue)),
       ],
     );
   }
@@ -320,11 +343,14 @@ class _CourseDashboardState extends State<CourseDashboard> {
             final data = shortdata[index];
             return GestureDetector(
               onTap: () {
-                Get.to(() => CourseDetailsPage(arguments: data));
+                Get.to(
+                  () => CourseDetailsPage(reciveData: data),
+                  transition: Transition.rightToLeft,
+                );
               },
               child: courseCard(
                 data['course_code'].toString(),
-                "Lesson ${data['total_lessons']}",
+                "Course ${data['total_lessons']}",
               ),
             );
           },
@@ -351,7 +377,7 @@ class _CourseDashboardState extends State<CourseDashboard> {
               borderRadius: BorderRadius.vertical(top: Radius.circular(18)),
             ),
             child: const Center(
-              child: Text("LESSON", style: TextStyle(color: Colors.white)),
+              child: Text("Course", style: TextStyle(color: Colors.white)),
             ),
           ),
           Padding(

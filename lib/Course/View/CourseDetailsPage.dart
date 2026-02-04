@@ -1,9 +1,11 @@
 import 'package:edutech/getController/getxController.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:intl/intl.dart';
 
 class CourseDetailsPage extends StatefulWidget {
-  const CourseDetailsPage({super.key, required arguments});
+  final dynamic reciveData;
+  CourseDetailsPage({super.key, required this.reciveData});
 
   @override
   State<CourseDetailsPage> createState() => _CourseDetailsPageState();
@@ -11,12 +13,12 @@ class CourseDetailsPage extends StatefulWidget {
 
 class _CourseDetailsPageState extends State<CourseDetailsPage> {
   final data = Get.arguments;
+
   final getx = Get.find<GetController>();
+  final formatter = NumberFormat("##,##0");
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      // backgroundColor: const Color.fromARGB(255, 250, 255, 252),
-
       /// APP BAR
       appBar: AppBar(
         elevation: 0,
@@ -31,7 +33,7 @@ class _CourseDetailsPageState extends State<CourseDetailsPage> {
         ),
         centerTitle: true,
         title: Text(
-          "CCLMS EDUTECH",
+          "COURSE DETAILS",
           style: TextStyle(
             color: Theme.of(context).colorScheme.onTertiary,
             fontWeight: FontWeight.w600,
@@ -42,7 +44,6 @@ class _CourseDetailsPageState extends State<CourseDetailsPage> {
           IconButton(icon: const Icon(Icons.bookmark_border), onPressed: () {}),
         ],
       ),
-
       body: SingleChildScrollView(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -68,10 +69,10 @@ class _CourseDetailsPageState extends State<CourseDetailsPage> {
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
-                children: const [
+                children: [
                   SizedBox(height: 16),
                   Text(
-                    "LESSON\nnatural safe",
+                    "COURSE\nnatural safe",
                     style: TextStyle(
                       color: Colors.white70,
                       fontSize: 15,
@@ -80,7 +81,8 @@ class _CourseDetailsPageState extends State<CourseDetailsPage> {
                   ),
                   SizedBox(height: 10),
                   Text(
-                    "Professional Diploma\nin Management",
+                    widget.reciveData['course_code'],
+                    // "Professional Diploma\nin Management",
                     style: TextStyle(
                       color: Colors.white,
                       fontSize: 28,
@@ -118,17 +120,21 @@ class _CourseDetailsPageState extends State<CourseDetailsPage> {
                   ),
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                    children: const [
+                    children: [
                       _InfoItem(
                         icon: Icons.currency_rupee,
                         title: "TOTAL FEES",
-                        value: "₹5,000",
+                        value: formatter.format(
+                          double.parse(
+                            widget.reciveData['total_fees'].toString(),
+                          ),
+                        ),
                       ),
                       _VerticalDivider(),
                       _InfoItem(
                         icon: Icons.calendar_month,
                         title: "DURATION",
-                        value: "6 Months",
+                        value: widget.reciveData['duration'],
                       ),
                       _VerticalDivider(),
                       _InfoItem(
@@ -141,7 +147,6 @@ class _CourseDetailsPageState extends State<CourseDetailsPage> {
                 ),
               ),
             ),
-
             const SizedBox(height: 10),
 
             /// COURSE OVERVIEW
@@ -152,23 +157,44 @@ class _CourseDetailsPageState extends State<CourseDetailsPage> {
                 children: [
                   _SectionTitle("COURSE OVERVIEW"),
                   SizedBox(height: 8),
-                  Text(
-                    "About this Program",
-                    style: TextStyle(
-                      fontSize: 22,
-                      fontWeight: FontWeight.bold,
-                      color: Theme.of(context).colorScheme.onTertiary,
-                    ),
-                  ),
-                  SizedBox(height: 10),
-                  Text(
-                    "Designed for aspiring leaders, this professional diploma provides a comprehensive understanding of modern management practices. From strategic planning to organizational behavior, you will gain the critical skills needed to navigate today's complex business environment.",
-                    style: TextStyle(
-                      fontSize: 14,
-                      height: 1.6,
-                      color: Theme.of(context).colorScheme.onTertiary,
-                    ),
-                  ),
+                  widget.reciveData['syllabus'].length > 0
+                      ? Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              widget.reciveData['syllabus'][0]['title'],
+                              style: TextStyle(
+                                fontSize: 22,
+                                fontWeight: FontWeight.bold,
+                                color: Theme.of(context).colorScheme.onTertiary,
+                              ),
+                            ),
+                            SizedBox(height: 10),
+                            Text(
+                              widget.reciveData['syllabus'][0]['description'],
+                              style: TextStyle(
+                                fontSize: 14,
+                                height: 1.6,
+                                color: Theme.of(context).colorScheme.onTertiary,
+                              ),
+                            ),
+                          ],
+                        )
+                      : SizedBox(
+                          height: 60,
+                          child: Center(
+                            child: Text(
+                              "No Course available",
+                              style: TextStyle(
+                                color: Theme.of(context).colorScheme.onTertiary,
+                              ),
+                            ),
+                          ),
+                        ),
+
+                  // widget.reciveData['syllabus'].length > 0
+                  //     ?
+                  //     : Text("No title"),
                 ],
               ),
             ),
@@ -201,35 +227,35 @@ class _CourseDetailsPageState extends State<CourseDetailsPage> {
               ),
             ),
 
-            const SizedBox(height: 32),
+            const SizedBox(height: 25),
 
             /// SYLLABUS
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 16),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: const [
-                  _SectionTitle("SYLLABUS"),
-                  SizedBox(height: 14),
-
-                  _SyllabusExpanded(
-                    index: "01",
-                    title: "Principles of Management",
-                    points: [
-                      "Evolution of Management Thoughts",
-                      "Planning & Decision Making Process",
-                      "Organizational Structure Design",
-                    ],
-                  ),
-
-                  _SyllabusCollapsed("02", "Financial Management"),
-                  _SyllabusCollapsed("03", "Human Resource Strategy"),
-                  _SyllabusCollapsed("04", "Strategic Marketing"),
-                ],
-              ),
+              child: widget.reciveData['total_lessons'] == 0
+                  ? Center(
+                      child: Text(
+                        "No Course available",
+                        style: TextStyle(
+                          color: Theme.of(context).colorScheme.onTertiary,
+                        ),
+                      ),
+                    )
+                  : ListView.builder(
+                      shrinkWrap: true,
+                      physics: const NeverScrollableScrollPhysics(),
+                      itemCount: widget.reciveData['total_lessons'],
+                      itemBuilder: (context, index) {
+                        final data = widget.reciveData['lessons'][index];
+                        return _SyllabusCollapsed(
+                          data['lesson_no'],
+                          data['lesson_title'],
+                        );
+                      },
+                    ),
             ),
 
-            const SizedBox(height: 30),
+            //const SizedBox(height: 10),
 
             /// BOTTOM CTA
             Padding(
