@@ -15,7 +15,6 @@ class Attendanceview extends StatefulWidget {
 
 class _AttendanceviewState extends State<Attendanceview> {
   DateTime currentMonth = DateTime(DateTime.now().year, DateTime.now().month);
-
   void _prevMonth() {
     setState(() {
       currentMonth = DateTime(currentMonth.year, currentMonth.month - 1);
@@ -58,7 +57,7 @@ class _AttendanceviewState extends State<Attendanceview> {
           child: Column(
             children: [
               _topBar(),
-              _summaryCards(),
+              // _summaryCards(),
               _calendarCard(),
               _historyHeader(),
               _historyCard(
@@ -151,51 +150,51 @@ class _AttendanceviewState extends State<Attendanceview> {
 
   // ───────────────── SUMMARY CARDS ─────────────────
 
-  Widget _summaryCards() {
-    var monthDatas = AttendanceData.userAttendance!.data;
-    var monthDuration = AttendanceData.userAttendance!.data.length;
-    bool isValidMonth = monthDuration > currentMonth.month - 1;
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16),
-      child: Row(
-        children: [
-          _summaryCard(
-            title: "Present",
-            value: isValidMonth
-                ? monthDatas[currentMonth.month - 1]['total_present']
-                : 0,
-            percent: "",
-            bg: const Color(0xffEAF7E6),
-            icon: Icons.check_circle,
-            iconColor: const Color(0xff7ED957),
-          ),
-          const SizedBox(width: 12),
-          _summaryCard(
-            title: "Absent",
-            value: isValidMonth
-                ? monthDatas[currentMonth.month - 1]['total_classes'] -
-                      monthDatas[currentMonth.month - 1]['total_present']
-                : 0,
-            percent: "",
-            bg: const Color(0xffFFF0F0),
-            icon: Icons.cancel,
-            iconColor: const Color(0xffFF4D4F),
-          ),
-          const SizedBox(width: 12),
-          _summaryCard(
-            title: "Extra",
-            value: isValidMonth
-                ? monthDatas[currentMonth.month - 1]['extra_classes']
-                : 0,
-            percent: "",
-            bg: const Color(0xffEAF0FF),
-            icon: Icons.keyboard_double_arrow_up_outlined,
-            iconColor: const Color(0xff3B6DFF),
-          ),
-        ],
-      ),
-    );
-  }
+  // Widget _summaryCards() {
+  //   var monthDatas = AttendanceData.userAttendance!.data;
+  //   var monthDuration = AttendanceData.userAttendance!.data.length;
+  //   bool isValidMonth = monthDuration > currentMonth.month - 1;
+  //   return Padding(
+  //     padding: const EdgeInsets.symmetric(horizontal: 16),
+  //     child: Row(
+  //       children: [
+  //         _summaryCard(
+  //           title: "Present",
+  //           value: isValidMonth
+  //               ? monthDatas[currentMonth.month - 1]['total_present']
+  //               : 0,
+  //           percent: "",
+  //           bg: const Color(0xffEAF7E6),
+  //           icon: Icons.check_circle,
+  //           iconColor: const Color(0xff7ED957),
+  //         ),
+  //         const SizedBox(width: 12),
+  //         _summaryCard(
+  //           title: "Absent",
+  //           value: isValidMonth
+  //               ? monthDatas[currentMonth.month - 1]['total_classes'] -
+  //                     monthDatas[currentMonth.month - 1]['total_present']
+  //               : 0,
+  //           percent: "",
+  //           bg: const Color(0xffFFF0F0),
+  //           icon: Icons.cancel,
+  //           iconColor: const Color(0xffFF4D4F),
+  //         ),
+  //         const SizedBox(width: 12),
+  //         _summaryCard(
+  //           title: "Extra",
+  //           value: isValidMonth
+  //               ? monthDatas[currentMonth.month - 1]['extra_classes']
+  //               : 0,
+  //           percent: "",
+  //           bg: const Color(0xffEAF0FF),
+  //           icon: Icons.keyboard_double_arrow_up_outlined,
+  //           iconColor: const Color(0xff3B6DFF),
+  //         ),
+  //       ],
+  //     ),
+  //   );
+  // }
 
   Widget _summaryCard({
     required String title,
@@ -252,25 +251,50 @@ class _AttendanceviewState extends State<Attendanceview> {
 
   Widget _calendarCard() {
     return Padding(
-      padding: const EdgeInsets.all(16),
-      child: TableCalendar(
-        firstDay: DateTime.utc(2010, 1, 1),
-        lastDay: DateTime.utc(2030, 12, 31),
-        focusedDay: _focusedDay,
-
-        selectedDayPredicate: (day) {
-          return isSameDay(_selectedDay, day);
-        },
-
-        onDaySelected: (selectedDay, focusedDay) {
-          setState(() {
-            _selectedDay = selectedDay;
-            _focusedDay = focusedDay;
-          });
-        },
-
-        calendarFormat: CalendarFormat.month,
-        startingDayOfWeek: StartingDayOfWeek.monday,
+      padding: const EdgeInsets.all(8.0),
+      child: Container(
+        width: double.infinity,
+        padding: EdgeInsets.all(10.0),
+        decoration: BoxDecoration(
+          color: Theme.of(context).colorScheme.primaryContainer,
+          borderRadius: BorderRadius.circular(20),
+        ),
+        child: TableCalendar(
+          firstDay: DateTime.utc(2010, 1, 1),
+          lastDay: DateTime.utc(2030, 12, 31),
+          focusedDay: _focusedDay,
+          calendarFormat: CalendarFormat.month,
+          selectedDayPredicate: (day) => isSameDay(_selectedDay, day),
+          daysOfWeekStyle: DaysOfWeekStyle(
+            weekdayStyle: TextStyle(
+              color: Theme.of(context).colorScheme.onTertiary,
+            ),
+            weekendStyle: TextStyle(
+              color: Theme.of(context).colorScheme.onTertiary,
+            ),
+          ),
+          calendarStyle: CalendarStyle(
+            defaultDecoration: BoxDecoration(
+              color: Colors.white,
+              shape: BoxShape.circle,
+            ),
+            todayDecoration: BoxDecoration(
+              color: Colors.green,
+              shape: BoxShape.circle,
+            ),
+            weekendDecoration: BoxDecoration(
+              color: Colors.grey.shade200,
+              shape: BoxShape.circle,
+            ),
+          ),
+          headerStyle: HeaderStyle(
+            titleTextStyle: TextStyle(
+              color: Theme.of(context).colorScheme.onTertiary,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+          availableCalendarFormats: const {CalendarFormat.month: 'Month'},
+        ),
       ),
     );
     // return Container(

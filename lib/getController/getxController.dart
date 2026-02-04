@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'package:get/get.dart';
 import 'package:get/state_manager.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class GetController extends GetxController {
   //========= Exam Screen getxController Start=================
@@ -26,6 +27,7 @@ class GetController extends GetxController {
   void onInit() {
     super.onInit();
     loadData();
+    loadtheme();
   }
 
   void loadData() {
@@ -94,4 +96,18 @@ class GetController extends GetxController {
   RxBool loadingFlag = false.obs;
 
   // =========== ChangePassword Controller End =============
+
+
+  // ============ Store Theme in Shared Preferences =============Start
+  static const themekey="isDarkmode";
+  Future<void>changetheme(bool value)async{
+    isdarkMode.value=value;
+    SharedPreferences preferences=await SharedPreferences.getInstance();
+    await preferences.setBool(themekey, value);
+  }
+  Future<void>loadtheme()async{
+    SharedPreferences pref=await SharedPreferences.getInstance();
+    bool saved=pref.getBool(themekey)??false;
+    isdarkMode.value=saved;
+  }
 }

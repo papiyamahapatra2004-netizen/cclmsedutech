@@ -258,9 +258,9 @@ class _SettingState extends State<Setting> {
                       title: "Dark Mode",
                       subtitle: "Switch to dark mode and experience the theme",
                       value: controller.isdarkMode.value,
-                      onchange: (_) {
-                        controller.isdarkMode.value =
-                            !controller.isdarkMode.value;
+                      onchange: (v) {
+                        
+                        controller.changetheme(v);
                       },
                     ),
                   ),
