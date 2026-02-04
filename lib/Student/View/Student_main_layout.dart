@@ -40,6 +40,7 @@ class _StudentMainLayoutState extends State<StudentMainLayout> {
 
   @override
   Widget build(BuildContext context) {
+   
     return Scaffold(
       body: _pages[_selectedIndex],
       bottomNavigationBar: BottomAppBar(
@@ -63,18 +64,18 @@ class _StudentMainLayoutState extends State<StudentMainLayout> {
 
   Widget _navItem(IconData icon, String label, int index) {
     final bool active = _selectedIndex == index;
-
+       final cs = Theme.of(context).colorScheme.onTertiary;
     return InkWell(
       onTap: () => _onItemTapped(index),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(icon, color: active ? Colors.green : Colors.grey),
+          Icon(icon, color: active ? Colors.green : cs),
           Text(
             label,
             style: TextStyle(
               fontSize: 12,
-              color: active ? Colors.green : Colors.grey,
+              color: active ? Colors.green : cs,
             ),
           ),
         ],

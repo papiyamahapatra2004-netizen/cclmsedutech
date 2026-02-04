@@ -1,3 +1,6 @@
+import 'dart:developer';
+
+import 'package:edutech/core/Attendance_data.dart';
 import 'package:flutter/material.dart';
 
 enum AttendanceStatus { present, late, absent }
@@ -43,9 +46,16 @@ class _AttendanceviewState extends State<Attendanceview> {
   }
 
   @override
+  void initState() {
+    log(AttendanceData.userAttendance.toString());
+    // TODO: implement initState
+    super.initState();
+  }
+
+  @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Color.fromARGB(255, 241, 248, 244),
+      // backgroundColor: Color.fromARGB(255, 241, 248, 244),
       body: SafeArea(
         child: SingleChildScrollView(
           child: Column(
@@ -95,16 +105,23 @@ class _AttendanceviewState extends State<Attendanceview> {
         children: [
           IconButton(
             onPressed: () => Navigator.pop(context),
-            icon: Icon(Icons.arrow_back_ios_new, color: Colors.black),
+            icon: Icon(
+              Icons.arrow_back_ios_new,
+              color: Theme.of(context).colorScheme.onTertiary,
+            ),
           ),
 
           const SizedBox(width: 12),
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
-            children: const [
+            children: [
               Text(
                 "Attendance",
-                style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700),
+                style: TextStyle(
+                  fontSize: 20,
+                  fontWeight: FontWeight.w700,
+                  color: Theme.of(context).colorScheme.onTertiary,
+                ),
               ),
               SizedBox(height: 2),
               Text(
@@ -144,7 +161,7 @@ class _AttendanceviewState extends State<Attendanceview> {
         children: [
           _summaryCard(
             title: "Present",
-            value: "18",
+            value: 1,
             percent: "92%",
             bg: const Color(0xffEAF7E6),
             icon: Icons.check_circle,
@@ -153,7 +170,7 @@ class _AttendanceviewState extends State<Attendanceview> {
           const SizedBox(width: 12),
           _summaryCard(
             title: "Absent",
-            value: "2",
+            value: 2,
             percent: "",
             bg: const Color(0xffFFF0F0),
             icon: Icons.cancel,
@@ -162,7 +179,7 @@ class _AttendanceviewState extends State<Attendanceview> {
           const SizedBox(width: 12),
           _summaryCard(
             title: "Late",
-            value: "3",
+            value: 3,
             percent: "5%",
             bg: const Color(0xffEAF0FF),
             icon: Icons.schedule,
@@ -175,7 +192,7 @@ class _AttendanceviewState extends State<Attendanceview> {
 
   Widget _summaryCard({
     required String title,
-    required String value,
+    required int value,
     required String percent,
     required Color bg,
     required IconData icon,
@@ -206,7 +223,7 @@ class _AttendanceviewState extends State<Attendanceview> {
             ),
             const SizedBox(height: 14),
             Text(
-              value,
+              value.toString(),
               style: const TextStyle(fontSize: 28, fontWeight: FontWeight.w800),
             ),
             if (percent.isNotEmpty)
@@ -398,10 +415,14 @@ class _AttendanceviewState extends State<Attendanceview> {
       padding: const EdgeInsets.fromLTRB(16, 22, 16, 10),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: const [
+        children: [
           Text(
             "Attendance History",
-            style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700),
+            style: TextStyle(
+              fontSize: 18,
+              fontWeight: FontWeight.w700,
+              color: Theme.of(context).colorScheme.onTertiary,
+            ),
           ),
           Text(
             "View All",
@@ -427,7 +448,17 @@ class _AttendanceviewState extends State<Attendanceview> {
     return Container(
       margin: const EdgeInsets.fromLTRB(16, 8, 16, 0),
       padding: const EdgeInsets.all(16),
-      decoration: _cardDecoration(),
+      decoration: BoxDecoration(
+        color: Theme.of(context).colorScheme.primaryContainer,
+        borderRadius: BorderRadius.circular(18),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withOpacity(0.05),
+            blurRadius: 14,
+            offset: const Offset(0, 6),
+          ),
+        ],
+      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -436,9 +467,10 @@ class _AttendanceviewState extends State<Attendanceview> {
               Expanded(
                 child: Text(
                   title,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 16,
                     fontWeight: FontWeight.w700,
+                    color: Theme.of(context).colorScheme.onTertiary,
                   ),
                 ),
               ),

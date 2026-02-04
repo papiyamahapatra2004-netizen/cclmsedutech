@@ -7,31 +7,28 @@ class CourseDetailsPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color.fromARGB(255, 250, 255, 252),
+      // backgroundColor: const Color.fromARGB(255, 250, 255, 252),
 
       /// APP BAR
       appBar: AppBar(
         elevation: 0,
-        backgroundColor: const Color.fromARGB(255, 253, 255, 254),
+        // backgroundColor: const Color.fromARGB(255, 253, 255, 254),
         surfaceTintColor: const Color.fromARGB(255, 253, 255, 254),
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back, color: Colors.black),
+          icon: const Icon(Icons.arrow_back),
           onPressed: () => Navigator.pop(context),
         ),
         centerTitle: true,
-        title: const Text(
+        title: Text(
           "CCLMS EDUTECH",
           style: TextStyle(
-            color: Colors.black,
+            color: Theme.of(context).colorScheme.onTertiary,
             fontWeight: FontWeight.w600,
             letterSpacing: 1,
           ),
         ),
         actions: [
-          IconButton(
-            icon: const Icon(Icons.bookmark_border, color: Colors.black),
-            onPressed: () {},
-          ),
+          IconButton(icon: const Icon(Icons.bookmark_border), onPressed: () {}),
         ],
       ),
 
@@ -89,7 +86,7 @@ class CourseDetailsPage extends StatelessWidget {
                 child: Container(
                   padding: const EdgeInsets.symmetric(vertical: 20),
                   decoration: BoxDecoration(
-                    color: Colors.white,
+                    color: Theme.of(context).colorScheme.primaryContainer,
                     borderRadius: BorderRadius.circular(18),
                     boxShadow: [
                       BoxShadow(
@@ -132,12 +129,16 @@ class CourseDetailsPage extends StatelessWidget {
               padding: const EdgeInsets.symmetric(horizontal: 16),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
-                children: const [
+                children: [
                   _SectionTitle("COURSE OVERVIEW"),
                   SizedBox(height: 8),
                   Text(
                     "About this Program",
-                    style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
+                    style: TextStyle(
+                      fontSize: 22,
+                      fontWeight: FontWeight.bold,
+                      color: Theme.of(context).colorScheme.onTertiary,
+                    ),
                   ),
                   SizedBox(height: 10),
                   Text(
@@ -145,7 +146,7 @@ class CourseDetailsPage extends StatelessWidget {
                     style: TextStyle(
                       fontSize: 14,
                       height: 1.6,
-                      color: Colors.black54,
+                      color: Theme.of(context).colorScheme.onTertiary,
                     ),
                   ),
                 ],
@@ -168,9 +169,13 @@ class CourseDetailsPage extends StatelessWidget {
                     ),
                   ),
                   onPressed: () {},
-                  child: const Text(
+                  child: Text(
                     "ENROLL NOW  →",
-                    style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                    style: TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.bold,
+                      color: Theme.of(context).colorScheme.onTertiary,
+                    ),
                   ),
                 ),
               ),
@@ -284,12 +289,19 @@ class _InfoItem extends StatelessWidget {
         const SizedBox(height: 6),
         Text(
           title,
-          style: const TextStyle(fontSize: 11, color: Colors.black54),
+          style: TextStyle(
+            fontSize: 11,
+            color: Theme.of(context).colorScheme.onTertiary,
+          ),
         ),
         const SizedBox(height: 4),
         Text(
           value,
-          style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14),
+          style: TextStyle(
+            fontWeight: FontWeight.bold,
+            fontSize: 14,
+            color: Theme.of(context).colorScheme.onTertiary,
+          ),
         ),
       ],
     );
@@ -317,10 +329,11 @@ class _SectionTitle extends StatelessWidget {
         const SizedBox(width: 8),
         Text(
           title,
-          style: const TextStyle(
+          style: TextStyle(
             fontSize: 12,
             fontWeight: FontWeight.bold,
             letterSpacing: 1,
+            color: Theme.of(context).colorScheme.onTertiary,
           ),
         ),
       ],
@@ -345,7 +358,7 @@ class _SyllabusExpanded extends StatelessWidget {
       margin: const EdgeInsets.only(bottom: 14),
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: Theme.of(context).colorScheme.primaryContainer,
         borderRadius: BorderRadius.circular(16),
         boxShadow: [
           BoxShadow(color: Colors.black.withOpacity(0.05), blurRadius: 10),
@@ -358,16 +371,17 @@ class _SyllabusExpanded extends StatelessWidget {
             children: [
               CircleAvatar(
                 radius: 16,
-                backgroundColor: Colors.green.shade50,
+                backgroundColor: Theme.of(context).colorScheme.surfaceDim,
                 child: Text(index),
               ),
               const SizedBox(width: 10),
               Expanded(
                 child: Text(
                   title,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 16,
                     fontWeight: FontWeight.bold,
+                    color: Theme.of(context).colorScheme.onTertiary,
                   ),
                 ),
               ),
@@ -388,9 +402,9 @@ class _SyllabusExpanded extends StatelessWidget {
                   Expanded(
                     child: Text(
                       e,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 14,
-                        color: Colors.black87,
+                        color: Theme.of(context).colorScheme.onTertiary,
                         height: 1.4,
                       ),
                     ),
@@ -416,7 +430,9 @@ class _SyllabusCollapsed extends StatelessWidget {
     return Container(
       margin: const EdgeInsets.only(bottom: 12),
       padding: const EdgeInsets.all(16),
+
       decoration: BoxDecoration(
+        color: Theme.of(context).colorScheme.primaryContainer,
         borderRadius: BorderRadius.circular(16),
         border: Border.all(color: Colors.grey.shade200),
       ),
@@ -424,14 +440,17 @@ class _SyllabusCollapsed extends StatelessWidget {
         children: [
           CircleAvatar(
             radius: 16,
-            backgroundColor: Colors.grey.shade100,
+            backgroundColor: Theme.of(context).colorScheme.surfaceDim,
             child: Text(index),
           ),
           const SizedBox(width: 10),
           Expanded(
             child: Text(
               title,
-              style: const TextStyle(fontWeight: FontWeight.w600),
+              style: TextStyle(
+                fontWeight: FontWeight.w600,
+                color: Theme.of(context).colorScheme.onTertiary,
+              ),
             ),
           ),
           const Icon(Icons.keyboard_arrow_down),

@@ -11,26 +11,28 @@ class _PaymentdetailsState extends State<Paymentdetails> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Color.fromARGB(255, 241, 248, 244),
       appBar: AppBar(
         elevation: 0,
-        backgroundColor: Color.fromARGB(255, 241, 248, 244),
+
         surfaceTintColor: Color.fromARGB(255, 241, 248, 244),
         leading: IconButton(
           icon: const Icon(Icons.arrow_back_ios_new, size: 18),
-          color: Colors.black,
+
           onPressed: () => Navigator.pop(context),
         ),
-        title: const Text(
+        title: Text(
           "Payments",
-          style: TextStyle(color: Colors.black, fontWeight: FontWeight.w600),
+          style: TextStyle(
+            fontWeight: FontWeight.w600,
+            color: Theme.of(context).colorScheme.onTertiary,
+          ),
         ),
         actions: [
           Padding(
             padding: const EdgeInsets.only(right: 16),
             child: CircleAvatar(
-              backgroundColor: const Color(0xFFF1F3F6),
-              child: Icon(Icons.notifications_none, color: Colors.black),
+              // backgroundColor: const Color(0xFFF1F3F6),
+              child: Icon(Icons.notifications_none),
             ),
           ),
         ],
@@ -43,9 +45,13 @@ class _PaymentdetailsState extends State<Paymentdetails> {
             _searchBar(),
             const SizedBox(height: 24),
 
-            const Text(
+            Text(
               "Upcoming Payment",
-              style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
+              style: TextStyle(
+                fontSize: 18,
+                fontWeight: FontWeight.w600,
+                color: Theme.of(context).colorScheme.onTertiary,
+              ),
             ),
             const SizedBox(height: 12),
 
@@ -54,10 +60,14 @@ class _PaymentdetailsState extends State<Paymentdetails> {
 
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: const [
+              children: [
                 Text(
                   "Payment History",
-                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
+                  style: TextStyle(
+                    fontSize: 18,
+                    fontWeight: FontWeight.w600,
+                    color: Theme.of(context).colorScheme.onTertiary,
+                  ),
                 ),
                 Text("View All", style: TextStyle(color: Colors.blue)),
               ],
@@ -101,7 +111,7 @@ class _PaymentdetailsState extends State<Paymentdetails> {
       padding: const EdgeInsets.symmetric(horizontal: 16),
       height: 50,
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: Theme.of(context).colorScheme.primaryContainer,
         borderRadius: BorderRadius.circular(30),
       ),
       child: Row(
@@ -264,7 +274,7 @@ class _PaymentdetailsState extends State<Paymentdetails> {
       margin: const EdgeInsets.only(bottom: 14),
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: Theme.of(context).colorScheme.primaryContainer,
         borderRadius: BorderRadius.circular(18),
       ),
       child: Column(
@@ -276,7 +286,10 @@ class _PaymentdetailsState extends State<Paymentdetails> {
               Expanded(
                 child: Text(
                   title,
-                  style: const TextStyle(fontWeight: FontWeight.w600),
+                  style: TextStyle(
+                    fontWeight: FontWeight.w600,
+                    color: Theme.of(context).colorScheme.onTertiary,
+                  ),
                 ),
               ),
               Container(
@@ -302,7 +315,10 @@ class _PaymentdetailsState extends State<Paymentdetails> {
           const SizedBox(height: 4),
           Text(
             date,
-            style: TextStyle(color: Colors.grey.shade500, fontSize: 12),
+            style: TextStyle(
+              color: Theme.of(context).colorScheme.onTertiary,
+              fontSize: 12,
+            ),
           ),
           const SizedBox(height: 14),
           Row(

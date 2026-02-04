@@ -46,15 +46,14 @@ class _CourseDashboardState extends State<CourseDashboard> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Color.fromARGB(255, 241, 248, 244),
-
+      // backgroundColor: Color.fromARGB(255, 241, 248, 244),
       appBar: AppBar(
-        backgroundColor: Color.fromARGB(255, 241, 248, 244),
+        // backgroundColor: Color.fromARGB(255, 241, 248, 244),
         surfaceTintColor: Color.fromARGB(255, 241, 248, 244),
         elevation: 0,
         leading: IconButton(
           onPressed: () => Navigator.pop(context),
-          icon: Icon(Icons.arrow_back_ios_new, color: Colors.black),
+          icon: Icon(Icons.arrow_back_ios_new),
         ),
         title: header(),
       ),
@@ -105,19 +104,23 @@ class _CourseDashboardState extends State<CourseDashboard> {
       children: [
         Column(
           crossAxisAlignment: CrossAxisAlignment.start,
-          children: const [
+          children: [
             Text(
               "ACADEMIC PORTAL",
               style: TextStyle(
                 fontSize: 11,
                 letterSpacing: 1.2,
-                color: Colors.grey,
+                color: Theme.of(context).colorScheme.onTertiary,
               ),
             ),
             SizedBox(height: 4),
             Text(
               "CCLMS Edutech",
-              style: TextStyle(fontSize: 22, fontWeight: FontWeight.w700),
+              style: TextStyle(
+                fontSize: 22,
+                fontWeight: FontWeight.w700,
+                color: Theme.of(context).colorScheme.onTertiary,
+              ),
             ),
           ],
         ),
@@ -125,7 +128,7 @@ class _CourseDashboardState extends State<CourseDashboard> {
           children: [
             const CircleAvatar(
               radius: 22,
-              backgroundColor: Color(0xffE9F7EF),
+              // backgroundColor: Color(0xffE9F7EF),
               child: Icon(Icons.person, color: Colors.green),
             ),
             Positioned(
@@ -161,15 +164,21 @@ class _CourseDashboardState extends State<CourseDashboard> {
       height: 52,
       padding: const EdgeInsets.symmetric(horizontal: 16),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: Theme.of(context).colorScheme.primaryContainer,
         borderRadius: BorderRadius.circular(14),
       ),
       child: TextField(
         controller: searchCtrl,
         onChanged: onSearch,
-        decoration: const InputDecoration(
-          icon: Icon(Icons.search),
+        style: TextStyle(color: Theme.of(context).colorScheme.onTertiary),
+        cursorColor: Theme.of(context).colorScheme.onTertiary,
+        decoration: InputDecoration(
+          icon: Icon(
+            Icons.search,
+            color: Theme.of(context).colorScheme.onTertiary,
+          ),
           hintText: "Search courses, lessons, tutors...",
+          hintStyle: TextStyle(color: Theme.of(context).colorScheme.onTertiary),
           border: InputBorder.none,
         ),
       ),
@@ -184,7 +193,7 @@ class _CourseDashboardState extends State<CourseDashboard> {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: Theme.of(context).colorScheme.primaryContainer,
         borderRadius: BorderRadius.circular(18),
       ),
       child: Column(
@@ -192,14 +201,17 @@ class _CourseDashboardState extends State<CourseDashboard> {
         children: [
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: const [
+            children: [
               Row(
                 children: [
                   Icon(Icons.flash_on, color: Colors.green),
                   SizedBox(width: 6),
                   Text(
                     "DAILY GOAL",
-                    style: TextStyle(fontWeight: FontWeight.w600),
+                    style: TextStyle(
+                      fontWeight: FontWeight.w600,
+                      color: Theme.of(context).colorScheme.onTertiary,
+                    ),
                   ),
                 ],
               ),
@@ -242,7 +254,7 @@ class _CourseDashboardState extends State<CourseDashboard> {
       child: Container(
         padding: const EdgeInsets.all(18),
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: Theme.of(context).colorScheme.primaryContainer,
           borderRadius: BorderRadius.circular(18),
         ),
         child: Column(
@@ -252,7 +264,11 @@ class _CourseDashboardState extends State<CourseDashboard> {
             const SizedBox(height: 14),
             Text(
               count,
-              style: const TextStyle(fontSize: 26, fontWeight: FontWeight.bold),
+              style: TextStyle(
+                fontSize: 26,
+                fontWeight: FontWeight.bold,
+                color: Theme.of(context).colorScheme.onTertiary,
+              ),
             ),
             Text(
               label,
@@ -271,7 +287,11 @@ class _CourseDashboardState extends State<CourseDashboard> {
       children: [
         Text(
           title,
-          style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700),
+          style: TextStyle(
+            fontSize: 18,
+            fontWeight: FontWeight.w700,
+            color: Theme.of(context).colorScheme.onTertiary,
+          ),
         ),
         if (action.isNotEmpty)
           Text(action, style: const TextStyle(color: Colors.blue)),
@@ -310,41 +330,50 @@ class _CourseDashboardState extends State<CourseDashboard> {
   }
 
   Widget courseCard(String title, String subtitle) {
-    return Container(
-      width: 200,
-      margin: const EdgeInsets.only(right: 14),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(18),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Container(
-            height: 110,
-            decoration: const BoxDecoration(
-              color: Colors.black,
-              borderRadius: BorderRadius.vertical(top: Radius.circular(18)),
+    return InkWell(
+      borderRadius: BorderRadius.circular(18),
+      onTap: () {
+        Navigator.of(
+          context,
+        ).push(MaterialPageRoute(builder: (_) => CourseDetailsPage()));
+      },
+
+      child: Container(
+        width: 200,
+        margin: const EdgeInsets.only(right: 14),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(18),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Container(
+              height: 110,
+              decoration: const BoxDecoration(
+                color: Colors.black,
+                borderRadius: BorderRadius.vertical(top: Radius.circular(18)),
+              ),
+              child: const Center(
+                child: Text("LESSON", style: TextStyle(color: Colors.white)),
+              ),
             ),
-            child: const Center(
-              child: Text("LESSON", style: TextStyle(color: Colors.white)),
+            Padding(
+              padding: const EdgeInsets.all(12),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    title,
+                    style: const TextStyle(fontWeight: FontWeight.w600),
+                  ),
+                  const SizedBox(height: 6),
+                  Text(subtitle, style: const TextStyle(color: Colors.grey)),
+                ],
+              ),
             ),
-          ),
-          Padding(
-            padding: const EdgeInsets.all(12),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  title,
-                  style: const TextStyle(fontWeight: FontWeight.w600),
-                ),
-                const SizedBox(height: 6),
-                Text(subtitle, style: const TextStyle(color: Colors.grey)),
-              ],
-            ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
@@ -420,7 +449,7 @@ class _CourseDashboardState extends State<CourseDashboard> {
     return Container(
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: Theme.of(context).colorScheme.primaryContainer,
         borderRadius: BorderRadius.circular(18),
       ),
       child: Row(
@@ -443,7 +472,10 @@ class _CourseDashboardState extends State<CourseDashboard> {
               children: [
                 Text(
                   title,
-                  style: const TextStyle(fontWeight: FontWeight.w600),
+                  style: TextStyle(
+                    fontWeight: FontWeight.w600,
+                    color: Theme.of(context).colorScheme.onTertiary,
+                  ),
                 ),
                 const SizedBox(height: 4),
                 Text(author, style: const TextStyle(color: Colors.grey)),

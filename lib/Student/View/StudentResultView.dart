@@ -12,9 +12,7 @@ class _StudentresultviewState extends State<Studentresultview> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFC),
       appBar: AppBar(
-        backgroundColor: const Color(0xFFF8FAFC),
         surfaceTintColor: const Color(0xFFF8FAFC),
         elevation: 0,
         toolbarHeight: 72,
@@ -22,17 +20,14 @@ class _StudentresultviewState extends State<Studentresultview> {
 
         leading: IconButton(
           icon: const Icon(Icons.arrow_back_ios_new),
-          color: Colors.black,
+
           onPressed: () => Navigator.pop(context),
         ),
 
         actions: [
           Padding(
             padding: const EdgeInsets.only(right: 20),
-            child: Icon(
-              Icons.notifications_none_rounded,
-              color: Colors.grey.shade700,
-            ),
+            child: Icon(Icons.notifications_none_rounded),
           ),
         ],
 
@@ -44,16 +39,16 @@ class _StudentresultviewState extends State<Studentresultview> {
               style: TextStyle(
                 fontSize: 12,
                 letterSpacing: 1.2,
-                color: Colors.grey.shade600,
+                color: Theme.of(context).colorScheme.onTertiary,
               ),
             ),
             const SizedBox(height: 2),
-            const Text(
+            Text(
               "Academic Results",
               style: TextStyle(
                 fontSize: 20,
                 fontWeight: FontWeight.w700,
-                color: Colors.black,
+                color: Theme.of(context).colorScheme.onTertiary,
               ),
             ),
           ],
@@ -66,14 +61,18 @@ class _StudentresultviewState extends State<Studentresultview> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             /// Semester Overview
-            const Text(
+            Text(
               "Semester Overview",
-              style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700),
+              style: TextStyle(
+                fontSize: 20,
+                fontWeight: FontWeight.w700,
+                color: Theme.of(context).colorScheme.onTertiary,
+              ),
             ),
             const SizedBox(height: 6),
             Text(
               "Fall Semester 2024 • Computer Science",
-              style: TextStyle(color: Colors.grey.shade600),
+              style: TextStyle(color: Theme.of(context).colorScheme.onTertiary),
             ),
 
             const SizedBox(height: 20),
@@ -95,7 +94,7 @@ class _StudentresultviewState extends State<Studentresultview> {
             Container(
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
-                color: Colors.white,
+                color: Theme.of(context).colorScheme.primaryContainer,
                 borderRadius: BorderRadius.circular(18),
               ),
               child: Column(
@@ -103,11 +102,12 @@ class _StudentresultviewState extends State<Studentresultview> {
                 children: [
                   Row(
                     children: [
-                      const Text(
+                      Text(
                         "Performance Analysis",
                         style: TextStyle(
                           fontWeight: FontWeight.w600,
                           fontSize: 16,
+                          color: Theme.of(context).colorScheme.onTertiary,
                         ),
                       ),
                       const Spacer(),
@@ -148,9 +148,13 @@ class _StudentresultviewState extends State<Studentresultview> {
             /// Recent Results
             Row(
               children: [
-                const Text(
+                Text(
                   "Recent Results",
-                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700),
+                  style: TextStyle(
+                    fontSize: 18,
+                    fontWeight: FontWeight.w700,
+                    color: Theme.of(context).colorScheme.onTertiary,
+                  ),
                 ),
                 const Spacer(),
                 Text(
@@ -195,7 +199,7 @@ class _StudentresultviewState extends State<Studentresultview> {
       child: Container(
         padding: const EdgeInsets.all(14),
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: Theme.of(context).colorScheme.primaryContainer,
           borderRadius: BorderRadius.circular(16),
         ),
         child: Column(
@@ -206,22 +210,25 @@ class _StudentresultviewState extends State<Studentresultview> {
               style: TextStyle(
                 fontSize: 11,
                 fontWeight: FontWeight.w600,
-                color: Colors.grey.shade600,
+                color: Theme.of(context).colorScheme.onTertiary,
               ),
             ),
             const SizedBox(height: 10),
             RichText(
               text: TextSpan(
                 text: value,
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 22,
                   fontWeight: FontWeight.w700,
-                  color: Colors.black,
+                  color: Theme.of(context).colorScheme.onTertiary,
                 ),
                 children: [
                   TextSpan(
                     text: suffix,
-                    style: TextStyle(fontSize: 13, color: Colors.grey.shade500),
+                    style: TextStyle(
+                      fontSize: 13,
+                      color: Theme.of(context).colorScheme.onTertiary,
+                    ),
                   ),
                 ],
               ),
@@ -238,7 +245,7 @@ class _StudentresultviewState extends State<Studentresultview> {
       margin: const EdgeInsets.only(bottom: 12),
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: Theme.of(context).colorScheme.primaryContainer,
         borderRadius: BorderRadius.circular(16),
       ),
       child: Row(
@@ -251,12 +258,15 @@ class _StudentresultviewState extends State<Studentresultview> {
               children: [
                 Text(
                   title,
-                  style: const TextStyle(fontWeight: FontWeight.w600),
+                  style: TextStyle(
+                    fontWeight: FontWeight.w600,
+                    color: Theme.of(context).colorScheme.onTertiary,
+                  ),
                 ),
                 const SizedBox(height: 4),
                 Text(
                   sub,
-                  style: TextStyle(fontSize: 12, color: Colors.grey.shade600),
+                  style: TextStyle(fontSize: 12, color: Colors.grey.shade500),
                 ),
               ],
             ),
@@ -310,7 +320,7 @@ class BarColumn extends StatelessWidget {
             style: TextStyle(
               fontSize: 11,
               letterSpacing: 1,
-              color: Colors.grey.shade600,
+              color: Theme.of(context).colorScheme.onTertiary,
             ),
           ),
         ],

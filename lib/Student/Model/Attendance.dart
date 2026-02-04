@@ -3,7 +3,8 @@ class AttendanceModel {
   final String studentName;
   final String batchId;
   final String batchStartDate;
-  final List data;
+  final List<Map<String, dynamic>> data;
+
   AttendanceModel({
     required this.studentId,
     required this.studentName,
@@ -11,13 +12,16 @@ class AttendanceModel {
     required this.batchStartDate,
     required this.data,
   });
+
   factory AttendanceModel.fromJson(Map<String, dynamic> json) {
     return AttendanceModel(
-      studentId: json['student_id'] ?? "0",
+      studentId: json['student_id']?.toString() ?? "0",
       studentName: json['student_name'] ?? "",
-      batchId: json['batch_id'] ?? "0",
+      batchId: json['batch_id']?.toString() ?? "0",
       batchStartDate: json['batch_start_date'] ?? "",
-      data: json["data"] ?? [],
+      data: List<Map<String, dynamic>>.from(json['data'] ?? []),
     );
   }
+
+ 
 }

@@ -12,6 +12,7 @@ class _TwofactorpageState extends State<Twofactorpage> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
+    final cs = Theme.of(context).colorScheme.onTertiary;
     return Scaffold(
       appBar: AppBar(
         elevation: 0,
@@ -65,12 +66,8 @@ class _TwofactorpageState extends State<Twofactorpage> {
 
               /// Description
               RichText(
-                text: const TextSpan(
-                  style: TextStyle(
-                    fontSize: 15.5,
-                    height: 1.5,
-                    color: Colors.black87,
-                  ),
+                text: TextSpan(
+                  style: TextStyle(fontSize: 15.5, height: 1.5, color: cs),
                   children: [
                     TextSpan(
                       text:
@@ -142,12 +139,12 @@ class _TwofactorpageState extends State<Twofactorpage> {
 
                     const SizedBox(height: 22),
 
-                    const Text(
+                    Text(
                       "Institutional Email",
                       style: TextStyle(
                         fontSize: 22,
                         fontWeight: FontWeight.w700,
-                        color: Color(0xFF0C2D6B),
+                        color: Theme.of(context).colorScheme.surfaceBright,
                         fontFamily: 'Serif',
                       ),
                     ),
