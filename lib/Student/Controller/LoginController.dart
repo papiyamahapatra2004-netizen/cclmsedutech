@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:device_info_plus/device_info_plus.dart';
 import 'package:edutech/Student/Controller/AttendanceController.dart';
 import 'package:edutech/Student/View/Student_main_layout.dart';
+import 'package:edutech/Student/widget/snakebar.dart';
 import 'package:edutech/url.dart';
 import 'package:edutech/Student/Model/User.dart';
 import 'package:edutech/core/User_data.dart';
@@ -116,7 +117,10 @@ class LoginController {
       if (response.statusCode == 200 && data['status']) {
         if (data['info'] != null) {
           UserData.user = UserModel.fromJson(data['info']);
-        await AttendanceController. fetchStudentAttendance( data['info']["id"]!,data['token']);
+          await AttendanceController.fetchStudentAttendance(
+            data['info']["id"]!,
+            data['token'],
+          );
         }
         UserData.token = data['token']?.toString();
         log("Token: ${data['token']?.toString()}");
@@ -154,6 +158,7 @@ class LoginController {
   }
 
   void _showError(BuildContext context, String msg) {
-    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(msg)));
+    showCustomSnackbar('Login error', msg, Colors.red, Icon(Icons.error));
+    // ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(msg)));
   }
 }

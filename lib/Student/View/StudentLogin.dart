@@ -1,5 +1,7 @@
 import 'package:edutech/Student/Controller/LoginController.dart';
+import 'package:edutech/Student/View/studentForgotPassword.dart';
 import 'package:flutter/material.dart';
+import 'package:get/route_manager.dart';
 
 class Studentlogin extends StatefulWidget {
   const Studentlogin({super.key});
@@ -290,7 +292,15 @@ class _Studentlogin extends State<Studentlogin> {
                             mainAxisAlignment: MainAxisAlignment.end,
                             children: [
                               TextButton(
-                                onPressed: () {},
+                                onPressed: () {
+                                  Navigator.push(
+                                    context,
+                                    MaterialPageRoute(
+                                      builder: (context) =>
+                                          StudentForgotPassword(),
+                                    ),
+                                  );
+                                },
                                 child: Text(
                                   "Forgot Password?",
                                   style: TextStyle(
