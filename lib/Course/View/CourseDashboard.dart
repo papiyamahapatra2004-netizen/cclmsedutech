@@ -2,6 +2,8 @@ import 'package:edutech/Batch/View/BatchAllViewStudent.dart';
 import 'package:edutech/Course/View/CourseDetailsPage.dart';
 import 'package:edutech/Course/controller/courseController.dart';
 import 'package:edutech/Course/model/courseModel.dart';
+import 'package:edutech/Student/View/examScreen.dart';
+import 'package:edutech/getController/getxController.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_instance/get_instance.dart';
@@ -19,6 +21,7 @@ class _CourseDashboardState extends State<CourseDashboard> {
   //  SEARCH CONTROLLER
   final TextEditingController searchCtrl = TextEditingController();
   final courseController = Get.find<Coursecontroller>();
+  final getx = Get.find<GetController>();
 
   // COURSE DATA
   final List<String> allCourses = [
@@ -359,7 +362,7 @@ class _CourseDashboardState extends State<CourseDashboard> {
       width: 200,
       margin: const EdgeInsets.only(right: 14),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: Theme.of(context).colorScheme.primaryContainer,
         borderRadius: BorderRadius.circular(18),
       ),
       child: Column(
@@ -382,10 +385,18 @@ class _CourseDashboardState extends State<CourseDashboard> {
               children: [
                 Text(
                   title,
-                  style: const TextStyle(fontWeight: FontWeight.w600),
+                  style: TextStyle(
+                    fontWeight: FontWeight.w600,
+                    color: Theme.of(context).colorScheme.onTertiary,
+                  ),
                 ),
                 const SizedBox(height: 6),
-                Text(subtitle, style: const TextStyle(color: Colors.grey)),
+                Text(
+                  subtitle,
+                  style: TextStyle(
+                    color: Theme.of(context).colorScheme.onTertiary,
+                  ),
+                ),
               ],
             ),
           ),
@@ -399,7 +410,17 @@ class _CourseDashboardState extends State<CourseDashboard> {
     return Container(
       padding: const EdgeInsets.all(18),
       decoration: BoxDecoration(
-        color: const Color(0xff0B4AA1),
+        gradient: getx.isdarkMode.value
+            ? LinearGradient(
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+                colors: [
+                  Color(0xFF0E1A1F),
+                  Color(0xFF13262C),
+                  Color(0xFF18352F),
+                ],
+              )
+            : LinearGradient(colors: [Color(0xFF1E3A8A), Color(0xFF1E4FFF)]),
         borderRadius: BorderRadius.circular(22),
       ),
       child: Column(

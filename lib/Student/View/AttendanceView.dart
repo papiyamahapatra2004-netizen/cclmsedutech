@@ -2,6 +2,7 @@ import 'dart:developer';
 
 import 'package:edutech/core/Attendance_data.dart';
 import 'package:flutter/material.dart';
+import 'package:table_calendar/table_calendar.dart';
 
 enum AttendanceStatus { present, late, absent, extra, pending }
 
@@ -44,6 +45,9 @@ class _AttendanceviewState extends State<Attendanceview> {
     ];
     return months[month - 1];
   }
+
+  DateTime _focusedDay = DateTime.now();
+  DateTime? _selectedDay;
 
   @override
   Widget build(BuildContext context) {
@@ -247,51 +251,79 @@ class _AttendanceviewState extends State<Attendanceview> {
   // ───────────────── CALENDAR ─────────────────
 
   Widget _calendarCard() {
-    return Container(
-      margin: const EdgeInsets.fromLTRB(16, 20, 16, 0),
+    return Padding(
       padding: const EdgeInsets.all(16),
-      decoration: _cardDecoration(),
-      child: Column(
-        children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              const Text(
-                "Attendance",
-                style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
-              ),
-              Row(
-                children: [
-                  GestureDetector(
-                    onTap: _prevMonth,
-                    child: const Icon(Icons.chevron_left, color: Colors.grey),
-                  ),
-                  const SizedBox(width: 6),
-                  Text(
-                    "${_monthName(currentMonth.month)} ${currentMonth.year}",
-                    style: const TextStyle(
-                      fontSize: 14,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                  const SizedBox(width: 6),
-                  GestureDetector(
-                    onTap: _nextMonth,
-                    child: const Icon(Icons.chevron_right, color: Colors.grey),
-                  ),
-                ],
-              ),
-            ],
-          ),
-          const SizedBox(height: 16),
-          _weekRow(),
-          const SizedBox(height: 14),
-          _dateGrid(),
-          const SizedBox(height: 16),
-          _legend(),
-        ],
+      child: TableCalendar(
+        firstDay: DateTime.utc(2010, 1, 1),
+        lastDay: DateTime.utc(2030, 12, 31),
+        focusedDay: _focusedDay,
+
+        selectedDayPredicate: (day) {
+          return isSameDay(_selectedDay, day);
+        },
+
+        onDaySelected: (selectedDay, focusedDay) {
+          setState(() {
+            _selectedDay = selectedDay;
+            _focusedDay = focusedDay;
+          });
+        },
+
+        calendarFormat: CalendarFormat.month,
+        startingDayOfWeek: StartingDayOfWeek.monday,
       ),
     );
+    // return Container(
+    //   // margin: const EdgeInsets.fromLTRB(16, 20, 16, 0),
+    //   margin: EdgeInsets.symmetric(horizontal: 10, vertical: 10),
+    //   padding: const EdgeInsets.all(16),
+    //   decoration: _cardDecoration(),
+    //   child: Column(
+    //     children: [
+    //       Row(
+    //         mainAxisAlignment: MainAxisAlignment.spaceBetween,
+    //         children: [
+    //           Text(
+    //             "Attendance",
+    //             style: TextStyle(
+    //               fontSize: 16,
+    //               fontWeight: FontWeight.w700,
+    //               color: Theme.of(context).colorScheme.onTertiary,
+    //             ),
+    //           ),
+    //           Row(
+    //             children: [
+    //               GestureDetector(
+    //                 onTap: _prevMonth,
+    //                 child: const Icon(Icons.chevron_left, color: Colors.grey),
+    //               ),
+    //               const SizedBox(width: 6),
+    //               Text(
+    //                 "${_monthName(currentMonth.month)} ${currentMonth.year}",
+    //                 style: TextStyle(
+    //                   fontSize: 14,
+    //                   fontWeight: FontWeight.w600,
+    //                   color: Theme.of(context).colorScheme.onTertiary,
+    //                 ),
+    //               ),
+    //               const SizedBox(width: 6),
+    //               GestureDetector(
+    //                 onTap: _nextMonth,
+    //                 child: const Icon(Icons.chevron_right, color: Colors.grey),
+    //               ),
+    //             ],
+    //           ),
+    //         ],
+    //       ),
+    //       const SizedBox(height: 16),
+    //       _weekRow(),
+    //       const SizedBox(height: 14),
+    //       _dateGrid(),
+    //       const SizedBox(height: 16),
+    //       _legend(),
+    //     ],
+    //   ),
+    // );
   }
 
   Widget _dateItem(
@@ -320,6 +352,36 @@ class _AttendanceviewState extends State<Attendanceview> {
         break;
     }
 
+    // return GridView.builder(
+    //   gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+    //     crossAxisCount: 7,
+    //   ),
+    //   itemCount: day,
+    //   shrinkWrap: true,
+    //   itemBuilder: (context, index) {
+    //     log(currentMonth.toString());
+    //     return Container(
+    //       height: 40,
+    //       width: 40,
+    //       alignment: Alignment.center,
+    //       decoration: BoxDecoration(
+    //         color: bgColor,
+    //         shape: BoxShape.circle,
+    //         border: selected
+    //             ? Border.all(color: const Color(0xff3B6DFF), width: 2)
+    //             : null,
+    //       ),
+    //       child: Text(
+    //         "$day",
+    //         style: TextStyle(
+    //           fontSize: 14,
+    //           fontWeight: FontWeight.w700,
+    //           color: textColor,
+    //         ),
+    //       ),
+    //     );
+    //   },
+    // );
     return Container(
       height: 40,
       width: 40,
@@ -344,20 +406,43 @@ class _AttendanceviewState extends State<Attendanceview> {
 
   Widget _weekRow() {
     const days = ["S", "M", "T", "W", "T", "F", "S"];
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceAround,
-      children: days
-          .map(
-            (e) => Text(
-              e,
-              style: const TextStyle(
-                color: Colors.grey,
-                fontSize: 12,
-                fontWeight: FontWeight.w600,
+    // return Row(
+    //   mainAxisAlignment: MainAxisAlignment.spaceAround,
+    //   children: days
+    //       .map(
+    //         (e) => Text(
+    //           e,
+    //           style: const TextStyle(
+    //             color: Colors.grey,
+    //             fontSize: 12,
+    //             fontWeight: FontWeight.w600,
+    //           ),
+    //         ),
+    //       )
+    //       .toList(),
+    // );
+    return Container(
+      width: double.infinity,
+      height: 20,
+      color: Colors.green,
+      child: ListView.builder(
+        scrollDirection: Axis.horizontal,
+        shrinkWrap: true,
+
+        itemCount: days.length,
+        itemBuilder: (context, index) {
+          return Row(
+            spacing: 20,
+
+            children: [
+              Container(
+                decoration: BoxDecoration(color: Colors.red),
+                child: Text("${days[index]}"),
               ),
-            ),
-          )
-          .toList(),
+            ],
+          );
+        },
+      ),
     );
   }
 
@@ -544,7 +629,7 @@ class _AttendanceviewState extends State<Attendanceview> {
 
   BoxDecoration _cardDecoration() {
     return BoxDecoration(
-      color: Colors.white,
+      color: Theme.of(context).colorScheme.primaryContainer,
       borderRadius: BorderRadius.circular(18),
       boxShadow: [
         BoxShadow(

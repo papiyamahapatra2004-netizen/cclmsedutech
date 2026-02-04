@@ -1,4 +1,7 @@
+
+import 'package:edutech/getController/getxController.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 
 class AllBatchesPage extends StatefulWidget {
   const AllBatchesPage({super.key});
@@ -6,6 +9,8 @@ class AllBatchesPage extends StatefulWidget {
   @override
   State<AllBatchesPage> createState() => _AllBatchesPageState();
 }
+
+final getx = Get.find<GetController>();
 
 class _AllBatchesPageState extends State<AllBatchesPage> {
   final Color bgWhite = Color.fromARGB(255, 250, 255, 252);
@@ -25,7 +30,9 @@ class _AllBatchesPageState extends State<AllBatchesPage> {
       appBar: AppBar(
         elevation: 0,
         // backgroundColor: bgWhite,
-        surfaceTintColor: bgWhite,
+        surfaceTintColor: getx.isdarkMode.value
+            ? Color.fromARGB(255, 2, 0, 1)
+            : const Color(0xFFF8FAFC),
         leading: IconButton(
           onPressed: () => Navigator.pop(context),
           icon: Icon(Icons.arrow_back_ios_new),
@@ -323,7 +330,7 @@ class _AllBatchesPageState extends State<AllBatchesPage> {
       padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 8),
       decoration: BoxDecoration(
         color: active
-            ? chipDark
+            ? Colors.green.withValues(alpha: 0.4)
             : Theme.of(context).colorScheme.primaryContainer,
         borderRadius: BorderRadius.circular(30),
       ),
