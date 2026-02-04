@@ -1,5 +1,6 @@
 import 'dart:io';
 import 'package:device_preview/device_preview.dart';
+import 'package:edutech/Course/controller/courseController.dart';
 import 'package:edutech/Splash.dart';
 import 'package:edutech/getController/getxController.dart';
 import 'package:edutech/util/Theme.dart';
@@ -8,6 +9,7 @@ import 'package:get/get.dart';
 
 void main() {
   Get.put(GetController());
+  Get.put(Coursecontroller());
   runApp(MyApp());
 }
 

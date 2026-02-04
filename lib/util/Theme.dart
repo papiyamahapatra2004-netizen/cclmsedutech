@@ -23,6 +23,7 @@ class Appcolor {
     onTertiary: Colors.black,
     scrim: Colors.grey, //Used for: modal background dim, drawer shadow
     tertiary: Colors.blue, //Used for: extra highlights, special UI parts
+    onTertiaryContainer: Color.fromARGB(255, 187, 205, 247),
   );
 
   static const ColorScheme dark = ColorScheme(
@@ -39,6 +40,7 @@ class Appcolor {
     onTertiary: Colors.white,
     primaryContainer: Color(0xFF2A2E34), //for container or card
     tertiary: Color(0xFF8DFF1A), //Used for: extra highlights, special UI parts
+    onTertiaryContainer: Color.fromARGB(255, 30, 41, 59),
   );
   static final ThemeData lightthem = ThemeData(
     useMaterial3: true,
