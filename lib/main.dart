@@ -1,6 +1,5 @@
 import 'dart:io';
 import 'package:device_preview/device_preview.dart';
-import 'package:edutech/Course/View/curosorescreen.dart';
 import 'package:edutech/Course/controller/courseController.dart';
 import 'package:edutech/Splash.dart';
 import 'package:edutech/getController/getxController.dart';
@@ -41,7 +40,7 @@ class _MyAppState extends State<MyApp> {
           darkTheme: Appcolor.darkthem,
           themeMode: getx.isdarkMode.value ? ThemeMode.dark : ThemeMode.light,
           debugShowCheckedModeBanner: false,
-          home: CourseScreen(),
+          home: Splash(),
         ),
       );
     }

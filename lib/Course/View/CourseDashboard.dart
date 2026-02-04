@@ -69,7 +69,17 @@ class _CourseDashboardState extends State<CourseDashboard> {
             const SizedBox(height: 18),
             searchBar(),
             const SizedBox(height: 18),
+            Text(
+              "Current Course",
+              style: TextStyle(
+                color: Theme.of(context).colorScheme.onTertiary,
+                fontSize: 18,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+            const SizedBox(height: 10),
             dailyGoal(),
+
             const SizedBox(height: 22),
             stats(),
             const SizedBox(height: 26),
@@ -230,7 +240,14 @@ class _CourseDashboardState extends State<CourseDashboard> {
             ],
           ),
           const SizedBox(height: 14),
-          Text("Advanced Web", style: TextStyle(color: Colors.white)),
+          Text(
+            "Advanced Web",
+            style: TextStyle(
+              color: Theme.of(context).colorScheme.onTertiary,
+              fontSize: 18,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
           Text(
             "nmbsbdsbcdsbcdsbcbdcjs dsnmdsbsbfhdfjvdfjsdfhgfyuetrewkehrewhklsdnkjbfjesfuesfdsjbfdsjbfjshgaagg",
             style: TextStyle(color: Theme.of(context).colorScheme.scrim),
