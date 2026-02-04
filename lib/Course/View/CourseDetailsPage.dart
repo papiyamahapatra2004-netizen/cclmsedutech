@@ -1,3 +1,7 @@
+import 'dart:developer';
+import 'dart:ffi';
+import 'package:edutech/Course/controller/courseController.dart';
+import 'package:edutech/Course/model/courseModel.dart';
 import 'package:edutech/getController/getxController.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -5,25 +9,31 @@ import 'package:intl/intl.dart';
 
 class CourseDetailsPage extends StatefulWidget {
   final dynamic reciveData;
-  CourseDetailsPage({super.key, required this.reciveData});
+  final int id;
+  CourseDetailsPage({super.key, required this.reciveData, required this.id});
 
   @override
   State<CourseDetailsPage> createState() => _CourseDetailsPageState();
 }
 
 class _CourseDetailsPageState extends State<CourseDetailsPage> {
-  final data = Get.arguments;
-
   final getx = Get.find<GetController>();
+  final corseController = Get.find<Coursecontroller>();
   final formatter = NumberFormat("##,##0");
+  late Future<CourseData> _futureCourseDetailsData;
+
+  @override
+  void initState() {
+    // TODO: implement initState
+    super.initState();
+    _futureCourseDetailsData = corseController.getCourseDetails(courseId: "2");
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      /// APP BAR
       appBar: AppBar(
         elevation: 0,
-
-        // backgroundColor: const Color.fromARGB(255, 253, 255, 254),
         surfaceTintColor: getx.isdarkMode.value
             ? Color.fromARGB(255, 2, 0, 1)
             : Color.fromARGB(255, 253, 255, 254),
@@ -44,271 +54,284 @@ class _CourseDetailsPageState extends State<CourseDetailsPage> {
           IconButton(icon: const Icon(Icons.bookmark_border), onPressed: () {}),
         ],
       ),
-      body: SingleChildScrollView(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            /// HERO SECTION
-            Container(
-              width: double.infinity,
-              padding: const EdgeInsets.all(20),
-              decoration: BoxDecoration(
-                gradient: getx.isdarkMode.value
-                    ? LinearGradient(
-                        begin: Alignment.topLeft,
-                        end: Alignment.bottomRight,
-                        colors: [
-                          Color(0xFF0E1A1F),
-                          Color(0xFF13262C),
-                          Color(0xFF18352F),
-                        ],
-                      )
-                    : LinearGradient(
-                        colors: [Color(0xFF1E3A8A), Color(0xFF1E4FFF)],
-                      ),
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  SizedBox(height: 16),
-                  Text(
-                    "COURSE\nnatural safe",
-                    style: TextStyle(
-                      color: Colors.white70,
-                      fontSize: 15,
-                      height: 1.4,
-                    ),
-                  ),
-                  SizedBox(height: 10),
-                  Text(
-                    widget.reciveData['course_code'],
-                    // "Professional Diploma\nin Management",
-                    style: TextStyle(
-                      color: Colors.white,
-                      fontSize: 28,
-                      fontWeight: FontWeight.bold,
-                      height: 1.3,
-                    ),
-                  ),
-                  SizedBox(height: 10),
-                  Text(
-                    "Accelerate your career with world-class leadership training.",
-                    style: TextStyle(color: Colors.white70, fontSize: 14),
-                  ),
-                  SizedBox(height: 90),
-                ],
-              ),
-            ),
-
-            /// INFO CARD
-            Transform.translate(
-              offset: const Offset(0, -60),
-              child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 16),
-                child: Container(
-                  padding: const EdgeInsets.symmetric(vertical: 20),
+      body: FutureBuilder(
+        future: _futureCourseDetailsData,
+        builder: (context, snapshot) {
+          if (snapshot.connectionState == ConnectionState.waiting) {
+            return Center(
+              child: CircularProgressIndicator(color: Colors.amber),
+            );
+          } else if (snapshot.hasError) {
+            return Center(child: Text("Something went wrong"));
+          } else if (!snapshot.hasData) {
+            return Center(child: Text("No data found"));
+          }
+          final data = snapshot.data!;
+          final courseInfo = data.course;
+          final syllabusList = data.syllabus;
+          return SingleChildScrollView(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                /// HERO SECTION
+                Container(
+                  width: double.infinity,
+                  padding: const EdgeInsets.all(20),
                   decoration: BoxDecoration(
-                    color: Theme.of(context).colorScheme.primaryContainer,
-                    borderRadius: BorderRadius.circular(18),
-                    boxShadow: [
-                      BoxShadow(
-                        color: Colors.black.withOpacity(0.08),
-                        blurRadius: 20,
-                        offset: const Offset(0, 10),
-                      ),
-                    ],
+                    gradient: getx.isdarkMode.value
+                        ? LinearGradient(
+                            begin: Alignment.topLeft,
+                            end: Alignment.bottomRight,
+                            colors: [
+                              Color(0xFF0E1A1F),
+                              Color(0xFF13262C),
+                              Color(0xFF18352F),
+                            ],
+                          )
+                        : LinearGradient(
+                            colors: [Color(0xFF1E3A8A), Color(0xFF1E4FFF)],
+                          ),
                   ),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      _InfoItem(
-                        icon: Icons.currency_rupee,
-                        title: "TOTAL FEES",
-                        value: formatter.format(
-                          double.parse(
-                            widget.reciveData['total_fees'].toString(),
-                          ),
+                      SizedBox(height: 16),
+                      Text(
+                        "COURSE\n${courseInfo['course_name']}",
+                        style: TextStyle(
+                          color: Colors.white70,
+                          fontSize: 15,
+                          height: 1.4,
                         ),
                       ),
-                      _VerticalDivider(),
-                      _InfoItem(
-                        icon: Icons.calendar_month,
-                        title: "DURATION",
-                        value: widget.reciveData['duration'],
+                      SizedBox(height: 10),
+                      Text(
+                        courseInfo['course_code'],
+                        // widget.reciveData['course_code'],
+                        style: TextStyle(
+                          color: Colors.white,
+                          fontSize: 28,
+                          fontWeight: FontWeight.bold,
+                          height: 1.3,
+                        ),
                       ),
-                      _VerticalDivider(),
-                      _InfoItem(
-                        icon: Icons.people,
-                        title: "FREQUENCY",
-                        value: "3 Days/Wk",
+                      SizedBox(height: 10),
+                      Text(
+                        "Accelerate your career with world-class leadership training.",
+                        style: TextStyle(color: Colors.white70, fontSize: 14),
                       ),
+                      SizedBox(height: 90),
                     ],
                   ),
                 ),
-              ),
-            ),
-            const SizedBox(height: 10),
 
-            /// COURSE OVERVIEW
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  _SectionTitle("COURSE OVERVIEW"),
-                  SizedBox(height: 8),
-                  widget.reciveData['syllabus'].length > 0
-                      ? Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              widget.reciveData['syllabus'][0]['title'],
-                              style: TextStyle(
-                                fontSize: 22,
-                                fontWeight: FontWeight.bold,
-                                color: Theme.of(context).colorScheme.onTertiary,
-                              ),
-                            ),
-                            SizedBox(height: 10),
-                            Text(
-                              widget.reciveData['syllabus'][0]['description'],
-                              style: TextStyle(
-                                fontSize: 14,
-                                height: 1.6,
-                                color: Theme.of(context).colorScheme.onTertiary,
-                              ),
-                            ),
-                          ],
-                        )
-                      : SizedBox(
-                          height: 60,
-                          child: Center(
-                            child: Text(
-                              "No Course available",
-                              style: TextStyle(
-                                color: Theme.of(context).colorScheme.onTertiary,
-                              ),
-                            ),
+                /// INFO CARD
+                Transform.translate(
+                  offset: const Offset(0, -60),
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 16),
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(vertical: 20),
+                      decoration: BoxDecoration(
+                        color: Theme.of(context).colorScheme.primaryContainer,
+                        borderRadius: BorderRadius.circular(18),
+                        boxShadow: [
+                          BoxShadow(
+                            color: Colors.black.withOpacity(0.08),
+                            blurRadius: 20,
+                            offset: const Offset(0, 10),
                           ),
-                        ),
-
-                  // widget.reciveData['syllabus'].length > 0
-                  //     ?
-                  //     : Text("No title"),
-                ],
-              ),
-            ),
-
-            const SizedBox(height: 22),
-
-            /// ENROLL BUTTON
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16),
-              child: SizedBox(
-                width: double.infinity,
-                height: 56,
-                child: ElevatedButton(
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFF062A4E),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(16),
-                    ),
-                  ),
-                  onPressed: () {},
-                  child: Text(
-                    "ENROLL NOW  →",
-                    style: TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.bold,
-                      color: Theme.of(context).colorScheme.onTertiary,
-                    ),
-                  ),
-                ),
-              ),
-            ),
-
-            const SizedBox(height: 25),
-
-            /// SYLLABUS
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16),
-              child: widget.reciveData['total_lessons'] == 0
-                  ? Center(
-                      child: Text(
-                        "No Course available",
-                        style: TextStyle(
-                          color: Theme.of(context).colorScheme.onTertiary,
-                        ),
+                        ],
                       ),
-                    )
-                  : ListView.builder(
-                      shrinkWrap: true,
-                      physics: const NeverScrollableScrollPhysics(),
-                      itemCount: widget.reciveData['total_lessons'],
-                      itemBuilder: (context, index) {
-                        final data = widget.reciveData['lessons'][index];
-                        return _SyllabusCollapsed(
-                          data['lesson_no'],
-                          data['lesson_title'],
-                        );
-                      },
-                    ),
-            ),
-
-            //const SizedBox(height: 10),
-
-            /// BOTTOM CTA
-            Padding(
-              padding: const EdgeInsets.all(16),
-              child: Container(
-                padding: const EdgeInsets.all(20),
-                decoration: BoxDecoration(
-                  color: const Color(0xFF062A4E),
-                  borderRadius: BorderRadius.circular(18),
-                ),
-                child: Row(
-                  children: [
-                    const Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                         children: [
-                          Text(
-                            "Need more info?",
-                            style: TextStyle(
-                              color: Colors.white,
-                              fontSize: 18,
-                              fontWeight: FontWeight.bold,
+                          _InfoItem(
+                            icon: Icons.currency_rupee,
+                            title: "TOTAL FEES",
+                            value: formatter.format(
+                              double.parse(courseInfo['total_fees'].toString()),
                             ),
                           ),
-                          SizedBox(height: 4),
-                          Text(
-                            "Get the full curriculum PDF",
-                            style: TextStyle(
-                              color: Colors.white70,
-                              fontSize: 13,
-                            ),
+                          _VerticalDivider(),
+                          _InfoItem(
+                            icon: Icons.calendar_month,
+                            title: "DURATION",
+                            value: courseInfo['duration'],
+                          ),
+                          _VerticalDivider(),
+                          _InfoItem(
+                            icon: Icons.people,
+                            title: "FREQUENCY",
+                            value: "3 Days/Wk",
                           ),
                         ],
                       ),
                     ),
-                    ElevatedButton.icon(
+                  ),
+                ),
+                const SizedBox(height: 10),
+
+                /// COURSE OVERVIEW
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 16),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      _SectionTitle("COURSE OVERVIEW"),
+                      SizedBox(height: 8),
+                      syllabusList.length > 0
+                          ? Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  syllabusList[0]['title'],
+                                  style: TextStyle(
+                                    fontSize: 22,
+                                    fontWeight: FontWeight.bold,
+                                    color: Theme.of(
+                                      context,
+                                    ).colorScheme.onTertiary,
+                                  ),
+                                ),
+                                SizedBox(height: 10),
+                                Text(
+                                  syllabusList[0]['description'],
+                                  style: TextStyle(
+                                    fontSize: 14,
+                                    height: 1.6,
+                                    color: Theme.of(
+                                      context,
+                                    ).colorScheme.onTertiary,
+                                  ),
+                                ),
+                              ],
+                            )
+                          : SizedBox(
+                              height: 60,
+                              child: Center(
+                                child: Text(
+                                  "No Course available",
+                                  style: TextStyle(
+                                    color: Theme.of(
+                                      context,
+                                    ).colorScheme.onTertiary,
+                                  ),
+                                ),
+                              ),
+                            ),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 22),
+
+                /// ENROLL BUTTON
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 16),
+                  child: SizedBox(
+                    width: double.infinity,
+                    height: 56,
+                    child: ElevatedButton(
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: const Color(0xFF9BE11D),
-                        foregroundColor: Colors.black,
+                        backgroundColor: const Color(0xFF062A4E),
                         shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(14),
+                          borderRadius: BorderRadius.circular(16),
                         ),
                       ),
                       onPressed: () {},
-                      icon: const Icon(Icons.download),
-                      label: const Text("BROCHURE"),
+                      child: Text(
+                        "ENROLL NOW  →",
+                        style: TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.bold,
+                          color: Theme.of(context).colorScheme.onTertiary,
+                        ),
+                      ),
                     ),
-                  ],
+                  ),
                 ),
-              ),
+                const SizedBox(height: 25),
+
+                /// SYLLABUS
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 16),
+                  child: widget.reciveData['total_lessons'] == 0
+                      ? Center(
+                          child: Text(
+                            "No Course available",
+                            style: TextStyle(
+                              color: Theme.of(context).colorScheme.onTertiary,
+                            ),
+                          ),
+                        )
+                      : ListView.builder(
+                          shrinkWrap: true,
+                          physics: const NeverScrollableScrollPhysics(),
+                          itemCount: widget.reciveData['total_lessons'],
+                          itemBuilder: (context, index) {
+                            final data = widget.reciveData['lessons'][index];
+                            return _SyllabusCollapsed(
+                              data['lesson_no'],
+                              data['lesson_title'],
+                            );
+                          },
+                        ),
+                ),
+
+                /// BOTTOM CTA
+                Padding(
+                  padding: const EdgeInsets.all(16),
+                  child: Container(
+                    padding: const EdgeInsets.all(20),
+                    decoration: BoxDecoration(
+                      color: const Color(0xFF062A4E),
+                      borderRadius: BorderRadius.circular(18),
+                    ),
+                    child: Row(
+                      children: [
+                        const Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                "Need more info?",
+                                style: TextStyle(
+                                  color: Colors.white,
+                                  fontSize: 18,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                              SizedBox(height: 4),
+                              Text(
+                                "Get the full curriculum PDF",
+                                style: TextStyle(
+                                  color: Colors.white70,
+                                  fontSize: 13,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        ElevatedButton.icon(
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: const Color(0xFF9BE11D),
+                            foregroundColor: Colors.black,
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(14),
+                            ),
+                          ),
+                          onPressed: () {},
+                          icon: const Icon(Icons.download),
+                          label: const Text("BROCHURE"),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ],
             ),
-          ],
-        ),
+          );
+        },
       ),
     );
   }

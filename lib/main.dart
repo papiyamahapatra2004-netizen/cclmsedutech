@@ -41,7 +41,7 @@ class _MyAppState extends State<MyApp> {
           darkTheme: Appcolor.darkthem,
           themeMode: getx.isdarkMode.value ? ThemeMode.dark : ThemeMode.light,
           debugShowCheckedModeBanner: false,
-          home: CourseScreen(),
+          home: Splash(),
         ),
       );
     }

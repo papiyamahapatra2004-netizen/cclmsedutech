@@ -1,8 +1,7 @@
-import 'package:edutech/Batch/View/BatchAllViewStudent.dart';
+import 'dart:developer';
 import 'package:edutech/Course/View/CourseDetailsPage.dart';
 import 'package:edutech/Course/controller/courseController.dart';
 import 'package:edutech/Course/model/courseModel.dart';
-import 'package:edutech/Student/View/examScreen.dart';
 import 'package:edutech/getController/getxController.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get_core/src/get_main.dart';
@@ -22,6 +21,16 @@ class _CourseDashboardState extends State<CourseDashboard> {
   final TextEditingController searchCtrl = TextEditingController();
   final courseController = Get.find<Coursecontroller>();
   final getx = Get.find<GetController>();
+  late Future<CourseModel> _futureCourseData;
+  late Map<String, dynamic> current_course;
+  late List<dynamic> all_courses;
+
+  @override
+  void initState() {
+    super.initState();
+    _futureCourseData = courseController.fetchData();
+    filteredCourses = allCourses;
+  }
 
   // COURSE DATA
   final List<String> allCourses = [
@@ -33,12 +42,6 @@ class _CourseDashboardState extends State<CourseDashboard> {
 
   List<String> filteredCourses = [];
 
-  @override
-  void initState() {
-    super.initState();
-    filteredCourses = allCourses;
-  }
-
   void onSearch(String value) {
     setState(() {
       filteredCourses = allCourses
@@ -47,12 +50,68 @@ class _CourseDashboardState extends State<CourseDashboard> {
     });
   }
 
+  void showdata() {
+    log(all_courses.length.toString());
+  }
+
+  void openCourseSearchDialog() {
+    Get.dialog(
+      Dialog(
+        insetPadding: const EdgeInsets.all(16),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+        child: SizedBox(
+          height: 400,
+          child: Column(
+            children: [
+              Padding(
+                padding: const EdgeInsets.all(12),
+                child: TextField(
+                  decoration: const InputDecoration(
+                    hintText: "Search course or lesson",
+                    prefixIcon: Icon(Icons.search),
+                  ),
+                  onChanged: (value) {
+                    Get.find<Coursecontroller>().searchCourse(value);
+                  },
+                ),
+              ),
+              const Divider(height: 1),
+
+              Expanded(
+                child: Obx(() {
+                  final controller = Get.find<Coursecontroller>();
+
+                  if (controller.filteredCourses.isEmpty) {
+                    return const Center(child: Text("No course found"));
+                  }
+
+                  return ListView.builder(
+                    itemCount: controller.filteredCourses.length,
+                    itemBuilder: (context, index) {
+                      final course = controller.filteredCourses[index];
+
+                      return ListTile(
+                        title: Text(course['course_code']),
+                        onTap: () {
+                          Get.back(); // close dialog
+                          // Get.to(() => CourseDetailsPage(reciveData: course));
+                        },
+                      );
+                    },
+                  );
+                }),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      // backgroundColor: Color.fromARGB(255, 241, 248, 244),
       appBar: AppBar(
-        // backgroundColor: Color.fromARGB(255, 241, 248, 244),
         surfaceTintColor: Color.fromARGB(255, 241, 248, 244),
         elevation: 0,
         leading: IconButton(
@@ -61,47 +120,65 @@ class _CourseDashboardState extends State<CourseDashboard> {
         ),
         title: header(),
       ),
-      body: SingleChildScrollView(
-        padding: const EdgeInsets.symmetric(horizontal: 16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            const SizedBox(height: 18),
-            searchBar(),
-            const SizedBox(height: 18),
-            dailyGoal(),
-            const SizedBox(height: 22),
-            stats(),
-            const SizedBox(height: 26),
-            section("Recommended for You"),
-            const SizedBox(height: 14),
-            recommended(),
-            const SizedBox(height: 26),
-            section("Suggested Workshops"),
-            const SizedBox(height: 14),
-            workshop(),
-            const SizedBox(height: 26),
-            section("Recent Lessons"),
-            const SizedBox(height: 14),
-            lesson(
-              title: "UI/UX Design Fundamentals",
-              author: "SARAH JENKINS",
-              progress: "45% Completed",
+      body: FutureBuilder(
+        future: _futureCourseData,
+        builder: (context, snapshot) {
+          if (snapshot.connectionState == ConnectionState.waiting) {
+            return Center(
+              child: CircularProgressIndicator(color: Colors.amber),
+            );
+          } else if (snapshot.hasError) {
+            return Center(child: Text("Something went wrong"));
+          } else if (!snapshot.hasData) {
+            return Center(child: Text("No data found"));
+          }
+          final data = snapshot.data!;
+          current_course = data.currentCourse;
+          all_courses = data.allCourses;
+          return SingleChildScrollView(
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const SizedBox(height: 18),
+                searchBar(),
+                const SizedBox(height: 18),
+                section("Current Course"),
+                const SizedBox(height: 14),
+                dailyGoal(),
+                const SizedBox(height: 22),
+                stats(),
+                const SizedBox(height: 26),
+                section("Recommended for You"),
+                const SizedBox(height: 14),
+                recommended(),
+                const SizedBox(height: 26),
+                section("Suggested Workshops"),
+                const SizedBox(height: 14),
+                workshop(),
+                const SizedBox(height: 26),
+                section("Recent Lessons"),
+                const SizedBox(height: 14),
+                lesson(
+                  title: "UI/UX Design Fundamentals",
+                  author: "SARAH JENKINS",
+                  progress: "45% Completed",
+                ),
+                const SizedBox(height: 12),
+                lesson(
+                  title: "Data Structures in C++",
+                  author: "DR. AMIT VERMA",
+                  progress: "12% Completed",
+                ),
+                const SizedBox(height: 30),
+              ],
             ),
-            const SizedBox(height: 12),
-            lesson(
-              title: "Data Structures in C++",
-              author: "DR. AMIT VERMA",
-              progress: "12% Completed",
-            ),
-            const SizedBox(height: 30),
-          ],
-        ),
+          );
+        },
       ),
     );
   }
 
-  // 🔹 HEADER
   Widget header() {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -173,7 +250,15 @@ class _CourseDashboardState extends State<CourseDashboard> {
       ),
       child: TextField(
         controller: searchCtrl,
-        onChanged: onSearch,
+        onChanged: (Value) {
+          Get.find<Coursecontroller>().searchCourse(Value);
+        },
+        // onTap: () {
+        //   openCourseSearchDialog();
+        // },
+        onTapOutside: (_) {
+          FocusManager.instance.primaryFocus?.unfocus();
+        },
         style: TextStyle(color: Theme.of(context).colorScheme.onTertiary),
         cursorColor: Theme.of(context).colorScheme.onTertiary,
         decoration: InputDecoration(
@@ -197,8 +282,14 @@ class _CourseDashboardState extends State<CourseDashboard> {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: Theme.of(context).colorScheme.primaryContainer,
+        gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [Color(0xFF123B33), Color(0xFF0B1A18)],
+        ),
+        //color: Theme.of(context).colorScheme.primaryContainer,
         borderRadius: BorderRadius.circular(18),
+        border: BoxBorder.all(color: Color.fromARGB(255, 34, 78, 58)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -211,13 +302,19 @@ class _CourseDashboardState extends State<CourseDashboard> {
                   Container(
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(5),
-                      color: Color(0xff155735),
+                      color: Color.fromARGB(255, 12, 32, 27),
                     ),
                     child: Padding(
-                      padding: EdgeInsetsGeometry.all(5),
+                      padding: EdgeInsetsGeometry.symmetric(
+                        horizontal: 6,
+                        vertical: 4,
+                      ),
                       child: Text(
                         "CS101",
-                        style: TextStyle(color: Colors.white),
+                        style: TextStyle(
+                          color: Color.fromARGB(255, 34, 197, 94),
+                          fontWeight: FontWeight.bold,
+                        ),
                       ),
                     ),
                   ),
@@ -317,7 +414,7 @@ class _CourseDashboardState extends State<CourseDashboard> {
         Text(
           title,
           style: TextStyle(
-            fontSize: 18,
+            fontSize: 20,
             fontWeight: FontWeight.w700,
             color: Theme.of(context).colorScheme.onTertiary,
           ),
@@ -330,32 +427,26 @@ class _CourseDashboardState extends State<CourseDashboard> {
   Widget recommended() {
     return SizedBox(
       height: 210,
-      child: Obx(() {
-        final shortdata = courseController.allData.value!.allCourses;
-        // if (lessons.isEmpty) {
-        //   return const Center(child: CircularProgressIndicator());
-        //Center(child: Text("No lessons found"));
-        // }
-        return ListView.builder(
-          scrollDirection: Axis.horizontal,
-          itemCount: courseController.allData.value!.allCourses.length,
-          itemBuilder: (context, index) {
-            final data = shortdata[index];
-            return GestureDetector(
-              onTap: () {
-                Get.to(
-                  () => CourseDetailsPage(reciveData: data),
-                  transition: Transition.rightToLeft,
-                );
-              },
-              child: courseCard(
-                data['course_code'].toString(),
-                "Course ${data['total_lessons']}",
-              ),
-            );
-          },
-        );
-      }),
+      child: ListView.builder(
+        scrollDirection: Axis.horizontal,
+        itemCount: all_courses.length,
+        itemBuilder: (context, index) {
+          final data = all_courses[index];
+          //courseController.course_Id.value = index.toString();
+          return GestureDetector(
+            onTap: () {
+              Get.to(
+                () => CourseDetailsPage(reciveData: data, id: index + 1),
+                transition: Transition.rightToLeft,
+              );
+            },
+            child: courseCard(
+              data['course_code'],
+              "Course ${data['total_lessons']}",
+            ),
+          );
+        },
+      ),
     );
   }
 

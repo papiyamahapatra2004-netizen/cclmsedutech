@@ -1,3 +1,5 @@
+import 'dart:ffi';
+
 class CourseModel {
   bool status;
   String studentId;
@@ -13,10 +15,32 @@ class CourseModel {
 
   factory CourseModel.fromJson(Map<String, dynamic> json) {
     return CourseModel(
-      status: json['status']??"",
+      status: json['status'] ?? "",
       studentId: json['student_id'].toString(),
       currentCourse: json['current_course'],
-      allCourses: json['all_courses']??"",
+      allCourses: json['all_courses'] ?? "",
+    );
+  }
+}
+
+class CourseData {
+  final bool status;
+  final Map<String, dynamic> course;
+  final List<dynamic> syllabus;
+  final int totalLessons;
+  CourseData({
+    required this.status,
+    required this.course,
+    required this.syllabus,
+    required this.totalLessons,
+  });
+
+  factory CourseData.fromJson(Map<String, dynamic> json) {
+    return CourseData(
+      status: json['status'] ?? false,
+      course: json['course'] ?? {},
+      syllabus: json['syllabus'] ?? [],
+      totalLessons: json['total_lessons'] ?? 0,
     );
   }
 }
