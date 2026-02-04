@@ -120,61 +120,42 @@ class _CourseDashboardState extends State<CourseDashboard> {
         ),
         title: header(),
       ),
-      body: FutureBuilder(
-        future: _futureCourseData,
-        builder: (context, snapshot) {
-          if (snapshot.connectionState == ConnectionState.waiting) {
-            return Center(
-              child: CircularProgressIndicator(color: Colors.amber),
-            );
-          } else if (snapshot.hasError) {
-            return Center(child: Text("Something went wrong"));
-          } else if (!snapshot.hasData) {
-            return Center(child: Text("No data found"));
-          }
-          final data = snapshot.data!;
-          current_course = data.currentCourse;
-          all_courses = data.allCourses;
-          return SingleChildScrollView(
-            padding: const EdgeInsets.symmetric(horizontal: 16),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                const SizedBox(height: 18),
-                searchBar(),
-                const SizedBox(height: 18),
-                section("Current Course"),
-                const SizedBox(height: 14),
-                dailyGoal(),
-                const SizedBox(height: 22),
-                stats(),
-                const SizedBox(height: 26),
-                section("Recommended for You"),
-                const SizedBox(height: 14),
-                recommended(),
-                const SizedBox(height: 26),
-                section("Suggested Workshops"),
-                const SizedBox(height: 14),
-                workshop(),
-                const SizedBox(height: 26),
-                section("Recent Lessons"),
-                const SizedBox(height: 14),
-                lesson(
-                  title: "UI/UX Design Fundamentals",
-                  author: "SARAH JENKINS",
-                  progress: "45% Completed",
-                ),
-                const SizedBox(height: 12),
-                lesson(
-                  title: "Data Structures in C++",
-                  author: "DR. AMIT VERMA",
-                  progress: "12% Completed",
-                ),
-                const SizedBox(height: 30),
-              ],
+      body: SingleChildScrollView(
+        padding: const EdgeInsets.symmetric(horizontal: 16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const SizedBox(height: 18),
+            searchBar(),
+            const SizedBox(height: 18),
+            dailyGoal(),
+            const SizedBox(height: 22),
+            stats(),
+            const SizedBox(height: 26),
+            section("Recommended for You"),
+            const SizedBox(height: 14),
+            recommended(),
+            const SizedBox(height: 26),
+            section("Suggested Workshops"),
+            const SizedBox(height: 14),
+            workshop(),
+            const SizedBox(height: 26),
+            section("Recent Lessons"),
+            const SizedBox(height: 14),
+            lesson(
+              title: "UI/UX Design Fundamentals",
+              author: "SARAH JENKINS",
+              progress: "45% Completed",
             ),
-          );
-        },
+            const SizedBox(height: 12),
+            lesson(
+              title: "Data Structures in C++",
+              author: "DR. AMIT VERMA",
+              progress: "12% Completed",
+            ),
+            const SizedBox(height: 30),
+          ],
+        ),
       ),
     );
   }
@@ -327,7 +308,14 @@ class _CourseDashboardState extends State<CourseDashboard> {
             ],
           ),
           const SizedBox(height: 14),
-          Text("Advanced Web", style: TextStyle(color: Colors.white)),
+          Text(
+            "Advanced Web",
+            style: TextStyle(
+              color: Theme.of(context).colorScheme.onTertiary,
+              fontSize: 18,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
           Text(
             "nmbsbdsbcdsbcdsbcbdcjs dsnmdsbsbfhdfjvdfjsdfhgfyuetrewkehrewhklsdnkjbfjesfuesfdsjbfdsjbfjshgaagg",
             style: TextStyle(color: Theme.of(context).colorScheme.scrim),
