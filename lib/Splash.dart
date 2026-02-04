@@ -87,7 +87,6 @@ class _SplashState extends State<Splash> {
     _navigateTimer?.cancel();
     super.dispose();
   }
-
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: const Color(0xFFF8FBFF),
