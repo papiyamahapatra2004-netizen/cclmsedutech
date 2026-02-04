@@ -13,10 +13,10 @@ class CourseModel {
 
   factory CourseModel.fromJson(Map<String, dynamic> json) {
     return CourseModel(
-      status: json['status'],
+      status: json['status']??"",
       studentId: json['student_id'].toString(),
       currentCourse: json['current_course'],
-      allCourses: json['all_courses'],
+      allCourses: json['all_courses']??"",
     );
   }
 }
