@@ -1,4 +1,5 @@
 import 'package:edutech/Student/View/InternalExamResult.dart';
+import 'package:edutech/Student/View/examScreen.dart';
 import 'package:flutter/material.dart';
 
 class Studentresultview extends StatefulWidget {
@@ -13,7 +14,9 @@ class _StudentresultviewState extends State<Studentresultview> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        surfaceTintColor: const Color(0xFFF8FAFC),
+        surfaceTintColor: getx.isdarkMode.value
+            ? Color.fromARGB(255, 2, 0, 1)
+            : const Color(0xFFF8FAFC),
         elevation: 0,
         toolbarHeight: 72,
         centerTitle: true,
@@ -161,7 +164,7 @@ class _StudentresultviewState extends State<Studentresultview> {
                   "VIEW ALL",
                   style: TextStyle(
                     fontWeight: FontWeight.w600,
-                    color: Colors.grey.shade600,
+                    color: Theme.of(context).colorScheme.onTertiary,
                   ),
                 ),
               ],
@@ -303,7 +306,11 @@ class BarColumn extends StatelessWidget {
         children: [
           Text(
             percent,
-            style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 14),
+            style: TextStyle(
+              fontWeight: FontWeight.w600,
+              fontSize: 14,
+              color: Theme.of(context).colorScheme.onTertiary,
+            ),
           ),
           const SizedBox(height: 6),
           Container(

@@ -354,11 +354,11 @@ class SectionTitle extends StatelessWidget {
       padding: const EdgeInsets.only(bottom: 12),
       child: Text(
         title,
-        style: const TextStyle(
+        style: TextStyle(
           fontSize: 12,
           letterSpacing: 1,
           fontWeight: FontWeight.w700,
-          color: Colors.grey,
+          color: Theme.of(context).colorScheme.onTertiary,
         ),
       ),
     );
@@ -396,7 +396,11 @@ class SettingsTile extends StatelessWidget {
           CircleAvatar(
             radius: 18,
             backgroundColor: circulercolor,
-            child: Icon(icon, size: 18),
+            child: Icon(
+              icon,
+              size: 18,
+              color: Theme.of(context).colorScheme.onTertiary,
+            ),
           ),
           const SizedBox(width: 14),
           Expanded(
@@ -459,7 +463,11 @@ class SettingsSwitchTile extends StatelessWidget {
           CircleAvatar(
             radius: 18,
             backgroundColor: circulercolor,
-            child: Icon(icon, size: 18),
+            child: Icon(
+              icon,
+              size: 18,
+              color: Theme.of(context).colorScheme.onTertiary,
+            ),
           ),
           const SizedBox(width: 14),
           Expanded(

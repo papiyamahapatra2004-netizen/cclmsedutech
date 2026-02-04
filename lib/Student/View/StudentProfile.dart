@@ -1,3 +1,4 @@
+import 'package:edutech/Student/widget/examScreenWidgets.dart';
 import 'package:edutech/core/User_data.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -78,15 +79,16 @@ class _StudentprofileState extends State<Studentprofile> {
               style: GoogleFonts.playfairDisplay(
                 fontSize: 28,
                 fontWeight: FontWeight.w600,
-                color: colorScheme.tertiary,
+                color: colorScheme.onTertiary,
               ),
             ),
             const SizedBox(height: 6),
             Text(
-              UserData.user!.stdId,
+              "ID : ${UserData.user!.stdId}",
               style: GoogleFonts.inter(
                 fontSize: 14,
-                color: Colors.grey.shade600,
+                fontWeight: FontWeight.w500,
+                color: Theme.of(context).colorScheme.scrim,
               ),
             ),
 
@@ -95,7 +97,7 @@ class _StudentprofileState extends State<Studentprofile> {
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 8),
               decoration: BoxDecoration(
-                color: const Color(0xFF8CF400),
+                color: Color(0xFF8CF400),
                 borderRadius: BorderRadius.circular(20),
               ),
               child: Text(
@@ -103,6 +105,7 @@ class _StudentprofileState extends State<Studentprofile> {
                 style: GoogleFonts.inter(
                   fontWeight: FontWeight.w600,
                   fontSize: 12,
+                  color: Colors.black,
                 ),
               ),
             ),
@@ -132,7 +135,10 @@ class _StudentprofileState extends State<Studentprofile> {
                       children: [
                         Text(
                           'Two-Factor Authentication',
-                          style: GoogleFonts.inter(fontWeight: FontWeight.w600),
+                          style: GoogleFonts.inter(
+                            fontWeight: FontWeight.w600,
+                            color: Theme.of(context).colorScheme.onTertiary,
+                          ),
                         ),
                         const SizedBox(height: 4),
                         Text(
@@ -159,6 +165,7 @@ class _StudentprofileState extends State<Studentprofile> {
                       style: GoogleFonts.inter(
                         fontWeight: FontWeight.w600,
                         fontSize: 12,
+                        color: Colors.black,
                       ),
                     ),
                   ),
@@ -240,6 +247,7 @@ class _StudentprofileState extends State<Studentprofile> {
           style: GoogleFonts.playfairDisplay(
             fontSize: 20,
             fontWeight: FontWeight.w600,
+            color: Theme.of(context).colorScheme.onTertiary,
           ),
         ),
       ),
@@ -250,7 +258,9 @@ class _StudentprofileState extends State<Studentprofile> {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: const Color(0xFFF5FFE8),
+        color: getx.isdarkMode.value
+            ? Theme.of(context).colorScheme.primaryContainer
+            : const Color(0xFFF5FFE8),
         borderRadius: BorderRadius.circular(20),
       ),
       child: child,
@@ -284,7 +294,8 @@ class _StudentprofileState extends State<Studentprofile> {
               width: 42,
               height: 42,
               decoration: BoxDecoration(
-                color: const Color(0xFFF1F5F9),
+                // color: const Color(0xFFF1F5F9),
+                color: Theme.of(context).colorScheme.surfaceBright,
                 borderRadius: BorderRadius.circular(12),
               ),
               child: Icon(icon, size: 20),
@@ -317,27 +328,27 @@ class _StudentprofileState extends State<Studentprofile> {
               },
               child: Icon(trailing, size: 24, color: Colors.grey),
             ),
-          if (actions)
-            Row(
-              children: const [
-                SizedBox(width: 8),
-                CircleAvatar(
-                  radius: 20,
-                  backgroundColor: Color.fromARGB(255, 58, 73, 44),
-                  child: Icon(
-                    Icons.chat,
-                    size: 20,
-                    color: Color.fromARGB(255, 162, 230, 53),
-                  ),
-                ),
-                SizedBox(width: 8),
-                CircleAvatar(
-                  radius: 20,
-                  backgroundColor: Color.fromARGB(255, 162, 230, 53),
-                  child: Icon(Icons.call, size: 20, color: Colors.black),
-                ),
-              ],
-            ),
+          // if (actions)
+          // Row(
+          //   children: const [
+          //     SizedBox(width: 8),
+          //     CircleAvatar(
+          //       radius: 20,
+          //       backgroundColor: Color.fromARGB(255, 58, 73, 44),
+          //       child: Icon(
+          //         Icons.chat,
+          //         size: 20,
+          //         color: Color.fromARGB(255, 162, 230, 53),
+          //       ),
+          //     ),
+          //     SizedBox(width: 8),
+          //     CircleAvatar(
+          //       radius: 20,
+          //       backgroundColor: Color.fromARGB(255, 162, 230, 53),
+          //       child: Icon(Icons.call, size: 20, color: Colors.black),
+          //     ),
+          //   ],
+          // ),
         ],
       ),
     );

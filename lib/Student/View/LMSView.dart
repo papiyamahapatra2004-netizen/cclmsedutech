@@ -86,7 +86,7 @@ class _LmsviewState extends State<Lmsview> {
               style: GoogleFonts.playfairDisplay(
                 fontSize: 26,
                 fontWeight: FontWeight.w700,
-                color: colorScheme.scrim,
+                color: colorScheme.onTertiary,
               ),
             ),
 
@@ -121,7 +121,7 @@ class _LmsviewState extends State<Lmsview> {
                   style: GoogleFonts.playfairDisplay(
                     fontSize: 24,
                     fontWeight: FontWeight.w700,
-                    color: colorScheme.scrim,
+                    color: colorScheme.onTertiary,
                   ),
                 ),
                 Text(
@@ -142,11 +142,13 @@ class _LmsviewState extends State<Lmsview> {
               resume: true,
               context: context,
             ),
+            SizedBox(height: 5),
             _activityTile(
               title: "Advanced Data Analytics",
               subtitle: "Study Material • Yesterday",
               context: context,
             ),
+            SizedBox(height: 5),
             _activityTile(
               title: "Business Ethics 101",
               subtitle: "Class Note • 2 days ago",
@@ -160,7 +162,7 @@ class _LmsviewState extends State<Lmsview> {
               style: GoogleFonts.playfairDisplay(
                 fontSize: 24,
                 fontWeight: FontWeight.w700,
-                color: colorScheme.scrim,
+                color: colorScheme.onTertiary,
               ),
             ),
 
@@ -196,7 +198,7 @@ class _LmsviewState extends State<Lmsview> {
               style: GoogleFonts.playfairDisplay(
                 fontSize: 24,
                 fontWeight: FontWeight.w700,
-                color: colorScheme.scrim,
+                color: colorScheme.onTertiary,
               ),
             ),
 
@@ -295,7 +297,8 @@ class _LmsviewState extends State<Lmsview> {
     final colorScheme = theme.colorScheme;
     return Container(
       decoration: BoxDecoration(
-        color: Color(0xFFD6FF4B).withOpacity(0.09),
+        // color: Color(0xFFD6FF4B).withOpacity(0.09),
+        color: Theme.of(context).colorScheme.primaryContainer,
         borderRadius: BorderRadius.circular(8),
       ),
       margin: EdgeInsets.only(bottom: 3),
@@ -305,7 +308,8 @@ class _LmsviewState extends State<Lmsview> {
           children: [
             CircleAvatar(
               radius: 22,
-              backgroundColor: const Color(0xFFEFF3FF),
+              // backgroundColor: const Color(0xFFEFF3FF),
+              backgroundColor: Theme.of(context).colorScheme.surfaceBright,
               child: const Icon(Icons.description, color: Colors.blue),
             ),
             const SizedBox(width: 14),
@@ -349,6 +353,7 @@ class _LmsviewState extends State<Lmsview> {
                   style: GoogleFonts.inter(
                     fontSize: 12,
                     fontWeight: FontWeight.w600,
+                    color: Colors.black,
                   ),
                 ),
               ),
@@ -422,7 +427,14 @@ class _LmsviewState extends State<Lmsview> {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Text("⭐ $rating", style: GoogleFonts.inter(fontSize: 12)),
+                    Text(
+                      "⭐ $rating",
+                      style: GoogleFonts.inter(
+                        fontSize: 12,
+                        fontWeight: FontWeight.bold,
+                        color: Theme.of(context).colorScheme.onTertiary,
+                      ),
+                    ),
                     Text(
                       lessons,
                       style: GoogleFonts.inter(
@@ -458,7 +470,8 @@ class _LmsviewState extends State<Lmsview> {
             width: 56,
             padding: const EdgeInsets.symmetric(vertical: 10),
             decoration: BoxDecoration(
-              color: const Color(0xFFF1F5FF),
+              // color: const Color(0xFFF1F5FF),
+              color: Theme.of(context).colorScheme.primaryContainer,
               borderRadius: BorderRadius.circular(14),
             ),
             child: Column(
@@ -468,6 +481,7 @@ class _LmsviewState extends State<Lmsview> {
                   style: GoogleFonts.inter(
                     fontSize: 11,
                     fontWeight: FontWeight.w600,
+                    color: Theme.of(context).colorScheme.onTertiary,
                   ),
                 ),
                 Text(
@@ -475,6 +489,7 @@ class _LmsviewState extends State<Lmsview> {
                   style: GoogleFonts.inter(
                     fontSize: 16,
                     fontWeight: FontWeight.w700,
+                    color: Theme.of(context).colorScheme.onTertiary,
                   ),
                 ),
               ],

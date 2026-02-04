@@ -235,11 +235,11 @@ class _SecuritypageState extends State<Securitypage> {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 _sectionTitle("ACTIVE SESSIONS"),
-                const Text(
+                Text(
                   "End All",
                   style: TextStyle(
                     fontWeight: FontWeight.w600,
-                    color: Colors.black,
+                    color: Theme.of(context).colorScheme.onTertiary,
                   ),
                 ),
               ],
@@ -301,10 +301,10 @@ class _SecuritypageState extends State<Securitypage> {
       padding: const EdgeInsets.only(bottom: 8),
       child: Text(
         text,
-        style: const TextStyle(
+        style: TextStyle(
           fontSize: 12,
           letterSpacing: 1.2,
-          color: Colors.grey,
+          color: Theme.of(context).colorScheme.onTertiary,
           fontWeight: FontWeight.w600,
         ),
       ),
@@ -329,7 +329,10 @@ class _SecuritypageState extends State<Securitypage> {
     final colorScheme = theme.colorScheme;
     final circulercolor = Theme.of(context).colorScheme.surfaceDim;
     return ListTile(
-      leading: CircleAvatar(backgroundColor: circulercolor, child: Icon(icon)),
+      leading: CircleAvatar(
+        backgroundColor: circulercolor,
+        child: Icon(icon, color: Theme.of(context).colorScheme.onTertiary),
+      ),
       title: Text(
         title,
         style: TextStyle(
@@ -337,10 +340,19 @@ class _SecuritypageState extends State<Securitypage> {
           color: colorScheme.onTertiary,
         ),
       ),
-      subtitle: Text(subtitle),
+      subtitle: Text(
+        subtitle,
+        style: TextStyle(color: Theme.of(context).colorScheme.scrim),
+      ),
       trailing: trailingGreen
-          ? const Text("Enabled", style: TextStyle(color: Colors.green))
-          : const Icon(Icons.chevron_right),
+          ? Text(
+              "Enabled",
+              style: TextStyle(color: Theme.of(context).colorScheme.onTertiary),
+            )
+          : Icon(
+              Icons.chevron_right,
+              color: Theme.of(context).colorScheme.onTertiary,
+            ),
     );
   }
 
@@ -356,7 +368,10 @@ class _SecuritypageState extends State<Securitypage> {
     final colorScheme = theme.colorScheme;
     final circulercolor = Theme.of(context).colorScheme.surfaceDim;
     return ListTile(
-      leading: CircleAvatar(backgroundColor: circulercolor, child: Icon(icon)),
+      leading: CircleAvatar(
+        backgroundColor: circulercolor,
+        child: Icon(icon, color: Theme.of(context).colorScheme.onTertiary),
+      ),
       title: Text(
         title,
         style: TextStyle(
@@ -364,7 +379,10 @@ class _SecuritypageState extends State<Securitypage> {
           color: colorScheme.onTertiary,
         ),
       ),
-      subtitle: Text(subtitle),
+      subtitle: Text(
+        subtitle,
+        style: TextStyle(color: Theme.of(context).colorScheme.scrim),
+      ),
       trailing: Switch(
         value: value,
         activeColor: Colors.white,
@@ -387,7 +405,13 @@ class _SecuritypageState extends State<Securitypage> {
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(device, style: const TextStyle(fontWeight: FontWeight.w600)),
+              Text(
+                device,
+                style: TextStyle(
+                  fontWeight: FontWeight.w600,
+                  color: Theme.of(context).colorScheme.onTertiary,
+                ),
+              ),
               const SizedBox(height: 4),
               Text(location, style: const TextStyle(color: Colors.grey)),
             ],

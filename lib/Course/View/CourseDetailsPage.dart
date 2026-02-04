@@ -1,9 +1,17 @@
+import 'package:edutech/getController/getxController.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-class CourseDetailsPage extends StatelessWidget {
-  CourseDetailsPage({super.key, required arguments});
+class CourseDetailsPage extends StatefulWidget {
+  const CourseDetailsPage({super.key, required arguments});
+
+  @override
+  State<CourseDetailsPage> createState() => _CourseDetailsPageState();
+}
+
+class _CourseDetailsPageState extends State<CourseDetailsPage> {
   final data = Get.arguments;
+  final getx = Get.find<GetController>();
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -12,8 +20,11 @@ class CourseDetailsPage extends StatelessWidget {
       /// APP BAR
       appBar: AppBar(
         elevation: 0,
+
         // backgroundColor: const Color.fromARGB(255, 253, 255, 254),
-        surfaceTintColor: const Color.fromARGB(255, 253, 255, 254),
+        surfaceTintColor: getx.isdarkMode.value
+            ? Color.fromARGB(255, 2, 0, 1)
+            : Color.fromARGB(255, 253, 255, 254),
         leading: IconButton(
           icon: const Icon(Icons.arrow_back),
           onPressed: () => Navigator.pop(context),
@@ -38,13 +49,22 @@ class CourseDetailsPage extends StatelessWidget {
           children: [
             /// HERO SECTION
             Container(
+              width: double.infinity,
               padding: const EdgeInsets.all(20),
-              decoration: const BoxDecoration(
-                gradient: LinearGradient(
-                  colors: [Color(0xFF061B2E), Color(0xFF0A2F4F)],
-                  begin: Alignment.topCenter,
-                  end: Alignment.bottomCenter,
-                ),
+              decoration: BoxDecoration(
+                gradient: getx.isdarkMode.value
+                    ? LinearGradient(
+                        begin: Alignment.topLeft,
+                        end: Alignment.bottomRight,
+                        colors: [
+                          Color(0xFF0E1A1F),
+                          Color(0xFF13262C),
+                          Color(0xFF18352F),
+                        ],
+                      )
+                    : LinearGradient(
+                        colors: [Color(0xFF1E3A8A), Color(0xFF1E4FFF)],
+                      ),
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
