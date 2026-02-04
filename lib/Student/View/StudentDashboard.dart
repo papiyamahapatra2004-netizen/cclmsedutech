@@ -426,7 +426,7 @@ class _StudentDashboardState extends State<StudentDashboard> {
             children: [
               CircleAvatar(
                 radius: 26,
-                backgroundColor: Colors.white,
+                backgroundColor: Theme.of(context).colorScheme.primaryContainer,
                 child: Icon(items[i], color: colors[i]),
               ),
               const SizedBox(height: 6),
@@ -769,7 +769,6 @@ bool isMondayAlreadyPassed() {
 bool currentWeekIsMondayAttended() {
   DateTime today = DateTime.now();
 
-  
   if (today.weekday == DateTime.monday) {
     return false;
   }

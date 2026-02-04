@@ -19,7 +19,7 @@ class _CourseDashboardState extends State<CourseDashboard> {
     "Quantum Algorithms",
     "UI/UX Design Fundamentals",
     "Data Structures in C++",
-  ];
+    ];
 
   List<String> filteredCourses = [];
 
