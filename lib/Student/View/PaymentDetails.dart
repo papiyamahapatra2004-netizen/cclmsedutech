@@ -1,4 +1,6 @@
+import 'package:edutech/getController/getxController.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 
 class Paymentdetails extends StatefulWidget {
   const Paymentdetails({super.key});
@@ -8,6 +10,7 @@ class Paymentdetails extends StatefulWidget {
 }
 
 class _PaymentdetailsState extends State<Paymentdetails> {
+  GetController getX = Get.find<GetController>();
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -133,11 +136,18 @@ class _PaymentdetailsState extends State<Paymentdetails> {
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(22),
-        gradient: const LinearGradient(
-          colors: [Color(0xFF0B1F44), Color(0xFF102B5E)],
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-        ),
+        //  colors: [Color(0xFF0B1F44), Color(0xFF102B5E)],
+        gradient: getX.isdarkMode.value
+            ? LinearGradient(
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+                colors: [
+                  Color(0xFF0E1A1F),
+                  Color(0xFF13262C),
+                  Color(0xFF18352F),
+                ],
+              )
+            : LinearGradient(colors: [Color(0xFF0B1F44), Color(0xFF102B5E)]),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -326,7 +336,10 @@ class _PaymentdetailsState extends State<Paymentdetails> {
             children: [
               Text(
                 "$amount  •  $method",
-                style: const TextStyle(fontWeight: FontWeight.w600),
+                style: TextStyle(
+                  fontWeight: FontWeight.w600,
+                  color: Theme.of(context).colorScheme.onTertiary,
+                ),
               ),
               const Icon(Icons.download, size: 18),
             ],
