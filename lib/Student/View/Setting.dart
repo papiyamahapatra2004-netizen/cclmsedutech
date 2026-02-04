@@ -20,25 +20,28 @@ class _SettingState extends State<Setting> {
       context: parentContext,
       barrierDismissible: false,
       builder: (dialogContext) {
+        final cs = Theme.of(context).colorScheme.primaryContainer;
+        final textcolor = Theme.of(context).colorScheme.onTertiary;
         return AlertDialog(
-          backgroundColor: Color.fromARGB(255, 250, 255, 252),
+          backgroundColor: cs,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(20),
           ),
-          title: const Row(
+          title: Row(
             children: [
               Icon(Icons.warning_amber_rounded, color: Colors.red),
               SizedBox(width: 8),
-              Text("Confirm Logout"),
+              Text("Confirm Logout", style: TextStyle(color: textcolor)),
             ],
           ),
-          content: const Text(
+          content: Text(
             "Are you sure you want to logout?\nYou will be signed out from this session.",
+            style: TextStyle(color: textcolor),
           ),
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(dialogContext),
-              child: const Text("Cancel"),
+              child: Text("Cancel", style: TextStyle(color: textcolor)),
             ),
             ElevatedButton(
               style: ElevatedButton.styleFrom(backgroundColor: Colors.red),
@@ -380,6 +383,7 @@ class SettingsTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
+    final circulercolor = Theme.of(context).colorScheme.surfaceDim;
     return Container(
       margin: const EdgeInsets.only(bottom: 12),
       padding: const EdgeInsets.all(14),
@@ -391,7 +395,7 @@ class SettingsTile extends StatelessWidget {
         children: [
           CircleAvatar(
             radius: 18,
-            backgroundColor: const Color(0xFFF1F5F9),
+            backgroundColor: circulercolor,
             child: Icon(icon, size: 18),
           ),
           const SizedBox(width: 14),
@@ -442,6 +446,7 @@ class SettingsSwitchTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
+    final circulercolor = Theme.of(context).colorScheme.surfaceDim;
     return Container(
       margin: const EdgeInsets.only(bottom: 12),
       padding: const EdgeInsets.all(14),
@@ -453,7 +458,7 @@ class SettingsSwitchTile extends StatelessWidget {
         children: [
           CircleAvatar(
             radius: 18,
-            backgroundColor: const Color(0xFFF1F5F9),
+            backgroundColor: circulercolor,
             child: Icon(icon, size: 18),
           ),
           const SizedBox(width: 14),

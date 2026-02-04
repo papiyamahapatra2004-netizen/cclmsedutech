@@ -277,7 +277,7 @@ class _StudentDashboardState extends State<StudentDashboard> {
       children: [
         _statCard(
           "ATTENDANCE",
-          "${getTotalAttendancePercentageInt(AttendanceData.userAttendance?.data)}%",
+          "${getTotalAttendancePercentageInt()}%",
           "STABLE",
           Colors.green,
           Icons.calendar_month,
@@ -761,17 +761,15 @@ class _NavItem extends StatelessWidget {
 bool isMondayAlreadyPassed() {
   DateTime today = DateTime.now();
 
- 
   DateTime monday = today.subtract(Duration(days: today.weekday - 1));
 
-  
   return today.isAfter(monday);
 }
 
 bool currentWeekIsMondayAttended() {
   DateTime today = DateTime.now();
 
-  // 👉 যদি আজ Monday হয়, তাহলে check করবে না
+  
   if (today.weekday == DateTime.monday) {
     return false;
   }
@@ -780,8 +778,7 @@ bool currentWeekIsMondayAttended() {
   String currentMonth = DateFormat('MMMM yyyy').format(today);
 
   // Current week Monday
-  DateTime weekMonday =
-      today.subtract(Duration(days: today.weekday - 1));
+  DateTime weekMonday = today.subtract(Duration(days: today.weekday - 1));
 
   // 🔹 Find current month data safely
   Map<String, dynamic>? monthData;
@@ -810,21 +807,23 @@ bool currentWeekIsMondayAttended() {
   return isMondayPresent;
 }
 
-int getTotalAttendancePercentageInt(List<dynamic>? attendanceJson) {
-  if (attendanceJson == null || attendanceJson.isEmpty) {
+int getTotalAttendancePercentageInt() {
+  final attendance = AttendanceData.userAttendance;
+
+  if (attendance == null || attendance.data.isEmpty) {
+    log("message");
     return 0;
   }
-  log(AttendanceData.userAttendance!.data.toString());
+
   int totalPresent = 0;
   int totalClasses = 0;
 
-  for (var month in attendanceJson) {
+  for (var month in attendance.data) {
     totalPresent += (month['total_present'] as num?)?.toInt() ?? 0;
     totalClasses += (month['total_classes'] as num?)?.toInt() ?? 0;
   }
 
   if (totalClasses == 0) return 0;
-
+  log(((totalPresent * 100) / totalClasses).round().toString());
   return ((totalPresent * 100) / totalClasses).round();
 }
-

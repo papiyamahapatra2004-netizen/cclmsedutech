@@ -22,7 +22,14 @@ class Appcolor {
     ), //Used for: selected cards, containers, highlighted sections
     onTertiary: Colors.black,
     scrim: Colors.grey, //Used for: modal background dim, drawer shadow
-    tertiary: Colors.blue, //Used for: extra highlights, special UI parts
+    tertiary: Colors.blue,
+    surfaceDim: Color.fromARGB(
+      255,
+      187,
+      205,
+      247,
+    ), //Used for: extra highlights, special UI parts
+    surfaceBright: Color(0xFF0C2D6B),
   );
 
   static const ColorScheme dark = ColorScheme(
@@ -38,9 +45,16 @@ class Appcolor {
     scrim: Colors.grey, //Used for: modal background dim, drawer shadow
     onTertiary: Colors.white,
     primaryContainer: Color(0xFF2A2E34), //for container or card
-    tertiary: Color(0xFF8DFF1A), //Used for: extra highlights, special UI parts
+    tertiary: Color(0xFF8DFF1A),
+    surfaceDim: Color.fromARGB(255, 30, 41, 59),
+
+    surfaceBright: Color(
+      0xFF1D4ED8,
+    ), //Used for: extra highlights, special UI parts
   );
   static final ThemeData lightthem = ThemeData(
+    bottomAppBarTheme: BottomAppBarThemeData(color: Colors.white),
+
     useMaterial3: true,
     colorScheme: light,
     scaffoldBackgroundColor: light.surface,
@@ -50,6 +64,8 @@ class Appcolor {
     // iconTheme: IconThemeData(color: dark.onTertiary, size: 25),
   );
   static final ThemeData darkthem = ThemeData(
+    bottomAppBarTheme: BottomAppBarThemeData(color: dark.primaryContainer),
+
     useMaterial3: true,
     colorScheme: dark,
     scaffoldBackgroundColor: dark.surface,

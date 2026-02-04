@@ -40,6 +40,7 @@ class _SecuritypageState extends State<Securitypage> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
+
     return Scaffold(
       appBar: AppBar(
         backgroundColor: colorScheme.primary,
@@ -326,11 +327,9 @@ class _SecuritypageState extends State<Securitypage> {
   }) {
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
+    final circulercolor = Theme.of(context).colorScheme.surfaceDim;
     return ListTile(
-      leading: CircleAvatar(
-        backgroundColor: const Color(0xFFF0F3F9),
-        child: Icon(icon, color: Colors.black),
-      ),
+      leading: CircleAvatar(backgroundColor: circulercolor, child: Icon(icon)),
       title: Text(
         title,
         style: TextStyle(
@@ -355,11 +354,9 @@ class _SecuritypageState extends State<Securitypage> {
   }) {
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
+    final circulercolor = Theme.of(context).colorScheme.surfaceDim;
     return ListTile(
-      leading: CircleAvatar(
-        backgroundColor: const Color(0xFFF0F3F9),
-        child: Icon(icon, color: Colors.black),
-      ),
+      leading: CircleAvatar(backgroundColor: circulercolor, child: Icon(icon)),
       title: Text(
         title,
         style: TextStyle(
