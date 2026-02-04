@@ -1,5 +1,6 @@
 import 'package:edutech/core/User_data.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class Studentprofile extends StatefulWidget {
@@ -315,21 +316,31 @@ class _StudentprofileState extends State<Studentprofile> {
               ],
             ),
           ),
-          if (trailing != null) Icon(trailing, size: 18, color: Colors.grey),
+          if (trailing != null)
+            InkWell(
+              onTap: () async {
+                await Clipboard.setData(ClipboardData(text: "cclms.org"));
+              },
+              child: Icon(trailing, size: 24, color: Colors.grey),
+            ),
           if (actions)
             Row(
               children: const [
                 SizedBox(width: 8),
                 CircleAvatar(
-                  radius: 16,
-                  backgroundColor: Color(0xFFE9FFD4),
-                  child: Icon(Icons.chat, size: 16),
+                  radius: 20,
+                  backgroundColor: Color.fromARGB(255, 58, 73, 44),
+                  child: Icon(
+                    Icons.chat,
+                    size: 20,
+                    color: Color.fromARGB(255, 162, 230, 53),
+                  ),
                 ),
                 SizedBox(width: 8),
                 CircleAvatar(
-                  radius: 16,
-                  backgroundColor: Color(0xFF8CF400),
-                  child: Icon(Icons.call, size: 16),
+                  radius: 20,
+                  backgroundColor: Color.fromARGB(255, 162, 230, 53),
+                  child: Icon(Icons.call, size: 20, color: Colors.black),
                 ),
               ],
             ),

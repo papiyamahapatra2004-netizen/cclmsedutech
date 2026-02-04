@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 
 class CourseDetailsPage extends StatelessWidget {
-  CourseDetailsPage({super.key});
-
+  CourseDetailsPage({super.key, required arguments});
+  final data = Get.arguments;
   @override
   Widget build(BuildContext context) {
     return Scaffold(
