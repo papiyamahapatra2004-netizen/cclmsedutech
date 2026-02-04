@@ -208,13 +208,17 @@ class _CourseDashboardState extends State<CourseDashboard> {
             children: [
               Row(
                 children: [
-                  Icon(Icons.flash_on, color: Colors.green),
-                  SizedBox(width: 6),
-                  Text(
-                    "DAILY GOAL",
-                    style: TextStyle(
-                      fontWeight: FontWeight.w600,
-                      color: Theme.of(context).colorScheme.onTertiary,
+                  Container(
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(5),
+                      color: Color(0xff155735),
+                    ),
+                    child: Padding(
+                      padding: EdgeInsetsGeometry.all(5),
+                      child: Text(
+                        "CS101",
+                        style: TextStyle(color: Colors.white),
+                      ),
                     ),
                   ),
                 ],
@@ -226,50 +230,48 @@ class _CourseDashboardState extends State<CourseDashboard> {
             ],
           ),
           const SizedBox(height: 14),
-
-          // SEGMENTED BAR
-          GridView.builder(
-            shrinkWrap: true,
-            itemCount: 20,
-            gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-              crossAxisCount: 8,
-              childAspectRatio: 2.5,
-            ),
-            itemBuilder: (context, index) {
-              return Container(
-                width: 10,
-                height: 2,
-                margin: const EdgeInsets.only(right: 6, bottom: 6),
-                decoration: BoxDecoration(
-                  color: index < completedDays
-                      ? Colors.green
-                      : Colors.grey.shade300,
-                  borderRadius: BorderRadius.circular(10),
-                ),
-              );
-            },
+          Text("Advanced Web", style: TextStyle(color: Colors.white)),
+          Text(
+            "nmbsbdsbcdsbcdsbcbdcjs dsnmdsbsbfhdfjvdfjsdfhgfyuetrewkehrewhklsdnkjbfjesfuesfdsjbfdsjbfjshgaagg",
+            style: TextStyle(color: Theme.of(context).colorScheme.scrim),
           ),
-
-          // Row(
-          //   children: List.generate(totalDays, (index) {
-          //     return Expanded(
-          //       child: Container(
-          //         height: 8,
-          //         margin: const EdgeInsets.only(right: 6),
-          //         decoration: BoxDecoration(
-          //           color: index < completedDays
-          //               ? Colors.green
-          //               : Colors.grey.shade300,
-          //           borderRadius: BorderRadius.circular(10),
-          //         ),
-          //       ),
-          //     );
-          //   }),
-          // ),
-          //const SizedBox(height: 10),
-          const Text(
-            "1 more lesson to maintain your weekly streak!",
-            style: TextStyle(color: Colors.blue, fontSize: 12),
+          SizedBox(height: 10),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Column(
+                children: [
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Column(
+                        children: [
+                          Text("data", style: TextStyle(color: Colors.white)),
+                        ],
+                      ),
+                      Column(
+                        children: [
+                          Text("data", style: TextStyle(color: Colors.white)),
+                        ],
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+              Column(
+                children: [
+                  Container(
+                    width: 50,
+                    height: 50,
+                    decoration: BoxDecoration(
+                      color: Colors.green,
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                    child: Icon(Icons.alarm),
+                  ),
+                ],
+              ),
+            ],
           ),
         ],
       ),
