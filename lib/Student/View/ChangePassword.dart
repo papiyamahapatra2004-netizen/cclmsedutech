@@ -20,6 +20,9 @@ class _ChangepasswordState extends State<Changepassword> {
   final currentPassCtrl = TextEditingController();
   final newPassCtrl = TextEditingController();
   final confirmPassCtrl = TextEditingController();
+  final FocusNode currentPassFocus = FocusNode();
+  final FocusNode newPassFocus = FocusNode();
+  final FocusNode confirmPassFocus = FocusNode();
 
   // Strength Logic
   int get strengthScore => [
@@ -54,15 +57,26 @@ class _ChangepasswordState extends State<Changepassword> {
   void submitForm() async {
     // Check form validation (Matched or not)
     if (_formKey.currentState!.validate()) {
+      getx.loadingFlag.value = true;
       var result = await SettingsScreenController.changePasswordFun(
         currentPassCtrl.text,
         newPassCtrl.text,
         confirmPassCtrl.text,
       );
-      if (!result["status"]) {
+
+      if (result["status"]) {
+        getx.hasMinLength.value = false;
+        getx.hasUppercase.value = false;
+        getx.hasNumber.value = false;
+        getx.hasSpecialChar.value = false;
+        getx.hasSpecialChar.value = false;
+        // currentPassFocus.unfocus();
+        // newPassFocus.unfocus();
+        // confirmPassFocus.unfocus();
         currentPassCtrl.clear();
         newPassCtrl.clear();
         confirmPassCtrl.clear();
+        _formKey.currentState!.reset();
       }
       showCustomSnackbar(
         !result["status"] ? "Failed" : "Sucess",
@@ -133,6 +147,7 @@ class _ChangepasswordState extends State<Changepassword> {
                   controller: currentPassCtrl,
                   hint: "Enter current password",
                   isVisible: getx.showCurrent.value,
+                  focusNodeController: currentPassFocus,
                   onEyeClick: () => getx.showCurrent.toggle(),
                   bgColor: fieldColor,
                   textColor: cs,
@@ -150,6 +165,7 @@ class _ChangepasswordState extends State<Changepassword> {
                   controller: newPassCtrl,
                   hint: "Enter new password",
                   isVisible: getx.showNew.value,
+                  focusNodeController: newPassFocus,
                   onEyeClick: () => getx.showNew.toggle(),
                   onChanged: onNewPasswordChanged,
                   bgColor: fieldColor,
@@ -191,12 +207,15 @@ class _ChangepasswordState extends State<Changepassword> {
               // STRENGTH LABEL
               Obx(
                 () => Row(
+                  spacing: 5,
                   children: [
                     InkWell(
                       onTap: () {
-                        getx.passwordRequirementFlag.value = true;
+                        getx.passwordRequirementFlag.value =
+                            !getx.passwordRequirementFlag.value;
                       },
-                      child: Icon(Icons.info)),
+                      child: Icon(Icons.info_outline, size: 20),
+                    ),
                     Text.rich(
                       TextSpan(
                         text: "Strength: ",
@@ -223,8 +242,56 @@ class _ChangepasswordState extends State<Changepassword> {
                 ),
               ),
 
+              const SizedBox(height: 10),
+              // REQUIREMENTS
+              Obx(
+                () => getx.passwordRequirementFlag.value
+                    ? Container(
+                        padding: const EdgeInsets.all(16),
+                        decoration: BoxDecoration(
+                          color: fieldColor,
+                          borderRadius: BorderRadius.circular(14),
+                        ),
+                        child: Obx(
+                          () => Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                "PASSWORD REQUIREMENTS",
+                                style: TextStyle(
+                                  fontSize: 13,
+                                  fontWeight: FontWeight.w700,
+                                  color: cs,
+                                ),
+                              ),
+                              const SizedBox(height: 12),
+                              _reqRow(
+                                "At least 8 characters long",
+                                getx.hasMinLength.value,
+                                cs,
+                              ),
+                              _reqRow(
+                                "Must contain one special character",
+                                getx.hasSpecialChar.value,
+                                cs,
+                              ),
+                              _reqRow(
+                                "Include at least one uppercase letter",
+                                getx.hasUppercase.value,
+                                cs,
+                              ),
+                              _reqRow(
+                                "Must contain at least one number",
+                                getx.hasNumber.value,
+                                cs,
+                              ),
+                            ],
+                          ),
+                        ),
+                      )
+                    : SizedBox(),
+              ),
               const SizedBox(height: 24),
-
               // 3. CONFIRM PASSWORD
               _label("CONFIRM NEW PASSWORD"),
               Obx(
@@ -232,6 +299,7 @@ class _ChangepasswordState extends State<Changepassword> {
                   controller: confirmPassCtrl,
                   hint: "Confirm new password",
                   isVisible: getx.showConfirm.value,
+                  focusNodeController: confirmPassFocus,
                   onEyeClick: () => getx.showConfirm.toggle(),
                   onChanged: (val) => getx.confirmPassText.value = val,
                   bgColor: fieldColor,
@@ -249,85 +317,6 @@ class _ChangepasswordState extends State<Changepassword> {
 
               const SizedBox(height: 28),
 
-              // REQUIREMENTS
-              Container(
-                padding: const EdgeInsets.all(16),
-                decoration: BoxDecoration(
-                  color: fieldColor,
-                  borderRadius: BorderRadius.circular(14),
-                ),
-                child: Obx(
-                  () => Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        "PASSWORD REQUIREMENTS",
-                        style: TextStyle(
-                          fontSize: 13,
-                          fontWeight: FontWeight.w700,
-                          color: cs,
-                        ),
-                      ),
-                      const SizedBox(height: 12),
-                      _reqRow(
-                        "At least 8 characters long",
-                        getx.hasMinLength.value,
-                        cs,
-                      ),
-                      _reqRow(
-                        "Must contain one special character",
-                        getx.hasSpecialChar.value,
-                        cs,
-                      ),
-                      _reqRow(
-                        "Include at least one uppercase letter",
-                        getx.hasUppercase.value,
-                        cs,
-                      ),
-                      _reqRow(
-                        "Must contain at least one number",
-                        getx.hasNumber.value,
-                        cs,
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-
-              const SizedBox(height: 40),
-
-              // SUBMIT BUTTON
-              Obx(() {
-                bool enabled = canSubmit;
-                return InkWell(
-                  onTap: enabled ? submitForm : null,
-                  child: Container(
-                    height: 54,
-                    width: double.infinity,
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(28),
-                      gradient: enabled
-                          ? const LinearGradient(
-                              colors: [Color(0xFF5BC0BE), Color(0xFF3A86FF)],
-                            )
-                          : const LinearGradient(
-                              colors: [Color(0xFF0B132B), Color(0xFF1C2541)],
-                            ),
-                    ),
-                    child: const Center(
-                      child: Text(
-                        "Update Password",
-                        style: TextStyle(
-                          color: Colors.white,
-                          fontSize: 16,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                    ),
-                  ),
-                );
-              }),
-
               const SizedBox(height: 20),
               const Center(
                 child: Text(
@@ -343,6 +332,42 @@ class _ChangepasswordState extends State<Changepassword> {
           ),
         ),
       ),
+      bottomNavigationBar: // SUBMIT BUTTON
+      Obx(() {
+        bool enabled = canSubmit;
+        return InkWell(
+          onTap: enabled ? submitForm : null,
+          child: Container(
+            margin: EdgeInsets.symmetric(horizontal: 10, vertical: 15),
+            height: 54,
+            width: double.infinity,
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(28),
+              gradient: enabled
+                  ? const LinearGradient(
+                      colors: [Color(0xFF5BC0BE), Color(0xFF3A86FF)],
+                    )
+                  : const LinearGradient(
+                      colors: [Color(0xFF0B132B), Color(0xFF1C2541)],
+                    ),
+            ),
+            child: Center(
+              child: getx.loadingFlag.value
+                  ? const CircularProgressIndicator(color: Colors.white)
+                  : Text(
+                      "Update Password",
+                      style: TextStyle(
+                        color: enabled
+                            ? Colors.white
+                            : const Color.fromARGB(114, 158, 158, 158),
+                        fontSize: 16,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+            ),
+          ),
+        );
+      }),
     );
   }
 
@@ -366,6 +391,7 @@ class _ChangepasswordState extends State<Changepassword> {
     required TextEditingController controller,
     required String hint,
     required bool isVisible,
+    required FocusNode focusNodeController,
     required VoidCallback onEyeClick,
     required Color bgColor,
     required Color textColor,
@@ -380,10 +406,10 @@ class _ChangepasswordState extends State<Changepassword> {
       onChanged: onChanged,
       maxLength: 8,
       cursorColor: Colors.blue,
+      focusNode: focusNodeController,
       decoration: InputDecoration(
         filled: true,
         counterText: "",
-
         fillColor: bgColor,
         enabledBorder: OutlineInputBorder(
           borderSide: const BorderSide(color: Color(0xFFE4E7EC)),

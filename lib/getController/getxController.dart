@@ -77,7 +77,7 @@ class GetController extends GetxController {
 
   // =========== ChangePassword Controller Start =============
 
-   // Observables for Visibility
+  // Observables for Visibility
   RxBool showCurrent = false.obs;
   RxBool showNew = false.obs;
   RxBool showConfirm = false.obs;
@@ -91,6 +91,7 @@ class GetController extends GetxController {
   RxBool hasSpecialChar = false.obs;
   // Password Requirements Flag
   RxBool passwordRequirementFlag = false.obs;
+  RxBool loadingFlag = false.obs;
 
   // =========== ChangePassword Controller End =============
 }
