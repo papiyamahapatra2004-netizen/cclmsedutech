@@ -1,13 +1,23 @@
+import 'package:edutech/getController/getxController.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 
-class CourseDetailsPage extends StatelessWidget {
-  CourseDetailsPage({super.key, required arguments});
+class CourseDetailsPage extends StatefulWidget {
+  final dynamic reciveData;
+  CourseDetailsPage({super.key, required this.reciveData});
+
+  @override
+  State<CourseDetailsPage> createState() => _CourseDetailsPageState();
+}
+
+class _CourseDetailsPageState extends State<CourseDetailsPage> {
   final data = Get.arguments;
+
+  final getx = Get.find<GetController>();
+  final formatter = NumberFormat("##,##0");
   @override
   Widget build(BuildContext context) {
-    logdata();
     return Scaffold(
       /// APP BAR
       appBar: AppBar(
