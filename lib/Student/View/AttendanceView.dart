@@ -57,7 +57,7 @@ class _AttendanceviewState extends State<Attendanceview> {
           child: Column(
             children: [
               _topBar(),
-              // _summaryCards(),
+              _summaryCards(),
               _calendarCard(),
               _historyHeader(),
               _historyCard(
@@ -150,51 +150,42 @@ class _AttendanceviewState extends State<Attendanceview> {
 
   // ───────────────── SUMMARY CARDS ─────────────────
 
-  // Widget _summaryCards() {
-  //   var monthDatas = AttendanceData.userAttendance!.data;
-  //   var monthDuration = AttendanceData.userAttendance!.data.length;
-  //   bool isValidMonth = monthDuration > currentMonth.month - 1;
-  //   return Padding(
-  //     padding: const EdgeInsets.symmetric(horizontal: 16),
-  //     child: Row(
-  //       children: [
-  //         _summaryCard(
-  //           title: "Present",
-  //           value: isValidMonth
-  //               ? monthDatas[currentMonth.month - 1]['total_present']
-  //               : 0,
-  //           percent: "",
-  //           bg: const Color(0xffEAF7E6),
-  //           icon: Icons.check_circle,
-  //           iconColor: const Color(0xff7ED957),
-  //         ),
-  //         const SizedBox(width: 12),
-  //         _summaryCard(
-  //           title: "Absent",
-  //           value: isValidMonth
-  //               ? monthDatas[currentMonth.month - 1]['total_classes'] -
-  //                     monthDatas[currentMonth.month - 1]['total_present']
-  //               : 0,
-  //           percent: "",
-  //           bg: const Color(0xffFFF0F0),
-  //           icon: Icons.cancel,
-  //           iconColor: const Color(0xffFF4D4F),
-  //         ),
-  //         const SizedBox(width: 12),
-  //         _summaryCard(
-  //           title: "Extra",
-  //           value: isValidMonth
-  //               ? monthDatas[currentMonth.month - 1]['extra_classes']
-  //               : 0,
-  //           percent: "",
-  //           bg: const Color(0xffEAF0FF),
-  //           icon: Icons.keyboard_double_arrow_up_outlined,
-  //           iconColor: const Color(0xff3B6DFF),
-  //         ),
-  //       ],
-  //     ),
-  //   );
-  // }
+  Widget _summaryCards() {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 16),
+      child: Row(
+        children: [
+          _summaryCard(
+            title: "Present",
+            value: 10,
+
+            percent: "",
+            bg: const Color(0xffEAF7E6),
+            icon: Icons.check_circle,
+            iconColor: const Color(0xff7ED957),
+          ),
+          const SizedBox(width: 12),
+          _summaryCard(
+            title: "Absent",
+            value: 5,
+            percent: "",
+            bg: const Color(0xffFFF0F0),
+            icon: Icons.cancel,
+            iconColor: const Color(0xffFF4D4F),
+          ),
+          const SizedBox(width: 12),
+          _summaryCard(
+            title: "Extra",
+            value: 3,
+            percent: "",
+            bg: const Color(0xffEAF0FF),
+            icon: Icons.keyboard_double_arrow_up_outlined,
+            iconColor: const Color(0xff3B6DFF),
+          ),
+        ],
+      ),
+    );
+  }
 
   Widget _summaryCard({
     required String title,
