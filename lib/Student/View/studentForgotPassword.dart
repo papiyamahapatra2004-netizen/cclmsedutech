@@ -1,7 +1,9 @@
 import 'dart:convert';
 import 'dart:developer';
+import 'package:edutech/Student/Controller/LoginController.dart';
 import 'package:edutech/Student/widget/otpDialog.dart';
 import 'package:edutech/Student/widget/snakebar.dart';
+import 'package:edutech/getController/getxController.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:http/http.dart' as http;
@@ -15,6 +17,7 @@ class StudentForgotPassword extends StatefulWidget {
 
 String data = '';
 String Status = '';
+final getx = Get.find<GetController>();
 
 class _StudentForgotPasswordState extends State<StudentForgotPassword> {
   var forgeturl =
@@ -33,11 +36,14 @@ class _StudentForgotPasswordState extends State<StudentForgotPassword> {
       );
       if (response.statusCode == 200) {
         var datared = jsonDecode(response.body);
+        getx.isloding.value = false;
         setState(() {
           data = datared['otp'].toString();
           Status = datared['status'].toString();
+          var studeid = datared['student'];
+          getx.StudentId.value = studeid['student_id'];
         });
-        log(datared['status'].toString());
+
         log(datared.toString());
       }
     } catch (e) {
@@ -214,6 +220,7 @@ class _StudentForgotPasswordState extends State<StudentForgotPassword> {
                             ),
                           ),
                           TextFormField(
+                            keyboardType: TextInputType.number,
                             style: TextStyle(color: Colors.black),
                             onTapOutside: (event) =>
                                 FocusManager.instance.primaryFocus!.unfocus(),
@@ -244,7 +251,7 @@ class _StudentForgotPasswordState extends State<StudentForgotPassword> {
                                 Icons.person,
                                 color: Colors.black38,
                               ),
-                              hintText: "Enter your ID or Email",
+                              hintText: "Enter your ID",
                               hintStyle: TextStyle(color: Colors.black45),
                             ),
                           ),
@@ -269,15 +276,18 @@ class _StudentForgotPasswordState extends State<StudentForgotPassword> {
                               if (forgotPasswordKey.currentState!.validate()) {
                                 await forgetpassword(idEmailController.text);
                                 if (Status == '') {
-                                  
                                   showCustomSnackbar(
-                                   title:  'Sudent ID',
-                                   subtitle:  "Student Id Not Found",
-                                   backgroundColor:  Colors.green,
-                                   icon: Icons.verified_user_outlined,
+                                    title: 'Sudent ID',
+                                    subtitle: "Student Id Not Found",
+                                    backgroundColor: Colors.red,
+                                    icon: Icons.verified_user_outlined,
                                   );
                                 } else {
-                                  otpDialog(context, data,'StudentForgotPassword');
+                                  otpDialog(
+                                    context,
+                                    data,
+                                    'StudentForgotPassword',
+                                  );
                                   log(Status);
                                   Status = '';
                                 }
@@ -287,37 +297,39 @@ class _StudentForgotPasswordState extends State<StudentForgotPassword> {
                               // await controller.login(context);
                               // setState(() {});
                             },
-                            child:
-                                //  controller.isLoading
-                                //     ? const CircularProgressIndicator(
-                                //         color: Colors.white,
-                                //       )
-                                //     :
-                                Row(
-                                  spacing: 5,
-                                  mainAxisAlignment: MainAxisAlignment.center,
-                                  children: [
-                                    Text(
-                                      "SEND OTP",
-                                      style: TextStyle(
-                                        fontSize: 15,
-                                        fontWeight: FontWeight.bold,
-                                        color: Colors.white,
-                                      ),
-                                    ),
-                                    Icon(
-                                      Icons.arrow_forward,
+                            child: Obx(
+                              () => !getx.isloding.value
+                                  ? const CircularProgressIndicator(
                                       color: Colors.white,
-                                      size: 20,
+                                    )
+                                  : Row(
+                                      spacing: 5,
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.center,
+                                      children: [
+                                        Text(
+                                          "SEND OTP",
+                                          style: TextStyle(
+                                            fontSize: 15,
+                                            fontWeight: FontWeight.bold,
+                                            color: Colors.white,
+                                          ),
+                                        ),
+                                        Icon(
+                                          Icons.arrow_forward,
+                                          color: Colors.white,
+                                          size: 20,
+                                        ),
+                                      ],
                                     ),
-                                  ],
-                                ),
+                            ),
                           ),
                           Row(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
                               TextButton(
                                 onPressed: () {
+                                  getx.isloding = true.obs;
                                   Navigator.pop(context);
                                 },
                                 child: Text(

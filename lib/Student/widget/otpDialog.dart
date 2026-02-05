@@ -163,7 +163,7 @@ Future<dynamic> otpDialog(BuildContext context, otp, type) {
                                     }
                                   },
 
-                                  child: const Text(
+                                  child: Text(
                                     "Submit OTP",
                                     style: TextStyle(
                                       fontSize: 18,
@@ -206,6 +206,7 @@ Future<dynamic> otpDialog(BuildContext context, otp, type) {
                 right: 12,
                 child: InkWell(
                   onTap: () {
+                    getx.isloding.value = true;
                     Navigator.pop(context);
                   },
 
