@@ -2,14 +2,19 @@ import 'dart:convert';
 import 'dart:developer';
 
 import 'package:edutech/Student/Model/examQuestionModel.dart';
+import 'package:edutech/Student/widget/snakebar.dart';
 import 'package:edutech/core/ExamQuestion_data.dart';
 import 'package:edutech/core/User_data.dart';
+import 'package:edutech/getController/getxController.dart';
 import 'package:edutech/url.dart';
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:http/http.dart' as http;
 
 class ExamController {
-  static Future examQuestions() async {
-    log("lll");
+  static final getx = Get.find<GetController>();
+  static Future<bool> examQuestions() async {
+    getx.examLoader.value = true;
     try {
       String token = UserData.token.toString();
       final url = Uri.parse("${studenturl}exam/questions");
@@ -24,12 +29,28 @@ class ExamController {
         ExamquestionData.examQuestionData = ExamQuestionModel.fromJson(
           responseData,
         );
-        log(ExamquestionData.examQuestionData.toString());
+        getx.examLoader.value = false;
+        return true;
       } else {
-        log(response.body.toString());
+        showCustomSnackbar(
+          title: "Faild",
+          subtitle: "Server Error",
+          backgroundColor: Colors.red,
+          icon: Icons.info,
+        );
+        getx.examLoader.value = false;
+        return false;
       }
     } catch (err) {
       log(err.toString());
+      showCustomSnackbar(
+        title: "Faild",
+        subtitle: "Server Error",
+        backgroundColor: Colors.red,
+        icon: Icons.info,
+      );
+      getx.examLoader.value = false;
+      return false;
     }
   }
 }
