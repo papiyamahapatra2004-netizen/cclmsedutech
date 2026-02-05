@@ -1,165 +1,202 @@
+import 'package:edutech/Student/Controller/exapPortalController.dart';
+import 'package:edutech/core/User_data.dart';
 import 'package:edutech/getController/getxController.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-class ExamPortalScreen extends StatelessWidget {
+class ExamPortalScreen extends StatefulWidget {
   const ExamPortalScreen({super.key});
+
+  @override
+  State<ExamPortalScreen> createState() => _ExamPortalScreenState();
+}
+
+class _ExamPortalScreenState extends State<ExamPortalScreen> {
+  bool isLoad = true;
+  @override
+  void initState() {
+    getData();
+    // TODO: implement initState
+    super.initState();
+  }
+
+  getData() async {
+    await ExamPortalcontroller.getExamData(UserData.user!.id, UserData.token);
+    setState(() {
+      isLoad = false;
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
     final controller = Get.find<GetController>();
-    return Scaffold(
-      backgroundColor: Colors.white,
-      appBar: AppBar(
-        surfaceTintColor: Colors.transparent,
-        backgroundColor: Colors.white,
-        title: Row(
-          children: [
-            Container(
-              width: 40,
-              height: 40,
-              decoration: BoxDecoration(
-                color: const Color(0xFF1F2F75),
-                borderRadius: BorderRadius.circular(12),
-              ),
-              child: const Center(
-                child: Text(
-                  "C",
-                  style: TextStyle(
-                    color: Colors.white,
-                    fontSize: 20,
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
-              ),
-            ),
-            const SizedBox(width: 12),
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  "CCLMS EDUTECH",
-                  style: TextStyle(
-                    fontSize: 10,
-                    color: Colors.grey[600],
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
-                const Text(
-                  "Examination Center",
-                  style: TextStyle(
-                    fontSize: 14,
-                    color: Color(0xFF1F2F75),
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
-              ],
-            ),
-            const Spacer(),
-            const CircleAvatar(
-              backgroundColor: Color(0xFFE0A978),
-              child: Icon(Icons.person, color: Colors.white),
-            ),
-          ],
-        ),
-      ),
-      body: SafeArea(
-        child: SingleChildScrollView(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 12),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    const Text(
-                      "Exam Portal",
-                      style: TextStyle(
-                        fontSize: 32,
-                        fontWeight: FontWeight.bold,
-                        fontFamily: 'Serif',
-                        color: Color(0xFF161B33),
-                      ),
+    return isLoad
+        ? Center(child: CircularProgressIndicator(color: Colors.white))
+        : Scaffold(
+            backgroundColor: Colors.white,
+            appBar: AppBar(
+              surfaceTintColor: Colors.transparent,
+              backgroundColor: Colors.white,
+              title: Row(
+                children: [
+                  Container(
+                    width: 40,
+                    height: 40,
+                    decoration: BoxDecoration(
+                      color: const Color(0xFF1F2F75),
+                      borderRadius: BorderRadius.circular(12),
                     ),
-                    const SizedBox(height: 8),
-                    Text(
-                      "Manage and track your certifications",
-                      style: TextStyle(fontSize: 14, color: Colors.grey[500]),
-                    ),
-                    const SizedBox(height: 24),
-                    Container(
-                      decoration: BoxDecoration(
-                        color: Colors.white,
-                        borderRadius: BorderRadius.circular(12),
-                        border: Border.all(color: Colors.black12, width: 1.5),
-                      ),
-                      padding: const EdgeInsets.symmetric(horizontal: 16),
-                      child: TextField(
-                        cursorColor: Colors.black,
-                        decoration: const InputDecoration(
-                          icon: Icon(Icons.search, color: Colors.grey),
-                          hintText: "Search exams or certificates...",
-                          border: InputBorder.none,
-                          contentPadding: EdgeInsets.symmetric(vertical: 14),
-                        ),
-                        onTapOutside: (_) => FocusScope.of(context).unfocus(),
-                      ),
-                    ),
-                    const SizedBox(height: 30),
-                  ],
-                ),
-              ),
-              //---------- list -----------
-
-              Obx(() {
-                return ListView.builder(
-                  padding: const EdgeInsets.symmetric(horizontal: 12),
-                  shrinkWrap: true,
-                  physics: const NeverScrollableScrollPhysics(),
-                  itemCount: controller.certifications.length,
-                  itemBuilder: (context, index) {
-                    final item = controller.certifications[index];
-                    return Padding(
-                      padding: const EdgeInsets.only(bottom: 20),
-                      child: ExamCard(
-                        data: item,
-                        onPrimaryPress: () => controller.handleAction(item),
-                      ),
-                    );
-                  },
-                );
-              }),
-
-              //---------- Footer ----------
-              Center(
-                child: Padding(
-                  padding: const EdgeInsets.only(bottom: 20),
-                  child: Column(
-                    children: [
-                      Text(
-                        "CCLMS ACADEMIC MANAGEMENT SYSTEMS",
+                    child: const Center(
+                      child: Text(
+                        "C",
                         style: TextStyle(
-                          fontSize: 10,
-                          color: Colors.grey[400],
-                          letterSpacing: 1.0,
+                          color: Colors.white,
+                          fontSize: 20,
                           fontWeight: FontWeight.bold,
                         ),
                       ),
-                      const SizedBox(height: 4),
+                    ),
+                  ),
+                  const SizedBox(width: 12),
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
                       Text(
-                        "v2.4.0 • Secured Exam Environment",
-                        style: TextStyle(fontSize: 10, color: Colors.grey[300]),
+                        "CCLMS EDUTECH",
+                        style: TextStyle(
+                          fontSize: 10,
+                          color: Colors.grey[600],
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                      const Text(
+                        "Examination Center",
+                        style: TextStyle(
+                          fontSize: 14,
+                          color: Color(0xFF1F2F75),
+                          fontWeight: FontWeight.bold,
+                        ),
                       ),
                     ],
                   ),
+                  const Spacer(),
+                  const CircleAvatar(
+                    backgroundColor: Color(0xFFE0A978),
+                    child: Icon(Icons.person, color: Colors.white),
+                  ),
+                ],
+              ),
+            ),
+            body: SafeArea(
+              child: SingleChildScrollView(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 12),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          const Text(
+                            "Exam Portal",
+                            style: TextStyle(
+                              fontSize: 32,
+                              fontWeight: FontWeight.bold,
+                              fontFamily: 'Serif',
+                              color: Color(0xFF161B33),
+                            ),
+                          ),
+                          const SizedBox(height: 8),
+                          Text(
+                            "Manage and track your certifications",
+                            style: TextStyle(
+                              fontSize: 14,
+                              color: Colors.grey[500],
+                            ),
+                          ),
+                          const SizedBox(height: 24),
+                          Container(
+                            decoration: BoxDecoration(
+                              color: Colors.white,
+                              borderRadius: BorderRadius.circular(12),
+                              border: Border.all(
+                                color: Colors.black12,
+                                width: 1.5,
+                              ),
+                            ),
+                            padding: const EdgeInsets.symmetric(horizontal: 16),
+                            child: TextField(
+                              cursorColor: Colors.black,
+                              decoration: const InputDecoration(
+                                icon: Icon(Icons.search, color: Colors.grey),
+                                hintText: "Search exams or certificates...",
+                                border: InputBorder.none,
+                                contentPadding: EdgeInsets.symmetric(
+                                  vertical: 14,
+                                ),
+                              ),
+                              onTapOutside: (_) =>
+                                  FocusScope.of(context).unfocus(),
+                            ),
+                          ),
+                          const SizedBox(height: 30),
+                        ],
+                      ),
+                    ),
+
+                    //---------- list -----------
+                    Obx(() {
+                      return ListView.builder(
+                        padding: const EdgeInsets.symmetric(horizontal: 12),
+                        shrinkWrap: true,
+                        physics: const NeverScrollableScrollPhysics(),
+                        itemCount: controller.certifications.length,
+                        itemBuilder: (context, index) {
+                          final item = controller.certifications[index];
+                          return Padding(
+                            padding: const EdgeInsets.only(bottom: 20),
+                            child: ExamCard(
+                              data: item,
+                              onPrimaryPress: () =>
+                                  controller.handleAction(item),
+                            ),
+                          );
+                        },
+                      );
+                    }),
+
+                    //---------- Footer ----------
+                    Center(
+                      child: Padding(
+                        padding: const EdgeInsets.only(bottom: 20),
+                        child: Column(
+                          children: [
+                            Text(
+                              "CCLMS ACADEMIC MANAGEMENT SYSTEMS",
+                              style: TextStyle(
+                                fontSize: 10,
+                                color: Colors.grey[400],
+                                letterSpacing: 1.0,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                            const SizedBox(height: 4),
+                            Text(
+                              "v2.4.0 • Secured Exam Environment",
+                              style: TextStyle(
+                                fontSize: 10,
+                                color: Colors.grey[300],
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ],
                 ),
               ),
-            ],
-          ),
-        ),
-      ),
-    );
+            ),
+          );
   }
 }
 
