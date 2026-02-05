@@ -9,7 +9,6 @@ import 'package:edutech/Student/View/Setting.dart';
 import 'package:edutech/Student/View/StudentProfile.dart';
 import 'package:edutech/Student/View/StudentResultView.dart';
 import 'package:edutech/Student/View/certificateScreen.dart';
-import 'package:edutech/Student/View/examScreen.dart';
 import 'package:edutech/Student/View/examportal.dart';
 import 'package:edutech/core/Attendance_data.dart';
 import 'package:edutech/core/User_data.dart';
@@ -796,7 +795,7 @@ class _StudentDashboardState extends State<StudentDashboard> {
             } else if (labels[i] == "Certificate") {
               Navigator.push(
                 context,
-                MaterialPageRoute(builder: (_) => ExamScreen()),
+                MaterialPageRoute(builder: (_) => CertificateScreen()),
               );
             } else if (labels[i] == "Exam") {
               Navigator.push(

@@ -1,4 +1,7 @@
+import 'dart:developer';
+
 import 'package:edutech/Student/Controller/exapPortalController.dart';
+import 'package:edutech/Student/widget/examKeyDialog.dart';
 import 'package:edutech/core/User_data.dart';
 import 'package:edutech/core/examPortalData.dart';
 import 'package:edutech/getController/getxController.dart';
@@ -448,7 +451,9 @@ class ExamCard extends StatelessWidget {
                           ),
                         )
                       : ElevatedButton(
-                          onPressed: () {},
+                          onPressed: () {
+                            showAnimatedKeyInput(context);
+                          },
                           style: ElevatedButton.styleFrom(
                             backgroundColor: primaryBtnColor,
                             elevation: 0,

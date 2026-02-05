@@ -37,7 +37,7 @@ class _CertificateScreenState extends State<CertificateScreen> {
         child: Center(
           child: Container(
             constraints: const BoxConstraints(maxWidth: 500),
-            padding: const EdgeInsets.symmetric(horizontal: 24.0),
+            padding: const EdgeInsets.symmetric(horizontal: 15.0),
             child: Column(
               children: [
                 const SizedBox(height: 20),
