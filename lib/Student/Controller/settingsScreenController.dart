@@ -93,7 +93,6 @@ class SettingsScreenController {
       String token = UserData.token.toString();
       getx.submitOtpFlag.value = true;
       final url = Uri.parse("${studenturl}2fa/verify");
-      log(url.toString());
       final response = await http.post(
         url,
         headers: {

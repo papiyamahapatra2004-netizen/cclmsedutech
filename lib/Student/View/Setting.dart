@@ -5,6 +5,7 @@ import 'package:edutech/Student/View/StudentLogin.dart';
 import 'package:edutech/Student/View/examScreen.dart';
 import 'package:edutech/core/User_data.dart';
 import 'package:edutech/getController/getxController.dart';
+import 'package:edutech/url.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get/get_state_manager/src/rx_flutter/rx_obx_widget.dart';
@@ -101,10 +102,10 @@ class _SettingState extends State<Setting> {
             color: colorScheme.onTertiary,
           ),
         ),
-        actions: [
-          Icon(Icons.search, size: 20, color: colorScheme.onTertiary),
-          SizedBox(width: 30),
-        ],
+        // actions: [
+        //   Icon(Icons.search, size: 20, color: colorScheme.onTertiary),
+        //   SizedBox(width: 30),
+        // ],
         // leading: IconButton(
         //   onPressed: () => Navigator.pop(context),
         //   icon: Icon(Icons.arrow_back_ios_new, color: colorScheme.onTertiary),
@@ -133,15 +134,15 @@ class _SettingState extends State<Setting> {
                           alignment: Alignment.bottomRight,
                           children: [
                             CircleAvatar(
-                              radius: 42,
-                              backgroundColor: Colors.white,
-                              child: CircleAvatar(
-                                radius: 38,
-                                // backgroundImage: AssetImage(
-                                //   "assets/profile.png", // replace if needed
-                                // ),
-                                backgroundColor: Colors.blueGrey,
-                              ),
+                              radius: 52,
+                              backgroundImage:
+                                  UserData.user!.image == "no image"
+                                  ? AssetImage(
+                                      "Assets/images/defaultProfileImg.png",
+                                    )
+                                  : NetworkImage(
+                                      "$studentimageurl${UserData.user!.image}",
+                                    ),
                             ),
                             Container(
                               height: 22,
@@ -247,13 +248,12 @@ class _SettingState extends State<Setting> {
                     ),
                   ),
 
-                  SettingsTile(
-                    icon: Icons.language,
-                    title: "Language & Region",
-                    subtitle: "English (US), GMT+8",
-                    trailing: const Icon(Icons.chevron_right),
-                  ),
-
+                  // SettingsTile(
+                  //   icon: Icons.language,
+                  //   title: "Language & Region",
+                  //   subtitle: "English (US), GMT+8",
+                  //   trailing: const Icon(Icons.chevron_right),
+                  // ),
                   const SizedBox(height: 24),
 
                   // ================= SUPPORT =================

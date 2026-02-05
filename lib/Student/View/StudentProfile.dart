@@ -1,5 +1,6 @@
 import 'package:edutech/Student/widget/examScreenWidgets.dart';
 import 'package:edutech/core/User_data.dart';
+import 'package:edutech/url.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -57,7 +58,9 @@ class _StudentprofileState extends State<Studentprofile> {
                     radius: 52,
                     backgroundImage: UserData.user!.image == "no image"
                         ? AssetImage("Assets/images/defaultProfileImg.png")
-                        : NetworkImage(UserData.user!.image),
+                        : NetworkImage(
+                            "$studentimageurl${UserData.user!.image}",
+                          ),
                   ),
                 ),
                 Container(

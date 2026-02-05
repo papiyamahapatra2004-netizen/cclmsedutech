@@ -269,15 +269,18 @@ class _StudentForgotPasswordState extends State<StudentForgotPassword> {
                               if (forgotPasswordKey.currentState!.validate()) {
                                 await forgetpassword(idEmailController.text);
                                 if (Status == '') {
-                                  
                                   showCustomSnackbar(
-                                   title:  'Sudent ID',
-                                   subtitle:  "Student Id Not Found",
-                                   backgroundColor:  Colors.green,
-                                   icon: Icons.verified_user_outlined,
+                                    title: 'Sudent ID',
+                                    subtitle: "Student Id Not Found",
+                                    backgroundColor: Colors.green,
+                                    icon: Icons.verified_user_outlined,
                                   );
                                 } else {
-                                  otpDialog(context, data,'StudentForgotPassword');
+                                  otpDialog(
+                                    context,
+                                    data,
+                                    'StudentForgotPassword',
+                                  );
                                   log(Status);
                                   Status = '';
                                 }

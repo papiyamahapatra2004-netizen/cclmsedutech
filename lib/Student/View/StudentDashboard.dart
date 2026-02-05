@@ -8,6 +8,7 @@ import 'package:edutech/Student/View/PaymentDetails.dart';
 import 'package:edutech/Student/View/Setting.dart';
 import 'package:edutech/Student/View/StudentProfile.dart';
 import 'package:edutech/Student/View/StudentResultView.dart';
+import 'package:edutech/Student/View/certificateScreen.dart';
 import 'package:edutech/core/Attendance_data.dart';
 import 'package:edutech/core/User_data.dart';
 import 'package:edutech/getController/getxController.dart';
@@ -400,8 +401,8 @@ class _StudentDashboardState extends State<StudentDashboard> {
           children: [
             _profileCard(),
             const SizedBox(height: 18),
-            _gpaCard(),
-            const SizedBox(height: 18),
+            // _gpaCard(),
+            // const SizedBox(height: 18),
             _statsRow(),
             const SizedBox(height: 22),
             _quickActions(),
@@ -720,6 +721,7 @@ class _StudentDashboardState extends State<StudentDashboard> {
       Icons.description,
       Icons.group,
       Icons.calendar_month_outlined,
+      Icons.verified,
     ];
     final colors = [
       Color(0xFF61A5FD),
@@ -728,6 +730,7 @@ class _StudentDashboardState extends State<StudentDashboard> {
       Color(0xFFFB923D),
       Color(0xFFC585FE),
       Color(0xFFF670B4),
+      Color(0xFFFB923D),
     ];
     final labels = [
       "Fees",
@@ -736,6 +739,7 @@ class _StudentDashboardState extends State<StudentDashboard> {
       "Exam",
       "Batch",
       "Attendance",
+      "Certificate",
     ];
 
     return GridView.builder(
@@ -777,6 +781,11 @@ class _StudentDashboardState extends State<StudentDashboard> {
               Navigator.push(
                 context,
                 MaterialPageRoute(builder: (_) => Attendanceview()),
+              );
+            } else if (labels[i] == "Certificate") {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (_) => CertificateScreen()),
               );
             }
           },

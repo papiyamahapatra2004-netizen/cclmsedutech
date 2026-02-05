@@ -1,3 +1,4 @@
+import 'package:edutech/Student/Controller/lmsController.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
@@ -203,6 +204,49 @@ class _LmsviewState extends State<Lmsview> {
             ),
 
             const SizedBox(height: 16),
+            FutureBuilder(
+              future: LmsController().currentMonthholidayList(),
+              builder: (context, snapshot) {
+                if (snapshot.connectionState == ConnectionState.waiting) {
+                  return const Center(child: CircularProgressIndicator());
+                }
+
+                if (snapshot.hasError) {
+                  return Center(
+                    child: Text(
+                      "Something went wrong",
+                      style: TextStyle(color: Colors.red),
+                    ),
+                  );
+                }
+
+                if (!snapshot.hasData || snapshot.data == null) {
+                  return const Center(
+                    child: Text(
+                      "No Data Found",
+                      style: TextStyle(color: Colors.grey),
+                    ),
+                  );
+                }
+
+                var holidayList = snapshot.data;
+               
+                return ListView.builder(
+                  itemCount: holidayList.length,
+                  itemBuilder: (context, index) {
+                    final data = holidayList[index];
+                      DateTime parsedDate = DateTime.parse(data["holiday_date"]);
+                    return _eventTile(
+                      "OCT",
+                      "28",
+                      "Annual Sports Day",
+                      "Main Campus Stadium • 08:00 AM",
+                      context,
+                    );
+                  },
+                );
+              },
+            ),
             _eventTile(
               "OCT",
               "28",
