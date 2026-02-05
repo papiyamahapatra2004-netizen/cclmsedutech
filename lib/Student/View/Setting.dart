@@ -223,14 +223,13 @@ class _SettingState extends State<Setting> {
                     ),
                   ),
 
-                  SettingsSwitchTile(
-                    icon: Icons.security,
-                    title: "Two-Factor Auth",
-                    subtitle: "Protected session access",
-                    value: true,
-                    onchange: (_) {},
-                  ),
-
+                  // SettingsSwitchTile(
+                  //   icon: Icons.security,
+                  //   title: "Two-Factor Auth",
+                  //   subtitle: "Protected session access",
+                  //   value: true,
+                  //   onchange: (_) {},
+                  // ),
                   const SizedBox(height: 24),
 
                   // ================= PREFERENCES =================
@@ -499,17 +498,20 @@ class SettingsSwitchTile extends StatelessWidget {
             ),
           ),
           Switch(
-            thumbColor: WidgetStateProperty.resolveWith<Color>((
-              Set<WidgetState> states,
-            ) {
-              if (states.contains(WidgetState.disabled)) {
-                return Colors.orange.withOpacity(.48);
-              }
-              return Colors.orange;
-            }),
             value: value,
             onChanged: onchange,
-            activeColor: value ? const Color(0xFF22C55E) : Colors.grey,
+            thumbColor: MaterialStateProperty.resolveWith<Color>((states) {
+              if (states.contains(MaterialState.disabled)) {
+                return Colors.grey.shade400;
+              }
+              return value ? Colors.green : Colors.white;
+            }),
+            trackColor: MaterialStateProperty.resolveWith<Color>((states) {
+              if (states.contains(MaterialState.selected)) {
+                return Colors.green.shade200;
+              }
+              return Colors.grey.shade300;
+            }),
           ),
         ],
       ),

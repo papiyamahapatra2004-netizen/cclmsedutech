@@ -97,11 +97,9 @@ class GetController extends GetxController {
 
   // =========== ChangePassword Controller End =============
 
-
   //============ SettingsScreen Controller ===============
   RxBool acadamicAlert = false.obs;
   RxBool submitOtpFlag = false.obs;
-
 
   // ================================Getx Fees Controller===========
 
@@ -146,8 +144,6 @@ class GetController extends GetxController {
 
   // ==============search=========
   RxString searchText = ''.obs;
-
-  
 
   // ===============fees Controller Finished==========
 }
