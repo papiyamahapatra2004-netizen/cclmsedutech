@@ -69,7 +69,7 @@ class _TwofactorpageState extends State<Twofactorpage> {
                 style: TextStyle(
                   fontSize: 30,
                   fontWeight: FontWeight.w700,
-                  color: Color(0xFF0C2D6B),
+                  color: Color(0xFF1D4ED8),
                   fontFamily: 'Serif',
                 ),
               ),
@@ -168,7 +168,7 @@ class _TwofactorpageState extends State<Twofactorpage> {
                       style: TextStyle(
                         fontSize: 22,
                         fontWeight: FontWeight.w700,
-                        color: Theme.of(context).colorScheme.surfaceBright,
+                        color: Color(0xFF1D4ED8),
                         fontFamily: 'Serif',
                       ),
                     ),

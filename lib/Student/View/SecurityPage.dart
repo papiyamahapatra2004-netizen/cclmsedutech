@@ -245,11 +245,11 @@ class _SecuritypageState extends State<Securitypage> {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 _sectionTitle("ACTIVE SESSIONS"),
-                const Text(
+                Text(
                   "End All",
                   style: TextStyle(
                     fontWeight: FontWeight.w600,
-                    color: Colors.black,
+                    color: Theme.of(context).colorScheme.onTertiary,
                   ),
                 ),
               ],
@@ -311,10 +311,10 @@ class _SecuritypageState extends State<Securitypage> {
       padding: const EdgeInsets.only(bottom: 8),
       child: Text(
         text,
-        style: const TextStyle(
+        style: TextStyle(
           fontSize: 12,
           letterSpacing: 1.2,
-          color: Colors.grey,
+          color: Theme.of(context).colorScheme.onTertiary,
           fontWeight: FontWeight.w600,
         ),
       ),
@@ -339,7 +339,10 @@ class _SecuritypageState extends State<Securitypage> {
     final colorScheme = theme.colorScheme;
     final circulercolor = Theme.of(context).colorScheme.surfaceDim;
     return ListTile(
-      leading: CircleAvatar(backgroundColor: circulercolor, child: Icon(icon)),
+      leading: CircleAvatar(
+        backgroundColor: circulercolor,
+        child: Icon(icon, color: Theme.of(context).colorScheme.onTertiary),
+      ),
       title: Text(
         title,
         style: TextStyle(
@@ -347,7 +350,10 @@ class _SecuritypageState extends State<Securitypage> {
           color: colorScheme.onTertiary,
         ),
       ),
-      subtitle: Text(subtitle),
+      subtitle: Text(
+        subtitle,
+        style: TextStyle(color: Theme.of(context).colorScheme.scrim),
+      ),
       trailing: trailingGreen
           ? Obx(
               () => isExpired(getx.two_factor_expires_at.value)
@@ -373,7 +379,10 @@ class _SecuritypageState extends State<Securitypage> {
     final colorScheme = theme.colorScheme;
     final circulercolor = Theme.of(context).colorScheme.surfaceDim;
     return ListTile(
-      leading: CircleAvatar(backgroundColor: circulercolor, child: Icon(icon)),
+      leading: CircleAvatar(
+        backgroundColor: circulercolor,
+        child: Icon(icon, color: Theme.of(context).colorScheme.onTertiary),
+      ),
       title: Text(
         title,
         style: TextStyle(
@@ -381,7 +390,10 @@ class _SecuritypageState extends State<Securitypage> {
           color: colorScheme.onTertiary,
         ),
       ),
-      subtitle: Text(subtitle),
+      subtitle: Text(
+        subtitle,
+        style: TextStyle(color: Theme.of(context).colorScheme.scrim),
+      ),
       trailing: Switch(
         value: value,
         activeColor: Colors.white,
@@ -404,7 +416,13 @@ class _SecuritypageState extends State<Securitypage> {
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(device, style: const TextStyle(fontWeight: FontWeight.w600)),
+              Text(
+                device,
+                style: TextStyle(
+                  fontWeight: FontWeight.w600,
+                  color: Theme.of(context).colorScheme.onTertiary,
+                ),
+              ),
               const SizedBox(height: 4),
               Text(location, style: const TextStyle(color: Colors.grey)),
             ],
@@ -426,6 +444,9 @@ class _SecuritypageState extends State<Securitypage> {
 }
 
 bool isExpired(String dateTime) {
+  if(dateTime == ""){
+    return false;
+  }
   DateTime expiry = DateTime.parse(dateTime.replaceAll(' ', 'T'));
   DateTime now = DateTime.now();
   return now.isAfter(expiry);

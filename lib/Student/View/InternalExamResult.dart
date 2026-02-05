@@ -1,3 +1,4 @@
+import 'package:edutech/Student/View/examScreen.dart';
 import 'package:flutter/material.dart';
 
 class Internalexamresult extends StatefulWidget {
@@ -11,7 +12,6 @@ class _InternalexamresultState extends State<Internalexamresult> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Color.fromARGB(255, 241, 248, 244),
       body: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
@@ -25,13 +25,13 @@ class _InternalexamresultState extends State<Internalexamresult> {
                   const SizedBox(width: 8),
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
-                    children: const [
+                    children: [
                       Text(
                         "INSTITUTIONAL RECORD",
                         style: TextStyle(
                           fontSize: 11,
                           letterSpacing: 1.4,
-                          color: Colors.grey,
+                          color: Theme.of(context).colorScheme.onTertiary,
                           fontWeight: FontWeight.w600,
                         ),
                       ),
@@ -41,6 +41,7 @@ class _InternalexamresultState extends State<Internalexamresult> {
                         style: TextStyle(
                           fontSize: 22,
                           fontWeight: FontWeight.w700,
+                          color: Theme.of(context).colorScheme.onTertiary,
                         ),
                       ),
                     ],
@@ -51,22 +52,23 @@ class _InternalexamresultState extends State<Internalexamresult> {
               const SizedBox(height: 28),
 
               /// SUBJECT
-              const Text(
+              Text(
                 "CURRENT SUBJECT",
                 style: TextStyle(
                   fontSize: 11,
                   letterSpacing: 1.4,
-                  color: Colors.grey,
+                  color: Theme.of(context).colorScheme.onTertiary,
                   fontWeight: FontWeight.w600,
                 ),
               ),
               const SizedBox(height: 6),
-              const Text(
+              Text(
                 "Advanced Algorithms & Data\nStructures",
                 style: TextStyle(
                   fontSize: 22,
                   height: 1.3,
                   fontWeight: FontWeight.w800,
+                  color: Theme.of(context).colorScheme.onTertiary,
                 ),
               ),
 
@@ -84,12 +86,12 @@ class _InternalexamresultState extends State<Internalexamresult> {
               const SizedBox(height: 28),
 
               /// PERFORMANCE
-              const Text(
+              Text(
                 "PERFORMANCE BREAKDOWN",
                 style: TextStyle(
                   fontSize: 11,
                   letterSpacing: 1.4,
-                  color: Colors.grey,
+                  color: Theme.of(context).colorScheme.onTertiary,
                   fontWeight: FontWeight.w600,
                 ),
               ),
@@ -134,11 +136,19 @@ class _InternalexamresultState extends State<Internalexamresult> {
                 padding: const EdgeInsets.all(20),
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(18),
-                  gradient: const LinearGradient(
-                    begin: Alignment.topLeft,
-                    end: Alignment.bottomRight,
-                    colors: [Color(0xFF041E42), Color(0xFF062B5C)],
-                  ),
+                  gradient: getx.isdarkMode.value
+                      ? LinearGradient(
+                          begin: Alignment.topLeft,
+                          end: Alignment.bottomRight,
+                          colors: [
+                            Color(0xFF0E1A1F),
+                            Color(0xFF13262C),
+                            Color(0xFF18352F),
+                          ],
+                        )
+                      : LinearGradient(
+                          colors: [Color(0xFF1E3A8A), Color(0xFF1E4FFF)],
+                        ),
                 ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -237,7 +247,7 @@ class _InternalexamresultState extends State<Internalexamresult> {
       child: Container(
         padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: Theme.of(context).colorScheme.primaryContainer,
           borderRadius: BorderRadius.circular(16),
           border: Border.all(
             color: highlight ? Colors.black : Colors.transparent,
@@ -249,10 +259,10 @@ class _InternalexamresultState extends State<Internalexamresult> {
           children: [
             Text(
               title,
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 11,
                 letterSpacing: 1.2,
-                color: Colors.grey,
+                color: Theme.of(context).colorScheme.onTertiary,
                 fontWeight: FontWeight.w600,
               ),
             ),
@@ -262,15 +272,18 @@ class _InternalexamresultState extends State<Internalexamresult> {
                 children: [
                   TextSpan(
                     text: value,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 28,
-                      color: Colors.black,
+                      color: Theme.of(context).colorScheme.onTertiary,
                       fontWeight: FontWeight.w800,
                     ),
                   ),
                   TextSpan(
                     text: suffix,
-                    style: const TextStyle(fontSize: 14, color: Colors.grey),
+                    style: TextStyle(
+                      fontSize: 14,
+                      color: Theme.of(context).colorScheme.onTertiary,
+                    ),
                   ),
                 ],
               ),
@@ -292,7 +305,7 @@ class _InternalexamresultState extends State<Internalexamresult> {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: Theme.of(context).colorScheme.primaryContainer,
         borderRadius: BorderRadius.circular(16),
       ),
       child: Column(
@@ -303,9 +316,10 @@ class _InternalexamresultState extends State<Internalexamresult> {
             children: [
               Text(
                 title,
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 16,
                   fontWeight: FontWeight.w700,
+                  color: Theme.of(context).colorScheme.onTertiary,
                 ),
               ),
               RichText(
@@ -313,9 +327,9 @@ class _InternalexamresultState extends State<Internalexamresult> {
                   children: [
                     TextSpan(
                       text: score,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 16,
-                        color: Colors.black,
+                        color: Theme.of(context).colorScheme.onTertiary,
                         fontWeight: FontWeight.w700,
                       ),
                     ),

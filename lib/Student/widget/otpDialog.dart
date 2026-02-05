@@ -1,6 +1,7 @@
 import 'dart:developer';
 
 import 'package:edutech/Student/Controller/settingsScreenController.dart';
+import 'package:edutech/Student/View/studentpasswordchange.dart';
 import 'package:edutech/Student/widget/snakebar.dart';
 import 'package:edutech/getController/getxController.dart';
 import 'package:flutter/material.dart';
@@ -148,6 +149,9 @@ Future<dynamic> otpDialog(BuildContext context, otp, type) {
                                           context,
                                           otp,
                                         );
+                                      } else if (type ==
+                                          'StudentForgotPassword') {
+                                        Get.to(() => Confirempassword());
                                       }
                                     } else {
                                       showCustomSnackbar(

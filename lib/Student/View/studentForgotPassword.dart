@@ -1,5 +1,10 @@
+import 'dart:convert';
+import 'dart:developer';
 import 'package:edutech/Student/widget/otpDialog.dart';
+import 'package:edutech/Student/widget/snakebar.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:http/http.dart' as http;
 
 class StudentForgotPassword extends StatefulWidget {
   const StudentForgotPassword({super.key});
@@ -8,9 +13,38 @@ class StudentForgotPassword extends StatefulWidget {
   State<StudentForgotPassword> createState() => _StudentForgotPasswordState();
 }
 
+String data = '';
+String Status = '';
+
 class _StudentForgotPasswordState extends State<StudentForgotPassword> {
+  var forgeturl =
+      'http://cclmsit.com/CCLMSEdutech_ERP/public/api/students/forgot-password';
   final GlobalKey<FormState> forgotPasswordKey = GlobalKey<FormState>();
   final idEmailController = TextEditingController();
+
+  Future forgetpassword(String id) async {
+    try {
+      final Stu_Id = id;
+
+      final response = await http.post(
+        Uri.parse(forgeturl),
+        headers: {'Content-Type': 'application/json'},
+        body: jsonEncode({'student_code': Stu_Id}),
+      );
+      if (response.statusCode == 200) {
+        var datared = jsonDecode(response.body);
+        setState(() {
+          data = datared['otp'].toString();
+          Status = datared['status'].toString();
+        });
+        log(datared['status'].toString());
+        log(datared.toString());
+      }
+    } catch (e) {
+      log(e.toString());
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     double screenwidth = MediaQuery.of(context).size.width;
@@ -180,6 +214,7 @@ class _StudentForgotPasswordState extends State<StudentForgotPassword> {
                             ),
                           ),
                           TextFormField(
+                            style: TextStyle(color: Colors.black),
                             onTapOutside: (event) =>
                                 FocusManager.instance.primaryFocus!.unfocus(),
                             controller: idEmailController,
@@ -230,9 +265,22 @@ class _StudentForgotPasswordState extends State<StudentForgotPassword> {
                               ),
                               fixedSize: Size(screenheight - 50, 50),
                             ),
-                            onPressed: () {
+                            onPressed: () async {
                               if (forgotPasswordKey.currentState!.validate()) {
-                                otpDialog(context,0,"forget");
+                                await forgetpassword(idEmailController.text);
+                                if (Status == '') {
+                                  
+                                  showCustomSnackbar(
+                                   title:  'Sudent ID',
+                                   subtitle:  "Student Id Not Found",
+                                   backgroundColor:  Colors.green,
+                                   icon: Icons.verified_user_outlined,
+                                  );
+                                } else {
+                                  otpDialog(context, data,'StudentForgotPassword');
+                                  log(Status);
+                                  Status = '';
+                                }
                               }
                               // if (controller.isLoading) return;
                               // setState(() {});
