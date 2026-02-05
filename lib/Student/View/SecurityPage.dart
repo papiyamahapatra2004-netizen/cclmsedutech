@@ -90,32 +90,38 @@ class _SecuritypageState extends State<Securitypage> {
               decoration: _cardDecoration(context),
               child: Column(
                 children: [
-                  CircularPercentIndicator(
-                    radius: 80,
-                    lineWidth: 12,
-                    percent: 0.85,
-                    animation: true,
-                    circularStrokeCap: CircularStrokeCap.round,
-                    backgroundColor: const Color(0xFFE6EAF2),
-                    progressColor: const Color(0xFF7CFC00),
-                    center: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Obx(
-                          () => Text(
-                            getx.privacyPercentage.value.toString(),
-                            style: TextStyle(
-                              fontSize: 32,
-                              fontWeight: FontWeight.bold,
-                              color: colorScheme.onTertiary,
+                  Obx(
+                    () => CircularPercentIndicator(
+                      radius: 80,
+                      lineWidth: 12,
+                      // percent: (getx.privacyPercentage.value * 100)
+                      //     .round()
+                      //     .toDouble(),
+                      percent: getx.privacyPercentage.value / 100,
+
+                      animation: true,
+                      circularStrokeCap: CircularStrokeCap.round,
+                      backgroundColor: const Color(0xFFE6EAF2),
+                      progressColor: const Color(0xFF7CFC00),
+                      center: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Obx(
+                            () => Text(
+                              getx.privacyPercentage.value.toString(),
+                              style: TextStyle(
+                                fontSize: 32,
+                                fontWeight: FontWeight.bold,
+                                color: colorScheme.onTertiary,
+                              ),
                             ),
                           ),
-                        ),
-                        Text(
-                          "SCORE",
-                          style: TextStyle(fontSize: 12, color: Colors.grey),
-                        ),
-                      ],
+                          Text(
+                            "SCORE",
+                            style: TextStyle(fontSize: 12, color: Colors.grey),
+                          ),
+                        ],
+                      ),
                     ),
                   ),
                   const SizedBox(height: 12),
@@ -185,7 +191,7 @@ class _SecuritypageState extends State<Securitypage> {
                       showCustomSnackbar(
                         title: "Enabled",
                         subtitle: "Biometric disabled Successfully",
-                        backgroundColor: Colors.blue,
+                        backgroundColor: Colors.green,
                         icon: Icons.check,
                       );
                     }
@@ -196,7 +202,7 @@ class _SecuritypageState extends State<Securitypage> {
                     showCustomSnackbar(
                       title: "Disabled",
                       subtitle: "Biometric disabled Successfully",
-                      backgroundColor: Colors.orange,
+                      backgroundColor: const Color.fromARGB(141, 255, 153, 0),
                       icon: Icons.check,
                     );
                   }
