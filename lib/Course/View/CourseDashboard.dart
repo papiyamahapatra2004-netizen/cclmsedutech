@@ -68,7 +68,7 @@ class _CourseDashboardState extends State<CourseDashboard> {
                     prefixIcon: Icon(Icons.search),
                   ),
                   onChanged: (value) {
-                    Get.find<Coursecontroller>().searchCourse(value);
+                    // Get.find<Coursecontroller>().searchCourse(value);
                   },
                 ),
               ),
@@ -117,6 +117,7 @@ class _CourseDashboardState extends State<CourseDashboard> {
         ),
         title: header(),
       ),
+      
       body: FutureBuilder(
         future: _futureCourseData,
         builder: (context, snapshot) {
@@ -248,7 +249,7 @@ class _CourseDashboardState extends State<CourseDashboard> {
       child: TextField(
         controller: searchCtrl,
         onChanged: (Value) {
-          Get.find<Coursecontroller>().searchCourse(Value);
+          // Get.find<Coursecontroller>().searchCourse(Value);
         },
         // onTap: () {
         //   openCourseSearchDialog();
