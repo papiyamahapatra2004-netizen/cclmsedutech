@@ -39,6 +39,8 @@ class SettingsScreenController {
       return err;
     }
   }
+ 
+
 
   //========== 2FA Authontication Start ==================
   static Future enabled2FaAuth(BuildContext context) async {
