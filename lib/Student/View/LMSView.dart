@@ -309,8 +309,8 @@ class _LmsviewState extends State<Lmsview> {
             CircleAvatar(
               radius: 22,
               // backgroundColor: const Color(0xFFEFF3FF),
-              backgroundColor: Theme.of(context).colorScheme.surfaceBright,
-              child: const Icon(Icons.description, color: Colors.blue),
+              backgroundColor: Theme.of(context).colorScheme.primary,
+              child: Icon(Icons.description, color: Colors.blue),
             ),
             const SizedBox(width: 14),
             Expanded(

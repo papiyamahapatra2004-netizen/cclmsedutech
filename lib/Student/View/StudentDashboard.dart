@@ -643,7 +643,7 @@ class _StudentDashboardState extends State<StudentDashboard> {
         const SizedBox(width: 14),
         _statCard(
           "INTERNAL MARKS",
-          "88 /100",
+          "88%",
           "AVG +12%",
           Colors.orange,
           Icons.bar_chart,

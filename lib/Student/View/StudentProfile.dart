@@ -142,9 +142,9 @@ class _StudentprofileState extends State<Studentprofile> {
                         ),
                         const SizedBox(height: 4),
                         Text(
-                           UserData.user!.two_factor_key == ""
-                          ? "ENABLED"
-                          : 'MANAGE',
+                          UserData.user!.two_factor_key == ""
+                              ? "ENABLED"
+                              : 'MANAGE',
                           style: GoogleFonts.inter(
                             fontSize: 12,
                             color: Colors.grey,
@@ -213,7 +213,9 @@ class _StudentprofileState extends State<Studentprofile> {
             _infoTile(
               icon: Icons.email,
               title: 'EMAIL ADDRESS',
-              value: UserData.user!.emailId == "" ? "No Email":UserData.user!.emailId,
+              value: UserData.user!.emailId == ""
+                  ? "No Email"
+                  : UserData.user!.emailId,
               trailing: Icons.copy,
               context: context,
             ),
@@ -301,7 +303,7 @@ class _StudentprofileState extends State<Studentprofile> {
               height: 42,
               decoration: BoxDecoration(
                 // color: const Color(0xFFF1F5F9),
-                color: Theme.of(context).colorScheme.surfaceBright,
+                color: Theme.of(context).colorScheme.primary,
                 borderRadius: BorderRadius.circular(12),
               ),
               child: Icon(icon, size: 20),
