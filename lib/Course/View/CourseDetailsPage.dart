@@ -307,7 +307,7 @@ class _CourseDetailsPageState extends State<CourseDetailsPage> {
                         style: TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.bold,
-                          color: Theme.of(context).colorScheme.onTertiary,
+                          color: Colors.white,
                         ),
                       ),
                     ),
@@ -370,8 +370,12 @@ class _CourseDetailsPageState extends State<CourseDetailsPage> {
                                               -1;
                                         }
                                       },
-                                      backgroundColor: Colors.white,
-                                      collapsedBackgroundColor: Colors.white,
+                                      backgroundColor: Theme.of(
+                                        context,
+                                      ).colorScheme.primaryContainer,
+                                      collapsedBackgroundColor: Theme.of(
+                                        context,
+                                      ).colorScheme.primaryContainer,
                                       iconColor: Theme.of(
                                         context,
                                       ).colorScheme.onTertiary,
@@ -442,7 +446,9 @@ class _CourseDetailsPageState extends State<CourseDetailsPage> {
                                                   horizontal: 5,
                                                 ),
                                                 decoration: BoxDecoration(
-                                                  color: Colors.white,
+                                                  color: Theme.of(context)
+                                                      .colorScheme
+                                                      .primaryContainer,
                                                   borderRadius:
                                                       BorderRadius.circular(10),
                                                 ),
