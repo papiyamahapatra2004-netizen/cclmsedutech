@@ -1,3 +1,6 @@
+import 'dart:async';
+
+import 'package:edutech/Student/Controller/examController.dart';
 import 'package:edutech/Student/widget/examScreenWidgets.dart';
 import 'package:edutech/getController/getxController.dart';
 import 'package:flutter/material.dart';
@@ -295,9 +298,16 @@ final List questionAndOption = [
 class _ExamScreenState extends State<ExamScreen> {
   @override
   void initState() {
+    call();
     super.initState();
-    getx.initAnswer(questionAndOption.length);
+
+    // getx.initAnswer(ExamquestionData.examQuestionData!.questions.length);
+    getx.initAnswer(20);
     startTimer("30 minute 20 second");
+  }
+
+  void call() {
+    ExamController.examQuestions();
   }
 
   @override
@@ -353,7 +363,7 @@ class _ExamScreenState extends State<ExamScreen> {
                   ],
                 ),
               ),
-              const Text(
+              Text(
                 "Advanced Word Processing",
                 style: TextStyle(
                   fontSize: 14,

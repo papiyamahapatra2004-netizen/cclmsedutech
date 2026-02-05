@@ -9,107 +9,98 @@ import 'package:get/get_state_manager/src/rx_flutter/rx_obx_widget.dart';
 final getx = Get.find<GetController>();
 
 //=========SubmitBox Start===============
-void submitExam(BuildContext context, totalQuestion) {
-  // start of dialog
-  showDialog(
+void submitExam(BuildContext context, int totalQuestion) {
+  // final ExamController getx = Get.find<ExamController>();
+
+  showGeneralDialog(
     context: context,
-    builder: (context) {
-      return AlertDialog(
-        insetPadding: EdgeInsets.all(15),
-        contentPadding: EdgeInsets.all(0),
-        content: Container(
-          padding: EdgeInsets.symmetric(vertical: 8, horizontal: 20),
-          width: MediaQuery.of(context).size.width,
-          height: MediaQuery.sizeOf(context).height / 1.4,
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(10),
-            color: Colors.white,
-          ),
-          child: Column(
-            // spacing: 20,
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              // Top gray line
-              Container(
-                height: 5,
-                width: 40,
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(10),
-                  color: Color(0xffE6E7EB),
-                ),
+    barrierDismissible: true,
+    barrierLabel: "Submit Exam",
+    transitionDuration: const Duration(milliseconds: 400),
+    pageBuilder: (context, animation, secondaryAnimation) {
+      return const SizedBox(); // Placeholder
+    },
+    transitionBuilder: (context, animation, secondaryAnimation, child) {
+      return ScaleTransition(
+        scale: CurvedAnimation(
+          parent: animation,
+          curve: Curves.easeOutBack, 
+        ),
+        child: FadeTransition(
+          opacity: animation,
+          child: Dialog(
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(20),
+            ),
+            elevation: 10,
+            backgroundColor: Colors.white,
+            child: Container(
+              padding: const EdgeInsets.all(20),
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(20),
               ),
-              CircleAvatar(
-                radius: 30,
-                backgroundColor: Color(0xff012052),
-                child: Icon(Icons.info, color: Color(0xff7FE617), size: 35),
-              ),
-              Column(
-                crossAxisAlignment:CrossAxisAlignment .center,
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
                 children: [
-                  Text(
-                    'Confirm Submission',
+                  Container(
+                    padding: const EdgeInsets.all(15),
+                    decoration: BoxDecoration(
+                      color: const Color(0xff7FE617).withOpacity(0.15),
+                      shape: BoxShape.circle,
+                    ),
+                    child: const Icon(
+                      Icons.assignment_turned_in_rounded,
+                      color: Color(0xff012052), // Brand Blue
+                      size: 40,
+                    ),
+                  ),
+                  const SizedBox(height: 15),
+
+                  // --- Title ---
+                  const Text(
+                    'Submit Your Exam?',
                     style: TextStyle(
                       color: Color(0xff012052),
-                      fontWeight: FontWeight.bold,
-                      fontSize: 20,
+                      fontWeight: FontWeight.w800,
+                      fontSize: 22,
+                      letterSpacing: 0.5,
                     ),
                   ),
-                  // green line
+                  const SizedBox(height: 8),
+                  const Text(
+                    'Are you sure you want to end this exam? You cannot undo this action.',
+                    textAlign: TextAlign.center,
+                    style: TextStyle(color: Colors.grey, fontSize: 13),
+                  ),
+                  const SizedBox(height: 20),
+
                   Container(
-                    height: 5,
-                    width: 40,
+                    padding: const EdgeInsets.symmetric(
+                      vertical: 15,
+                      horizontal: 10,
+                    ),
                     decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(10),
-                      color: Color(0xff7FE617),
+                      color: const Color(0xffF9FAFC),
+                      borderRadius: BorderRadius.circular(15),
+                      border: Border.all(color: Colors.grey.shade200),
                     ),
-                  ),
-                ],
-              ),
-              Container(
-                padding: EdgeInsets.all(15),
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(10),
-                  color: Color(0xffF9FAFC),
-                ),
-                child: Column(
-                  spacing: 8,
-                  children: [
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceAround,
                       children: [
-                        Text(
-                          'Total Questions',
-                          style: TextStyle(
-                            color: Color(0xff69707A),
-                            fontWeight: FontWeight.w500,
-                            fontSize: 15,
-                          ),
-                        ),
-                        Text(
+                        _buildStatItem(
+                          "Total",
                           totalQuestion.toString(),
-                          style: TextStyle(
-                            color: Color(0xff012052),
-                            fontWeight: FontWeight.bold,
-                            fontSize: 15,
-                          ),
+                          Colors.grey.shade700,
                         ),
-                      ],
-                    ),
-                    Divider(color: Color(0xFFD0D5D9)),
-                    Row(
-                      spacing: 10,
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Text(
-                          'Answered',
-                          style: TextStyle(
-                            color: Color(0xff69707A),
-                            fontWeight: FontWeight.w500,
-                            fontSize: 15,
-                          ),
+                        Container(
+                          height: 30,
+                          width: 1,
+                          color: Colors.grey.shade300,
                         ),
                         Obx(() {
                           int ans = 0;
+                          
                           for (
                             var i = 0;
                             i < getx.selectedAnswers.length;
@@ -119,30 +110,19 @@ void submitExam(BuildContext context, totalQuestion) {
                               ans++;
                             }
                           }
-                          return Text(
+                          return _buildStatItem(
+                            "Answered",
                             ans.toString(),
-                            style: TextStyle(
-                              color: Color(0xff012052),
-                              fontWeight: FontWeight.bold,
-                              fontSize: 15,
-                            ),
+                            const Color(0xff012052),
                           );
                         }),
-                      ],
-                    ),
-                    Divider(color: Color(0xFFD0D5D9)),
-                    Row(
-                      spacing: 10,
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Text(
-                          'Unanswered',
-                          style: TextStyle(
-                            color: Color(0xff69707A),
-                            fontWeight: FontWeight.w500,
-                            fontSize: 15,
-                          ),
+                        Container(
+                          height: 30,
+                          width: 1,
+                          color: Colors.grey.shade300,
                         ),
+
+                       
                         Obx(() {
                           int notans = 0;
                           for (
@@ -154,127 +134,157 @@ void submitExam(BuildContext context, totalQuestion) {
                               notans++;
                             }
                           }
-                          return Text(
+                          return _buildStatItem(
+                            "Skipped",
                             notans.toString(),
-                            style: TextStyle(
-                              color: Colors.red,
-                              fontWeight: FontWeight.bold,
-                              fontSize: 15,
-                            ),
+                            Colors.redAccent,
                           );
                         }),
                       ],
                     ),
-                  ],
-                ),
-              ),
-              Text(
-                'Once submitted, you cannot change your answers. Please ensure you have reviewed all flagged questions.',
-                style: TextStyle(
-                  color: Color(0xff64758D),
-                  fontWeight: FontWeight.w500,
-                ),
-                textAlign: TextAlign.center,
-              ),
-              ElevatedButton(
-                style: ElevatedButton.styleFrom(
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(8),
                   ),
-                  fixedSize: Size(MediaQuery.widthOf(context), 50),
-                  backgroundColor: Color(0xff7FE617),
-                ),
-                onPressed: () {},
-                child: Text(
-                  'Submit Now',
-                  style: TextStyle(
-                    color: Color(0xff012052),
-                    fontWeight: FontWeight.bold,
-                    fontSize: 15,
+
+                  const SizedBox(height: 25),
+
+                  // --- Buttons ---
+                  Row(
+                    children: [
+                      Expanded(
+                        child: OutlinedButton(
+                          onPressed: () => Navigator.pop(context),
+                          style: OutlinedButton.styleFrom(
+                            padding: const EdgeInsets.symmetric(vertical: 14),
+                            side: const BorderSide(color: Color(0xFFD0D5D9)),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(10),
+                            ),
+                          ),
+                          child: const Text(
+                            'Review',
+                            style: TextStyle(
+                              color: Color(0xff64758D),
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                        ),
+                      ),
+                      const SizedBox(width: 12),
+
+                      // Submit Button (Filled)
+                      Expanded(
+                        child: ElevatedButton(
+                          onPressed: () {
+                            Navigator.pop(context);
+                          },
+                          style: ElevatedButton.styleFrom(
+                            padding: const EdgeInsets.symmetric(vertical: 14),
+                            backgroundColor: const Color(
+                              0xff7FE617,
+                            ), // Neon Green
+                            elevation: 0,
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(10),
+                            ),
+                          ),
+                          child: const Text(
+                            'Submit Now',
+                            style: TextStyle(
+                              color: Color(0xff012052), // Brand Blue Text
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ],
                   ),
-                ),
-              ),
-              ElevatedButton(
-                style: ElevatedButton.styleFrom(
-                  shape: RoundedRectangleBorder(
-                    side: BorderSide(color: Color(0xFFD0D5D9)),
-                    borderRadius: BorderRadius.circular(8),
+
+                  const SizedBox(height: 15),
+                  const Text(
+                    'CCLMS EDUTECH',
+                    style: TextStyle(
+                      color: Color(0xffA1A4AB),
+                      fontWeight: FontWeight.bold,
+                      fontSize: 10,
+                      letterSpacing: 1,
+                    ),
                   ),
-                  fixedSize: Size(MediaQuery.widthOf(context), 50),
-                  backgroundColor: Colors.white,
-                  elevation: 0,
-                ),
-                onPressed: () {
-                  Navigator.pop(context);
-                },
-                child: Text(
-                  'Review Answers',
-                  style: TextStyle(
-                    color: Color(0xff012052),
-                    fontWeight: FontWeight.bold,
-                    fontSize: 15,
-                  ),
-                ),
+                ],
               ),
-              Text(
-                'CCLMS EDUTECH',
-                style: TextStyle(
-                  color: Color(0xffA1A4AB),
-                  fontWeight: FontWeight.bold,
-                  fontSize: 12,
-                ),
-              ),
-            ],
+            ),
           ),
         ),
       );
     },
   );
-  // end of dialog
+}
+
+Widget _buildStatItem(String label, String value, Color color) {
+  return Column(
+    children: [
+      Text(
+        value,
+        style: TextStyle(
+          fontSize: 20,
+          fontWeight: FontWeight.bold,
+          color: color,
+        ),
+      ),
+      const SizedBox(height: 4),
+      Text(
+        label,
+        style: TextStyle(
+          fontSize: 12,
+          color: Colors.grey.shade600,
+          fontWeight: FontWeight.w500,
+        ),
+      ),
+    ],
+  );
 }
 //=========SubmitBox End===============
 
 //=========Timer Start===============
- int parseTimeToSeconds(String time) {
-    final minuteReg = RegExp(r'(\d+)\s*minute');
-    final secondReg = RegExp(r'(\d+)\s*second');
+int parseTimeToSeconds(String time) {
+  final minuteReg = RegExp(r'(\d+)\s*minute');
+  final secondReg = RegExp(r'(\d+)\s*second');
 
-    int minutes = 0;
-    int seconds = 0;
+  int minutes = 0;
+  int seconds = 0;
 
-    final minuteMatch = minuteReg.firstMatch(time);
-    final secondMatch = secondReg.firstMatch(time);
+  final minuteMatch = minuteReg.firstMatch(time);
+  final secondMatch = secondReg.firstMatch(time);
 
-    if (minuteMatch != null) {
-      minutes = int.parse(minuteMatch.group(1)!);
+  if (minuteMatch != null) {
+    minutes = int.parse(minuteMatch.group(1)!);
+  }
+
+  if (secondMatch != null) {
+    seconds = int.parse(secondMatch.group(1)!);
+  }
+
+  return (minutes * 60) + seconds;
+}
+
+// Start timer
+void startTimer(String apiTime) {
+  getx.remainingSeconds.value = parseTimeToSeconds(apiTime);
+
+  getx.timer?.cancel(); // safety
+
+  getx.timer = Timer.periodic(const Duration(seconds: 1), (timer) {
+    if (getx.remainingSeconds.value <= 0) {
+      getx.timer?.cancel();
+    } else {
+      getx.remainingSeconds.value--;
     }
+  });
+}
 
-    if (secondMatch != null) {
-      seconds = int.parse(secondMatch.group(1)!);
-    }
+// MM:SS format
+String get timeTextFun {
+  final minutes = getx.remainingSeconds.value ~/ 60;
+  final seconds = getx.remainingSeconds.value % 60;
+  return '${minutes.toString().padLeft(2, '0')}:${seconds.toString().padLeft(2, '0')}';
+}
 
-    return (minutes * 60) + seconds;
-  }
-
-  // Start timer
-  void startTimer(String apiTime) {
-   getx. remainingSeconds.value = parseTimeToSeconds(apiTime);
-
-   getx. timer?.cancel(); // safety
-
-    getx. timer = Timer.periodic(const Duration(seconds: 1), (timer) {
-      if (getx. remainingSeconds.value <= 0) {
-       getx. timer?.cancel();
-      } else {
-       getx. remainingSeconds.value--;
-      }
-    });
-  }
-
-  // MM:SS format
-  String get timeTextFun {
-    final minutes =getx. remainingSeconds.value ~/ 60;
-    final seconds =getx. remainingSeconds.value % 60;
-    return '${minutes.toString().padLeft(2, '0')}:${seconds.toString().padLeft(2, '0')}';
-  }
 //=========Timer End===============
