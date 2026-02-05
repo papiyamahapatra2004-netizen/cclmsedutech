@@ -1,6 +1,7 @@
 import 'package:edutech/Student/Controller/lmsController.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:intl/intl.dart';
 
 class Lmsview extends StatefulWidget {
   const Lmsview({super.key});
@@ -230,16 +231,19 @@ class _LmsviewState extends State<Lmsview> {
                 }
 
                 var holidayList = snapshot.data;
-               
+
                 return ListView.builder(
                   itemCount: holidayList.length,
+                  shrinkWrap: true,
                   itemBuilder: (context, index) {
                     final data = holidayList[index];
-                      DateTime parsedDate = DateTime.parse(data["holiday_date"]);
+                    DateTime parsedDate = DateTime.parse(data["holiday_date"]);
+                    String date = DateFormat('dd').format(parsedDate);
+                    String month = DateFormat('MMM').format(parsedDate);
                     return _eventTile(
-                      "OCT",
-                      "28",
-                      "Annual Sports Day",
+                      month.toString(),
+                      date.toString(),
+                      data["event_name"].toString(),
                       "Main Campus Stadium • 08:00 AM",
                       context,
                     );
@@ -247,29 +251,6 @@ class _LmsviewState extends State<Lmsview> {
                 );
               },
             ),
-            _eventTile(
-              "OCT",
-              "28",
-              "Annual Sports Day",
-              "Main Campus Stadium • 08:00 AM",
-              context,
-            ),
-            _eventTile(
-              "OCT",
-              "31",
-              "Diwali Vacation Starts",
-              "Campus Closed • Holidays",
-              context,
-            ),
-            _eventTile(
-              "NOV",
-              "05",
-              "Alumni Networking Meet",
-              "Conference Hall A • 04:00 PM",
-              context,
-            ),
-
-            const SizedBox(height: 30),
           ],
         ),
       ),

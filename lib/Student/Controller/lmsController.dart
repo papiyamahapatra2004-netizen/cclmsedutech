@@ -20,11 +20,11 @@ class LmsController {
         headers: {'Authorization': 'Bearer $token'},
         body: {"month": "01", "year": currentYear},
       );
-      if(response.statusCode == 200){
+      if (response.statusCode == 200) {
         final data = jsonDecode(response.body);
+        log(response.body.toString());
         return data["info"];
       }
-      log(response.body.toString());
     } catch (err) {
       log(err.toString());
     }
