@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:edutech/Student/View/ChangePassword.dart';
 import 'package:edutech/Student/View/TwoFactorPage.dart';
 import 'package:edutech/Student/widget/snakebar.dart';
@@ -19,17 +21,12 @@ class Securitypage extends StatefulWidget {
 class _SecuritypageState extends State<Securitypage> {
   final getx = Get.find<GetController>();
   bool biometricEnabled = false;
-  
+
   final biometricService = BiometricService();
   Future<void> _loadBiometricState() async {
     final prefs = await SharedPreferences.getInstance();
     setState(() {
       biometricEnabled = prefs.getBool('biometricEnabled') ?? false;
-      if(biometricEnabled){
-        getx.privacyPercentage.value+=25;
-      }else{
-        getx.privacyPercentage.value-=25;
-      }
     });
   }
 
@@ -43,7 +40,7 @@ class _SecuritypageState extends State<Securitypage> {
     super.initState();
     _loadBiometricState().then((_) {
       if (biometricEnabled) {
-        getx.privacyPercentage.value = 25;
+        getx.privacyPercentage.value += 25;
         biometricService.authenticate();
       }
     });
@@ -184,7 +181,7 @@ class _SecuritypageState extends State<Securitypage> {
                     if (authenticated) {
                       setState(() => biometricEnabled = true);
                       _saveBiometricState(true);
-
+                      getx.privacyPercentage.value += 25;
                       showCustomSnackbar(
                         title: "Enabled",
                         subtitle: "Biometric disabled Successfully",
@@ -195,6 +192,7 @@ class _SecuritypageState extends State<Securitypage> {
                   } else {
                     setState(() => biometricEnabled = false);
                     _saveBiometricState(false);
+                    getx.privacyPercentage.value -= 25;
                     showCustomSnackbar(
                       title: "Disabled",
                       subtitle: "Biometric disabled Successfully",
@@ -206,7 +204,7 @@ class _SecuritypageState extends State<Securitypage> {
               ),
 
               Obx(
-                ()=> _switchTile(
+                () => _switchTile(
                   Icons.notifications_none,
                   "Login Alerts",
                   "Get notified of new sign-ins",
@@ -214,6 +212,11 @@ class _SecuritypageState extends State<Securitypage> {
                   context: context,
                   onChanged: (value) {
                     getx.loginAlertSwitch.value = value;
+                    if (value) {
+                      getx.privacyPercentage.value += 25;
+                    } else {
+                      getx.privacyPercentage.value -= 25;
+                    }
                   },
                 ),
               ),
@@ -238,13 +241,23 @@ class _SecuritypageState extends State<Securitypage> {
             _sectionTitle("PRIVACY CONTROLS"),
 
             _settingsCard([
-              _switchTile(
-                Icons.shield,
-                "Privacy Shield",
-                "Anonymize usage statistics",
+              Obx(
+                () => _switchTile(
+                  Icons.shield,
+                  "Privacy Shield",
+                  "Anonymize usage statistics",
 
-                false,
-                context: context,
+                  getx.previcyShild.value,
+                  context: context,
+                  onChanged: (value) {
+                    getx.previcyShild.value = value;
+                    if (value) {
+                      getx.privacyPercentage.value += 25;
+                    } else {
+                      getx.privacyPercentage.value -= 25;
+                    }
+                  },
+                ),
               ),
               _tile(
                 Icons.remove_red_eye_outlined,

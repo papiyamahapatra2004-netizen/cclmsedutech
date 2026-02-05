@@ -1,16 +1,55 @@
+import 'dart:io';
+import 'dart:math';
+import 'dart:convert';
+
+import 'package:edutech/Student/Controller/feesController.dart';
+import 'package:edutech/Student/Model/feesModel.dart';
 import 'package:edutech/getController/getxController.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+
 import 'package:get/get.dart';
+import 'package:google_fonts/google_fonts.dart';
+
+import 'package:intl/intl.dart';
 
 class Paymentdetails extends StatefulWidget {
-  const Paymentdetails({super.key});
+  final String token;
+  const Paymentdetails({super.key, required this.token});
 
   @override
   State<Paymentdetails> createState() => _PaymentdetailsState();
 }
 
 class _PaymentdetailsState extends State<Paymentdetails> {
-  GetController getX = Get.find<GetController>();
+  final GetController getx = GetController();
+
+  final TextEditingController _searchController = TextEditingController();
+
+  late Future<StudentFees> studentFeesFuture;
+  String formatDate(DateTime date) {
+    return DateFormat('dd/MM/yyyy').format(date);
+  }
+
+  void formateDate() {}
+
+  @override
+  void initState() {
+    feachData();
+
+    super.initState();
+  }
+
+  Future<void> feachData() async {
+    studentFeesFuture = Feescontroller().fetchStudentFees(widget.token)
+      ..then((value) {
+        print("API success");
+        print(value);
+      }).catchError((error) {
+        print("API error: $error");
+      });
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -40,75 +79,146 @@ class _PaymentdetailsState extends State<Paymentdetails> {
           ),
         ],
       ),
-      body: SingleChildScrollView(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            _searchBar(),
-            const SizedBox(height: 24),
-
-            Text(
-              "Upcoming Payment",
-              style: TextStyle(
-                fontSize: 18,
-                fontWeight: FontWeight.w600,
+      body: FutureBuilder<StudentFees>(
+        future: studentFeesFuture,
+        builder: (context, snapshot) {
+          if (snapshot.connectionState == ConnectionState.waiting) {
+            return Center(
+              child: CircularProgressIndicator(
                 color: Theme.of(context).colorScheme.onTertiary,
               ),
-            ),
-            const SizedBox(height: 12),
+            );
+          } else if (snapshot.hasError) {
+            return Center(
+              child: Text(
+                'Error fetching fees:\n${snapshot.error}',
+                textAlign: TextAlign.center,
+                style: const TextStyle(color: Colors.red),
+              ),
+            );
+          } else if (snapshot.hasData) {
+            final fees = snapshot.data!;
+            return SingleChildScrollView(
+              padding: const EdgeInsets.all(16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  _searchBar(),
+                  const SizedBox(height: 24),
 
-            _upcomingPaymentCard(),
-            const SizedBox(height: 28),
+                  Obx(
+                    () => getx.checkSearch.value
+                        ? SizedBox.shrink()
+                        : Column(
+                            children: [
+                              Align(
+                                alignment: Alignment.centerLeft,
+                                child: Text(
+                                  "Upcoming Payment",
+                                  style: TextStyle(
+                                    fontSize: 18,
+                                    fontWeight: FontWeight.w600,
+                                    color: Theme.of(
+                                      context,
+                                    ).colorScheme.onTertiary,
+                                  ),
+                                ),
+                              ),
 
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Text(
-                  "Payment History",
-                  style: TextStyle(
-                    fontSize: 18,
-                    fontWeight: FontWeight.w600,
-                    color: Theme.of(context).colorScheme.onTertiary,
+                              SizedBox(height: 12),
+
+                              _upcomingPaymentCard(fees.upcomingFees),
+
+                              SizedBox(height: 28),
+
+                              Row(
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
+                                children: [
+                                  Text(
+                                    "Payment History",
+                                    style: TextStyle(
+                                      fontSize: 18,
+                                      fontWeight: FontWeight.w600,
+                                      color: Theme.of(
+                                        context,
+                                      ).colorScheme.onTertiary,
+                                    ),
+                                  ),
+                                  Obx(
+                                    () => GestureDetector(
+                                      onTap: () {
+                                        getx.showAll.value =
+                                            !getx.showAll.value;
+                                      },
+                                      child: Text(
+                                        getx.showAll.value
+                                            ? "View Less"
+                                            : "View All",
+                                        style: TextStyle(color: Colors.blue),
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ),
+
+                              SizedBox(height: 12),
+                            ],
+                          ),
                   ),
-                ),
-                Text("View All", style: TextStyle(color: Colors.blue)),
-              ],
-            ),
-            const SizedBox(height: 12),
 
-            _historyItem(
-              title: "Addmission Fee",
-              date: "Paid on Sept 15, 2023",
-              amount: "\₹299.00",
-              method: "Cash",
-            ),
-            _historyItem(
-              title: "1st Installment",
-              date: "Paid on Aug 15, 2023",
-              amount: "\₹450.00",
-              method: "Cash Pay",
-            ),
-            _historyItem(
-              title: "2nd Installment",
-              date: "Paid on July 15, 2023",
-              amount: "\₹150.00",
-              method: "Cash Pay",
-            ),
-            _historyItem(
-              title: "3rd Installment",
-              date: "Paid on June 15, 2023",
-              amount: "\₹99.00",
-              method: "Bank Payment",
-            ),
-            const SizedBox(height: 20),
-          ],
-        ),
+                  Obx(() {
+                    final filteredPaid = Feescontroller().filteredPaidFees(
+                      fees.paidFees,
+                    );
+
+                    if (filteredPaid.isEmpty) {
+                      return Container(
+                        height: 600,
+                        child: Center(
+                          child: Text(
+                            "No results found",
+                            style: TextStyle(
+                              color: Colors.grey.shade600,
+                              fontSize: 16,
+                            ),
+                          ),
+                        ),
+                      );
+                    }
+                    final displayedPaid = getx.showAll.value
+                        ? filteredPaid
+                        : filteredPaid.take(3).toList();
+
+                    return Column(
+                      children: displayedPaid
+                          .map(
+                            (paid) => _historyItem(
+                              title: paid.feesType,
+                              date:
+                                  "Paid on ${formatDate(DateTime.parse(paid.feesDate))}",
+
+                              amount:
+                                  "₹${paid.payable_amount.toStringAsFixed(2)}",
+                              method: paid.paidBy,
+                            ),
+                          )
+                          .toList(),
+                    );
+                  }),
+
+                  const SizedBox(height: 20),
+                ],
+              ),
+            );
+          } else {
+            return const Center(child: Text('No fees data available'));
+          }
+        },
       ),
     );
   }
 
-  // 🔍 Search Bar
   Widget _searchBar() {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -118,12 +228,47 @@ class _PaymentdetailsState extends State<Paymentdetails> {
         borderRadius: BorderRadius.circular(30),
       ),
       child: Row(
-        children: const [
-          Icon(Icons.search, color: Colors.grey),
-          SizedBox(width: 10),
-          Text(
-            "Search by course or date...",
-            style: TextStyle(color: Colors.grey),
+        children: [
+          Icon(Icons.search, color: Colors.grey.shade600),
+          const SizedBox(width: 10),
+
+          Expanded(
+            child: TextField(
+              style: TextStyle(color: Theme.of(context).colorScheme.onTertiary),
+              cursorColor: Theme.of(context).colorScheme.onTertiary,
+              controller: _searchController,
+
+              onTapOutside: (event) =>
+                  FocusManager.instance.primaryFocus?.unfocus(),
+
+              onChanged: (value) {
+                Feescontroller().searchFeesHistory(value);
+                getx.checkSearch.value = value.isNotEmpty;
+              },
+
+              decoration: InputDecoration(
+                hintText: "Search by date or fees ...",
+                hintStyle: TextStyle(color: Colors.grey.shade600),
+                border: InputBorder.none,
+
+                isDense: true,
+                contentPadding: EdgeInsets.zero,
+              ),
+            ),
+          ),
+
+          Obx(
+            () => getx.checkSearch.value
+                ? GestureDetector(
+                    onTap: () {
+                      _searchController.clear();
+                      getx.checkSearch.value = false;
+                      Feescontroller().searchFeesHistory('');
+                      FocusManager.instance.primaryFocus?.unfocus();
+                    },
+                    child: Icon(Icons.cancel, color: Colors.grey.shade600),
+                  )
+                : SizedBox.shrink(),
           ),
         ],
       ),
@@ -131,115 +276,189 @@ class _PaymentdetailsState extends State<Paymentdetails> {
   }
 
   // 💳 Upcoming Payment Card
-  Widget _upcomingPaymentCard() {
-    return Container(
-      padding: const EdgeInsets.all(20),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(22),
-        //  colors: [Color(0xFF0B1F44), Color(0xFF102B5E)],
-        gradient: getX.isdarkMode.value
-            ? LinearGradient(
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-                colors: [
-                  Color(0xFF0E1A1F),
-                  Color(0xFF13262C),
-                  Color(0xFF18352F),
-                ],
-              )
-            : LinearGradient(colors: [Color(0xFF0B1F44), Color(0xFF102B5E)]),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: const [
-                  Text(
-                    "DUE FOR CCLMS EDUTECH",
-                    style: TextStyle(color: Colors.white70, fontSize: 12),
+  Widget _upcomingPaymentCard(UpcomingFee upcomingFee) {
+    getx.startCountdown(upcomingFee.instDate);
+    print(getx.isdarkMode.value.toString());
+    return Obx(
+      () => Container(
+        padding: EdgeInsets.all(20),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(22),
+
+          gradient: getx.isdarkMode.value
+              ? LinearGradient(
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                  colors: [
+                    Color(0xFF0E1A1F),
+                    Color(0xFF13262C),
+                    Color(0xFF18352F),
+                  ],
+                )
+              : LinearGradient(colors: [Color(0xFF0B1F44), Color(0xFF102B5E)]),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      "DUE FOR CCLMS EDUTECH",
+                      style: TextStyle(color: Colors.white70, fontSize: 12),
+                    ),
+                    SizedBox(height: 4),
+                    Text(
+                      upcomingFee.instType,
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontSize: 16,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ],
+                ),
+                getx.days.value <= 0 &&
+                        getx.hours.value <= 0 &&
+                        getx.mins.value <= 0
+                    ? Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 14,
+                          vertical: 6,
+                        ),
+                        decoration: BoxDecoration(
+                          color: Color.fromARGB(95, 122, 4, 4),
+                          borderRadius: BorderRadius.circular(10),
+                          border: Border.all(color: Colors.red, width: 1),
+                        ),
+                        child: const Text(
+                          "PENDING",
+                          style: TextStyle(
+                            fontWeight: FontWeight.bold,
+                            fontSize: 12,
+                            color: Colors.white,
+                          ),
+                        ),
+                      )
+                    : Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 14,
+                          vertical: 6,
+                        ),
+                        decoration: BoxDecoration(
+                          color: Color(0xFF9CFF00),
+                          borderRadius: BorderRadius.circular(20),
+                        ),
+                        child: Text(
+                          "PENDING",
+                          style: TextStyle(
+                            // color: Theme.of(context).colorScheme.onTertiary,
+                            fontWeight: FontWeight.bold,
+                            fontSize: 12,
+                          ),
+                        ),
+                      ),
+              ],
+            ),
+
+            const SizedBox(height: 20),
+
+            Text("Amount Due", style: TextStyle(color: Colors.white70)),
+            SizedBox(height: 6),
+            Text(
+              "\₹${upcomingFee.amount.toStringAsFixed(2)}",
+              style: TextStyle(
+                color: Colors.white,
+                fontSize: 36,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+
+            const SizedBox(height: 20),
+
+            Obx(() {
+              if (getx.days.value <= 0 &&
+                  getx.hours.value <= 0 &&
+                  getx.mins.value <= 0) {
+                return Container(
+                  width: double.infinity,
+                  decoration: BoxDecoration(
+                    color: Color.fromARGB(95, 122, 4, 4),
+                    borderRadius: BorderRadius.circular(10),
+                    border: Border.all(color: Colors.red, width: 1),
                   ),
-                  SizedBox(height: 4),
-                  Text(
-                    "5th Installment",
-                    style: TextStyle(
-                      color: Colors.white,
-                      fontSize: 16,
-                      fontWeight: FontWeight.w600,
+                  child: Center(
+                    child: Padding(
+                      padding: const EdgeInsets.all(18.0),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Icon(
+                            Icons.error_outline,
+                            color: Colors.red,
+                            size: 20,
+                          ),
+                          const SizedBox(width: 6),
+                          Text(
+                            "You have pending payment",
+                            style: GoogleFonts.poppins(
+                              color: Colors.white70,
+                              fontWeight: FontWeight.w500,
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
                   ),
+                );
+              }
+              return Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  _timeBox(getx.days.value.toString(), "DAYS"),
+                  _timeBox(getx.hours.value.toString(), "HOURS"),
+                  _timeBox(getx.mins.toString(), "MINS"),
                 ],
-              ),
-              Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 14,
-                  vertical: 6,
-                ),
-                decoration: BoxDecoration(
-                  color: Color(0xFF9CFF00),
-                  borderRadius: BorderRadius.circular(20),
-                ),
-                child: const Text(
-                  "PENDING",
-                  style: TextStyle(fontWeight: FontWeight.bold, fontSize: 12),
-                ),
-              ),
-            ],
-          ),
+              );
+            }),
 
-          const SizedBox(height: 20),
+            const SizedBox(height: 20),
 
-          const Text("Amount Due", style: TextStyle(color: Colors.white70)),
-          const SizedBox(height: 6),
-          const Text(
-            "\₹450.00",
-            style: TextStyle(
-              color: Colors.white,
-              fontSize: 36,
-              fontWeight: FontWeight.bold,
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(
+                  upcomingFee.instDate != null
+                      ? "Due: ${formatDate(DateTime.parse(upcomingFee.instDate!))}"
+                      : "",
+
+                  style: TextStyle(color: Colors.white70),
+                ),
+                Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 26,
+                    vertical: 12,
+                  ),
+                  decoration: BoxDecoration(
+                    color: Color(0xFF9CFF00),
+                    borderRadius: BorderRadius.circular(30),
+                  ),
+                  child: Text(
+                    "Pay Now",
+                    style: TextStyle(
+                      fontWeight: FontWeight.bold,
+
+                      // color: Theme.of(context).colorScheme.onTertiary,
+                    ),
+                  ),
+                ),
+              ],
             ),
-          ),
-
-          const SizedBox(height: 20),
-
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              _timeBox("03", "DAYS"),
-              _timeBox("12", "HOURS"),
-              _timeBox("45", "MINS"),
-            ],
-          ),
-
-          const SizedBox(height: 20),
-
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              const Text(
-                "Due: Oct 15, 2023",
-                style: TextStyle(color: Colors.white70),
-              ),
-              Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 26,
-                  vertical: 12,
-                ),
-                decoration: BoxDecoration(
-                  color: Color(0xFF9CFF00),
-                  borderRadius: BorderRadius.circular(30),
-                ),
-                child: const Text(
-                  "Pay Now",
-                  style: TextStyle(fontWeight: FontWeight.bold),
-                ),
-              ),
-            ],
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
@@ -330,7 +549,7 @@ class _PaymentdetailsState extends State<Paymentdetails> {
               fontSize: 12,
             ),
           ),
-          const SizedBox(height: 14),
+          const SizedBox(height: 6),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
@@ -341,7 +560,20 @@ class _PaymentdetailsState extends State<Paymentdetails> {
                   color: Theme.of(context).colorScheme.onTertiary,
                 ),
               ),
-              const Icon(Icons.download, size: 18),
+              IconButton(
+                icon: Icon(
+                  Icons.remove_red_eye_sharp,
+                  size: 18,
+                  // color: Colors.white,
+                  color: Theme.of(context).colorScheme.onTertiary,
+                ),
+
+                onPressed: () {
+                  Feescontroller().openPdfInDrive(
+                    "https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf",
+                  );
+                },
+              ),
             ],
           ),
         ],
