@@ -102,6 +102,7 @@ class GetController extends GetxController {
   RxBool acadamicAlert = false.obs;
   RxBool submitOtpFlag = false.obs;
 
+
   // ================================Getx Fees Controller===========
 
   RxInt days = 0.obs;

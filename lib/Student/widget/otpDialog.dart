@@ -1,14 +1,19 @@
 import 'dart:developer';
 
+import 'package:edutech/Student/Controller/settingsScreenController.dart';
 import 'package:edutech/Student/View/studentpasswordchange.dart';
 import 'package:edutech/Student/widget/snakebar.dart';
+import 'package:edutech/getController/getxController.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:get/utils.dart';
 import 'package:pinput/pinput.dart';
 // ============ OTP Dialog =============
 
-Future<dynamic> otpDialog(BuildContext context, String otpdata) {
-  final otpverify = TextEditingController();
+Future<dynamic> otpDialog(BuildContext context, otp, type) {
+  final TextEditingController otpController = TextEditingController();
+  final getx = Get.find<GetController>();
+
   // ======= OTP Boxes theme ========
   final defaultPinTheme = PinTheme(
     width: 56,
@@ -39,187 +44,179 @@ Future<dynamic> otpDialog(BuildContext context, String otpdata) {
     context: context,
     barrierDismissible: false,
     builder: (context) {
-      return SingleChildScrollView(
-        child: Center(
-          child: Dialog(
-            backgroundColor: Colors.transparent,
-            insetPadding: const EdgeInsets.symmetric(horizontal: 20),
-            child: Stack(
-              children: [
-                Container(
-                  padding: const EdgeInsets.fromLTRB(24, 40, 24, 30),
-                  decoration: BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: BorderRadius.circular(22),
-                  ),
-                  child: Form(
-                    key: otpKey,
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Container(
-                          width: 90,
-                          height: 90,
-                          decoration: BoxDecoration(
-                            shape: BoxShape.circle,
-                            color: const Color(0xFFE5EEF4),
-                          ),
-                          child: Center(
-                            child: const Icon(
-                              Icons.mail_outline_outlined,
-                              size: 40,
-                              color: Color(0xFF0E2246),
-                            ),
-                          ),
+      return Dialog(
+        backgroundColor: Colors.transparent,
+        insetPadding: const EdgeInsets.symmetric(horizontal: 20),
+        child: SingleChildScrollView(
+          padding: EdgeInsets.only(
+            bottom: MediaQuery.of(context).viewInsets.bottom,
+          ),
+          child: Stack(
+            children: [
+              Container(
+                padding: const EdgeInsets.fromLTRB(24, 40, 24, 30),
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(22),
+                ),
+                child: Form(
+                  key: otpKey,
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Container(
+                        width: 90,
+                        height: 90,
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          color: const Color(0xFFE5EEF4),
                         ),
-
-                        const SizedBox(height: 28),
-
-                        const Text(
-                          "Verify OTP",
-                          textAlign: TextAlign.center,
-                          style: TextStyle(
-                            fontSize: 26,
-                            fontWeight: FontWeight.w700,
+                        child: Center(
+                          child: const Icon(
+                            Icons.mail_outline_outlined,
+                            size: 40,
                             color: Color(0xFF0E2246),
-                            height: 1.3,
-                            fontFamily: "Serif",
                           ),
                         ),
-                        SizedBox(height: 5),
-                        const Text(
-                          "Enter the 4-digit code sent to your\nregistered email",
-                          textAlign: TextAlign.center,
-                          style: TextStyle(
-                            color: Color(0xFF0E2246),
-                            height: 1.3,
-                            fontFamily: "Serif",
-                          ),
+                      ),
+
+                      const SizedBox(height: 28),
+
+                      const Text(
+                        "Verify OTP",
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                          fontSize: 26,
+                          fontWeight: FontWeight.w700,
+                          color: Color(0xFF0E2246),
+                          height: 1.3,
+                          fontFamily: "Serif",
                         ),
-
-                        const SizedBox(height: 18),
-
-                        Pinput(
-                          controller: otpverify,
-                          defaultPinTheme: defaultPinTheme,
-                          focusedPinTheme: focusedPinTheme,
-                          submittedPinTheme: submittedPinTheme,
-                          validator: (s) {
-                            if (s == null || s.length != 4) {
-                              return 'Please enter a valid 4-digit OTP';
-                            }
-                            return null;
-                          },
-                          pinputAutovalidateMode:
-                              PinputAutovalidateMode.onSubmit,
+                      ),
+                      SizedBox(height: 5),
+                      const Text(
+                        "Enter the 4-digit code sent to your\nregistered email",
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                          color: Color(0xFF0E2246),
+                          height: 1.3,
+                          fontFamily: "Serif",
                         ),
+                      ),
 
-                        const SizedBox(height: 28),
+                      const SizedBox(height: 18),
 
-                        SizedBox(
+                      Pinput(
+                        defaultPinTheme: defaultPinTheme,
+                        focusedPinTheme: focusedPinTheme,
+                        submittedPinTheme: submittedPinTheme,
+                        controller: otpController,
+                        validator: (s) {
+                          if (s == null || s.length != 4) {
+                            return 'Please enter a valid 4-digit OTP';
+                          }
+                          return null;
+                        },
+                        pinputAutovalidateMode: PinputAutovalidateMode.onSubmit,
+                      ),
+
+                      const SizedBox(height: 28),
+
+                      Obx(
+                        () => SizedBox(
                           width: double.infinity,
                           height: 52,
-                          child: ElevatedButton(
-                            style: ElevatedButton.styleFrom(
-                              foregroundColor: Colors.white,
-                              backgroundColor: const Color(0xff015697),
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(14),
-                              ),
-                              elevation: 0,
-                            ),
+                          child: !getx.submitOtpFlag.value
+                              ? ElevatedButton(
+                                  style: ElevatedButton.styleFrom(
+                                    foregroundColor: Colors.white,
+                                    backgroundColor: const Color(0xff015697),
+                                    shape: RoundedRectangleBorder(
+                                      borderRadius: BorderRadius.circular(14),
+                                    ),
+                                    elevation: 0,
+                                  ),
+                                  onPressed: () async {
+                                    // submit OTP
+                                    final isValid =
+                                        otpKey.currentState?.validate() ??
+                                        false;
+                                    if (otp.toString() ==
+                                            otpController.text.toString() &&
+                                        isValid) {
+                                      if (type == "settings") {
+                                        await SettingsScreenController.enabled2FaAuthVarify(
+                                          context,
+                                          otp,
+                                        );
+                                      } else if (type ==
+                                          'StudentForgotPassword') {
+                                        Get.to(() => Confirempassword());
+                                      }
+                                    } else {
+                                      showCustomSnackbar(
+                                        title: "Invalid OTP",
+                                        subtitle: "Please input Valid OTP!",
+                                        backgroundColor: Colors.red,
+                                        icon: Icons.info,
+                                      );
+                                    }
+                                  },
+
+                                  child: const Text(
+                                    "Submit OTP",
+                                    style: TextStyle(
+                                      fontSize: 18,
+                                      fontWeight: FontWeight.w700,
+                                    ),
+                                  ),
+                                )
+                              : Center(child: CircularProgressIndicator()),
+                        ),
+                      ),
+
+                      const SizedBox(height: 18),
+
+                      Row(
+                        children: [
+                          Text("Didn't receive the code?"),
+                          TextButton(
                             onPressed: () {
-                              if (otpverify.text == otpdata) {
-                                showCustomSnackbar(
-                                  'Successfully',
-                                  "OTP verify successfully",
-                                  Colors.green,
-                                  Icon(Icons.verified_user_outlined),
-                                );
-                                Get.to(() => Confirempassword());
-                              } else {
-                                showCustomSnackbar(
-                                  'Error',
-                                  "OTP not valid",
-                                  Colors.red,
-                                  Icon(Icons.verified_user_outlined),
-                                );
-                              }
-
-                              // if(otpverify.text==)
-
-                              // if (isValid) {
-                              //   log(otpKey.currentContext.);
-                              //   // showCustomSnackbar(
-                              //   //   'Successfully',
-                              //   //   "OTP verify successfully",
-                              //   //   Colors.green,
-                              //   //   Icon(Icons.verified_user_outlined),
-                              //   // );
-                              //   // Navigator.pop(context);
-                              // } else {
-                              //   showCustomSnackbar(
-                              //     'Error',
-                              //     "OTP not valid",
-                              //     Colors.red,
-                              //     Icon(Icons.verified_user_outlined),
-                              //   );
-                              // }
+                              // Code to resend OTP
                             },
 
                             child: const Text(
-                              "Submit OTP",
+                              "Resend OTP",
                               style: TextStyle(
-                                fontSize: 18,
-                                fontWeight: FontWeight.w700,
+                                fontSize: 16,
+                                fontWeight: FontWeight.w600,
+                                color: Color(0xFF0E2246),
                               ),
                             ),
                           ),
-                        ),
-
-                        const SizedBox(height: 18),
-
-                        Row(
-                          children: [
-                            Text("Didn't receive the code?"),
-                            TextButton(
-                              onPressed: () {
-                                // Code to resend OTP
-                              },
-
-                              child: const Text(
-                                "Resend OTP",
-                                style: TextStyle(
-                                  fontSize: 16,
-                                  fontWeight: FontWeight.w600,
-                                  color: Color(0xFF0E2246),
-                                ),
-                              ),
-                            ),
-                          ],
-                        ),
-                      ],
-                    ),
+                        ],
+                      ),
+                    ],
                   ),
                 ),
+              ),
 
-                Positioned(
-                  top: 12,
-                  right: 12,
-                  child: InkWell(
-                    onTap: () {
-                      Navigator.pop(context);
-                    },
+              Positioned(
+                top: 12,
+                right: 12,
+                child: InkWell(
+                  onTap: () {
+                    Navigator.pop(context);
+                  },
 
-                    child: const Icon(
-                      Icons.close,
-                      size: 22,
-                      color: Color(0xFF0E2246),
-                    ),
+                  child: const Icon(
+                    Icons.close,
+                    size: 22,
+                    color: Color(0xFF0E2246),
                   ),
                 ),
-              ],
-            ),
+              ),
+            ],
           ),
         ),
       );

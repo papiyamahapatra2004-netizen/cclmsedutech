@@ -322,18 +322,18 @@ class _ConfirempasswordState extends State<Confirempassword> {
                                 if (confirempassword.text ==
                                     passwordcontroller.text) {
                                   showCustomSnackbar(
-                                    'Successfully',
-                                    "Password Change successfully",
-                                    Colors.green,
-                                    Icon(Icons.verified_user_outlined),
+                                  title:   'Successfully',
+                                   subtitle:  "Password Change successfully",
+                                   backgroundColor:  Colors.green,
+                                   icon:  Icons.verified_user_outlined,
                                   );
                                   Get.offAll(() => Studentlogin());
                                 } else {
                                   showCustomSnackbar(
-                                    'Error',
-                                    "Password Not Match",
-                                    Colors.green,
-                                    Icon(Icons.verified_user_outlined),
+                                  title:   'Error',
+                                   subtitle:  "Password Not Match",
+                                   backgroundColor:  Colors.green,
+                                   icon:  Icons.verified_user_outlined,
                                   );
                                 }
                               }

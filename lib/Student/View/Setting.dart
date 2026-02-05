@@ -1,5 +1,8 @@
+import 'dart:developer';
+
 import 'package:edutech/Student/View/SecurityPage.dart';
 import 'package:edutech/Student/View/StudentLogin.dart';
+import 'package:edutech/Student/View/examScreen.dart';
 import 'package:edutech/core/User_data.dart';
 import 'package:edutech/getController/getxController.dart';
 import 'package:flutter/material.dart';
@@ -233,12 +236,16 @@ class _SettingState extends State<Setting> {
                   // ================= PREFERENCES =================
                   const SectionTitle(title: "PREFERENCES"),
 
-                  SettingsSwitchTile(
-                    icon: Icons.notifications_none,
-                    title: "Academic Alerts",
-                    subtitle: "Grades, deadlines & updates",
-                    value: true,
-                    onchange: (_) {},
+                  Obx(
+                    () => SettingsSwitchTile(
+                      icon: Icons.notifications_none,
+                      title: "Academic Alerts",
+                      subtitle: "Grades, deadlines & updates",
+                      value: getx.acadamicAlert.value,
+                      onchange: (value) {
+                        getx.acadamicAlert.value = value;
+                      },
+                    ),
                   ),
 
                   SettingsTile(
@@ -492,9 +499,17 @@ class SettingsSwitchTile extends StatelessWidget {
             ),
           ),
           Switch(
+            thumbColor: WidgetStateProperty.resolveWith<Color>((
+              Set<WidgetState> states,
+            ) {
+              if (states.contains(WidgetState.disabled)) {
+                return Colors.orange.withOpacity(.48);
+              }
+              return Colors.orange;
+            }),
             value: value,
             onChanged: onchange,
-            activeColor: const Color(0xFF22C55E),
+            activeColor: value ? const Color(0xFF22C55E) : Colors.grey,
           ),
         ],
       ),

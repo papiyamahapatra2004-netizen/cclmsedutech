@@ -1,11 +1,15 @@
 import 'dart:convert';
 import 'dart:developer';
+import 'package:edutech/Student/widget/otpDialog.dart';
+import 'package:edutech/Student/widget/snakebar.dart';
 import 'package:edutech/core/User_data.dart';
 import 'package:edutech/getController/getxController.dart';
 import 'package:edutech/url.dart';
+import 'package:flutter/material.dart';
 import 'package:get/get_instance/get_instance.dart';
 import 'package:get/route_manager.dart';
 import 'package:http/http.dart' as http;
+import 'package:shared_preferences/shared_preferences.dart';
 
 class SettingsScreenController {
   static final getx = Get.find<GetController>();
@@ -28,12 +32,116 @@ class SettingsScreenController {
           "new_password_confirmation": confirmPass.toString(),
         },
       );
-       getx.loadingFlag.value = false;
+      getx.loadingFlag.value = false;
       return jsonDecode(response.body);
-      
     } catch (err) {
       log(err.toString());
       return err;
     }
   }
+
+  //========== 2FA Authontication Start ==================
+  static Future enabled2FaAuth(BuildContext context) async {
+    try {
+      String token = UserData.token.toString();
+      String student_id = UserData.user!.stdId.toString();
+      getx.loadingFlag.value = true;
+      final response = await http.post(
+        Uri.parse("${studenturl}2fa/send"),
+        headers: {
+          'Accept': 'application/json',
+          'Authorization': 'Bearer $token',
+        },
+      );
+      getx.loadingFlag.value = false;
+      if (response.statusCode == 200) {
+        log(response.body.toString());
+        final data = jsonDecode(response.body);
+        otpDialog(context, data["code"], "settings");
+        showCustomSnackbar(
+          title: "Success",
+          subtitle: data["message"],
+          backgroundColor: Colors.blue,
+          icon: Icons.check_circle_outline_outlined,
+        );
+        return data["code"];
+      } else {
+        final data = jsonDecode(response.body);
+        showCustomSnackbar(
+          title: "Failed",
+          subtitle: data["message"],
+          backgroundColor: Colors.red,
+          icon: Icons.info,
+        );
+        return 0;
+      }
+    } catch (err) {
+      log("message");
+      showCustomSnackbar(
+        title: "Failed",
+        subtitle: "Server Error",
+        backgroundColor: Colors.red,
+        icon: Icons.info,
+      );
+      return 0;
+    }
+  }
+
+  static Future enabled2FaAuthVarify(BuildContext context, code) async {
+    final prefs = await SharedPreferences.getInstance();
+    try {
+      String token = UserData.token.toString();
+      getx.submitOtpFlag.value = true;
+      final url = Uri.parse("${studenturl}2fa/verify");
+      log(url.toString());
+      final response = await http.post(
+        url,
+        headers: {
+          'Authorization': 'Bearer $token',
+          'Content-Type': 'application/json',
+        },
+        body: jsonEncode({'code': code.toString()}),
+      );
+      getx.submitOtpFlag.value = false;
+      if (response.statusCode == 200) {
+        final data = jsonDecode(response.body);
+        showCustomSnackbar(
+          title: "Success",
+          subtitle: data["message"],
+          backgroundColor: Colors.blue,
+          icon: Icons.check_circle_outline_outlined,
+        );
+        await prefs.setString(
+          "two_factor_expires_at",
+          data['two_factor_expires_at'].toString(),
+        );
+        getx.two_factor_expires_at.value = prefs
+            .getString("two_factor_expires_at")
+            .toString();
+        Navigator.pop(context);
+        return true;
+      } else {
+        final data = jsonDecode(response.body);
+        showCustomSnackbar(
+          title: "Failed",
+          subtitle: data["message"],
+          backgroundColor: Colors.red,
+          icon: Icons.info,
+        );
+        return false;
+      }
+    } catch (err) {
+      log(err.toString());
+      showCustomSnackbar(
+        title: "Failed",
+        subtitle: "Server Error",
+        backgroundColor: Colors.red,
+        icon: Icons.info,
+      );
+      getx.submitOtpFlag.value = false;
+      return false;
+    }
+  }
+
+  //========== 2FA Authontication End ==================
 }

@@ -1,7 +1,11 @@
 import 'package:edutech/Student/View/ChangePassword.dart';
 import 'package:edutech/Student/View/TwoFactorPage.dart';
+import 'package:edutech/Student/widget/snakebar.dart';
 import 'package:edutech/biometric_service.dart';
+import 'package:edutech/getController/getxController.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get_instance/src/extension_instance.dart';
+import 'package:get/state_manager.dart';
 import 'package:percent_indicator/circular_percent_indicator.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -13,6 +17,7 @@ class Securitypage extends StatefulWidget {
 }
 
 class _SecuritypageState extends State<Securitypage> {
+  final getx = Get.find<GetController>();
   bool biometricEnabled = false;
   final biometricService = BiometricService();
   Future<void> _loadBiometricState() async {
@@ -171,16 +176,21 @@ class _SecuritypageState extends State<Securitypage> {
                       setState(() => biometricEnabled = true);
                       _saveBiometricState(true);
 
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(content: Text("Biometric enabled")),
+                      showCustomSnackbar(
+                        title: "Enabled",
+                        subtitle: "Biometric disabled Successfully",
+                        backgroundColor: Colors.blue,
+                        icon: Icons.check,
                       );
                     }
                   } else {
                     setState(() => biometricEnabled = false);
                     _saveBiometricState(false);
-
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(content: Text("Biometric disabled")),
+                    showCustomSnackbar(
+                      title: "Disabled",
+                      subtitle: "Biometric disabled Successfully",
+                      backgroundColor: Colors.orange,
+                      icon: Icons.check,
                     );
                   }
                 },
@@ -345,14 +355,15 @@ class _SecuritypageState extends State<Securitypage> {
         style: TextStyle(color: Theme.of(context).colorScheme.scrim),
       ),
       trailing: trailingGreen
-          ? Text(
-              "Enabled",
-              style: TextStyle(color: Theme.of(context).colorScheme.onTertiary),
+          ? Obx(
+              () => isExpired(getx.two_factor_expires_at.value)
+                  ? Text("Enabled", style: TextStyle(color: Colors.green))
+                  : Text(
+                      "Authentication is ON",
+                      style: TextStyle(color: Colors.green),
+                    ),
             )
-          : Icon(
-              Icons.chevron_right,
-              color: Theme.of(context).colorScheme.onTertiary,
-            ),
+          : const Icon(Icons.chevron_right),
     );
   }
 
@@ -430,4 +441,13 @@ class _SecuritypageState extends State<Securitypage> {
       ),
     );
   }
+}
+
+bool isExpired(String dateTime) {
+  if(dateTime == ""){
+    return false;
+  }
+  DateTime expiry = DateTime.parse(dateTime.replaceAll(' ', 'T'));
+  DateTime now = DateTime.now();
+  return now.isAfter(expiry);
 }

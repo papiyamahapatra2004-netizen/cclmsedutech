@@ -15,7 +15,6 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 class LoginController {
   final formKey = GlobalKey<FormState>();
-
   final TextEditingController usernameCtrl = TextEditingController();
   final TextEditingController passwordCtrl = TextEditingController();
 
@@ -115,6 +114,8 @@ class LoginController {
       }
       //========== Login Api Call End=========
       if (response.statusCode == 200 && data['status']) {
+        final prefs = await SharedPreferences.getInstance();
+
         if (data['info'] != null) {
           UserData.user = UserModel.fromJson(data['info']);
           await AttendanceController.fetchStudentAttendance(
@@ -122,6 +123,10 @@ class LoginController {
             data['token'],
           );
         }
+        await prefs.setString(
+          "two_factor_expires_at",
+          data['info']['two_factor_expires_at'].toString(),
+        );
         UserData.token = data['token']?.toString();
         log("Token: ${data['token']?.toString()}");
         await saveUserSession(
@@ -158,7 +163,7 @@ class LoginController {
   }
 
   void _showError(BuildContext context, String msg) {
-    showCustomSnackbar('Login error', msg, Colors.red, Icon(Icons.error));
+    showCustomSnackbar(title: 'Login error',subtitle:  msg,backgroundColor:  Colors.red,icon: Icons.error);
     // ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(msg)));
   }
 }
