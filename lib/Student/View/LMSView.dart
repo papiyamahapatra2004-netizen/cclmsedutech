@@ -1,3 +1,4 @@
+import 'package:easy_date_timeline/easy_date_timeline.dart';
 import 'package:edutech/Student/Controller/lmsController.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -205,6 +206,7 @@ class _LmsviewState extends State<Lmsview> {
             ),
 
             const SizedBox(height: 16),
+
             FutureBuilder(
               future: LmsController().currentMonthholidayList(),
               builder: (context, snapshot) {
@@ -235,6 +237,7 @@ class _LmsviewState extends State<Lmsview> {
                 return ListView.builder(
                   itemCount: holidayList.length,
                   shrinkWrap: true,
+                  physics: NeverScrollableScrollPhysics(),
                   itemBuilder: (context, index) {
                     final data = holidayList[index];
                     DateTime parsedDate = DateTime.parse(data["holiday_date"]);
@@ -244,7 +247,9 @@ class _LmsviewState extends State<Lmsview> {
                       month.toString(),
                       date.toString(),
                       data["event_name"].toString(),
-                      "Main Campus Stadium • 08:00 AM",
+                      data["remarks"] != null
+                          ? data["remarks"].toString()
+                          : "No Remarks",
                       context,
                     );
                   },

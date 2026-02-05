@@ -130,23 +130,32 @@ class _SettingState extends State<Setting> {
                     ),
                     child: Column(
                       children: [
+                        /// Avatar
                         Stack(
                           alignment: Alignment.bottomRight,
                           children: [
-                            CircleAvatar(
-                              radius: 52,
-                              backgroundImage:
-                                  UserData.user!.image == "no image"
-                                  ? AssetImage(
-                                      "Assets/images/defaultProfileImg.png",
-                                    )
-                                  : NetworkImage(
-                                      "$studentimageurl${UserData.user!.image}",
-                                    ),
+                            Container(
+                              padding: const EdgeInsets.all(4),
+                              decoration: const BoxDecoration(
+                                shape: BoxShape.circle,
+                                color: Color(0xFF8CF400),
+                              ),
+                              child: CircleAvatar(
+                                radius: 52,
+                                backgroundImage:
+                                    UserData.user!.image == "no image"
+                                    ? AssetImage(
+                                        "Assets/images/defaultProfileImg.png",
+                                      )
+                                    : NetworkImage(
+                                        "$studentimageurl${UserData.user!.image}",
+                                      ),
+                              ),
                             ),
                             Container(
                               height: 22,
                               width: 22,
+                              margin: EdgeInsets.only(bottom: 10),
                               decoration: const BoxDecoration(
                                 color: Color(0xFF22C55E),
                                 shape: BoxShape.circle,

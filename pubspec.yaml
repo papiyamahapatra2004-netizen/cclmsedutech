@@ -41,6 +41,8 @@ dependencies:
   intl:
   table_calendar: ^3.2.0
   pinput: ^6.0.1
+  easy_date_timeline: ^2.0.9
+  flutter_cupertino_datetime_picker: ^3.0.0
   flutter:
     sdk: flutter
 

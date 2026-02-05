@@ -257,7 +257,6 @@ class _TwofactorpageState extends State<Twofactorpage> {
           height: 56,
           child: Obx(() {
             final expiry = getx.two_factor_expires_at.value;
-            log(expiry);
 
             if (expiry == null || expiry.isEmpty) {
               return ElevatedButton(

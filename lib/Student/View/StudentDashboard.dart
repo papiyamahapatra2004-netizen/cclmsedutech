@@ -9,9 +9,11 @@ import 'package:edutech/Student/View/Setting.dart';
 import 'package:edutech/Student/View/StudentProfile.dart';
 import 'package:edutech/Student/View/StudentResultView.dart';
 import 'package:edutech/Student/View/certificateScreen.dart';
+import 'package:edutech/Student/View/examportal.dart';
 import 'package:edutech/core/Attendance_data.dart';
 import 'package:edutech/core/User_data.dart';
 import 'package:edutech/getController/getxController.dart';
+import 'package:edutech/url.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
@@ -476,26 +478,34 @@ class _StudentDashboardState extends State<StudentDashboard> {
     final theme = Theme.of(context).colorScheme;
     return Row(
       children: [
-        Container(
-          height: 64,
-          width: 64,
-          decoration: BoxDecoration(
-            shape: BoxShape.circle,
-            border: Border.all(color: Color(0xFF8DFF1A), width: 3),
-            boxShadow: [
-              BoxShadow(
-                color: Colors.black.withValues(alpha: 0.35),
-                blurRadius: 6,
-                offset: Offset(0, 2),
+        /// Avatar
+        Stack(
+          alignment: Alignment.bottomRight,
+          children: [
+            Container(
+              padding: const EdgeInsets.all(3),
+              decoration: const BoxDecoration(
+                shape: BoxShape.circle,
+                color: Color(0xFF8CF400),
               ),
-              BoxShadow(
-                color: Color(0xFF8DFF1A).withValues(alpha: 0.18),
-                blurRadius: 10,
-                spreadRadius: 0.5,
+              child: CircleAvatar(
+                radius: 25,
+                backgroundImage: UserData.user!.image == "no image"
+                    ? AssetImage("Assets/images/defaultProfileImg.png")
+                    : NetworkImage("$studentimageurl${UserData.user!.image}"),
               ),
-            ],
-          ),
-          child: Icon(Icons.person, size: 40, color: theme.scrim),
+            ),
+            Container(
+              height: 15,
+              width: 15,
+              margin: EdgeInsets.only(bottom: 6),
+              decoration: const BoxDecoration(
+                color: Color(0xFF22C55E),
+                shape: BoxShape.circle,
+              ),
+              child: const Icon(Icons.check, size: 14, color: Colors.white),
+            ),
+          ],
         ),
         const SizedBox(width: 14),
         Column(
@@ -786,6 +796,11 @@ class _StudentDashboardState extends State<StudentDashboard> {
               Navigator.push(
                 context,
                 MaterialPageRoute(builder: (_) => CertificateScreen()),
+              );
+            } else if (labels[i] == "Exam") {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (_) => ExamPortalScreen()),
               );
             }
           },

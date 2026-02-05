@@ -349,15 +349,16 @@ class _PaymentdetailsState extends State<Paymentdetails> {
                           vertical: 6,
                         ),
                         decoration: BoxDecoration(
-                          color: Color(0xFF9CFF00),
+                          color: Colors.deepOrange,
                           borderRadius: BorderRadius.circular(20),
                         ),
                         child: Text(
-                          "PENDING",
+                          "DUE",
                           style: TextStyle(
                             // color: Theme.of(context).colorScheme.onTertiary,
                             fontWeight: FontWeight.bold,
                             fontSize: 12,
+                            color: Colors.white,
                           ),
                         ),
                       ),
@@ -443,13 +444,14 @@ class _PaymentdetailsState extends State<Paymentdetails> {
                     vertical: 12,
                   ),
                   decoration: BoxDecoration(
-                    color: Color(0xFF9CFF00),
+                    color: Colors.deepOrange,
                     borderRadius: BorderRadius.circular(30),
                   ),
                   child: Text(
                     "Pay Now",
                     style: TextStyle(
                       fontWeight: FontWeight.bold,
+                      color: Colors.white,
 
                       // color: Theme.of(context).colorScheme.onTertiary,
                     ),

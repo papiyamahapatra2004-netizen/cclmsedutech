@@ -3,6 +3,7 @@ import 'package:edutech/core/User_data.dart';
 import 'package:edutech/url.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:get/get_state_manager/src/rx_flutter/rx_obx_widget.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class Studentprofile extends StatefulWidget {
@@ -24,18 +25,12 @@ class _StudentprofileState extends State<Studentprofile> {
         centerTitle: true,
         title: Text(
           'Student Profile',
-          style: GoogleFonts.playfairDisplay(
+          style: TextStyle(
             fontSize: 22,
             fontWeight: FontWeight.w600,
             color: colorScheme.onTertiary,
           ),
         ),
-        actions: [
-          Padding(
-            padding: EdgeInsets.only(right: 16),
-            child: Icon(Icons.more_vert, color: colorScheme.onTertiary),
-          ),
-        ],
       ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.symmetric(horizontal: 20),
@@ -64,13 +59,14 @@ class _StudentprofileState extends State<Studentprofile> {
                   ),
                 ),
                 Container(
-                  width: 16,
-                  height: 16,
-                  decoration: BoxDecoration(
-                    color: const Color(0xFF8CF400),
+                  height: 22,
+                  width: 22,
+                  margin: EdgeInsets.only(bottom: 10),
+                  decoration: const BoxDecoration(
+                    color: Color(0xFF22C55E),
                     shape: BoxShape.circle,
-                    border: Border.all(color: Colors.white, width: 3),
                   ),
+                  child: const Icon(Icons.check, size: 14, color: Colors.white),
                 ),
               ],
             ),
@@ -79,7 +75,7 @@ class _StudentprofileState extends State<Studentprofile> {
 
             Text(
               UserData.user!.stdName,
-              style: GoogleFonts.playfairDisplay(
+              style: TextStyle(
                 fontSize: 28,
                 fontWeight: FontWeight.w600,
                 color: colorScheme.onTertiary,
@@ -88,7 +84,7 @@ class _StudentprofileState extends State<Studentprofile> {
             const SizedBox(height: 6),
             Text(
               "ID : ${UserData.user!.stdId}",
-              style: GoogleFonts.inter(
+              style: TextStyle(
                 fontSize: 14,
                 fontWeight: FontWeight.w500,
                 color: Theme.of(context).colorScheme.scrim,
@@ -105,10 +101,10 @@ class _StudentprofileState extends State<Studentprofile> {
               ),
               child: Text(
                 'ACTIVE STUDENT',
-                style: GoogleFonts.inter(
+                style: TextStyle(
                   fontWeight: FontWeight.w600,
                   fontSize: 12,
-                  color: Colors.black,
+                  color: Theme.of(context).colorScheme.onTertiary,
                 ),
               ),
             ),
@@ -138,46 +134,77 @@ class _StudentprofileState extends State<Studentprofile> {
                       children: [
                         Text(
                           'Two-Factor Authentication',
-                          style: GoogleFonts.inter(
+                          style: TextStyle(
                             fontWeight: FontWeight.w600,
                             color: Theme.of(context).colorScheme.onTertiary,
                           ),
                         ),
                         const SizedBox(height: 4),
                         Text(
-                          UserData.user!.two_factor_key == ""
-                              ? "ENABLED"
-                              : 'MANAGE',
-                          style: GoogleFonts.inter(
-                            fontSize: 12,
-                            color: Colors.grey,
-                          ),
+                          getx.two_factor_expires_at.value == null ||
+                                  getx.two_factor_expires_at.value.isEmpty
+                              ? "Not Enabled"
+                              : isExpired(getx.two_factor_expires_at.value)
+                              ? "Two-Factor Authentication is Expire"
+                              : "Two-Factor Authentication is ON",
+                          style: TextStyle(fontSize: 12, color: Colors.grey),
                         ),
                       ],
                     ),
                   ),
-                  Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 16,
-                      vertical: 8,
-                    ),
-                    decoration: BoxDecoration(
-                      color: UserData.user!.two_factor_key == ""
-                          ? const Color(0xFF8CF400)
-                          : Colors.blue,
-                      borderRadius: BorderRadius.circular(20),
-                    ),
-                    child: Text(
-                      UserData.user!.two_factor_key == ""
-                          ? "Enabled"
-                          : 'MANAGE',
-                      style: GoogleFonts.inter(
-                        fontWeight: FontWeight.w600,
-                        fontSize: 12,
-                        color: Colors.black,
+                  Obx(() {
+                    final expiry = getx.two_factor_expires_at.value;
+
+                    if (expiry == null || expiry.isEmpty) {
+                      return ElevatedButton(
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: Color(0xFF6AD100),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(300),
+                          ),
+                        ),
+                        onPressed: () {},
+                        child: Text(
+                          "Enable 2FA",
+                          style: TextStyle(
+                            fontSize: 15,
+                            color: Theme.of(context).colorScheme.onTertiary,
+                          ),
+                        ),
+                      );
+                    }
+
+                    if (isExpired(expiry)) {
+                      return ElevatedButton(
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: const Color(0xFF1D4ED8),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(14),
+                          ),
+                        ),
+                        onPressed: () {},
+                        child: const Text(
+                          "Enable 2FA",
+                          style: TextStyle(
+                            fontSize: 18,
+                            fontWeight: FontWeight.w600,
+                            color: Colors.white,
+                          ),
+                        ),
+                      );
+                    }
+
+                    return const Center(
+                      child: Text(
+                        "2FA is ON",
+                        style: TextStyle(
+                          fontSize: 12,
+                          fontWeight: FontWeight.w600,
+                          color: Color(0xFF6AD100),
+                        ),
                       ),
-                    ),
-                  ),
+                    );
+                  }),
                 ],
               ),
             ),
@@ -255,7 +282,7 @@ class _StudentprofileState extends State<Studentprofile> {
         padding: const EdgeInsets.only(bottom: 12),
         child: Text(
           text,
-          style: GoogleFonts.playfairDisplay(
+          style: TextStyle(
             fontSize: 20,
             fontWeight: FontWeight.w600,
             color: Theme.of(context).colorScheme.onTertiary,
@@ -316,14 +343,11 @@ class _StudentprofileState extends State<Studentprofile> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  title,
-                  style: GoogleFonts.inter(fontSize: 12, color: Colors.grey),
-                ),
+                Text(title, style: TextStyle(fontSize: 12, color: Colors.grey)),
                 const SizedBox(height: 6),
                 Text(
                   value,
-                  style: GoogleFonts.inter(
+                  style: TextStyle(
                     fontSize: 14,
                     fontWeight: FontWeight.w600,
                     color: colorScheme.onTertiary,
@@ -335,7 +359,9 @@ class _StudentprofileState extends State<Studentprofile> {
           if (trailing != null)
             InkWell(
               onTap: () async {
-                await Clipboard.setData(ClipboardData(text: "cclms.org"));
+                await Clipboard.setData(
+                  ClipboardData(text: UserData.user!.emailId),
+                );
               },
               child: Icon(trailing, size: 24, color: Colors.grey),
             ),
@@ -364,4 +390,10 @@ class _StudentprofileState extends State<Studentprofile> {
       ),
     );
   }
+}
+
+bool isExpired(String dateTime) {
+  DateTime expiry = DateTime.parse(dateTime.replaceAll(' ', 'T'));
+  DateTime now = DateTime.now();
+  return now.isAfter(expiry);
 }
