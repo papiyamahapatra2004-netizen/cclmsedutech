@@ -1,7 +1,11 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 
 class ExamKeyDialog extends StatefulWidget {
-  ExamKeyDialog({super.key});
+  final examkey;
+  final examId;
+  ExamKeyDialog({super.key, required this.examkey, required this.examId});
 
   @override
   State<ExamKeyDialog> createState() => _ExamKeyDialogState();
@@ -133,7 +137,7 @@ class _ExamKeyDialogState extends State<ExamKeyDialog> {
   }
 }
 
-void showAnimatedKeyInput(BuildContext context) {
+void showAnimatedKeyInput(BuildContext context, examKey, examId) {
   showGeneralDialog(
     context: context,
     barrierDismissible: false,
@@ -143,7 +147,10 @@ void showAnimatedKeyInput(BuildContext context) {
     transitionBuilder: (ctx, anim1, anim2, child) {
       return ScaleTransition(
         scale: CurvedAnimation(parent: anim1, curve: Curves.easeOutBack),
-        child: FadeTransition(opacity: anim1, child: ExamKeyDialog()),
+        child: FadeTransition(
+          opacity: anim1,
+          child: ExamKeyDialog(examkey: examKey, examId: examId),
+        ),
       );
     },
   );

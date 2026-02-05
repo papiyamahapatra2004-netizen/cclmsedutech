@@ -16,4 +16,6 @@ class ExamPortalModel {
       exams: List<Map<String, dynamic>>.from(json['exams'] ?? []),
     );
   }
+
+  void operator [](int other) {}
 }
