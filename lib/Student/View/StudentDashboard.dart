@@ -367,15 +367,21 @@ class _StudentDashboardState extends State<StudentDashboard> {
   @override
   void initState() {
     super.initState();
+  }
+
+  void auth2FaDialog() async {
+    final prefs = await SharedPreferences.getInstance();
 
     WidgetsBinding.instance.addPostFrameCallback((_) async {
-      if (await canShow2FADialog()) {
+      if (await canShow2FADialog() &&
+          isExpired(getx.two_factor_expires_at.value)) {
         showEnable2FADialog(context);
       }
     });
   }
 
   final getx = Get.find<GetController>();
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context).colorScheme;
@@ -1177,4 +1183,10 @@ int getTotalAttendancePercentageInt() {
   if (totalClasses == 0) return 0;
   log(((totalPresent * 100) / totalClasses).round().toString());
   return ((totalPresent * 100) / totalClasses).round();
+}
+
+bool isExpired(String dateTime) {
+  DateTime expiry = DateTime.parse(dateTime.replaceAll(' ', 'T'));
+  DateTime now = DateTime.now();
+  return now.isAfter(expiry);
 }

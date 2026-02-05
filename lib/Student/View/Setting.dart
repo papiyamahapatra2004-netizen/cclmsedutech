@@ -223,14 +223,13 @@ class _SettingState extends State<Setting> {
                     ),
                   ),
 
-                  SettingsSwitchTile(
-                    icon: Icons.security,
-                    title: "Two-Factor Auth",
-                    subtitle: "Protected session access",
-                    value: true,
-                    onchange: (_) {},
-                  ),
-
+                  // SettingsSwitchTile(
+                  //   icon: Icons.security,
+                  //   title: "Two-Factor Auth",
+                  //   subtitle: "Protected session access",
+                  //   value: true,
+                  //   onchange: (_) {},
+                  // ),
                   const SizedBox(height: 24),
 
                   // ================= PREFERENCES =================

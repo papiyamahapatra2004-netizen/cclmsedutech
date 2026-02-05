@@ -19,11 +19,17 @@ class Securitypage extends StatefulWidget {
 class _SecuritypageState extends State<Securitypage> {
   final getx = Get.find<GetController>();
   bool biometricEnabled = false;
+  
   final biometricService = BiometricService();
   Future<void> _loadBiometricState() async {
     final prefs = await SharedPreferences.getInstance();
     setState(() {
       biometricEnabled = prefs.getBool('biometricEnabled') ?? false;
+      if(biometricEnabled){
+        getx.privacyPercentage.value+=25;
+      }else{
+        getx.privacyPercentage.value-=25;
+      }
     });
   }
 
@@ -37,6 +43,7 @@ class _SecuritypageState extends State<Securitypage> {
     super.initState();
     _loadBiometricState().then((_) {
       if (biometricEnabled) {
+        getx.privacyPercentage.value = 25;
         biometricService.authenticate();
       }
     });
@@ -97,12 +104,14 @@ class _SecuritypageState extends State<Securitypage> {
                     center: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        Text(
-                          "85",
-                          style: TextStyle(
-                            fontSize: 32,
-                            fontWeight: FontWeight.bold,
-                            color: colorScheme.onTertiary,
+                        Obx(
+                          () => Text(
+                            getx.privacyPercentage.value.toString(),
+                            style: TextStyle(
+                              fontSize: 32,
+                              fontWeight: FontWeight.bold,
+                              color: colorScheme.onTertiary,
+                            ),
                           ),
                         ),
                         Text(
@@ -196,12 +205,17 @@ class _SecuritypageState extends State<Securitypage> {
                 },
               ),
 
-              _switchTile(
-                Icons.notifications_none,
-                "Login Alerts",
-                "Get notified of new sign-ins",
-                true,
-                context: context,
+              Obx(
+                ()=> _switchTile(
+                  Icons.notifications_none,
+                  "Login Alerts",
+                  "Get notified of new sign-ins",
+                  getx.loginAlertSwitch.value,
+                  context: context,
+                  onChanged: (value) {
+                    getx.loginAlertSwitch.value = value;
+                  },
+                ),
               ),
               InkWell(
                 onTap: () {
@@ -444,7 +458,7 @@ class _SecuritypageState extends State<Securitypage> {
 }
 
 bool isExpired(String dateTime) {
-  if(dateTime == ""){
+  if (dateTime == "") {
     return false;
   }
   DateTime expiry = DateTime.parse(dateTime.replaceAll(' ', 'T'));

@@ -100,4 +100,6 @@ class GetController extends GetxController {
   //============ SettingsScreen Controller ===============
   RxBool acadamicAlert = false.obs;
   RxBool submitOtpFlag = false.obs;
+  RxInt privacyPercentage = 0.obs;
+  RxBool loginAlertSwitch = false.obs;
 }

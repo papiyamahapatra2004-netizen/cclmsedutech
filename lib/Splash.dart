@@ -6,7 +6,10 @@ import 'package:edutech/Student/View/StudentLogin.dart';
 import 'package:edutech/Student/View/Student_main_layout.dart';
 import 'package:edutech/core/Attendance_data.dart';
 import 'package:edutech/core/User_data.dart';
+import 'package:edutech/getController/getxController.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get_core/src/get_main.dart';
+import 'package:get/get_instance/src/extension_instance.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class Splash extends StatefulWidget {
@@ -20,6 +23,7 @@ class _SplashState extends State<Splash> {
   int _activeIndex = 0;
   Timer? _dotTimer;
   Timer? _navigateTimer;
+  final getx = Get.find<GetController>();
 
   @override
   void initState() {
@@ -49,11 +53,15 @@ class _SplashState extends State<Splash> {
     final token = prefs.getString("token");
     final userJson = prefs.getString("user_info");
     final userAttendenceJson = prefs.getString("attendence_info");
+    final two_factor_expires_at = prefs
+        .getString("two_factor_expires_at")
+        .toString();
 
     if (token != null && userJson != null) {
       // RESTORE GLOBAL USER
       UserData.token = token;
       UserData.user = UserModel.fromJson(jsonDecode(userJson));
+      getx.two_factor_expires_at.value = two_factor_expires_at;
       // RESTOR ATTENDENCE DATA
       if (userAttendenceJson != null) {
         AttendanceData.userAttendance = AttendanceModel.fromJson(
@@ -87,6 +95,7 @@ class _SplashState extends State<Splash> {
     _navigateTimer?.cancel();
     super.dispose();
   }
+
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: const Color(0xFFF8FBFF),
