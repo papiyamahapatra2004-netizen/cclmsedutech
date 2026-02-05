@@ -1,46 +1,29 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 
-class CourseScreen extends StatelessWidget {
-  const CourseScreen({super.key});
+class SyllabusView extends StatelessWidget {
+  const SyllabusView({super.key});
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFF0B1019), // Dark background
+      backgroundColor: const Color(0xFF0B1019),
       appBar: AppBar(
         toolbarHeight: 80,
         backgroundColor: Colors.transparent,
         elevation: 0,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back_ios, color: Colors.white70),
-          onPressed: () {},
+          onPressed: () => Navigator.pop(context),
+          icon: Icon(Icons.arrow_back_ios_new),
         ),
-        title: Column(
-          mainAxisAlignment: MainAxisAlignment.start,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Container(
-              decoration: BoxDecoration(
-                color: Colors.green,
-                borderRadius: BorderRadius.circular(10),
-              ),
-              child: Padding(
-                padding: EdgeInsetsGeometry.all(5),
-                child: Text(
-                  "CS101",
-                  style: TextStyle(
-                    fontSize: 14,
-                    color: Theme.of(context).colorScheme.onTertiary,
-                  ),
-                ),
-              ),
-            ),
-            Text(
-              "Advanced Web Devlopment",
-              style: TextStyle(color: Theme.of(context).colorScheme.onTertiary),
-            ),
-          ],
+        title: Text(
+          "Current syllabus",
+          style: TextStyle(
+            fontWeight: FontWeight.bold,
+            color: Theme.of(context).colorScheme.onTertiary,
+          ),
         ),
+        centerTitle: true,
       ),
       body: Stack(
         children: [
@@ -97,41 +80,64 @@ class CourseScreen extends StatelessWidget {
                 context,
                 "",
               ),
-              const SizedBox(height: 100), // Space for floating button
+              const SizedBox(height: 100),
             ],
-          ),
-          Align(
-            alignment: Alignment.bottomCenter,
-            child: Padding(
-              padding: const EdgeInsets.only(bottom: 30.0),
-              child: ElevatedButton.icon(
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFF2ECC71),
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 40,
-                    vertical: 15,
-                  ),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(30),
-                  ),
-                  elevation: 10,
-                  shadowColor: Colors.greenAccent.withOpacity(0.5),
-                ),
-                onPressed: () {},
-                icon: const Icon(Icons.play_arrow, color: Colors.white),
-                label: const Text(
-                  "Resume Learning",
-                  style: TextStyle(
-                    color: Colors.white,
-                    fontSize: 18,
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
-              ),
-            ),
           ),
         ],
       ),
+    );
+  }
+
+  Widget header() {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: [
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              "ACADEMIC PORTAL",
+              style: TextStyle(
+                fontSize: 11,
+                letterSpacing: 1.2,
+                color: Colors.white,
+                // color: Theme.of(context).colorScheme.onTertiary,
+              ),
+            ),
+            SizedBox(height: 4),
+            Text(
+              "CCLMS Edutech",
+              style: TextStyle(
+                fontSize: 22,
+                fontWeight: FontWeight.w700,
+                color: Colors.white,
+                //color: Theme.of(context).colorScheme.onTertiary,
+              ),
+            ),
+          ],
+        ),
+        Stack(
+          children: [
+            const CircleAvatar(
+              radius: 22,
+              // backgroundColor: Color(0xffE9F7EF),
+              child: Icon(Icons.person, color: Colors.green),
+            ),
+            Positioned(
+              right: 0,
+              top: 0,
+              child: CircleAvatar(
+                radius: 7,
+                backgroundColor: Colors.red,
+                child: const Text(
+                  "2",
+                  style: TextStyle(fontSize: 9, color: Colors.white),
+                ),
+              ),
+            ),
+          ],
+        ),
+      ],
     );
   }
 

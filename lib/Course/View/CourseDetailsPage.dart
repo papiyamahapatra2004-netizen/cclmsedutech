@@ -1,16 +1,22 @@
 import 'dart:developer';
-import 'dart:ffi';
+import 'dart:io';
+import 'package:dio/dio.dart';
 import 'package:edutech/Course/controller/courseController.dart';
 import 'package:edutech/Course/model/courseModel.dart';
 import 'package:edutech/getController/getxController.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
+import 'package:open_file/open_file.dart';
 
 class CourseDetailsPage extends StatefulWidget {
   final dynamic reciveData;
   final int id;
-  CourseDetailsPage({super.key, required this.reciveData, required this.id});
+  const CourseDetailsPage({
+    super.key,
+    required this.reciveData,
+    required this.id,
+  });
 
   @override
   State<CourseDetailsPage> createState() => _CourseDetailsPageState();
@@ -27,6 +33,61 @@ class _CourseDetailsPageState extends State<CourseDetailsPage> {
     // TODO: implement initState
     super.initState();
     _futureCourseDetailsData = corseController.getCourseDetails(courseId: "2");
+  }
+
+  Future<void> downloadFile() async {
+    corseController.isDownloading.value = true;
+    corseController.progressString.value = "0%";
+
+    try {
+      Directory? dir;
+      if (Platform.isAndroid) {
+        dir = Directory('/storage/emulated/0/Download');
+      }
+      String savePath = "${dir!.path}/Edutech.pdf";
+
+      String fileId = "1xcMYOT6lyiKX7QGvsgF29zTR6Pe3-x37";
+      String url = "https://drive.google.com/uc?export=download&id=$fileId";
+
+      Dio dio = Dio();
+      await dio.download(
+        url,
+        savePath,
+        onReceiveProgress: (received, total) {
+          if (total != -1) {
+            corseController.progressString.value =
+                "${(received / total * 100).toStringAsFixed(0)}%";
+          }
+        },
+      );
+      Get.defaultDialog(
+        title: "Success",
+        titleStyle: TextStyle(fontWeight: FontWeight.bold),
+        content: Column(
+          children: [
+            Icon(Icons.check_circle, color: Colors.green, size: 60),
+            SizedBox(height: 10),
+            Text(
+              "Download Completed!",
+              style: TextStyle(color: Theme.of(context).colorScheme.onTertiary),
+            ),
+          ],
+        ),
+        textConfirm: "OPEN",
+        confirmTextColor: Theme.of(context).colorScheme.onTertiary,
+        buttonColor: Get.theme.colorScheme.primary,
+        onConfirm: () {
+          Get.back();
+          OpenFile.open(savePath);
+        },
+        textCancel: "CLOSE",
+        cancelTextColor: Theme.of(context).colorScheme.onTertiary,
+      );
+    } catch (e) {
+      throw e;
+    } finally {
+      corseController.isDownloading.value = false;
+    }
   }
 
   @override
@@ -50,9 +111,9 @@ class _CourseDetailsPageState extends State<CourseDetailsPage> {
             letterSpacing: 1,
           ),
         ),
-        actions: [
-          IconButton(icon: const Icon(Icons.bookmark_border), onPressed: () {}),
-        ],
+        // actions: [
+        //   IconButton(icon: const Icon(Icons.bookmark_border), onPressed: () {}),
+        // ],
       ),
       body: FutureBuilder(
         future: _futureCourseDetailsData,
@@ -69,6 +130,8 @@ class _CourseDetailsPageState extends State<CourseDetailsPage> {
           final data = snapshot.data!;
           final courseInfo = data.course;
           final syllabusList = data.syllabus;
+          //log(syllabusList[0]['theories'].length.toString());
+          log(syllabusList[0]['theories'][0]['lesson_count'].toString());
           return SingleChildScrollView(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -267,12 +330,162 @@ class _CourseDetailsPageState extends State<CourseDetailsPage> {
                       : ListView.builder(
                           shrinkWrap: true,
                           physics: const NeverScrollableScrollPhysics(),
-                          itemCount: widget.reciveData['total_lessons'],
+                          itemCount: syllabusList[0]['theories'].length,
                           itemBuilder: (context, index) {
                             final data = widget.reciveData['lessons'][index];
-                            return _SyllabusCollapsed(
-                              data['lesson_no'],
-                              data['lesson_title'],
+                            return Theme(
+                              data: Theme.of(
+                                context,
+                              ).copyWith(dividerColor: Colors.transparent),
+                              child: Padding(
+                                padding: const EdgeInsets.symmetric(
+                                  vertical: 3,
+                                ),
+                                child: Container(
+                                  decoration: BoxDecoration(
+                                    color: Theme.of(
+                                      context,
+                                    ).colorScheme.primaryContainer,
+                                    borderRadius: BorderRadius.circular(10),
+                                  ),
+                                  child: Obx(
+                                    () => ExpansionTile(
+                                      key: Key(
+                                        index.toString() +
+                                            (corseController
+                                                        .selectedIndex
+                                                        .value ==
+                                                    index)
+                                                .toString(),
+                                      ),
+                                      initiallyExpanded:
+                                          index ==
+                                          corseController.selectedIndex.value,
+                                      onExpansionChanged: (bool isExpanded) {
+                                        if (isExpanded) {
+                                          corseController.selectedIndex.value =
+                                              index;
+                                        } else {
+                                          corseController.selectedIndex.value =
+                                              -1;
+                                        }
+                                      },
+                                      backgroundColor: Colors.white,
+                                      collapsedBackgroundColor: Colors.white,
+                                      iconColor: Theme.of(
+                                        context,
+                                      ).colorScheme.onTertiary,
+                                      collapsedIconColor: Theme.of(
+                                        context,
+                                      ).colorScheme.onTertiary,
+                                      collapsedShape:
+                                          const ContinuousRectangleBorder(
+                                            side: BorderSide(
+                                              color: Colors.white,
+                                              width: 2,
+                                            ),
+                                            borderRadius: BorderRadius.all(
+                                              Radius.circular(20),
+                                            ),
+                                          ),
+                                      shape: const ContinuousRectangleBorder(
+                                        side: BorderSide(
+                                          color: Colors.white,
+                                          width: 2,
+                                        ),
+                                        borderRadius: BorderRadius.all(
+                                          Radius.circular(20),
+                                        ),
+                                      ),
+                                      leading: CircleAvatar(
+                                        radius: 16,
+                                        backgroundColor: Theme.of(
+                                          context,
+                                        ).colorScheme.surfaceDim,
+                                        child: Text(data['lesson_no']),
+                                      ),
+                                      title: Text(
+                                        "Lesson ${index + 1}",
+                                        style: TextStyle(
+                                          color: Theme.of(
+                                            context,
+                                          ).colorScheme.onTertiary,
+                                          fontWeight: FontWeight.bold,
+                                        ),
+                                      ),
+                                      children: [
+                                        Container(
+                                          color: const Color.fromARGB(
+                                            107,
+                                            230,
+                                            230,
+                                            230,
+                                          ),
+                                          padding: EdgeInsets.only(
+                                            top: 10,
+                                            bottom: 10,
+                                          ),
+                                          child: ListView.builder(
+                                            shrinkWrap: true,
+                                            physics:
+                                                const NeverScrollableScrollPhysics(),
+                                            itemCount:
+                                                syllabusList[0]['theories'][index]['lesson_count'],
+                                            itemBuilder: (context, indexx) {
+                                              return Container(
+                                                margin: EdgeInsets.symmetric(
+                                                  vertical: 5,
+                                                  horizontal: 10,
+                                                ),
+                                                padding: EdgeInsets.symmetric(
+                                                  vertical: 10,
+                                                  horizontal: 5,
+                                                ),
+                                                decoration: BoxDecoration(
+                                                  color: Colors.white,
+                                                  borderRadius:
+                                                      BorderRadius.circular(10),
+                                                ),
+                                                child: Padding(
+                                                  padding:
+                                                      const EdgeInsets.symmetric(
+                                                        horizontal: 20,
+                                                        vertical: 4,
+                                                      ),
+                                                  child: Row(
+                                                    children: [
+                                                      Icon(
+                                                        Icons.check_circle,
+                                                        size: 20,
+                                                        color: Color.fromARGB(
+                                                          255,
+                                                          145,
+                                                          221,
+                                                          74,
+                                                        ),
+                                                      ),
+                                                      SizedBox(width: 3),
+                                                      Text(
+                                                        syllabusList[0]['theories'][index]['lessons'][indexx]['lesson_title'],
+                                                        style: TextStyle(
+                                                          color:
+                                                              Theme.of(context)
+                                                                  .colorScheme
+                                                                  .onTertiary,
+                                                        ),
+                                                      ),
+                                                    ],
+                                                  ),
+                                                ),
+                                              );
+                                            },
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                ),
+                              ),
                             );
                           },
                         ),
@@ -289,7 +502,7 @@ class _CourseDetailsPageState extends State<CourseDetailsPage> {
                     ),
                     child: Row(
                       children: [
-                        const Expanded(
+                        Expanded(
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
@@ -305,25 +518,51 @@ class _CourseDetailsPageState extends State<CourseDetailsPage> {
                               Text(
                                 "Get the full curriculum PDF",
                                 style: TextStyle(
-                                  color: Colors.white70,
+                                  color: Colors.white,
                                   fontSize: 13,
                                 ),
                               ),
                             ],
                           ),
                         ),
-                        ElevatedButton.icon(
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: const Color(0xFF9BE11D),
-                            foregroundColor: Colors.black,
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(14),
-                            ),
-                          ),
-                          onPressed: () {},
-                          icon: const Icon(Icons.download),
-                          label: const Text("BROCHURE"),
-                        ),
+                        Obx(() {
+                          if (corseController.isDownloading.value) {
+                            return Column(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                SizedBox(
+                                  height: 25,
+                                  width: 25,
+                                  child: const CircularProgressIndicator(),
+                                ),
+                                const SizedBox(height: 10),
+                                Text(
+                                  "Downloading... ${corseController.progressString.value}",
+                                  style: TextStyle(
+                                    // color: Theme.of(
+                                    //   context,
+                                    // ).colorScheme.onTertiary,
+                                  ),
+                                ),
+                              ],
+                            );
+                          } else {
+                            return ElevatedButton.icon(
+                              style: ElevatedButton.styleFrom(
+                                backgroundColor: const Color(0xFF9BE11D),
+                                foregroundColor: Colors.black,
+                                shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(14),
+                                ),
+                              ),
+                              onPressed: () {
+                                downloadFile();
+                              },
+                              icon: const Icon(Icons.download),
+                              label: const Text("BROCHURE"),
+                            );
+                          }
+                        }),
                       ],
                     ),
                   ),
@@ -410,84 +649,6 @@ class _SectionTitle extends StatelessWidget {
   }
 }
 
-class _SyllabusExpanded extends StatelessWidget {
-  final String index;
-  final String title;
-  final List<String> points;
-
-  const _SyllabusExpanded({
-    required this.index,
-    required this.title,
-    required this.points,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      margin: const EdgeInsets.only(bottom: 14),
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: Theme.of(context).colorScheme.primaryContainer,
-        borderRadius: BorderRadius.circular(16),
-        boxShadow: [
-          BoxShadow(color: Colors.black.withOpacity(0.05), blurRadius: 10),
-        ],
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              CircleAvatar(
-                radius: 16,
-                backgroundColor: Theme.of(context).colorScheme.surfaceDim,
-                child: Text(index),
-              ),
-              const SizedBox(width: 10),
-              Expanded(
-                child: Text(
-                  title,
-                  style: TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.bold,
-                    color: Theme.of(context).colorScheme.onTertiary,
-                  ),
-                ),
-              ),
-              const Icon(Icons.keyboard_arrow_up),
-            ],
-          ),
-
-          const SizedBox(height: 12),
-
-          ...points.map(
-            (e) => Padding(
-              padding: const EdgeInsets.only(bottom: 6),
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  const Icon(Icons.check_circle, size: 18, color: Colors.green),
-                  const SizedBox(width: 8),
-                  Expanded(
-                    child: Text(
-                      e,
-                      style: TextStyle(
-                        fontSize: 14,
-                        color: Theme.of(context).colorScheme.onTertiary,
-                        height: 1.4,
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
 class _SyllabusCollapsed extends StatelessWidget {
   final String index;
   final String title;
@@ -499,7 +660,6 @@ class _SyllabusCollapsed extends StatelessWidget {
     return Container(
       margin: const EdgeInsets.only(bottom: 12),
       padding: const EdgeInsets.all(16),
-
       decoration: BoxDecoration(
         color: Theme.of(context).colorScheme.primaryContainer,
         borderRadius: BorderRadius.circular(16),

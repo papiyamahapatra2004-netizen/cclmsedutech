@@ -4,11 +4,11 @@ import 'package:edutech/Course/model/courseModel.dart';
 import 'package:edutech/url.dart';
 import 'package:get/get.dart';
 import 'package:http/http.dart' as http;
-import 'package:shared_preferences/shared_preferences.dart';
 
 class Coursecontroller extends GetxController {
   var allData = Rxn<CourseModel>();
   var filteredCourses = [].obs;
+  RxInt selectedIndex = (-1).obs;
 
   ///====================== Course Dashboard Data =====================
   Future<CourseModel> fetchData() async {
@@ -24,10 +24,7 @@ class Coursecontroller extends GetxController {
       );
       if (response.statusCode == 200) {
         final data = jsonDecode(response.body);
-        //log(data.toString());
         return CourseModel.fromJson(data);
-        // filteredCourses.value = allData.value!.allCourses;
-        // log(allData.value!.allCourses[0]['course_code'].toString());
       } else {
         throw Exception('Failed to load data');
       }
@@ -38,28 +35,34 @@ class Coursecontroller extends GetxController {
 
   ///====================== Course Dashboard Search funtion =====================
   void searchCourse(String keyword) {
+    log(keyword);
     if (keyword.isEmpty) {
       filteredCourses.value = allData.value!.allCourses;
       return;
     }
+    log(keyword);
+    // keyword = keyword.toLowerCase();
+    // final lowercaseKeyword = keyword.toLowerCase();
 
-    keyword = keyword.toLowerCase();
-    filteredCourses.value = allData.value!.allCourses.where((course) {
-      // course_code match
-      final courseCodeMatch = course['course_code']
-          .toString()
-          .toLowerCase()
-          .contains(keyword);
+    // filteredCourses.value = allData.value!.allCourses.where((course) {
+    //   // Check course code
+    //   final bool courseCodeMatch =
+    //       course['course_code']?.toString().toLowerCase().contains(
+    //         lowercaseKeyword,
+    //       ) ??
+    //       false;
 
-      // lesson_title match
-      final lessons = course['lessons'] ?? [];
-      final lessonMatch = lessons.any(
-        (lesson) =>
-            lesson['lesson_title'].toString().toLowerCase().contains(keyword),
-      );
+    //   // Check lessons list
+    //   final List lessons = course['lessons'] ?? [];
+    //   final bool lessonMatch = lessons.any((lesson) {
+    //     return lesson['lesson_title']?.toString().toLowerCase().contains(
+    //           lowercaseKeyword,
+    //         ) ??
+    //         false;
+    //   });
 
-      return courseCodeMatch || lessonMatch;
-    }).toList();
+    //   return courseCodeMatch || lessonMatch;
+    // }).toList();
   }
 
   ///====================== Course Details Data =====================
@@ -86,4 +89,10 @@ class Coursecontroller extends GetxController {
       throw Exception('Error: $e');
     }
   }
+
+  //====================== Download pdf funtion =============================
+  var isDownloading = false.obs;
+  var progressString = "".obs;
+
+ 
 }
