@@ -232,7 +232,7 @@ class _StudentForgotPasswordState extends State<StudentForgotPassword> {
                             ),
                             onPressed: () {
                               if (forgotPasswordKey.currentState!.validate()) {
-                                otpDialog(context);
+                                otpDialog(context,0,"forget");
                               }
                               // if (controller.isLoading) return;
                               // setState(() {});

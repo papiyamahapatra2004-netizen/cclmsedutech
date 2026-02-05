@@ -1,5 +1,6 @@
 import 'package:edutech/Student/View/ChangePassword.dart';
 import 'package:edutech/Student/View/TwoFactorPage.dart';
+import 'package:edutech/Student/widget/snakebar.dart';
 import 'package:edutech/biometric_service.dart';
 import 'package:flutter/material.dart';
 import 'package:percent_indicator/circular_percent_indicator.dart';
@@ -171,16 +172,21 @@ class _SecuritypageState extends State<Securitypage> {
                       setState(() => biometricEnabled = true);
                       _saveBiometricState(true);
 
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(content: Text("Biometric enabled")),
+                      showCustomSnackbar(
+                       title:  "Enabled",
+                       subtitle:  "Biometric disabled Successfully",
+                      backgroundColor:  Colors.blue,
+                       icon: Icons.check,
                       );
                     }
                   } else {
                     setState(() => biometricEnabled = false);
                     _saveBiometricState(false);
-
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(content: Text("Biometric disabled")),
+                    showCustomSnackbar(
+                     title:  "Disabled",
+                     subtitle:  "Biometric disabled Successfully",
+                     backgroundColor:  Colors.orange,
+                     icon:  Icons.check,
                     );
                   }
                 },

@@ -65,11 +65,6 @@ class _ChangepasswordState extends State<Changepassword> {
       );
 
       if (result["status"]) {
-        getx.hasMinLength.value = false;
-        getx.hasUppercase.value = false;
-        getx.hasNumber.value = false;
-        getx.hasSpecialChar.value = false;
-        getx.hasSpecialChar.value = false;
         // currentPassFocus.unfocus();
         // newPassFocus.unfocus();
         // confirmPassFocus.unfocus();
@@ -77,14 +72,17 @@ class _ChangepasswordState extends State<Changepassword> {
         newPassCtrl.clear();
         confirmPassCtrl.clear();
         _formKey.currentState!.reset();
+        getx.hasMinLength.value = false;
+        getx.hasUppercase.value = false;
+        getx.hasNumber.value = false;
+        getx.hasSpecialChar.value = false;
+        getx.hasSpecialChar.value = false;
       }
       showCustomSnackbar(
-        !result["status"] ? "Failed" : "Sucess",
-        result["message"],
-        result["status"] ? Colors.green : Colors.red,
-        result["status"]
-            ? Icon(Icons.check, color: Colors.blue, size: 30)
-            : Icon(Icons.info, color: Colors.orange, size: 30),
+        title: !result["status"] ? "Failed" : "Sucess",
+        subtitle: result["message"],
+        backgroundColor: result["status"] ? Colors.green : Colors.red,
+        icon: result["status"] ? Icons.check : Icons.info,
       );
     } else {
       log("Form Invalid");

@@ -1,4 +1,9 @@
+import 'package:edutech/Student/Controller/settingsScreenController.dart';
+import 'package:edutech/core/User_data.dart';
+import 'package:edutech/getController/getxController.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:get/utils.dart';
 
 class Twofactorpage extends StatefulWidget {
   const Twofactorpage({super.key});
@@ -13,7 +18,9 @@ class _TwofactorpageState extends State<Twofactorpage> {
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
     final cs = Theme.of(context).colorScheme.onTertiary;
+    final getx = Get.find<GetController>();
     return Scaffold(
+      resizeToAvoidBottomInset: true,
       appBar: AppBar(
         elevation: 0,
         leading: IconButton(
@@ -233,25 +240,56 @@ class _TwofactorpageState extends State<Twofactorpage> {
         padding: const EdgeInsets.all(18),
         child: SizedBox(
           height: 56,
-          child: ElevatedButton(
-            style: ElevatedButton.styleFrom(
-              backgroundColor: const Color(0xFF1D4ED8),
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(14),
-              ),
-            ),
-            onPressed: () {},
-            child: const Text(
-              "Enable 2FA",
-              style: TextStyle(
-                fontSize: 18,
-                fontWeight: FontWeight.w600,
-                color: Colors.white,
-              ),
-            ),
+          child: Obx(
+            () => UserData.user!.two_factor_expires_at == ""
+                ? Text(
+                    "Two-Factor Authentication is ON",
+                    style: TextStyle(
+                      fontSize: 18,
+                      fontWeight: FontWeight.w600,
+                      color: Colors.white,
+                    ),
+                  )
+                : isExpired(UserData.user!.two_factor_expires_at)
+                ? ElevatedButton(
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: const Color(0xFF1D4ED8),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(14),
+                      ),
+                    ),
+                    onPressed: () {
+                      final responseOtp =
+                          SettingsScreenController.enabled2FaAuth(context);
+                    },
+                    child: getx.loadingFlag.value
+                        ? CircularProgressIndicator(color: Colors.white)
+                        : Text(
+                            "Enable 2FA",
+                            style: TextStyle(
+                              fontSize: 18,
+                              fontWeight: FontWeight.w600,
+                              color: Colors.white,
+                            ),
+                          ),
+                  )
+                : Text(
+                    "Two-Factor Authentication is ON",
+                    style: TextStyle(
+                      fontSize: 18,
+                      fontWeight: FontWeight.w600,
+                      color: Colors.white,
+                    ),
+                  ),
           ),
         ),
       ),
     );
   }
+}
+
+bool isExpired(String dateTime) {
+  DateTime expiry = DateTime.parse(dateTime.replaceAll(' ', 'T'));
+  DateTime now = DateTime.now();
+  return now.isAfter(expiry);
 }

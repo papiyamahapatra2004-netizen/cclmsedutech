@@ -94,4 +94,9 @@ class GetController extends GetxController {
   RxBool loadingFlag = false.obs;
 
   // =========== ChangePassword Controller End =============
+
+
+  //============ SettingsScreen Controller ===============
+  RxBool acadamicAlert = false.obs;
+  RxBool submitOtpFlag = false.obs;
 }
