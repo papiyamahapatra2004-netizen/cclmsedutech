@@ -1,5 +1,7 @@
+import 'dart:convert';
 import 'dart:developer';
 
+import 'package:edutech/Student/Model/User.dart';
 import 'package:edutech/Student/View/SecurityPage.dart';
 import 'package:edutech/Student/View/StudentLogin.dart';
 import 'package:edutech/Student/View/examScreen.dart';
@@ -10,6 +12,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get/get_state_manager/src/rx_flutter/rx_obx_widget.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+
 
 class Setting extends StatefulWidget {
   const Setting({super.key});
@@ -447,7 +450,7 @@ class SettingsTile extends StatelessWidget {
   }
 }
 
-class SettingsSwitchTile extends StatelessWidget {
+class SettingsSwitchTile extends StatefulWidget {
   final IconData icon;
   final String title;
   final String subtitle;
@@ -463,6 +466,11 @@ class SettingsSwitchTile extends StatelessWidget {
     required this.onchange,
   });
 
+  @override
+  State<SettingsSwitchTile> createState() => _SettingsSwitchTileState();
+}
+
+class _SettingsSwitchTileState extends State<SettingsSwitchTile> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
@@ -481,7 +489,7 @@ class SettingsSwitchTile extends StatelessWidget {
             radius: 18,
             backgroundColor: circulercolor,
             child: Icon(
-              icon,
+              widget.icon,
               size: 18,
               color: Theme.of(context).colorScheme.onTertiary,
             ),
@@ -492,7 +500,7 @@ class SettingsSwitchTile extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  title,
+                  widget.title,
                   style: TextStyle(
                     color: colorScheme.onTertiary,
                     fontSize: 15,
@@ -500,20 +508,20 @@ class SettingsSwitchTile extends StatelessWidget {
                   ),
                 ),
                 Text(
-                  subtitle,
+                  widget.subtitle,
                   style: const TextStyle(fontSize: 13, color: Colors.grey),
                 ),
               ],
             ),
           ),
           Switch(
-            value: value,
-            onChanged: onchange,
+            value: widget.value,
+            onChanged: widget.onchange,
             thumbColor: MaterialStateProperty.resolveWith<Color>((states) {
               if (states.contains(MaterialState.disabled)) {
                 return Colors.grey.shade400;
               }
-              return value ? Colors.green : Colors.white;
+              return widget.value ? Colors.green : Colors.white;
             }),
             trackColor: MaterialStateProperty.resolveWith<Color>((states) {
               if (states.contains(MaterialState.selected)) {

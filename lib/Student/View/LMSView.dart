@@ -1,6 +1,10 @@
 import 'package:easy_date_timeline/easy_date_timeline.dart';
+import 'package:edutech/Course/View/CourseDetailsPage.dart';
+import 'package:edutech/Course/controller/courseController.dart';
+import 'package:edutech/Course/model/courseModel.dart';
 import 'package:edutech/Student/Controller/lmsController.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/intl.dart';
 
@@ -12,6 +16,17 @@ class Lmsview extends StatefulWidget {
 }
 
 class _LmsviewState extends State<Lmsview> {
+  late Future<CourseModel> _futureCourseData;
+  // late Map<String, dynamic> current_course;
+  late List<dynamic> all_courses;
+  final courseController = Get.find<Coursecontroller>();
+  @override
+  void initState() {
+    // TODO: implement initState
+    super.initState();
+    _futureCourseData = courseController.fetchData();
+  }
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
@@ -171,26 +186,52 @@ class _LmsviewState extends State<Lmsview> {
 
             const SizedBox(height: 16),
             SizedBox(
-              height: 250,
-              child: ListView(
-                scrollDirection: Axis.horizontal,
-                children: [
-                  _courseCard(
-                    title: "Leadership in Tech: The Next Decade",
-                    category: "MANAGEMENT",
-                    rating: "4.9",
-                    lessons: "12 Lessons",
-                    context: context,
-                  ),
-                  const SizedBox(width: 16),
-                  _courseCard(
-                    title: "Advanced Financial Modeling",
-                    category: "FINANCE",
-                    rating: "4.8",
-                    lessons: "10 Lessons",
-                    context: context,
-                  ),
-                ],
+              height: 210,
+              child: FutureBuilder(
+                future: _futureCourseData,
+                builder: (context, snapshot) {
+                  if (snapshot.connectionState == ConnectionState.waiting) {
+                    return Center(
+                      child: CircularProgressIndicator(color: Colors.amber),
+                    );
+                  } else if (snapshot.hasError) {
+                    return Center(child: Text("Something went wrong"));
+                  } else if (!snapshot.hasData) {
+                    return Center(child: Text("No data found"));
+                  }
+                  final data = snapshot.data!;
+                  //current_course = data.currentCourse;
+                  all_courses = data.allCourses;
+
+                  return ListView.builder(
+                    scrollDirection: Axis.horizontal,
+                    itemCount: all_courses.length,
+                    itemBuilder: (context, index) {
+                      final data = all_courses[index];
+                      courseController.course_Id.value = index.toString();
+                      return GestureDetector(
+                        onTap: () {
+                          Get.to(
+                            () => CourseDetailsPage(
+                              reciveData: data,
+                              id: index + 1,
+                            ),
+                            transition: Transition.rightToLeft,
+                          );
+                        },
+                        child: courseCard(
+                          data['course_code'],
+                          "Course ${data['total_lessons']}",
+                        ),
+                      );
+                      // return Container(
+                      //   height: 100,
+                      //   width: 100,
+                      //   color: Colors.amber,
+                      // );
+                    },
+                  );
+                },
               ),
             ),
 
@@ -258,6 +299,54 @@ class _LmsviewState extends State<Lmsview> {
             ),
           ],
         ),
+      ),
+    );
+  }
+
+  Widget courseCard(String title, String subtitle) {
+    return Container(
+      width: 200,
+      margin: const EdgeInsets.only(right: 14),
+      decoration: BoxDecoration(
+        color: Theme.of(context).colorScheme.primaryContainer,
+        borderRadius: BorderRadius.circular(18),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Container(
+            height: 110,
+            decoration: const BoxDecoration(
+              color: Colors.black,
+              borderRadius: BorderRadius.vertical(top: Radius.circular(18)),
+            ),
+            child: const Center(
+              child: Text("Course", style: TextStyle(color: Colors.white)),
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.all(12),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  title,
+                  style: TextStyle(
+                    fontWeight: FontWeight.w600,
+                    color: Theme.of(context).colorScheme.onTertiary,
+                  ),
+                ),
+                const SizedBox(height: 6),
+                Text(
+                  subtitle,
+                  style: TextStyle(
+                    color: Theme.of(context).colorScheme.onTertiary,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
       ),
     );
   }
