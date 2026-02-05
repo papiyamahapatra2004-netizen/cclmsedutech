@@ -1,11 +1,15 @@
 import 'dart:developer';
 
+import 'package:edutech/Student/Controller/examController.dart';
+import 'package:edutech/Student/View/examScreen.dart';
+import 'package:edutech/Student/widget/snakebar.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get_core/src/get_main.dart';
+import 'package:get/route_manager.dart';
 
 class ExamKeyDialog extends StatefulWidget {
-  final examkey;
-  final examId;
-  ExamKeyDialog({super.key, required this.examkey, required this.examId});
+  final data;
+  ExamKeyDialog({super.key, required this.data});
 
   @override
   State<ExamKeyDialog> createState() => _ExamKeyDialogState();
@@ -111,9 +115,25 @@ class _ExamKeyDialogState extends State<ExamKeyDialog> {
                   ),
                   Expanded(
                     child: ElevatedButton(
-                      onPressed: () {
+                      onPressed: () async {
                         if (_formKey.currentState!.validate()) {
-                          Navigator.pop(context);
+                          if (_controller.text == widget.data["exam_key"]) {
+                            final bool result =
+                                await ExamController.examQuestions();
+                            if (result) {
+                              Navigator.pop(context);
+                              Get.offAll(
+                                () => ExamScreen(examData: widget.data),
+                              );
+                            }
+                          } else {
+                            showCustomSnackbar(
+                              title: "Invalid",
+                              subtitle: "Enter valid Exam Key",
+                              backgroundColor: Colors.red,
+                              icon: Icons.info,
+                            );
+                          }
                         }
                       },
                       style: ElevatedButton.styleFrom(
@@ -137,7 +157,7 @@ class _ExamKeyDialogState extends State<ExamKeyDialog> {
   }
 }
 
-void showAnimatedKeyInput(BuildContext context, examKey, examId) {
+void showAnimatedKeyInput(BuildContext context, data) {
   showGeneralDialog(
     context: context,
     barrierDismissible: false,
@@ -149,7 +169,7 @@ void showAnimatedKeyInput(BuildContext context, examKey, examId) {
         scale: CurvedAnimation(parent: anim1, curve: Curves.easeOutBack),
         child: FadeTransition(
           opacity: anim1,
-          child: ExamKeyDialog(examkey: examKey, examId: examId),
+          child: ExamKeyDialog(data: data),
         ),
       );
     },

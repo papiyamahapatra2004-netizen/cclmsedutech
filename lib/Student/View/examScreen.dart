@@ -1,14 +1,17 @@
 import 'dart:async';
+import 'dart:developer';
 
 import 'package:edutech/Student/Controller/examController.dart';
 import 'package:edutech/Student/widget/examScreenWidgets.dart';
+import 'package:edutech/core/ExamQuestion_data.dart';
 import 'package:edutech/getController/getxController.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class ExamScreen extends StatefulWidget {
-  const ExamScreen({super.key});
+  final examData;
+  const ExamScreen({super.key, required this.examData});
 
   @override
   State<ExamScreen> createState() => _ExamScreenState();
@@ -298,16 +301,11 @@ final List questionAndOption = [
 class _ExamScreenState extends State<ExamScreen> {
   @override
   void initState() {
-    call();
     super.initState();
-
-    // getx.initAnswer(ExamquestionData.examQuestionData!.questions.length);
-    getx.initAnswer(20);
-    startTimer("30 minute 20 second");
-  }
-
-  void call() {
-    ExamController.examQuestions();
+    getx.initAnswer(ExamquestionData.examQuestionData!.questions.length);
+    startTimer(
+      "${widget.examData["time_duration"]} minute 20 second",
+    );
   }
 
   @override

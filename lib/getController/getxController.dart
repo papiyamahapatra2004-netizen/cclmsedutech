@@ -11,6 +11,7 @@ class GetController extends GetxController {
   RxList<int> selectedAnswers = <int>[].obs;
   RxList<bool> reViewQuestion = <bool>[].obs;
   Timer? timer;
+  RxBool examLoader = false.obs;
 
   RxInt remainingSeconds = 0.obs;
   void initAnswer(int totalQuestion) {
@@ -150,4 +151,6 @@ class GetController extends GetxController {
   RxString searchText = ''.obs;
 
   // ===============fees Controller Finished==========
+
+  
 }

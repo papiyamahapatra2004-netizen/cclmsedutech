@@ -454,8 +454,7 @@ class ExamCard extends StatelessWidget {
                           onPressed: () {
                             showAnimatedKeyInput(
                               context,
-                              data["exam_key"],
-                              data["exam_id"],
+                              data
                             );
                           },
                           style: ElevatedButton.styleFrom(
