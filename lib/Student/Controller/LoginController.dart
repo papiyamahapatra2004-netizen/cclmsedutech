@@ -158,7 +158,7 @@ class LoginController {
   }
 
   void _showError(BuildContext context, String msg) {
-    showCustomSnackbar('Login error', msg, Colors.red, Icon(Icons.error));
+    showCustomSnackbar(title: 'Login error',subtitle:  msg,backgroundColor:  Colors.red,icon: Icons.error);
     // ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(msg)));
   }
 }

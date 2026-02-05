@@ -79,12 +79,12 @@ class _ChangepasswordState extends State<Changepassword> {
         _formKey.currentState!.reset();
       }
       showCustomSnackbar(
-        !result["status"] ? "Failed" : "Sucess",
-        result["message"],
-        result["status"] ? Colors.green : Colors.red,
-        result["status"]
-            ? Icon(Icons.check, color: Colors.blue, size: 30)
-            : Icon(Icons.info, color: Colors.orange, size: 30),
+        title: !result["status"] ? "Failed" : "Sucess",
+        subtitle: result["message"],
+        backgroundColor: result["status"] ? Colors.green : Colors.red,
+        icon: result["status"]
+            ? Icons.check
+            : Icons.info,
       );
     } else {
       log("Form Invalid");

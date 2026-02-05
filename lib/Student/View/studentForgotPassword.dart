@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:developer';
 
+import 'package:edutech/Student/widget/dilogotp.dart';
 import 'package:edutech/Student/widget/otpDialog.dart';
 import 'package:edutech/Student/widget/snakebar.dart';
 import 'package:flutter/material.dart';
@@ -270,14 +271,15 @@ class _StudentForgotPasswordState extends State<StudentForgotPassword> {
                               if (forgotPasswordKey.currentState!.validate()) {
                                 await forgetpassword(idEmailController.text);
                                 if (Status == '') {
+                                  
                                   showCustomSnackbar(
-                                    'Sudent ID',
-                                    "Student Id Not Found",
-                                    Colors.green,
-                                    Icon(Icons.verified_user_outlined),
+                                   title:  'Sudent ID',
+                                   subtitle:  "Student Id Not Found",
+                                   backgroundColor:  Colors.green,
+                                   icon: Icons.verified_user_outlined,
                                   );
                                 } else {
-                                  otpDialog(context, data);
+                                  otpDialog(context, data,'StudentForgotPassword');
                                   log(Status);
                                   Status = '';
                                 }
