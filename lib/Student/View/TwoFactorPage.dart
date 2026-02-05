@@ -1,9 +1,12 @@
+import 'dart:developer';
+
 import 'package:edutech/Student/Controller/settingsScreenController.dart';
 import 'package:edutech/core/User_data.dart';
 import 'package:edutech/getController/getxController.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get/utils.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class Twofactorpage extends StatefulWidget {
   const Twofactorpage({super.key});
@@ -13,12 +16,26 @@ class Twofactorpage extends StatefulWidget {
 }
 
 class _TwofactorpageState extends State<Twofactorpage> {
+  final getx = Get.find<GetController>();
+  @override
+  void initState() {
+    check2faExpire();
+    super.initState();
+  }
+
+  void check2faExpire() async {
+    final prefs = await SharedPreferences.getInstance();
+    getx.two_factor_expires_at.value = prefs
+        .getString("two_factor_expires_at")
+        .toString();
+  }
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
     final cs = Theme.of(context).colorScheme.onTertiary;
-    final getx = Get.find<GetController>();
+
     return Scaffold(
       resizeToAvoidBottomInset: true,
       appBar: AppBar(
@@ -240,48 +257,69 @@ class _TwofactorpageState extends State<Twofactorpage> {
         padding: const EdgeInsets.all(18),
         child: SizedBox(
           height: 56,
-          child: Obx(
-            () => UserData.user!.two_factor_expires_at == ""
-                ? Text(
-                    "Two-Factor Authentication is ON",
-                    style: TextStyle(
-                      fontSize: 18,
-                      fontWeight: FontWeight.w600,
-                      color: Colors.white,
-                    ),
-                  )
-                : isExpired(UserData.user!.two_factor_expires_at)
-                ? ElevatedButton(
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: const Color(0xFF1D4ED8),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(14),
-                      ),
-                    ),
-                    onPressed: () {
-                      final responseOtp =
-                          SettingsScreenController.enabled2FaAuth(context);
-                    },
-                    child: getx.loadingFlag.value
-                        ? CircularProgressIndicator(color: Colors.white)
-                        : Text(
-                            "Enable 2FA",
-                            style: TextStyle(
-                              fontSize: 18,
-                              fontWeight: FontWeight.w600,
-                              color: Colors.white,
-                            ),
-                          ),
-                  )
-                : Text(
-                    "Two-Factor Authentication is ON",
-                    style: TextStyle(
-                      fontSize: 18,
-                      fontWeight: FontWeight.w600,
-                      color: Colors.white,
-                    ),
+          child: Obx(() {
+            final expiry = getx.two_factor_expires_at.value;
+            log(expiry);
+
+            if (expiry == null || expiry.isEmpty) {
+              return ElevatedButton(
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: const Color(0xFF1D4ED8),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(14),
                   ),
-          ),
+                ),
+                onPressed: () {
+                  SettingsScreenController.enabled2FaAuth(context);
+                },
+                child: getx.loadingFlag.value
+                    ? const CircularProgressIndicator(color: Colors.white)
+                    : const Text(
+                        "Enable 2FA",
+                        style: TextStyle(
+                          fontSize: 18,
+                          fontWeight: FontWeight.w600,
+                          color: Colors.white,
+                        ),
+                      ),
+              );
+            }
+
+            if (isExpired(expiry)) {
+              return ElevatedButton(
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: const Color(0xFF1D4ED8),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(14),
+                  ),
+                ),
+                onPressed: () {
+                  SettingsScreenController.enabled2FaAuth(context);
+                },
+                child: getx.loadingFlag.value
+                    ? const CircularProgressIndicator(color: Colors.white)
+                    : const Text(
+                        "Enable 2FA",
+                        style: TextStyle(
+                          fontSize: 18,
+                          fontWeight: FontWeight.w600,
+                          color: Colors.white,
+                        ),
+                      ),
+              );
+            }
+
+            return const Center(
+              child: Text(
+                "Two-Factor Authentication is ON",
+                style: TextStyle(
+                  fontSize: 18,
+                  fontWeight: FontWeight.w600,
+                  color: Colors.white,
+                ),
+              ),
+            );
+          }),
         ),
       ),
     );

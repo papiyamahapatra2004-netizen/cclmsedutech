@@ -92,6 +92,7 @@ class GetController extends GetxController {
   // Password Requirements Flag
   RxBool passwordRequirementFlag = false.obs;
   RxBool loadingFlag = false.obs;
+  RxString two_factor_expires_at = "".obs;
 
   // =========== ChangePassword Controller End =============
 

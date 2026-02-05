@@ -9,6 +9,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get_instance/get_instance.dart';
 import 'package:get/route_manager.dart';
 import 'package:http/http.dart' as http;
+import 'package:shared_preferences/shared_preferences.dart';
 
 class SettingsScreenController {
   static final getx = Get.find<GetController>();
@@ -87,29 +88,37 @@ class SettingsScreenController {
   }
 
   static Future enabled2FaAuthVarify(BuildContext context, code) async {
+    final prefs = await SharedPreferences.getInstance();
     try {
       String token = UserData.token.toString();
       getx.submitOtpFlag.value = true;
+      final url = Uri.parse("${studenturl}2fa/verify");
+      log(url.toString());
       final response = await http.post(
-        Uri.parse("${studenturl}2fa/verify"),
+        url,
         headers: {
-          'Accept': 'application/json',
           'Authorization': 'Bearer $token',
+          'Content-Type': 'application/json',
         },
-        body: {'code': code},
+        body: jsonEncode({'code': code.toString()}),
       );
       getx.submitOtpFlag.value = false;
       if (response.statusCode == 200) {
-        log(response.body.toString());
         final data = jsonDecode(response.body);
-        otpDialog(context, data["code"], "settings");
         showCustomSnackbar(
           title: "Success",
           subtitle: data["message"],
           backgroundColor: Colors.blue,
           icon: Icons.check_circle_outline_outlined,
         );
-        Get.back();
+        await prefs.setString(
+          "two_factor_expires_at",
+          data['two_factor_expires_at'].toString(),
+        );
+        getx.two_factor_expires_at.value = prefs
+            .getString("two_factor_expires_at")
+            .toString();
+        Navigator.pop(context);
         return true;
       } else {
         final data = jsonDecode(response.body);
@@ -122,7 +131,7 @@ class SettingsScreenController {
         return false;
       }
     } catch (err) {
-      log("message");
+      log(err.toString());
       showCustomSnackbar(
         title: "Failed",
         subtitle: "Server Error",
