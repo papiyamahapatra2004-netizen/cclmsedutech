@@ -8,9 +8,12 @@ import 'package:edutech/Student/View/PaymentDetails.dart';
 import 'package:edutech/Student/View/Setting.dart';
 import 'package:edutech/Student/View/StudentProfile.dart';
 import 'package:edutech/Student/View/StudentResultView.dart';
+import 'package:edutech/Student/View/certificateScreen.dart';
+import 'package:edutech/Student/View/examportal.dart';
 import 'package:edutech/core/Attendance_data.dart';
 import 'package:edutech/core/User_data.dart';
 import 'package:edutech/getController/getxController.dart';
+import 'package:edutech/url.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
@@ -367,15 +370,21 @@ class _StudentDashboardState extends State<StudentDashboard> {
   @override
   void initState() {
     super.initState();
+  }
+
+  void auth2FaDialog() async {
+    final prefs = await SharedPreferences.getInstance();
 
     WidgetsBinding.instance.addPostFrameCallback((_) async {
-      if (await canShow2FADialog()) {
+      if (await canShow2FADialog() &&
+          isExpired(getx.two_factor_expires_at.value)) {
         showEnable2FADialog(context);
       }
     });
   }
 
   final getx = Get.find<GetController>();
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context).colorScheme;
@@ -394,8 +403,8 @@ class _StudentDashboardState extends State<StudentDashboard> {
           children: [
             _profileCard(),
             const SizedBox(height: 18),
-            _gpaCard(),
-            const SizedBox(height: 18),
+            // _gpaCard(),
+            // const SizedBox(height: 18),
             _statsRow(),
             const SizedBox(height: 22),
             _quickActions(),
@@ -469,26 +478,34 @@ class _StudentDashboardState extends State<StudentDashboard> {
     final theme = Theme.of(context).colorScheme;
     return Row(
       children: [
-        Container(
-          height: 64,
-          width: 64,
-          decoration: BoxDecoration(
-            shape: BoxShape.circle,
-            border: Border.all(color: Color(0xFF8DFF1A), width: 3),
-            boxShadow: [
-              BoxShadow(
-                color: Colors.black.withValues(alpha: 0.35),
-                blurRadius: 6,
-                offset: Offset(0, 2),
+        /// Avatar
+        Stack(
+          alignment: Alignment.bottomRight,
+          children: [
+            Container(
+              padding: const EdgeInsets.all(3),
+              decoration: const BoxDecoration(
+                shape: BoxShape.circle,
+                color: Color(0xFF8CF400),
               ),
-              BoxShadow(
-                color: Color(0xFF8DFF1A).withValues(alpha: 0.18),
-                blurRadius: 10,
-                spreadRadius: 0.5,
+              child: CircleAvatar(
+                radius: 25,
+                backgroundImage: UserData.user!.image == "no image"
+                    ? AssetImage("Assets/images/defaultProfileImg.png")
+                    : NetworkImage("$studentimageurl${UserData.user!.image}"),
               ),
-            ],
-          ),
-          child: Icon(Icons.person, size: 40, color: theme.scrim),
+            ),
+            Container(
+              height: 15,
+              width: 15,
+              margin: EdgeInsets.only(bottom: 6),
+              decoration: const BoxDecoration(
+                color: Color(0xFF22C55E),
+                shape: BoxShape.circle,
+              ),
+              child: const Icon(Icons.check, size: 14, color: Colors.white),
+            ),
+          ],
         ),
         const SizedBox(width: 14),
         Column(
@@ -637,7 +654,7 @@ class _StudentDashboardState extends State<StudentDashboard> {
         const SizedBox(width: 14),
         _statCard(
           "INTERNAL MARKS",
-          "88 /100",
+          "88%",
           "AVG +12%",
           Colors.orange,
           Icons.bar_chart,
@@ -714,6 +731,7 @@ class _StudentDashboardState extends State<StudentDashboard> {
       Icons.description,
       Icons.group,
       Icons.calendar_month_outlined,
+      Icons.verified,
     ];
     final colors = [
       Color(0xFF61A5FD),
@@ -722,6 +740,7 @@ class _StudentDashboardState extends State<StudentDashboard> {
       Color(0xFFFB923D),
       Color(0xFFC585FE),
       Color(0xFFF670B4),
+      Color(0xFFFB923D),
     ];
     final labels = [
       "Fees",
@@ -730,6 +749,7 @@ class _StudentDashboardState extends State<StudentDashboard> {
       "Exam",
       "Batch",
       "Attendance",
+      "Certificate",
     ];
 
     return GridView.builder(
@@ -748,7 +768,9 @@ class _StudentDashboardState extends State<StudentDashboard> {
             if (labels[i] == "Fees") {
               Navigator.push(
                 context,
-                MaterialPageRoute(builder: (_) => Paymentdetails()),
+                MaterialPageRoute(
+                  builder: (_) => Paymentdetails(token: UserData.token!),
+                ),
               );
             } else if (labels[i] == "Courses") {
               Navigator.push(
@@ -769,6 +791,16 @@ class _StudentDashboardState extends State<StudentDashboard> {
               Navigator.push(
                 context,
                 MaterialPageRoute(builder: (_) => Attendanceview()),
+              );
+            } else if (labels[i] == "Certificate") {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (_) => CertificateScreen()),
+              );
+            } else if (labels[i] == "Exam") {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (_) => ExamPortalScreen()),
               );
             }
           },
@@ -1177,4 +1209,10 @@ int getTotalAttendancePercentageInt() {
   if (totalClasses == 0) return 0;
   log(((totalPresent * 100) / totalClasses).round().toString());
   return ((totalPresent * 100) / totalClasses).round();
+}
+
+bool isExpired(String dateTime) {
+  DateTime expiry = DateTime.parse(dateTime.replaceAll(' ', 'T'));
+  DateTime now = DateTime.now();
+  return now.isAfter(expiry);
 }

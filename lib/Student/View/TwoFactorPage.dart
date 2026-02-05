@@ -77,16 +77,14 @@ class _TwofactorpageState extends State<Twofactorpage> {
               const SizedBox(height: 8),
 
               /// Green underline
-              Container(
-                height: 6,
-                width: 46,
-                decoration: BoxDecoration(
-                  color: Color(0xFFB7E94B),
-                  borderRadius: BorderRadius.circular(20),
-                ),
-              ),
-
-              const SizedBox(height: 18),
+              // Container(
+              //   height: 6,
+              //   width: 46,
+              //   decoration: BoxDecoration(
+              //     color: Color(0xFFB7E94B),
+              //     borderRadius: BorderRadius.circular(20),
+              //   ),
+              // ),
 
               /// Description
               RichText(
@@ -259,7 +257,6 @@ class _TwofactorpageState extends State<Twofactorpage> {
           height: 56,
           child: Obx(() {
             final expiry = getx.two_factor_expires_at.value;
-            log(expiry);
 
             if (expiry == null || expiry.isEmpty) {
               return ElevatedButton(

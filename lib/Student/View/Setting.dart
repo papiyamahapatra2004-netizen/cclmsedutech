@@ -5,6 +5,7 @@ import 'package:edutech/Student/View/StudentLogin.dart';
 import 'package:edutech/Student/View/examScreen.dart';
 import 'package:edutech/core/User_data.dart';
 import 'package:edutech/getController/getxController.dart';
+import 'package:edutech/url.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get/get_state_manager/src/rx_flutter/rx_obx_widget.dart';
@@ -101,10 +102,10 @@ class _SettingState extends State<Setting> {
             color: colorScheme.onTertiary,
           ),
         ),
-        actions: [
-          Icon(Icons.search, size: 20, color: colorScheme.onTertiary),
-          SizedBox(width: 30),
-        ],
+        // actions: [
+        //   Icon(Icons.search, size: 20, color: colorScheme.onTertiary),
+        //   SizedBox(width: 30),
+        // ],
         // leading: IconButton(
         //   onPressed: () => Navigator.pop(context),
         //   icon: Icon(Icons.arrow_back_ios_new, color: colorScheme.onTertiary),
@@ -129,23 +130,32 @@ class _SettingState extends State<Setting> {
                     ),
                     child: Column(
                       children: [
+                        /// Avatar
                         Stack(
                           alignment: Alignment.bottomRight,
                           children: [
-                            CircleAvatar(
-                              radius: 42,
-                              backgroundColor: Colors.white,
+                            Container(
+                              padding: const EdgeInsets.all(4),
+                              decoration: const BoxDecoration(
+                                shape: BoxShape.circle,
+                                color: Color(0xFF8CF400),
+                              ),
                               child: CircleAvatar(
-                                radius: 38,
-                                // backgroundImage: AssetImage(
-                                //   "assets/profile.png", // replace if needed
-                                // ),
-                                backgroundColor: Colors.blueGrey,
+                                radius: 52,
+                                backgroundImage:
+                                    UserData.user!.image == "no image"
+                                    ? AssetImage(
+                                        "Assets/images/defaultProfileImg.png",
+                                      )
+                                    : NetworkImage(
+                                        "$studentimageurl${UserData.user!.image}",
+                                      ),
                               ),
                             ),
                             Container(
                               height: 22,
                               width: 22,
+                              margin: EdgeInsets.only(bottom: 10),
                               decoration: const BoxDecoration(
                                 color: Color(0xFF22C55E),
                                 shape: BoxShape.circle,
@@ -223,14 +233,13 @@ class _SettingState extends State<Setting> {
                     ),
                   ),
 
-                  SettingsSwitchTile(
-                    icon: Icons.security,
-                    title: "Two-Factor Auth",
-                    subtitle: "Protected session access",
-                    value: true,
-                    onchange: (_) {},
-                  ),
-
+                  // SettingsSwitchTile(
+                  //   icon: Icons.security,
+                  //   title: "Two-Factor Auth",
+                  //   subtitle: "Protected session access",
+                  //   value: true,
+                  //   onchange: (_) {},
+                  // ),
                   const SizedBox(height: 24),
 
                   // ================= PREFERENCES =================
@@ -248,13 +257,12 @@ class _SettingState extends State<Setting> {
                     ),
                   ),
 
-                  SettingsTile(
-                    icon: Icons.language,
-                    title: "Language & Region",
-                    subtitle: "English (US), GMT+8",
-                    trailing: const Icon(Icons.chevron_right),
-                  ),
-
+                  // SettingsTile(
+                  //   icon: Icons.language,
+                  //   title: "Language & Region",
+                  //   subtitle: "English (US), GMT+8",
+                  //   trailing: const Icon(Icons.chevron_right),
+                  // ),
                   const SizedBox(height: 24),
 
                   // ================= SUPPORT =================
@@ -499,17 +507,20 @@ class SettingsSwitchTile extends StatelessWidget {
             ),
           ),
           Switch(
-            thumbColor: WidgetStateProperty.resolveWith<Color>((
-              Set<WidgetState> states,
-            ) {
-              if (states.contains(WidgetState.disabled)) {
-                return Colors.orange.withOpacity(.48);
-              }
-              return Colors.orange;
-            }),
             value: value,
             onChanged: onchange,
-            activeColor: value ? const Color(0xFF22C55E) : Colors.grey,
+            thumbColor: MaterialStateProperty.resolveWith<Color>((states) {
+              if (states.contains(MaterialState.disabled)) {
+                return Colors.grey.shade400;
+              }
+              return value ? Colors.green : Colors.white;
+            }),
+            trackColor: MaterialStateProperty.resolveWith<Color>((states) {
+              if (states.contains(MaterialState.selected)) {
+                return Colors.green.shade200;
+              }
+              return Colors.grey.shade300;
+            }),
           ),
         ],
       ),

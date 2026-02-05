@@ -1,5 +1,8 @@
+import 'package:easy_date_timeline/easy_date_timeline.dart';
+import 'package:edutech/Student/Controller/lmsController.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:intl/intl.dart';
 
 class Lmsview extends StatefulWidget {
   const Lmsview({super.key});
@@ -203,29 +206,56 @@ class _LmsviewState extends State<Lmsview> {
             ),
 
             const SizedBox(height: 16),
-            _eventTile(
-              "OCT",
-              "28",
-              "Annual Sports Day",
-              "Main Campus Stadium • 08:00 AM",
-              context,
-            ),
-            _eventTile(
-              "OCT",
-              "31",
-              "Diwali Vacation Starts",
-              "Campus Closed • Holidays",
-              context,
-            ),
-            _eventTile(
-              "NOV",
-              "05",
-              "Alumni Networking Meet",
-              "Conference Hall A • 04:00 PM",
-              context,
-            ),
 
-            const SizedBox(height: 30),
+            FutureBuilder(
+              future: LmsController().currentMonthholidayList(),
+              builder: (context, snapshot) {
+                if (snapshot.connectionState == ConnectionState.waiting) {
+                  return const Center(child: CircularProgressIndicator());
+                }
+
+                if (snapshot.hasError) {
+                  return Center(
+                    child: Text(
+                      "Something went wrong",
+                      style: TextStyle(color: Colors.red),
+                    ),
+                  );
+                }
+
+                if (!snapshot.hasData || snapshot.data == null) {
+                  return const Center(
+                    child: Text(
+                      "No Data Found",
+                      style: TextStyle(color: Colors.grey),
+                    ),
+                  );
+                }
+
+                var holidayList = snapshot.data;
+
+                return ListView.builder(
+                  itemCount: holidayList.length,
+                  shrinkWrap: true,
+                  physics: NeverScrollableScrollPhysics(),
+                  itemBuilder: (context, index) {
+                    final data = holidayList[index];
+                    DateTime parsedDate = DateTime.parse(data["holiday_date"]);
+                    String date = DateFormat('dd').format(parsedDate);
+                    String month = DateFormat('MMM').format(parsedDate);
+                    return _eventTile(
+                      month.toString(),
+                      date.toString(),
+                      data["event_name"].toString(),
+                      data["remarks"] != null
+                          ? data["remarks"].toString()
+                          : "No Remarks",
+                      context,
+                    );
+                  },
+                );
+              },
+            ),
           ],
         ),
       ),
@@ -309,8 +339,8 @@ class _LmsviewState extends State<Lmsview> {
             CircleAvatar(
               radius: 22,
               // backgroundColor: const Color(0xFFEFF3FF),
-              backgroundColor: Theme.of(context).colorScheme.surfaceBright,
-              child: const Icon(Icons.description, color: Colors.blue),
+              backgroundColor: Theme.of(context).colorScheme.primary,
+              child: Icon(Icons.description, color: Colors.blue),
             ),
             const SizedBox(width: 14),
             Expanded(

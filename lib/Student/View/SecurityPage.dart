@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:edutech/Student/View/ChangePassword.dart';
 import 'package:edutech/Student/View/TwoFactorPage.dart';
 import 'package:edutech/Student/widget/snakebar.dart';
@@ -19,6 +21,7 @@ class Securitypage extends StatefulWidget {
 class _SecuritypageState extends State<Securitypage> {
   final getx = Get.find<GetController>();
   bool biometricEnabled = false;
+
   final biometricService = BiometricService();
   Future<void> _loadBiometricState() async {
     final prefs = await SharedPreferences.getInstance();
@@ -37,6 +40,7 @@ class _SecuritypageState extends State<Securitypage> {
     super.initState();
     _loadBiometricState().then((_) {
       if (biometricEnabled) {
+        getx.privacyPercentage.value += 25;
         biometricService.authenticate();
       }
     });
@@ -86,30 +90,38 @@ class _SecuritypageState extends State<Securitypage> {
               decoration: _cardDecoration(context),
               child: Column(
                 children: [
-                  CircularPercentIndicator(
-                    radius: 80,
-                    lineWidth: 12,
-                    percent: 0.85,
-                    animation: true,
-                    circularStrokeCap: CircularStrokeCap.round,
-                    backgroundColor: const Color(0xFFE6EAF2),
-                    progressColor: const Color(0xFF7CFC00),
-                    center: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Text(
-                          "85",
-                          style: TextStyle(
-                            fontSize: 32,
-                            fontWeight: FontWeight.bold,
-                            color: colorScheme.onTertiary,
+                  Obx(
+                    () => CircularPercentIndicator(
+                      radius: 80,
+                      lineWidth: 12,
+                      // percent: (getx.privacyPercentage.value * 100)
+                      //     .round()
+                      //     .toDouble(),
+                      percent: getx.privacyPercentage.value / 100,
+
+                      animation: true,
+                      circularStrokeCap: CircularStrokeCap.round,
+                      backgroundColor: const Color(0xFFE6EAF2),
+                      progressColor: const Color(0xFF7CFC00),
+                      center: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Obx(
+                            () => Text(
+                              getx.privacyPercentage.value.toString(),
+                              style: TextStyle(
+                                fontSize: 32,
+                                fontWeight: FontWeight.bold,
+                                color: colorScheme.onTertiary,
+                              ),
+                            ),
                           ),
-                        ),
-                        Text(
-                          "SCORE",
-                          style: TextStyle(fontSize: 12, color: Colors.grey),
-                        ),
-                      ],
+                          Text(
+                            "SCORE",
+                            style: TextStyle(fontSize: 12, color: Colors.grey),
+                          ),
+                        ],
+                      ),
                     ),
                   ),
                   const SizedBox(height: 12),
@@ -175,33 +187,44 @@ class _SecuritypageState extends State<Securitypage> {
                     if (authenticated) {
                       setState(() => biometricEnabled = true);
                       _saveBiometricState(true);
-
+                      getx.privacyPercentage.value += 25;
                       showCustomSnackbar(
                         title: "Enabled",
                         subtitle: "Biometric disabled Successfully",
-                        backgroundColor: Colors.blue,
+                        backgroundColor: Colors.green,
                         icon: Icons.check,
                       );
                     }
                   } else {
                     setState(() => biometricEnabled = false);
                     _saveBiometricState(false);
+                    getx.privacyPercentage.value -= 25;
                     showCustomSnackbar(
                       title: "Disabled",
                       subtitle: "Biometric disabled Successfully",
-                      backgroundColor: Colors.orange,
+                      backgroundColor: const Color.fromARGB(141, 255, 153, 0),
                       icon: Icons.check,
                     );
                   }
                 },
               ),
 
-              _switchTile(
-                Icons.notifications_none,
-                "Login Alerts",
-                "Get notified of new sign-ins",
-                true,
-                context: context,
+              Obx(
+                () => _switchTile(
+                  Icons.notifications_none,
+                  "Login Alerts",
+                  "Get notified of new sign-ins",
+                  getx.loginAlertSwitch.value,
+                  context: context,
+                  onChanged: (value) {
+                    getx.loginAlertSwitch.value = value;
+                    if (value) {
+                      getx.privacyPercentage.value += 25;
+                    } else {
+                      getx.privacyPercentage.value -= 25;
+                    }
+                  },
+                ),
               ),
               InkWell(
                 onTap: () {
@@ -224,13 +247,23 @@ class _SecuritypageState extends State<Securitypage> {
             _sectionTitle("PRIVACY CONTROLS"),
 
             _settingsCard([
-              _switchTile(
-                Icons.shield,
-                "Privacy Shield",
-                "Anonymize usage statistics",
+              Obx(
+                () => _switchTile(
+                  Icons.shield,
+                  "Privacy Shield",
+                  "Anonymize usage statistics",
 
-                false,
-                context: context,
+                  getx.previcyShild.value,
+                  context: context,
+                  onChanged: (value) {
+                    getx.previcyShild.value = value;
+                    if (value) {
+                      getx.privacyPercentage.value += 25;
+                    } else {
+                      getx.privacyPercentage.value -= 25;
+                    }
+                  },
+                ),
               ),
               _tile(
                 Icons.remove_red_eye_outlined,
@@ -444,7 +477,7 @@ class _SecuritypageState extends State<Securitypage> {
 }
 
 bool isExpired(String dateTime) {
-  if(dateTime == ""){
+  if (dateTime == "") {
     return false;
   }
   DateTime expiry = DateTime.parse(dateTime.replaceAll(' ', 'T'));

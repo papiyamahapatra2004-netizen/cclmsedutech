@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'package:edutech/Student/Model/feesModel.dart';
 import 'package:get/get.dart';
 import 'package:get/state_manager.dart';
 
@@ -100,4 +101,53 @@ class GetController extends GetxController {
   //============ SettingsScreen Controller ===============
   RxBool acadamicAlert = false.obs;
   RxBool submitOtpFlag = false.obs;
+  RxInt privacyPercentage = 0.obs;
+  RxBool loginAlertSwitch = false.obs;
+  RxBool previcyShild = false.obs;
+
+  // ================================Getx Fees Controller===========
+
+  RxInt days = 0.obs;
+  RxInt hours = 0.obs;
+  RxInt mins = 0.obs;
+  RxBool checkSearch = false.obs;
+  RxBool showAll = false.obs;
+
+  Timer? _timer;
+  DateTime? dueDate;
+
+  // ------countTime
+  void startCountdown(String? instDate) {
+    if (instDate == null) return;
+    dueDate = DateTime.tryParse(instDate);
+    if (dueDate == null) return;
+    _updateTime();
+    _timer?.cancel();
+    _timer = Timer.periodic(const Duration(seconds: 1), (_) {
+      _updateTime();
+    });
+  }
+
+  // finalUpadte-------
+  void _updateTime() {
+    if (dueDate == null) return;
+
+    Duration remaining = dueDate!.difference(DateTime.now());
+
+    if (remaining.isNegative) {
+      days.value = 0;
+      hours.value = 0;
+      mins.value = 0;
+      _timer?.cancel();
+    } else {
+      days.value = remaining.inDays;
+      hours.value = remaining.inHours % 24;
+      mins.value = remaining.inMinutes % 60;
+    }
+  }
+
+  // ==============search=========
+  RxString searchText = ''.obs;
+
+  // ===============fees Controller Finished==========
 }
