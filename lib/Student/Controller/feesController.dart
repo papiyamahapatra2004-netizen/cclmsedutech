@@ -3,7 +3,7 @@ import 'dart:io';
 
 import 'package:edutech/Batch/View/BatchAllViewStudent.dart';
 import 'package:edutech/Student/Model/feesModel.dart';
-import 'package:get/get.dart';
+
 import 'package:http/io_client.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -31,7 +31,6 @@ class Feescontroller {
     }
   }
 
-  // =============url=======
   void openPdfInDrive(String pdfUrl) async {
   final driveUrl = "https://drive.google.com/viewerng/viewer?embedded=true&url=$pdfUrl";
   final uri = Uri.parse(driveUrl);
