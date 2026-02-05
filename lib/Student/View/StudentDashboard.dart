@@ -748,7 +748,9 @@ class _StudentDashboardState extends State<StudentDashboard> {
             if (labels[i] == "Fees") {
               Navigator.push(
                 context,
-                MaterialPageRoute(builder: (_) => Paymentdetails()),
+                MaterialPageRoute(
+                  builder: (_) => Paymentdetails(token: UserData.token!),
+                ),
               );
             } else if (labels[i] == "Courses") {
               Navigator.push(
