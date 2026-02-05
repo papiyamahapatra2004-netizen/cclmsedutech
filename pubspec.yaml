@@ -43,6 +43,10 @@ dependencies:
   pinput: ^6.0.1
   easy_date_timeline: ^2.0.9
   flutter_cupertino_datetime_picker: ^3.0.0
+  dio: ^5.4.0
+  path_provider: ^2.1.2
+  permission_handler: ^11.3.0
+  open_file: ^3.3.0
   flutter:
     sdk: flutter
 

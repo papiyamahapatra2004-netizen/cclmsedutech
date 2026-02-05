@@ -4,10 +4,7 @@ import 'package:edutech/Course/controller/courseController.dart';
 import 'package:edutech/Course/model/courseModel.dart';
 import 'package:edutech/getController/getxController.dart';
 import 'package:flutter/material.dart';
-import 'package:get/get_core/src/get_main.dart';
-import 'package:get/get_instance/get_instance.dart';
-import 'package:get/get_state_manager/get_state_manager.dart';
-import 'package:get/route_manager.dart';
+import 'package:get/get.dart';
 
 class CourseDashboard extends StatefulWidget {
   const CourseDashboard({super.key});
@@ -310,7 +307,7 @@ class _CourseDashboardState extends State<CourseDashboard> {
                         vertical: 4,
                       ),
                       child: Text(
-                        "CS101",
+                        current_course['course_name'],
                         style: TextStyle(
                           color: Color.fromARGB(255, 34, 197, 94),
                           fontWeight: FontWeight.bold,
@@ -320,16 +317,33 @@ class _CourseDashboardState extends State<CourseDashboard> {
                   ),
                 ],
               ),
-              Text(
-                "${completedDays}/${totalDays} Days",
-                style: TextStyle(color: Colors.grey),
+              Row(
+                children: [
+                  Icon(Icons.schedule, color: Colors.grey, size: 18),
+                  SizedBox(width: 5),
+                  Text(
+                    "${current_course['duration']} Months",
+                    style: TextStyle(color: Colors.grey, fontSize: 15),
+                  ),
+                ],
               ),
             ],
           ),
           const SizedBox(height: 14),
-          Text("Advanced Web", style: TextStyle(color: Colors.white)),
+          SizedBox(
+            width: 300,
+            child: Text(
+              current_course['course_code'],
+              style: TextStyle(
+                fontSize: 20,
+                color: Colors.white,
+                fontWeight: FontWeight.bold,
+                overflow: TextOverflow.ellipsis,
+              ),
+            ),
+          ),
           Text(
-            "nmbsbdsbcdsbcdsbcbdcjs dsnmdsbsbfhdfjvdfjsdfhgfyuetrewkehrewhklsdnkjbfjesfuesfdsjbfdsjbfjshgaagg",
+            "Description",
             style: TextStyle(color: Theme.of(context).colorScheme.scrim),
           ),
           SizedBox(height: 10),
@@ -357,14 +371,22 @@ class _CourseDashboardState extends State<CourseDashboard> {
               ),
               Column(
                 children: [
-                  Container(
-                    width: 50,
-                    height: 50,
-                    decoration: BoxDecoration(
-                      color: Colors.green,
-                      borderRadius: BorderRadius.circular(10),
+                  GestureDetector(
+                    onTap: () {
+                      // Get.to(() => SyllabusView());
+                    },
+                    child: Container(
+                      padding: EdgeInsets.all(5),
+                      decoration: BoxDecoration(
+                        color: Color.fromARGB(255, 33, 197, 96),
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                      child: Icon(
+                        Icons.play_arrow_outlined,
+                        size: 40,
+                        color: Colors.white,
+                      ),
                     ),
-                    child: Icon(Icons.alarm),
                   ),
                 ],
               ),
