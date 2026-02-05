@@ -44,7 +44,9 @@ class _ExamPortalScreenState extends State<ExamPortalScreen> {
                     color: Colors.blue,
                     size: 20,
                   ),
-                  onPressed: () {},
+                  onPressed: () {
+                    Navigator.pop(context);
+                  },
                 ),
                 title: const Text(
                   "Exams",
