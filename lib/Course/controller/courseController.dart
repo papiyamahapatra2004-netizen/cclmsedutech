@@ -1,5 +1,4 @@
 import 'dart:convert';
-import 'dart:developer';
 import 'package:edutech/Course/model/courseModel.dart';
 import 'package:edutech/url.dart';
 import 'package:get/get.dart';
@@ -9,7 +8,7 @@ class Coursecontroller extends GetxController {
   var allData = Rxn<CourseModel>();
   var filteredCourses = [].obs;
   RxInt selectedIndex = (-1).obs;
-RxString course_Id = ''.obs;
+  RxString course_Id = ''.obs;
 
   ///====================== Course Dashboard Data =====================
   Future<CourseModel> fetchData() async {

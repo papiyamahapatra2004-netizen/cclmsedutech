@@ -12,7 +12,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get/get_state_manager/src/rx_flutter/rx_obx_widget.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-
+import 'package:http/http.dart' as http;
 
 class Setting extends StatefulWidget {
   const Setting({super.key});
@@ -54,8 +54,7 @@ class _SettingState extends State<Setting> {
             ElevatedButton(
               style: ElevatedButton.styleFrom(backgroundColor: Colors.red),
               onPressed: () async {
-                Navigator.pop(dialogContext);
-                await performLogout(parentContext);
+                log(UserData.user!.device_id);
               },
               child: const Text("OK"),
             ),
@@ -277,6 +276,7 @@ class _SettingState extends State<Setting> {
                       subtitle: "Switch to dark mode and experience the theme",
                       value: controller.isdarkMode.value,
                       onchange: (value) {
+                        // controller.changetheme();
                         controller.isdarkMode.value = value;
                       },
                     ),

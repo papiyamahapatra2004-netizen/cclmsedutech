@@ -1,15 +1,35 @@
+import 'dart:developer';
+
+import 'package:edutech/Batch/model/batchModel.dart';
+import 'package:edutech/Course/controller/courseController.dart';
+import 'package:edutech/Course/model/courseModel.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-class SyllabusView extends StatelessWidget {
+class SyllabusView extends StatefulWidget {
   const SyllabusView({super.key});
+
+  @override
+  State<SyllabusView> createState() => _SyllabusViewState();
+}
+
+class _SyllabusViewState extends State<SyllabusView> {
+  late Future<CourseModel> _futureCourseData;
+  final Controller = Get.find<Coursecontroller>();
+  late Map<String, dynamic> current_course;
+  @override
+  void initState() {
+    // TODO: implement initState
+    super.initState();
+    _futureCourseData = Controller.fetchData();
+  }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: const Color(0xFF0B1019),
       appBar: AppBar(
-        toolbarHeight: 80,
+        // toolbarHeight: 80,
         backgroundColor: Colors.transparent,
         elevation: 0,
         leading: IconButton(
@@ -25,125 +45,66 @@ class SyllabusView extends StatelessWidget {
         ),
         centerTitle: true,
       ),
-      body: Stack(
-        children: [
-          ListView(
-            padding: const EdgeInsets.symmetric(horizontal: 20),
-            children: [
-              _buildSectionHeader("MODULE 1: FOUNDATIONS", "4 Lessons"),
-              _buildLessonCard(
-                "Introduction to modern ES6+",
-                "12 mins",
-                status: LessonStatus.completed,
+      body: FutureBuilder(
+        future: _futureCourseData,
+        builder: (context, snapshot) {
+          if (snapshot.connectionState == ConnectionState.waiting) {
+            return Center(
+              child: CircularProgressIndicator(
+                color: Theme.of(context).colorScheme.onTertiary,
+              ),
+            );
+          } else if (snapshot.hasError) {
+            return Center(child: Text("Something went wrong"));
+          } else if (!snapshot.hasData) {
+            return Center(child: Text("No data found"));
+          }
+          final data = snapshot.data!;
+          current_course = data.currentCourse;
+          final theory = current_course['theories'];
+          return SingleChildScrollView(
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 10),
+              child: ListView.builder(
+                physics: NeverScrollableScrollPhysics(),
+                itemCount: theory.length,
+                shrinkWrap: true,
+                itemBuilder: (context, index) {
+                  final lessons = theory[index]['lessons'];
+                  return Column(
+                    children: [
+                      _buildSectionHeader(
+                        "Module ${index + 1}",
+                        "${(index + 1).toString()} Lessons",
+                      ),
+                      ListView.builder(
+                        physics: NeverScrollableScrollPhysics(),
+                        itemCount: lessons.length,
+                        shrinkWrap: true,
+                        itemBuilder: (context, indexx) {
+                          return _buildLessonCard(
+                            lessons[indexx]['lesson_title'],
 
-                context,
-                "1",
+                            status: LessonStatus.completed,
+                            context,
+                            (indexx + 1).toString(),
+                          );
+                        },
+                      ),
+                    ],
+                  );
+                },
               ),
-              _buildLessonCard(
-                "DOM Manipulation Masterclass",
-                "24 mins",
-                status: LessonStatus.completed,
-                context,
-                "2",
-              ),
-
-              const SizedBox(height: 20),
-              _buildSectionHeader("MODULE 2: REACT FUNDAMENTALS", "6 Lessons"),
-              _buildLessonCard(
-                "Introduction to React Hooks",
-                "15 mins • Now Playing",
-                status: LessonStatus.playing,
-                context,
-                "",
-              ),
-              _buildLessonCard(
-                "Custom Hooks & Optimization",
-                "18 mins",
-                status: LessonStatus.unlocked,
-                context,
-                "",
-              ),
-              _buildLessonCard(
-                "Context API vs Redux",
-                "32 mins",
-                status: LessonStatus.locked,
-                context,
-                "",
-              ),
-
-              const SizedBox(height: 20),
-              _buildSectionHeader("MODULE 3: ADVANCED PATTERNS", "5 Lessons"),
-              _buildLessonCard(
-                "Server Side Rendering",
-                "45 mins",
-                status: LessonStatus.locked,
-                context,
-                "",
-              ),
-              const SizedBox(height: 100),
-            ],
-          ),
-        ],
+            ),
+          );
+        },
       ),
-    );
-  }
-
-  Widget header() {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      children: [
-        Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              "ACADEMIC PORTAL",
-              style: TextStyle(
-                fontSize: 11,
-                letterSpacing: 1.2,
-                color: Colors.white,
-                // color: Theme.of(context).colorScheme.onTertiary,
-              ),
-            ),
-            SizedBox(height: 4),
-            Text(
-              "CCLMS Edutech",
-              style: TextStyle(
-                fontSize: 22,
-                fontWeight: FontWeight.w700,
-                color: Colors.white,
-                //color: Theme.of(context).colorScheme.onTertiary,
-              ),
-            ),
-          ],
-        ),
-        Stack(
-          children: [
-            const CircleAvatar(
-              radius: 22,
-              // backgroundColor: Color(0xffE9F7EF),
-              child: Icon(Icons.person, color: Colors.green),
-            ),
-            Positioned(
-              right: 0,
-              top: 0,
-              child: CircleAvatar(
-                radius: 7,
-                backgroundColor: Colors.red,
-                child: const Text(
-                  "2",
-                  style: TextStyle(fontSize: 9, color: Colors.white),
-                ),
-              ),
-            ),
-          ],
-        ),
-      ],
     );
   }
 
   Widget _buildSectionHeader(String title, String count) {
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 12.0),
+      padding: const EdgeInsets.symmetric(vertical: 12.0, horizontal: 4),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
@@ -151,14 +112,14 @@ class SyllabusView extends StatelessWidget {
             title,
             style: const TextStyle(
               color: Colors.white60,
-              fontSize: 12,
+              fontSize: 16,
               fontWeight: FontWeight.bold,
               letterSpacing: 1.2,
             ),
           ),
           Text(
             count,
-            style: const TextStyle(color: Colors.white38, fontSize: 11),
+            style: const TextStyle(color: Colors.white38, fontSize: 12),
           ),
         ],
       ),
@@ -167,7 +128,6 @@ class SyllabusView extends StatelessWidget {
 
   Widget _buildLessonCard(
     String title,
-    String subtitle,
     BuildContext context,
     String number, {
     required LessonStatus status,
@@ -185,9 +145,7 @@ class SyllabusView extends StatelessWidget {
       decoration: BoxDecoration(
         color: cardColor,
         borderRadius: BorderRadius.circular(16),
-        border: status == LessonStatus.playing
-            ? Border.all(color: Colors.greenAccent.withOpacity(0.3))
-            : null,
+        border: Border.all(color: Colors.greenAccent.withOpacity(0.3)),
       ),
       child: Row(
         children: [
@@ -205,19 +163,8 @@ class SyllabusView extends StatelessWidget {
                     fontSize: 15,
                   ),
                 ),
-                const SizedBox(height: 4),
-                Text(
-                  subtitle,
-                  style: const TextStyle(color: Colors.white38, fontSize: 12),
-                ),
               ],
             ),
-          ),
-          Icon(
-            status == LessonStatus.locked
-                ? Icons.lock_outline
-                : Icons.more_vert,
-            color: Colors.white24,
           ),
         ],
       ),
