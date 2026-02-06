@@ -36,7 +36,7 @@ void submitExamDialog(BuildContext context, int totalQuestion, examId) {
             child: Container(
               padding: const EdgeInsets.all(20),
               decoration: BoxDecoration(
-                color: Colors.white,
+                color: Theme.of(context).colorScheme.primaryContainer,
                 borderRadius: BorderRadius.circular(20),
               ),
               child: Column(
@@ -45,7 +45,9 @@ void submitExamDialog(BuildContext context, int totalQuestion, examId) {
                   Container(
                     padding: const EdgeInsets.all(15),
                     decoration: BoxDecoration(
-                      color: const Color(0xff7FE617).withOpacity(0.15),
+                      color: getx.isdarkMode.value
+                          ? Color.fromARGB(255, 173, 212, 135)
+                          : const Color(0xff7FE617).withOpacity(0.15),
                       shape: BoxShape.circle,
                     ),
                     child: const Icon(
@@ -57,10 +59,12 @@ void submitExamDialog(BuildContext context, int totalQuestion, examId) {
                   const SizedBox(height: 15),
 
                   // --- Title ---
-                  const Text(
+                  Text(
                     'Submit Your Exam?',
                     style: TextStyle(
-                      color: Color(0xff012052),
+                      color: getx.isdarkMode.value
+                          ? Colors.white
+                          : Color(0xff012052),
                       fontWeight: FontWeight.w800,
                       fontSize: 22,
                       letterSpacing: 0.5,
@@ -80,7 +84,7 @@ void submitExamDialog(BuildContext context, int totalQuestion, examId) {
                       horizontal: 10,
                     ),
                     decoration: BoxDecoration(
-                      color: const Color(0xffF9FAFC),
+                      color: Theme.of(context).colorScheme.primaryContainer,
                       borderRadius: BorderRadius.circular(15),
                       border: Border.all(color: Colors.grey.shade200),
                     ),
@@ -90,7 +94,9 @@ void submitExamDialog(BuildContext context, int totalQuestion, examId) {
                         _buildStatItem(
                           "Total",
                           totalQuestion.toString(),
-                          Colors.grey.shade700,
+                          getx.isdarkMode.value
+                              ? Colors.white
+                              : Colors.grey.shade700,
                         ),
                         Container(
                           height: 30,
@@ -157,10 +163,10 @@ void submitExamDialog(BuildContext context, int totalQuestion, examId) {
                               borderRadius: BorderRadius.circular(10),
                             ),
                           ),
-                          child: const Text(
+                          child: Text(
                             'Review',
                             style: TextStyle(
-                              color: Color(0xff64758D),
+                              color: Theme.of(context).colorScheme.onTertiary,
                               fontWeight: FontWeight.bold,
                             ),
                           ),
@@ -177,7 +183,7 @@ void submitExamDialog(BuildContext context, int totalQuestion, examId) {
                               examId,
                               getx.selectedAnswers,
                               getx.questionIds,
-                              false
+                              false,
                             );
                           },
                           style: ElevatedButton.styleFrom(
@@ -203,9 +209,7 @@ void submitExamDialog(BuildContext context, int totalQuestion, examId) {
                                 : Text(
                                     'Submit Now',
                                     style: TextStyle(
-                                      color: Color(
-                                        0xff012052,
-                                      ), // Brand Blue Text
+                                      color: Colors.black, // Brand Blue Text
                                       fontWeight: FontWeight.bold,
                                     ),
                                   ),
@@ -243,7 +247,7 @@ Widget _buildStatItem(String label, String value, Color color) {
         style: TextStyle(
           fontSize: 20,
           fontWeight: FontWeight.bold,
-          color: color,
+          color: getx.isdarkMode.value ? Colors.white : color,
         ),
       ),
       const SizedBox(height: 4),
@@ -251,7 +255,7 @@ Widget _buildStatItem(String label, String value, Color color) {
         label,
         style: TextStyle(
           fontSize: 12,
-          color: Colors.grey.shade600,
+          color: getx.isdarkMode.value ? Colors.white : Colors.grey.shade600,
           fontWeight: FontWeight.w500,
         ),
       ),
