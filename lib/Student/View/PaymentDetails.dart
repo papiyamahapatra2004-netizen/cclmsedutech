@@ -4,6 +4,7 @@ import 'dart:convert';
 
 import 'package:edutech/Student/Controller/feesController.dart';
 import 'package:edutech/Student/Model/feesModel.dart';
+import 'package:edutech/Student/View/qrCodeDisplay.dart';
 import 'package:edutech/getController/getxController.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -444,16 +445,20 @@ class _PaymentdetailsState extends State<Paymentdetails> {
                     vertical: 12,
                   ),
                   decoration: BoxDecoration(
-                    color: Colors.deepOrange,
+                    color: Colors.green,
                     borderRadius: BorderRadius.circular(30),
                   ),
-                  child: Text(
-                    "Pay Now",
-                    style: TextStyle(
-                      fontWeight: FontWeight.bold,
-                      color: Colors.white,
+                  child: InkWell(
+                    onTap: () {
+                      Get.to(Qrcodedisplay(), transition: Transition.downToUp);
+                    },
+                    child: Text(
+                      "Pay Now",
+                      style: TextStyle(
+                        fontWeight: FontWeight.bold,
 
-                      // color: Theme.of(context).colorScheme.onTertiary,
+                        color: Theme.of(context).colorScheme.onTertiary,
+                      ),
                     ),
                   ),
                 ),
