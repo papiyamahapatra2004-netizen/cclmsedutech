@@ -1,5 +1,8 @@
+import 'dart:math';
+
 import 'package:edutech/Student/View/SecurityPage.dart';
 import 'package:edutech/Student/View/StudentLogin.dart';
+import 'package:edutech/Student/View/studentForgotPassword.dart';
 import 'package:edutech/core/User_data.dart';
 import 'package:edutech/getController/getxController.dart';
 import 'package:edutech/url.dart';
@@ -15,6 +18,10 @@ class Setting extends StatefulWidget {
 }
 
 class _SettingState extends State<Setting> {
+  Future<void> saveThemeStatus(bool isDark) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setBool('isDarkMode', isDark);
+  }
   // Future forgetpassword(BuildContext context) async {
   //   try {
   //     final device_id = UserData.user!.device_id;
@@ -297,9 +304,17 @@ class _SettingState extends State<Setting> {
                       title: "Dark Mode",
                       subtitle: "Change app theme to dark",
                       value: controller.isdarkMode.value,
-                      onchange: (value) {
-                        // controller.changetheme();
+                      onchange: (value) async {
+                      
                         controller.isdarkMode.value = value;
+
+                        
+                        Get.changeThemeMode(
+                          value ? ThemeMode.dark : ThemeMode.light,
+                        );
+
+                      
+                        await saveThemeStatus(value);
                       },
                     ),
                   ),

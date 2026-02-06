@@ -38,7 +38,7 @@ class NetworkController extends GetxController {
 
       if (_dialogOpen) {
         _dialogOpen = false;
-        Get.back(); // dialog close
+        Get.back();
       }
     }
   }

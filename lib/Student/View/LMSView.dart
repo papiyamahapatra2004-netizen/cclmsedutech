@@ -197,7 +197,11 @@ class _LmsviewState extends State<Lmsview> {
               future: LmsController().fetchAllData(),
               builder: (context, snapshot) {
                 if (snapshot.connectionState == ConnectionState.waiting) {
-                  return const Center(child: CircularProgressIndicator());
+                  return Center(
+                    child: CircularProgressIndicator(
+                      color: Theme.of(context).colorScheme.onTertiary,
+                    ),
+                  );
                 } else if (snapshot.hasError) {
                   return const Center(child: Text("Something went wrong"));
                 } else if (!snapshot.hasData || snapshot.data == null) {

@@ -78,7 +78,11 @@ class _ExamPortalScreenState extends State<ExamPortalScreen> {
           centerTitle: true,
         ),
         body: isLoad
-            ? Center(child: CircularProgressIndicator())
+            ? Center(
+                child: CircularProgressIndicator(
+                  color: Theme.of(context).colorScheme.onTertiary,
+                ),
+              )
             : Obx(
                 () => Column(
                   children: [
