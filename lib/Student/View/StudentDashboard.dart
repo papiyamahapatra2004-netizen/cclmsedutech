@@ -624,6 +624,7 @@ int getTotalAttendancePercentageInt() {
 }
 
 bool isExpired(String dateTime) {
-  DateTime expiry = DateTime.parse(dateTime.replaceAll(' ', 'T'));
+  if (dateTime.isEmpty) return true;
+   DateTime expiry = DateTime.parse(dateTime.replaceAll(' ', 'T'));
   return DateTime.now().isAfter(expiry);
 }
