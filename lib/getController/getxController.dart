@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get/state_manager.dart';
 
@@ -104,7 +105,6 @@ class GetController extends GetxController {
     }
   }
 
-
   // ==============search=========
   RxString searchText = ''.obs;
 
@@ -115,7 +115,7 @@ class GetController extends GetxController {
   // =============== Exam portal===========
   RxBool isLoadExamPortal = false.obs;
   // ==================Studentresultview=======================
-   RxBool isResult = false.obs;
+  RxBool isResult = false.obs;
   // =========== theme==========
   // @override
   // void onInit() {

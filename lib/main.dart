@@ -52,7 +52,7 @@ class _MyAppState extends State<MyApp> {
         () => GetMaterialApp(
           theme: Appcolor.lightthem,
           darkTheme: Appcolor.darkthem,
-          // GetX ভেরিয়েবল অনুযায়ী থিম মোড সেট হবে
+          
           themeMode: getx.isdarkMode.value ? ThemeMode.dark : ThemeMode.light,
           debugShowCheckedModeBanner: false,
           home: Splash(),
