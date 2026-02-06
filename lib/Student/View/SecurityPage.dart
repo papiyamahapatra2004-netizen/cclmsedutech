@@ -226,7 +226,7 @@ class _SecuritypageState extends State<Securitypage> {
                     if (authenticated) {
                       setState(() => biometricEnabled = true);
                       _saveBiometricState(true);
-                      getx.privacyPercentage.value += 25;
+                      getx.privacyPercentage.value += 50;
                       showCustomSnackbar(
                         title: "Enabled",
                         subtitle: "Biometric disabled Successfully",
@@ -237,7 +237,7 @@ class _SecuritypageState extends State<Securitypage> {
                   } else {
                     setState(() => biometricEnabled = false);
                     _saveBiometricState(false);
-                    getx.privacyPercentage.value -= 25;
+                    getx.privacyPercentage.value -= 50;
                     showCustomSnackbar(
                       title: "Disabled",
                       subtitle: "Biometric disabled Successfully",
@@ -248,23 +248,23 @@ class _SecuritypageState extends State<Securitypage> {
                 },
               ),
 
-              Obx(
-                () => _switchTile(
-                  Icons.notifications_none,
-                  "Login Alerts",
-                  "Get notified of new sign-ins",
-                  getx.loginAlertSwitch.value,
-                  context: context,
-                  onChanged: (value) {
-                    getx.loginAlertSwitch.value = value;
-                    if (value) {
-                      getx.privacyPercentage.value += 25;
-                    } else {
-                      getx.privacyPercentage.value -= 25;
-                    }
-                  },
-                ),
-              ),
+              // Obx(
+              //   () => _switchTile(
+              //     Icons.notifications_none,
+              //     "Login Alerts",
+              //     "Get notified of new sign-ins",
+              //     getx.loginAlertSwitch.value,
+              //     context: context,
+              //     onChanged: (value) {
+              //       getx.loginAlertSwitch.value = value;
+              //       if (value) {
+              //         getx.privacyPercentage.value += 25;
+              //       } else {
+              //         getx.privacyPercentage.value -= 25;
+              //       }
+              //     },
+              //   ),
+              // ),
               InkWell(
                 onTap: () {
                   Navigator.push(
@@ -282,36 +282,35 @@ class _SecuritypageState extends State<Securitypage> {
               ),
             ]),
 
-            const SizedBox(height: 24),
-            _sectionTitle("PRIVACY CONTROLS"),
+            // const SizedBox(height: 24),
+            // _sectionTitle("PRIVACY CONTROLS"),
 
-            _settingsCard([
-              Obx(
-                () => _switchTile(
-                  Icons.shield,
-                  "Privacy Shield",
-                  "Anonymize usage statistics",
+            // _settingsCard([
+            //   Obx(
+            //     () => _switchTile(
+            //       Icons.shield,
+            //       "Privacy Shield",
+            //       "Anonymize usage statistics",
 
-                  getx.previcyShild.value,
-                  context: context,
-                  onChanged: (value) {
-                    getx.previcyShild.value = value;
-                    if (value) {
-                      getx.privacyPercentage.value += 25;
-                    } else {
-                      getx.privacyPercentage.value -= 25;
-                    }
-                  },
-                ),
-              ),
-              _tile(
-                Icons.remove_red_eye_outlined,
-                "Profile Visibility",
-                "Visible to instructors only",
-                context: context,
-              ),
-            ]),
-
+            //       getx.previcyShild.value,
+            //       context: context,
+            //       onChanged: (value) {
+            //         getx.previcyShild.value = value;
+            //         if (value) {
+            //           getx.privacyPercentage.value += 25;
+            //         } else {
+            //           getx.privacyPercentage.value -= 25;
+            //         }
+            //       },
+            //     ),
+            //   ),
+            //   _tile(
+            //     Icons.remove_red_eye_outlined,
+            //     "Profile Visibility",
+            //     "Visible to instructors only",
+            //     context: context,
+            //   ),
+            // ]),
             const SizedBox(height: 24),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
