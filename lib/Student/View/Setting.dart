@@ -12,7 +12,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get/get_state_manager/src/rx_flutter/rx_obx_widget.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-
+import 'package:http/http.dart' as http;
 
 class Setting extends StatefulWidget {
   const Setting({super.key});
@@ -22,6 +22,34 @@ class Setting extends StatefulWidget {
 }
 
 class _SettingState extends State<Setting> {
+  final deviceurl =
+      'http://cclmsit.com/CCLMSEdutech_ERP/public/api/students/logout';
+
+  Future<void> devicecheck() async {
+    var token = UserData.token;
+    // var id = UserData.user;
+    // var Stu_id = id!.id;
+    // log(id.toString());
+    try {
+      final response = await http.post(
+        Uri.parse(deviceurl),
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': 'Bearer $token',
+        },
+        body: jsonEncode({'device_id': getx.StudentId.value}),
+      );
+
+      if (response.statusCode == 200) {
+        log("message");
+      } else {
+        log(response.body.toString());
+      }
+    } catch (e) {
+      log("Error connecting to server: ${e.toString()}");
+    }
+  }
+
   final controller = Get.find<GetController>();
   void showLogoutDialog(BuildContext parentContext) {
     showDialog(
@@ -54,6 +82,7 @@ class _SettingState extends State<Setting> {
             ElevatedButton(
               style: ElevatedButton.styleFrom(backgroundColor: Colors.red),
               onPressed: () async {
+                await devicecheck();
                 Navigator.pop(dialogContext);
                 await performLogout(parentContext);
               },
@@ -277,6 +306,7 @@ class _SettingState extends State<Setting> {
                       subtitle: "Switch to dark mode and experience the theme",
                       value: controller.isdarkMode.value,
                       onchange: (value) {
+                        // controller.changetheme();
                         controller.isdarkMode.value = value;
                       },
                     ),

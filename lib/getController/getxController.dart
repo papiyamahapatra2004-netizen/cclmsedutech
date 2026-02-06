@@ -2,6 +2,7 @@ import 'dart:async';
 import 'package:edutech/Student/Model/feesModel.dart';
 import 'package:get/get.dart';
 import 'package:get/state_manager.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class GetController extends GetxController {
   //========= Exam Screen getxController Start=================
@@ -154,4 +155,22 @@ class GetController extends GetxController {
 
   //================= Privacy And Security ================
   var address = "Searching...".obs;
+
+  // =========== theme==========
+  // @override
+  // void onInit() {
+  //   loadtheme();
+  //   super.onInit();
+  // }
+
+  // final RxString themekey = 'isdarkmode'.obs;
+  // void loadtheme() async {
+  //   SharedPreferences load = await SharedPreferences.getInstance();
+  //   load.getBool(themekey.value);
+  // }
+
+  // void changetheme() async {
+  //   SharedPreferences preferences = await SharedPreferences.getInstance();
+  //   preferences.setBool(themekey.value, isdarkMode.value);
+  // }
 }
