@@ -113,6 +113,8 @@ class GetController extends GetxController {
   var address = "Searching...".obs;
   // =============== Exam portal===========
   RxBool isLoadExamPortal = false.obs;
+  // ==================Studentresultview=======================
+   RxBool isResult = false.obs;
   // =========== theme==========
   // @override
   // void onInit() {
