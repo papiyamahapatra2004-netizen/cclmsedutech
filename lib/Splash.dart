@@ -73,9 +73,7 @@ class _SplashState extends State<Splash> {
       if (mounted) {
         Navigator.pushReplacement(
           context,
-          MaterialPageRoute(
-            builder: (_) => const StudentMainLayout(currentIndex: 0),
-          ),
+          MaterialPageRoute(builder: (_) => const StudentMainLayout()),
         );
       }
     } else {

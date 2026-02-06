@@ -136,9 +136,7 @@ class LoginController {
 
         Navigator.pushReplacement(
           context,
-          MaterialPageRoute(
-            builder: (context) => StudentMainLayout(currentIndex: 0),
-          ),
+          MaterialPageRoute(builder: (context) => StudentMainLayout()),
         );
         return true;
       } else {
@@ -163,7 +161,12 @@ class LoginController {
   }
 
   void _showError(BuildContext context, String msg) {
-    showCustomSnackbar(title: 'Login error',subtitle:  msg,backgroundColor:  Colors.red,icon: Icons.error);
+    showCustomSnackbar(
+      title: 'Login error',
+      subtitle: msg,
+      backgroundColor: Colors.red,
+      icon: Icons.error,
+    );
     // ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(msg)));
   }
 }
