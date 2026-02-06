@@ -5,6 +5,7 @@ import 'package:edutech/getController/getxController.dart';
 import 'package:edutech/url.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/intl.dart';
 
 class AllBatchesPage extends StatefulWidget {
@@ -395,29 +396,30 @@ class _AllBatchesPageState extends State<AllBatchesPage> {
 
                         /// CTA
                         Padding(
-                          padding: const EdgeInsets.all(16),
-                          child: SizedBox(
-                            width: double.infinity,
-                            height: 48,
-                            child: ElevatedButton.icon(
-                              onPressed: () {},
-                              // icon: const Icon(
-                              //   Icons.bookmark_border,
-                              //   color: Colors.black,
-                              // ),
-                              label: Text(
-                                "Continue Learning",
-                                style: TextStyle(
-                                  color: Colors.black,
-                                  fontWeight:  FontWeight.w700,
+                          padding: const EdgeInsets.all(18.0),
+                          child: Container(
+                            decoration: BoxDecoration(
+                              color: const Color.fromARGB(38, 76, 175, 79),
+                              borderRadius: BorderRadius.circular(10),
+                              border: Border.all(color: Colors.green, width: 1),
+                            ),
+                            child: Center(
+                              child: Padding(
+                                padding: const EdgeInsets.all(10.0),
+                                child: Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    Text(
+                                      "Contiune Learning",
+                                      style: GoogleFonts.poppins(
+                                        color: Theme.of(
+                                          context,
+                                        ).colorScheme.onTertiary,
+                                        fontWeight: FontWeight.w500,
+                                      ),
+                                    ),
+                                  ],
                                 ),
-                              ),
-                              style: ElevatedButton.styleFrom(
-                                backgroundColor: accentGreen,
-                                shape: RoundedRectangleBorder(
-                                  borderRadius: BorderRadius.circular(16),
-                                ),
-                                elevation: 0,
                               ),
                             ),
                           ),
@@ -426,7 +428,7 @@ class _AllBatchesPageState extends State<AllBatchesPage> {
                     ),
                   ),
 
-                  const SizedBox(height: 28),
+                  SizedBox(height: 28),
 
                   Text(
                     "Other Batches",
@@ -439,18 +441,32 @@ class _AllBatchesPageState extends State<AllBatchesPage> {
 
                   const SizedBox(height: 16),
 
-                  _otherBatch(
-                    title: "Fullstack Engineering",
-                    teacher: "Prof. Michael Chen",
-                    lesson: "Lesson 08: API Architecture",
-                    time: "Tue, Thu • 08:00 PM",
-                  ),
+                  // _otherBatch(
+                  //   title: "Mobile App Masterclass",
+                  //   teacher: "Dr. Elena Rodriguez",
 
-                  _otherBatch(
-                    title: "Mobile App Masterclass",
-                    teacher: "Dr. Elena Rodriguez",
-                    lesson: "Lesson 05: Flutter Widgets",
-                    time: "Sat, Sun • 10:00 AM",
+                  //   lessonNo: "Lesson 05: Flutter Widgets",
+                  //   lesson: "",
+                  //   weekDay:"",
+                  //   time: "Sat, Sun • 10:00 AM",
+                  // ),
+                  ListView.builder(
+                    itemCount: batchData.otherBatchesLearning.length,
+                    shrinkWrap: true,
+                    physics: NeverScrollableScrollPhysics(),
+                    itemBuilder: (context, index) {
+                      final batch = batchData.otherBatchesLearning[index];
+                      return _otherBatch(
+                        title: batch.course.title ?? "No title",
+                        teacher: batch.batch.teacher ?? "No teacher",
+                        lessonNo:
+                            "Lesson ${batch.currentLesson?.lessonNo ?? '-'} : ",
+                        lesson: batch.currentLesson?.lessonTitle ?? "-",
+                        weekDay: batch.batch.weekday,
+                        time:
+                            "${formatTime(batch.batch.startTime)} - ${formatTime(batch.batch.endTime)} ",
+                      );
+                    },
                   ),
                 ],
               ),
@@ -499,6 +515,8 @@ class _AllBatchesPageState extends State<AllBatchesPage> {
     required String teacher,
     required String lesson,
     required String time,
+    required String weekDay,
+    required String lessonNo,
   }) {
     return Container(
       margin: const EdgeInsets.only(bottom: 14),
@@ -550,18 +568,28 @@ class _AllBatchesPageState extends State<AllBatchesPage> {
                         color: Theme.of(context).colorScheme.onTertiary,
                       ),
                     ),
-                    Text(
-                      lesson,
-                      style: TextStyle(
-                        color: Theme.of(context).colorScheme.onTertiary,
-                      ),
+                    Row(
+                      children: [
+                        Text(
+                          lessonNo,
+                          style: TextStyle(
+                            color: Theme.of(context).colorScheme.onTertiary,
+                          ),
+                        ),
+                        Text(
+                          lesson,
+                          style: TextStyle(
+                            color: Theme.of(context).colorScheme.onTertiary,
+                          ),
+                        ),
+                      ],
                     ),
                   ],
                 ),
               ),
             ],
           ),
-          const SizedBox(height: 6),
+          SizedBox(height: 6),
           Row(
             children: [
               Text(
@@ -571,20 +599,20 @@ class _AllBatchesPageState extends State<AllBatchesPage> {
                 ),
               ),
               Spacer(),
-              ElevatedButton(
-                onPressed: () {},
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: chipDark,
-                  elevation: 0,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(14),
-                  ),
-                ),
-                child: const Text(
-                  "Join Now",
-                  style: TextStyle(color: Colors.white),
-                ),
-              ),
+              // ElevatedButton(
+              //   onPressed: () {},
+              //   style: ElevatedButton.styleFrom(
+              //     backgroundColor: chipDark,
+              //     elevation: 0,
+              //     shape: RoundedRectangleBorder(
+              //       borderRadius: BorderRadius.circular(14),
+              //     ),
+              //   ),
+              //   child: const Text(
+              //     "Join Now",
+              //     style: TextStyle(color: Colors.white),
+              //   ),
+              // ),
             ],
           ),
         ],
