@@ -5,7 +5,7 @@ import 'package:get/state_manager.dart';
 class GetController extends GetxController {
   //========= Exam Screen getxController Start=================
   // RxInt? selectOption = (-1).obs;
-  RxBool isdarkMode = true.obs;
+  RxBool isdarkMode = false.obs;
   RxInt changeQuestion = 0.obs;
   RxList<int> selectedAnswers = <int>[].obs;
   RxList questionIds = [].obs;
@@ -103,6 +103,7 @@ class GetController extends GetxController {
       mins.value = remaining.inMinutes % 60;
     }
   }
+
 
   // ==============search=========
   RxString searchText = ''.obs;

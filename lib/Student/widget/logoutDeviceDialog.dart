@@ -24,7 +24,7 @@ class EmailOtpLogoutDialog extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.all(20),
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: Theme.of(context).colorScheme.surfaceBright,
           borderRadius: BorderRadius.circular(20),
           boxShadow: const [
             BoxShadow(
@@ -41,7 +41,7 @@ class EmailOtpLogoutDialog extends StatelessWidget {
               height: 80,
               width: 80,
               decoration: BoxDecoration(
-                gradient: const LinearGradient(
+                gradient: LinearGradient(
                   colors: [
                     Color(0xFF5C6BC0),
                     Color(0xFF3949AB),
@@ -60,12 +60,14 @@ class EmailOtpLogoutDialog extends StatelessWidget {
 
             const SizedBox(height: 20),
 
-            const Text(
+            Text(
               "Secure Logout",
               style: TextStyle(
                 fontSize: 22,
                 fontWeight: FontWeight.w800,
-                color: Color(0xFF283593), // Dark Indigo
+                color: getx.isdarkMode.value
+                    ? Colors.white
+                    : Color(0xFF283593), // Dark Indigo
               ),
             ),
 
@@ -82,26 +84,32 @@ class EmailOtpLogoutDialog extends StatelessWidget {
             Container(
               padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 15),
               decoration: BoxDecoration(
-                color: const Color(0xFFE8EAF6), // Light Indigo BG
+                color: Theme.of(
+                  context,
+                ).colorScheme.primaryContainer, // Light Indigo BG
                 borderRadius: BorderRadius.circular(10),
                 border: Border.all(color: const Color(0xFFC5CAE9)),
               ),
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  const Icon(
+                  Icon(
                     Icons.email_outlined,
                     size: 18,
-                    color: Color(0xFF3949AB),
+                    color: getx.isdarkMode.value
+                        ? Colors.white
+                        : Color(0xFF3949AB),
                   ),
                   const SizedBox(width: 8),
                   Flexible(
                     child: Text(
                       email,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 14,
                         fontWeight: FontWeight.w600,
-                        color: Color(0xFF283593),
+                        color: getx.isdarkMode.value
+                            ? Colors.white
+                            : Color(0xFF283593),
                       ),
                       overflow: TextOverflow.ellipsis,
                     ),
@@ -131,7 +139,7 @@ class EmailOtpLogoutDialog extends StatelessWidget {
                     child: Text(
                       "Cancel",
                       style: TextStyle(
-                        color: Colors.grey.shade700,
+                        color: Theme.of(context).colorScheme.onTertiary,
                         fontWeight: FontWeight.bold,
                       ),
                     ),
@@ -146,7 +154,9 @@ class EmailOtpLogoutDialog extends StatelessWidget {
                       onSendOtp();
                     },
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: const Color(0xFF3949AB),
+                      backgroundColor: getx.isdarkMode.value
+                          ? Color(0xFF22C55E)
+                          : Color(0xFF3949AB),
                       foregroundColor: Colors.white,
                       padding: const EdgeInsets.symmetric(vertical: 14),
                       shape: RoundedRectangleBorder(

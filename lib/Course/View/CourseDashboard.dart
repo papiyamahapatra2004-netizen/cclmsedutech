@@ -144,8 +144,10 @@ class _CourseDashboardState extends State<CourseDashboard> {
         future: _futureCourseData,
         builder: (context, snapshot) {
           if (snapshot.connectionState == ConnectionState.waiting) {
-            return const Center(
-              child: CircularProgressIndicator(color: Colors.amber),
+            return Center(
+              child: CircularProgressIndicator(
+                color: Theme.of(context).colorScheme.onTertiary,
+              ),
             );
           } else if (snapshot.hasError) {
             return const Center(child: Text("Something went wrong"));
