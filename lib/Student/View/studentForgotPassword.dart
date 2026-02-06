@@ -57,7 +57,7 @@ class _StudentForgotPasswordState extends State<StudentForgotPassword> {
     double screenwidth = MediaQuery.of(context).size.width;
     double screenheight = MediaQuery.of(context).size.height;
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FBFF),
+      // backgroundColor: const Color(0xFFF8FBFF),
       body: SingleChildScrollView(
         child: Stack(
           children: [
@@ -70,7 +70,9 @@ class _StudentForgotPasswordState extends State<StudentForgotPassword> {
                 height: 300,
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
-                  color: const Color(0xFFDFF0C8),
+                  color: getx.isdarkMode.value
+                      ? Color.fromRGBO(9, 12, 19, 1)
+                      : Color(0xFFDFF0C8),
                 ),
               ),
             ),
@@ -84,7 +86,9 @@ class _StudentForgotPasswordState extends State<StudentForgotPassword> {
                 height: 360,
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
-                  color: const Color(0xFFD6E6EA),
+                  color: getx.isdarkMode.value
+                      ? Color.fromRGBO(9, 12, 19, 1)
+                      : Color(0xFFD6E6EA),
                 ),
               ),
             ),
@@ -107,7 +111,7 @@ class _StudentForgotPasswordState extends State<StudentForgotPassword> {
                         height: 103,
                         decoration: BoxDecoration(
                           shape: BoxShape.circle,
-                          color: Colors.white,
+                          color: Theme.of(context).colorScheme.primaryContainer,
                           border: Border.all(
                             color: const Color(0xFF9ACD32),
                             width: 2,
@@ -166,14 +170,14 @@ class _StudentForgotPasswordState extends State<StudentForgotPassword> {
                         ),
                       ),
                       // SUB TITLE
-                      const Padding(
+                      Padding(
                         padding: EdgeInsets.symmetric(horizontal: 30),
                         child: Text(
                           "Empowering your future",
                           textAlign: TextAlign.center,
                           style: TextStyle(
                             fontSize: 15,
-                            color: Colors.black54,
+                            color: Theme.of(context).colorScheme.onTertiary,
                             fontStyle: FontStyle.italic,
                           ),
                         ),
@@ -191,7 +195,7 @@ class _StudentForgotPasswordState extends State<StudentForgotPassword> {
                           color: Colors.black38,
                         ),
                       ],
-                      color: Colors.white,
+                      color: Theme.of(context).colorScheme.primaryContainer,
                       borderRadius: BorderRadius.circular(20),
                     ),
                     child: Form(
@@ -206,6 +210,9 @@ class _StudentForgotPasswordState extends State<StudentForgotPassword> {
                               Text(
                                 "FORGOT PASSWORD",
                                 style: TextStyle(
+                                  color: Theme.of(
+                                    context,
+                                  ).colorScheme.onTertiary,
                                   fontSize: 20,
                                   fontWeight: FontWeight.bold,
                                 ),
@@ -217,12 +224,15 @@ class _StudentForgotPasswordState extends State<StudentForgotPassword> {
                             style: TextStyle(
                               fontSize: 15,
                               fontWeight: FontWeight.w500,
-                              color: Colors.black54,
+                              color: Theme.of(context).colorScheme.onTertiary,
                             ),
                           ),
                           TextFormField(
                             keyboardType: TextInputType.number,
-                            style: TextStyle(color: Colors.black),
+
+                            style: TextStyle(
+                              color: Theme.of(context).colorScheme.onTertiary,
+                            ),
                             onTapOutside: (event) =>
                                 FocusManager.instance.primaryFocus!.unfocus(),
                             controller: idEmailController,
@@ -232,10 +242,14 @@ class _StudentForgotPasswordState extends State<StudentForgotPassword> {
                                 ? "Field required"
                                 : null,
                             // keyboardType: TextInputType.number,
-                            cursorColor: Colors.black,
+                            cursorColor: Theme.of(
+                              context,
+                            ).colorScheme.onTertiary,
                             decoration: InputDecoration(
                               filled: true,
-                              fillColor: Color(0xffF9FAFC),
+                              fillColor: Theme.of(
+                                context,
+                              ).colorScheme.surfaceBright,
                               border: OutlineInputBorder(
                                 borderRadius: BorderRadius.circular(15),
                                 borderSide: BorderSide(color: Colors.black38),
@@ -250,17 +264,19 @@ class _StudentForgotPasswordState extends State<StudentForgotPassword> {
                               ),
                               prefixIcon: Icon(
                                 Icons.person,
-                                color: Colors.black38,
+                                color: Theme.of(context).colorScheme.onTertiary,
                               ),
                               hintText: "Enter your ID",
-                              hintStyle: TextStyle(color: Colors.black45),
+                              hintStyle: TextStyle(
+                                color: Theme.of(context).colorScheme.onTertiary,
+                              ),
                             ),
                           ),
 
                           Text(
                             'We will send a One Time Password (OTP) to your registered email address for account verification.',
                             style: TextStyle(
-                              color: Colors.black45,
+                              color: Theme.of(context).colorScheme.onTertiary,
                               fontSize: 13,
                             ),
                             // textAlign: TextAlign.center,
@@ -300,8 +316,10 @@ class _StudentForgotPasswordState extends State<StudentForgotPassword> {
                             },
                             child: Obx(
                               () => !getx.isloding.value
-                                  ? const CircularProgressIndicator(
-                                      color: Colors.white,
+                                  ? CircularProgressIndicator(
+                                      color: Theme.of(
+                                        context,
+                                      ).colorScheme.primaryContainer,
                                     )
                                   : Row(
                                       spacing: 5,
@@ -336,7 +354,9 @@ class _StudentForgotPasswordState extends State<StudentForgotPassword> {
                                 child: Text(
                                   "Back to Login",
                                   style: TextStyle(
-                                    color: Color(0xff015697),
+                                    color: getx.isdarkMode.value
+                                        ? Color.fromARGB(255, 60, 158, 234)
+                                        : Color(0xff015697),
                                     fontSize: 16,
                                   ),
                                 ),

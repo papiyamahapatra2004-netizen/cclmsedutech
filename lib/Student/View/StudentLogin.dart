@@ -29,7 +29,7 @@ class _Studentlogin extends State<Studentlogin> {
     double screenwidth = MediaQuery.of(context).size.width;
     double screenheight = MediaQuery.of(context).size.height;
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FBFF),
+      // backgroundColor: const Color(0xFFF8FBFF),
       body: SingleChildScrollView(
         child: Stack(
           children: [
@@ -42,7 +42,9 @@ class _Studentlogin extends State<Studentlogin> {
                 height: 300,
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
-                  color: const Color(0xFFDFF0C8),
+                  color: getx.isdarkMode.value
+                      ? Color.fromRGBO(9, 12, 19, 1)
+                      : Color(0xFFDFF0C8),
                 ),
               ),
             ),
@@ -56,7 +58,9 @@ class _Studentlogin extends State<Studentlogin> {
                 height: 360,
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
-                  color: const Color(0xFFD6E6EA),
+                  color: getx.isdarkMode.value
+                      ? Color.fromRGBO(9, 12, 19, 1)
+                      : Color(0xFFD6E6EA),
                 ),
               ),
             ),
@@ -79,7 +83,7 @@ class _Studentlogin extends State<Studentlogin> {
                         height: 103,
                         decoration: BoxDecoration(
                           shape: BoxShape.circle,
-                          color: Colors.white,
+                          color: Theme.of(context).colorScheme.primaryContainer,
                           border: Border.all(
                             color: const Color(0xFF9ACD32),
                             width: 2,
@@ -138,14 +142,14 @@ class _Studentlogin extends State<Studentlogin> {
                         ),
                       ),
                       // SUB TITLE
-                      const Padding(
+                      Padding(
                         padding: EdgeInsets.symmetric(horizontal: 30),
                         child: Text(
                           "Empowering your future",
                           textAlign: TextAlign.center,
                           style: TextStyle(
                             fontSize: 15,
-                            color: Colors.black54,
+                            color: Theme.of(context).colorScheme.onTertiary,
                             fontStyle: FontStyle.italic,
                           ),
                         ),
@@ -163,7 +167,7 @@ class _Studentlogin extends State<Studentlogin> {
                           color: Colors.black38,
                         ),
                       ],
-                      color: Colors.white,
+                      color: Theme.of(context).colorScheme.primaryContainer,
                       borderRadius: BorderRadius.circular(20),
                     ),
                     child: Form(
@@ -178,6 +182,9 @@ class _Studentlogin extends State<Studentlogin> {
                               Text(
                                 "STUDENT LOGIN",
                                 style: TextStyle(
+                                  color: Theme.of(
+                                    context,
+                                  ).colorScheme.onTertiary,
                                   fontSize: 20,
                                   fontWeight: FontWeight.bold,
                                 ),
@@ -189,10 +196,13 @@ class _Studentlogin extends State<Studentlogin> {
                             style: TextStyle(
                               fontSize: 15,
                               fontWeight: FontWeight.w500,
-                              color: Colors.black54,
+                              color: Theme.of(context).colorScheme.onTertiary,
                             ),
                           ),
                           TextFormField(
+                            style: TextStyle(
+                              color: Theme.of(context).colorScheme.onTertiary,
+                            ),
                             onTapOutside: (event) =>
                                 FocusManager.instance.primaryFocus!.unfocus(),
                             controller: controller.usernameCtrl,
@@ -202,10 +212,14 @@ class _Studentlogin extends State<Studentlogin> {
                                 ? "Username required"
                                 : null,
                             keyboardType: TextInputType.number,
-                            cursorColor: Colors.black,
+                            cursorColor: Theme.of(
+                              context,
+                            ).colorScheme.onTertiary,
                             decoration: InputDecoration(
                               filled: true,
-                              fillColor: Color(0xffF9FAFC),
+                              fillColor: Theme.of(
+                                context,
+                              ).colorScheme.surfaceBright,
                               border: OutlineInputBorder(
                                 borderRadius: BorderRadius.circular(15),
                                 borderSide: BorderSide(color: Colors.black38),
@@ -220,10 +234,12 @@ class _Studentlogin extends State<Studentlogin> {
                               ),
                               prefixIcon: Icon(
                                 Icons.person,
-                                color: Colors.black38,
+                                color: Theme.of(context).colorScheme.onTertiary,
                               ),
                               hintText: "Enter your ID",
-                              hintStyle: TextStyle(color: Colors.black45),
+                              hintStyle: TextStyle(
+                                color: Theme.of(context).colorScheme.onTertiary,
+                              ),
                             ),
                           ),
                           SizedBox(height: 10),
@@ -232,10 +248,13 @@ class _Studentlogin extends State<Studentlogin> {
                             style: TextStyle(
                               fontSize: 15,
                               fontWeight: FontWeight.w500,
-                              color: Colors.black54,
+                              color: Theme.of(context).colorScheme.onTertiary,
                             ),
                           ),
                           TextFormField(
+                            style: TextStyle(
+                              color: Theme.of(context).colorScheme.onTertiary,
+                            ),
                             onTapOutside: (event) =>
                                 FocusManager.instance.primaryFocus!.unfocus(),
                             obscureText: controller.obscurePassword,
@@ -250,10 +269,14 @@ class _Studentlogin extends State<Studentlogin> {
                               return null;
                             },
                             keyboardType: TextInputType.visiblePassword,
-                            cursorColor: Colors.black,
+                            cursorColor: Theme.of(
+                              context,
+                            ).colorScheme.onTertiary,
                             decoration: InputDecoration(
                               filled: true,
-                              fillColor: Color(0xffF9FAFC),
+                              fillColor: Theme.of(
+                                context,
+                              ).colorScheme.surfaceBright,
                               border: OutlineInputBorder(
                                 borderRadius: BorderRadius.circular(15),
                                 borderSide: BorderSide(color: Colors.black38),
@@ -269,10 +292,12 @@ class _Studentlogin extends State<Studentlogin> {
 
                               prefixIcon: Icon(
                                 Icons.lock,
-                                color: Colors.black38,
+                                color: Theme.of(context).colorScheme.onTertiary,
                               ),
                               hintText: "* * * * * *",
-                              hintStyle: TextStyle(color: Colors.black45),
+                              hintStyle: TextStyle(
+                                color: Theme.of(context).colorScheme.onTertiary,
+                              ),
                               suffixIcon: InkWell(
                                 onTap: () {
                                   setState(() {
@@ -283,7 +308,9 @@ class _Studentlogin extends State<Studentlogin> {
                                   controller.obscurePassword
                                       ? Icons.visibility_off
                                       : Icons.visibility,
-                                  color: Colors.black38,
+                                  color: Theme.of(
+                                    context,
+                                  ).colorScheme.onTertiary,
                                 ),
                               ),
                             ),
@@ -304,7 +331,9 @@ class _Studentlogin extends State<Studentlogin> {
                                 child: Text(
                                   "Forgot Password?",
                                   style: TextStyle(
-                                    color: Color(0xff015697),
+                                    color: getx.isdarkMode.value
+                                        ? Color.fromARGB(255, 60, 158, 234)
+                                        : Color(0xff015697),
                                     fontSize: 16,
                                   ),
                                 ),
@@ -362,7 +391,7 @@ class _Studentlogin extends State<Studentlogin> {
                           "UNDER SARADA DEVI EDUCATION  CHARITABLE TRUST",
                           textAlign: TextAlign.center,
                           style: TextStyle(
-                            color: Colors.black54,
+                            color: Theme.of(context).colorScheme.onTertiary,
                             fontWeight: FontWeight.w500,
                           ),
                         ),
