@@ -1,9 +1,16 @@
+import 'package:edutech/Batch/controller/batchController.dart';
+import 'package:edutech/Batch/model/batchModel.dart';
+import 'package:edutech/core/User_data.dart';
 import 'package:edutech/getController/getxController.dart';
+import 'package:edutech/url.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:google_fonts/google_fonts.dart';
+import 'package:intl/intl.dart';
 
 class AllBatchesPage extends StatefulWidget {
-  const AllBatchesPage({super.key});
+  final String token;
+  const AllBatchesPage({super.key, required this.token});
 
   @override
   State<AllBatchesPage> createState() => _AllBatchesPageState();
@@ -19,6 +26,41 @@ class _AllBatchesPageState extends State<AllBatchesPage> {
   final Color accentGreen = Color.fromARGB(255, 109, 198, 20);
   final Color greyText = Color(0xFF64748B);
   final Color cardShadow = Color(0x14000000);
+  int selectedTab = 0;
+
+  late Future<BatchLearning> batchDetailsFetch;
+
+  String formatTime(String value) {
+    try {
+      final parsedTime = DateFormat("HH:mm:ss").parse(value);
+
+      final formattedTime = DateFormat("hh:mm a").format(parsedTime);
+
+      return formattedTime;
+    } catch (e) {
+      print("Error formatting time: $e");
+      return value;
+    }
+  }
+
+  @override
+  void initState() {
+    // TODO: implement initState
+    call();
+    super.initState();
+  }
+
+  Future<void> call() async {
+    try {
+      BatchLearning batchDetailsFetch = await Batchcontroller()
+          .fetchBatchDetails(widget.token);
+
+      print("API success");
+      print(batchDetailsFetch);
+    } catch (e) {
+      print("API error: $e");
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -49,15 +91,16 @@ class _AllBatchesPageState extends State<AllBatchesPage> {
           Padding(
             padding: const EdgeInsets.only(right: 16),
             child: Container(
-              height: 40,
-              width: 40,
-              decoration: BoxDecoration(
+              padding: const EdgeInsets.all(3),
+              decoration: const BoxDecoration(
                 shape: BoxShape.circle,
-                border: Border.all(color: const Color(0xff7ED957), width: 2),
-                image: const DecorationImage(
-                  image: NetworkImage("https://i.pravatar.cc/150"),
-                  fit: BoxFit.cover,
-                ),
+                color: Color(0xFF8CF400),
+              ),
+              child: CircleAvatar(
+                radius: 20,
+                backgroundImage: UserData.user!.image == "no image"
+                    ? AssetImage("Assets/images/defaultProfileImg.png")
+                    : NetworkImage("$studentimageurl${UserData.user!.image}"),
               ),
             ),
           ),
@@ -65,280 +108,403 @@ class _AllBatchesPageState extends State<AllBatchesPage> {
       ),
 
       /// BODY
-      body: SingleChildScrollView(
-        padding: const EdgeInsets.symmetric(horizontal: 16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            const SizedBox(height: 12),
-
-            /// FILTER TABS
-            SingleChildScrollView(
-              scrollDirection: Axis.horizontal,
-              child: Row(
-                children: [
-                  _tab("All", true),
-                  _tab("Ongoing", false),
-                  _tab("Upcoming", false),
-                  _tab("History", false),
-                ],
+      body: FutureBuilder(
+        future: Batchcontroller().fetchBatchDetails(widget.token),
+        builder: (context, snapshot) {
+          if (snapshot.connectionState == ConnectionState.waiting) {
+            return Center(
+              child: CircularProgressIndicator(
+                color: Theme.of(context).colorScheme.onTertiary,
               ),
-            ),
-
-            const SizedBox(height: 24),
-
-            /// ACTIVE HEADER
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Text(
-                  "Active Enrollment",
-                  style: TextStyle(
-                    fontSize: 18,
-                    fontWeight: FontWeight.w700,
-                    color: Theme.of(context).colorScheme.onTertiary,
-                  ),
-                ),
-                Text(
-                  "IN PROGRESS",
-                  style: TextStyle(
-                    fontSize: 11,
-                    letterSpacing: 1,
-                    color: Theme.of(context).colorScheme.onTertiary,
-                  ),
-                ),
-              ],
-            ),
-
-            const SizedBox(height: 16),
-
-            /// ACTIVE CARD
-            Container(
-              decoration: BoxDecoration(
-                color: Theme.of(context).colorScheme.primaryContainer,
-                borderRadius: BorderRadius.circular(22),
-                boxShadow: [
-                  BoxShadow(
-                    color: cardShadow,
-                    blurRadius: 24,
-                    offset: const Offset(0, 10),
-                  ),
-                ],
+            );
+          } else if (snapshot.hasError) {
+            return Center(
+              child: Text(
+                'Error fetching fees:\n${snapshot.error}',
+                textAlign: TextAlign.center,
+                style: const TextStyle(color: Colors.red),
               ),
+            );
+          } else if (snapshot.hasData) {
+            final batchData = snapshot.data!;
+            return SingleChildScrollView(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  /// GRADIENT IMAGE
-                  Container(
-                    height: 155,
-                    decoration: BoxDecoration(
-                      borderRadius: const BorderRadius.vertical(
-                        top: Radius.circular(22),
-                      ),
-                      gradient: const LinearGradient(
-                        begin: Alignment.topLeft,
-                        end: Alignment.bottomRight,
-                        colors: [Color(0xFFE7BBA8), Color(0xFF8A5A52)],
-                      ),
+                  const SizedBox(height: 12),
+
+                  SingleChildScrollView(
+                    scrollDirection: Axis.horizontal,
+                    child: Row(
+                      children: [
+                        _tab("All", 0),
+                        _tab("Ongoing", 1),
+                        _tab("Upcoming", 2),
+                        _tab("History", 3),
+                      ],
                     ),
-                    padding: const EdgeInsets.all(14),
-                    alignment: Alignment.bottomLeft,
-                    child: Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 14,
-                        vertical: 6,
-                      ),
-                      decoration: BoxDecoration(
-                        color: accentGreen,
-                        borderRadius: BorderRadius.circular(20),
-                      ),
-                      child: const Text(
-                        "CURRENT BATCH",
+                  ),
+
+                  const SizedBox(height: 24),
+
+                  /// ACTIVE HEADER
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text(
+                        "Active Enrollment",
                         style: TextStyle(
-                          fontSize: 12,
+                          fontSize: 18,
                           fontWeight: FontWeight.w700,
-                          color: Colors.black,
+                          color: Theme.of(context).colorScheme.onTertiary,
                         ),
                       ),
-                    ),
+                      Text(
+                        "IN PROGRESS",
+                        style: TextStyle(
+                          fontSize: 11,
+                          letterSpacing: 1,
+                          color: Theme.of(context).colorScheme.onTertiary,
+                        ),
+                      ),
+                    ],
                   ),
 
                   const SizedBox(height: 16),
 
-                  /// CONTENT
-                  Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 16),
+                  /// ACTIVE CARD
+                  Container(
+                    decoration: BoxDecoration(
+                      color: Theme.of(context).colorScheme.primaryContainer,
+                      borderRadius: BorderRadius.circular(22),
+                      boxShadow: [
+                        BoxShadow(
+                          color: cardShadow,
+                          blurRadius: 24,
+                          offset: const Offset(0, 10),
+                        ),
+                      ],
+                    ),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(
-                          "Advanced UI/UX Systems",
-                          style: TextStyle(
-                            fontSize: 18,
-                            fontWeight: FontWeight.w700,
-                            color: Theme.of(context).colorScheme.onTertiary,
-                          ),
-                        ),
-                        const SizedBox(height: 6),
-                        Text(
-                          "👤 Dr. Sarah Jenkins",
-                          style: TextStyle(
-                            color: Theme.of(context).colorScheme.onTertiary,
-                          ),
-                        ),
-                        const SizedBox(height: 10),
-                        Row(
-                          children: [
-                            Icon(
-                              Icons.calendar_today,
-                              size: 16,
-                              color: accentGreen,
+                        /// GRADIENT IMAGE
+                        Container(
+                          height: 155,
+
+                          decoration: BoxDecoration(
+                            image: DecorationImage(
+                              image:
+                                  batchData
+                                              .currentBatchLearning
+                                              .course
+                                              .thumbnail !=
+                                          null &&
+                                      batchData
+                                          .currentBatchLearning
+                                          .course
+                                          .thumbnail!
+                                          .isNotEmpty
+                                  ? NetworkImage(
+                                      batchData
+                                          .currentBatchLearning
+                                          .course
+                                          .thumbnail!,
+                                    )
+                                  : AssetImage(
+                                          "Assets/images/defaultProfileImg.png",
+                                        )
+                                        as ImageProvider,
+                              fit: BoxFit.cover,
                             ),
-                            const SizedBox(width: 6),
-                            Text(
-                              "Mon, Wed, Fri",
+
+                            borderRadius: const BorderRadius.vertical(
+                              top: Radius.circular(22),
+                            ),
+                            gradient: LinearGradient(
+                              begin: Alignment.topLeft,
+                              end: Alignment.bottomRight,
+                              colors: [Color(0xFFE7BBA8), Color(0xFF8A5A52)],
+                            ),
+                          ),
+                          padding: const EdgeInsets.all(14),
+                          alignment: Alignment.bottomLeft,
+                          child: Container(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 14,
+                              vertical: 6,
+                            ),
+                            decoration: BoxDecoration(
+                              color: accentGreen,
+                              borderRadius: BorderRadius.circular(20),
+                            ),
+                            child: const Text(
+                              "CURRENT BATCH",
                               style: TextStyle(
-                                color: Theme.of(context).colorScheme.onTertiary,
+                                fontSize: 12,
+                                fontWeight: FontWeight.w700,
+                                color: Colors.black,
                               ),
                             ),
-                            const SizedBox(width: 16),
-                            Icon(
-                              Icons.access_time,
-                              size: 16,
-                              color: accentGreen,
+                          ),
+                        ),
+
+                        const SizedBox(height: 16),
+
+                        /// CONTENT
+                        Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 16),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                batchData.currentBatchLearning.course.title !=
+                                            null &&
+                                        batchData
+                                            .currentBatchLearning
+                                            .course
+                                            .title!
+                                            .isNotEmpty
+                                    ? batchData
+                                          .currentBatchLearning
+                                          .course
+                                          .title
+                                    : UserData.user!.courseName,
+                                style: TextStyle(
+                                  fontSize: 18,
+                                  fontWeight: FontWeight.w700,
+                                  color: Theme.of(
+                                    context,
+                                  ).colorScheme.onTertiary,
+                                ),
+                              ),
+                              const SizedBox(height: 6),
+                              Text(
+                                "👤 ${batchData.currentBatchLearning.batch.teacher}",
+                                style: TextStyle(
+                                  color: Theme.of(
+                                    context,
+                                  ).colorScheme.onTertiary,
+                                ),
+                              ),
+                              SizedBox(height: 10),
+                              Row(
+                                children: [
+                                  Icon(
+                                    Icons.calendar_today,
+                                    size: 16,
+                                    color: accentGreen,
+                                  ),
+                                  const SizedBox(width: 6),
+                                  Text(
+                                    batchData
+                                                    .currentBatchLearning
+                                                    .batch
+                                                    .weekday !=
+                                                null &&
+                                            batchData
+                                                .currentBatchLearning
+                                                .batch
+                                                .weekday!
+                                                .isNotEmpty
+                                        ? "${batchData.currentBatchLearning.batch.weekday}"
+                                        : "",
+                                    style: TextStyle(
+                                      color: Theme.of(
+                                        context,
+                                      ).colorScheme.onTertiary,
+                                    ),
+                                  ),
+                                  SizedBox(width: 16),
+                                  Icon(
+                                    Icons.access_time,
+                                    size: 16,
+                                    color: accentGreen,
+                                  ),
+                                  const SizedBox(width: 6),
+                                  Text(
+                                    formatTime(
+                                      batchData
+                                          .currentBatchLearning
+                                          .batch
+                                          .startTime,
+                                    ),
+                                    style: TextStyle(
+                                      color: Theme.of(
+                                        context,
+                                      ).colorScheme.onTertiary,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ],
+                          ),
+                        ),
+
+                        const SizedBox(height: 16),
+
+                        Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 16),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                "ACTIVE LESSON",
+                                style: TextStyle(
+                                  fontSize: 12,
+                                  color: Theme.of(
+                                    context,
+                                  ).colorScheme.onTertiary,
+                                ),
+                              ),
+                              const SizedBox(height: 6),
+                              Text(
+                                "Lesson no ${batchData.currentBatchLearning.currentLesson?.lessonNo ?? "-"} : ${batchData.currentBatchLearning.currentLesson?.lessonTitle ?? "No lesson"}",
+                                style: TextStyle(
+                                  color: Theme.of(
+                                    context,
+                                  ).colorScheme.onTertiary,
+                                ),
+                              ),
+
+                              const SizedBox(height: 10),
+                              ClipRRect(
+                                borderRadius: BorderRadius.circular(10),
+                                child: LinearProgressIndicator(
+                                  value:
+                                      (int.parse(
+                                        batchData
+                                            .currentBatchLearning
+                                            .currentLesson!
+                                            .lessonNo
+                                            .toString(),
+                                      )) /
+                                      batchData
+                                          .currentBatchLearning
+                                          .totalLessons,
+                                  minHeight: 8,
+                                  backgroundColor: chipLight,
+                                  color: accentGreen,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+
+                        const SizedBox(height: 18),
+
+                        /// CTA
+                        Padding(
+                          padding: const EdgeInsets.all(18.0),
+                          child: Container(
+                            decoration: BoxDecoration(
+                              color: const Color.fromARGB(38, 76, 175, 79),
+                              borderRadius: BorderRadius.circular(10),
+                              border: Border.all(color: Colors.green, width: 1),
                             ),
-                            const SizedBox(width: 6),
-                            Text(
-                              "06:00 PM EST",
-                              style: TextStyle(
-                                color: Theme.of(context).colorScheme.onTertiary,
+                            child: Center(
+                              child: Padding(
+                                padding: const EdgeInsets.all(10.0),
+                                child: Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    Text(
+                                      "Contiune Learning",
+                                      style: GoogleFonts.poppins(
+                                        color: Theme.of(
+                                          context,
+                                        ).colorScheme.onTertiary,
+                                        fontWeight: FontWeight.w500,
+                                      ),
+                                    ),
+                                  ],
+                                ),
                               ),
                             ),
-                          ],
+                          ),
                         ),
                       ],
                     ),
                   ),
 
-                  const SizedBox(height: 16),
+                  SizedBox(height: 28),
 
-                  Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 16),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          "ACTIVE LESSON",
-                          style: TextStyle(
-                            fontSize: 12,
-                            color: Theme.of(context).colorScheme.onTertiary,
-                          ),
-                        ),
-                        const SizedBox(height: 6),
-                        Text(
-                          "Lesson 14: Design Tokens",
-                          style: TextStyle(
-                            color: Theme.of(context).colorScheme.onTertiary,
-                          ),
-                        ),
-                        const SizedBox(height: 10),
-                        ClipRRect(
-                          borderRadius: BorderRadius.circular(10),
-                          child: LinearProgressIndicator(
-                            value: 0.65,
-                            minHeight: 8,
-                            backgroundColor: chipLight,
-                            color: accentGreen,
-                          ),
-                        ),
-                      ],
+                  Text(
+                    "Other Batches",
+                    style: TextStyle(
+                      fontSize: 18,
+                      fontWeight: FontWeight.w700,
+                      color: Theme.of(context).colorScheme.onTertiary,
                     ),
                   ),
 
-                  const SizedBox(height: 18),
+                  const SizedBox(height: 16),
 
-                  /// CTA
-                  Padding(
-                    padding: const EdgeInsets.all(16),
-                    child: SizedBox(
-                      width: double.infinity,
-                      height: 48,
-                      child: ElevatedButton.icon(
-                        onPressed: () {},
-                        icon: const Icon(
-                          Icons.bookmark_border,
-                          color: Colors.black,
-                        ),
-                        label: const Text(
-                          "Continue Learning",
-                          style: TextStyle(
-                            color: Colors.black,
-                            fontWeight: FontWeight.w700,
-                          ),
-                        ),
-                        style: ElevatedButton.styleFrom(
-                          backgroundColor: accentGreen,
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(16),
-                          ),
-                          elevation: 0,
-                        ),
-                      ),
-                    ),
+                  // _otherBatch(
+                  //   title: "Mobile App Masterclass",
+                  //   teacher: "Dr. Elena Rodriguez",
+
+                  //   lessonNo: "Lesson 05: Flutter Widgets",
+                  //   lesson: "",
+                  //   weekDay:"",
+                  //   time: "Sat, Sun • 10:00 AM",
+                  // ),
+                  ListView.builder(
+                    itemCount: batchData.otherBatchesLearning.length,
+                    shrinkWrap: true,
+                    physics: NeverScrollableScrollPhysics(),
+                    itemBuilder: (context, index) {
+                      final batch = batchData.otherBatchesLearning[index];
+                      return _otherBatch(
+                        title: batch.course.title ?? "No title",
+                        teacher: batch.batch.teacher ?? "No teacher",
+                        lessonNo:
+                            "Lesson ${batch.currentLesson?.lessonNo ?? '-'} : ",
+                        lesson: batch.currentLesson?.lessonTitle ?? "-",
+                        weekDay: batch.batch.weekday,
+                        time:
+                            "${formatTime(batch.batch.startTime)} - ${formatTime(batch.batch.endTime)} ",
+                      );
+                    },
                   ),
                 ],
               ),
-            ),
-
-            const SizedBox(height: 28),
-
-            Text(
-              "Other Batches",
-              style: TextStyle(
-                fontSize: 18,
-                fontWeight: FontWeight.w700,
-                color: Theme.of(context).colorScheme.onTertiary,
-              ),
-            ),
-
-            const SizedBox(height: 16),
-
-            _otherBatch(
-              title: "Fullstack Engineering",
-              teacher: "Prof. Michael Chen",
-              lesson: "Lesson 08: API Architecture",
-              time: "Tue, Thu • 08:00 PM",
-            ),
-
-            _otherBatch(
-              title: "Mobile App Masterclass",
-              teacher: "Dr. Elena Rodriguez",
-              lesson: "Lesson 05: Flutter Widgets",
-              time: "Sat, Sun • 10:00 AM",
-            ),
-          ],
-        ),
+            );
+          } else {
+            return const Center(child: Text('No fees data available'));
+          }
+        },
       ),
     );
   }
 
-  Widget _tab(String text, bool active) {
-    return Container(
-      margin: const EdgeInsets.only(right: 10),
-      padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 8),
-      decoration: BoxDecoration(
-        color: active
-            ? Colors.green.withValues(alpha: 0.4)
-            : Theme.of(context).colorScheme.primaryContainer,
-        borderRadius: BorderRadius.circular(30),
-      ),
-      child: Text(
-        text,
-        style: TextStyle(
+  Widget _tab(String text, int index) {
+    final bool active = selectedTab == index;
+
+    return GestureDetector(
+      onTap: () {
+        setState(() {
+          selectedTab = index;
+        });
+      },
+      child: Container(
+        margin: const EdgeInsets.only(right: 10),
+        padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 8),
+        decoration: BoxDecoration(
           color: active
-              ? Colors.white
-              : Theme.of(context).colorScheme.onTertiary,
-          fontWeight: FontWeight.w600,
+              ? Colors.green.withValues(alpha: 0.4)
+              : Theme.of(context).colorScheme.primaryContainer,
+          borderRadius: BorderRadius.circular(30),
+        ),
+        child: Text(
+          text,
+          style: TextStyle(
+            color: active
+                ? Colors.white
+                : Theme.of(context).colorScheme.onTertiary,
+            fontWeight: FontWeight.w600,
+          ),
         ),
       ),
     );
@@ -349,6 +515,8 @@ class _AllBatchesPageState extends State<AllBatchesPage> {
     required String teacher,
     required String lesson,
     required String time,
+    required String weekDay,
+    required String lessonNo,
   }) {
     return Container(
       margin: const EdgeInsets.only(bottom: 14),
@@ -400,18 +568,28 @@ class _AllBatchesPageState extends State<AllBatchesPage> {
                         color: Theme.of(context).colorScheme.onTertiary,
                       ),
                     ),
-                    Text(
-                      lesson,
-                      style: TextStyle(
-                        color: Theme.of(context).colorScheme.onTertiary,
-                      ),
+                    Row(
+                      children: [
+                        Text(
+                          lessonNo,
+                          style: TextStyle(
+                            color: Theme.of(context).colorScheme.onTertiary,
+                          ),
+                        ),
+                        Text(
+                          lesson,
+                          style: TextStyle(
+                            color: Theme.of(context).colorScheme.onTertiary,
+                          ),
+                        ),
+                      ],
                     ),
                   ],
                 ),
               ),
             ],
           ),
-          const SizedBox(height: 6),
+          SizedBox(height: 6),
           Row(
             children: [
               Text(
@@ -421,20 +599,20 @@ class _AllBatchesPageState extends State<AllBatchesPage> {
                 ),
               ),
               Spacer(),
-              ElevatedButton(
-                onPressed: () {},
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: chipDark,
-                  elevation: 0,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(14),
-                  ),
-                ),
-                child: const Text(
-                  "Join Now",
-                  style: TextStyle(color: Colors.white),
-                ),
-              ),
+              // ElevatedButton(
+              //   onPressed: () {},
+              //   style: ElevatedButton.styleFrom(
+              //     backgroundColor: chipDark,
+              //     elevation: 0,
+              //     shape: RoundedRectangleBorder(
+              //       borderRadius: BorderRadius.circular(14),
+              //     ),
+              //   ),
+              //   child: const Text(
+              //     "Join Now",
+              //     style: TextStyle(color: Colors.white),
+              //   ),
+              // ),
             ],
           ),
         ],

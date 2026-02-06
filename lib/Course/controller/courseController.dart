@@ -9,6 +9,9 @@ class Coursecontroller extends GetxController {
   var filteredCourses = [].obs;
   RxInt selectedIndex = (-1).obs;
   RxString course_Id = ''.obs;
+  List<Map<String, dynamic>> allSearchData = [];
+  var filteredSearchList = <Map<String, dynamic>>[].obs;
+  var isSearching = false.obs;
 
   ///====================== Course Dashboard Data =====================
   Future<CourseModel> fetchData() async {
@@ -24,7 +27,9 @@ class Coursecontroller extends GetxController {
       );
       if (response.statusCode == 200) {
         final data = jsonDecode(response.body);
-        return CourseModel.fromJson(data);
+        CourseModel model = CourseModel.fromJson(data);
+        _prepareSearchData(model.allCourses);
+        return model;
       } else {
         throw Exception('Failed to load data');
       }
@@ -34,6 +39,52 @@ class Coursecontroller extends GetxController {
   }
 
   ///====================== Course Dashboard Search funtion =====================
+
+  void _prepareSearchData(List<dynamic> courses) {
+    allSearchData.clear();
+    for (var course in courses) {
+      // Course add kora holo
+      allSearchData.add({
+        "type": "Course",
+        "title": course['course_code'],
+        "subtitle": course['course_name'],
+        "data": course,
+      });
+
+      // Lessons add kora holo
+      if (course['lessons'] != null) {
+        for (var lesson in course['lessons']) {
+          allSearchData.add({
+            "type": "Lesson",
+            "title": lesson['lesson_title'],
+            "subtitle": "From: ${course['course_code']}",
+            "data": course, // Lesson e click korle oi course e jabe
+          });
+        }
+      }
+    }
+  }
+
+  void searchItems(String query) {
+    if (query.isEmpty) {
+      isSearching.value = false;
+      filteredSearchList.clear();
+    } else {
+      isSearching.value = true;
+      filteredSearchList.assignAll(
+        allSearchData.where(
+          (item) =>
+              item['title'].toString().toLowerCase().contains(
+                query.toLowerCase(),
+              ) ||
+              item['subtitle'].toString().toLowerCase().contains(
+                query.toLowerCase(),
+              ),
+        ),
+      );
+    }
+  }
+
   ///====================== Course Details Data =====================
   Future<CourseData> getCourseDetails({required String courseId}) async {
     final String token = '82|2mfPpCf3WriYcWE6tMoE7Cp81ufxZ84O3Rb994xf7f32f40d';
@@ -62,8 +113,4 @@ class Coursecontroller extends GetxController {
   //====================== Download pdf variable =============================
   var isDownloading = false.obs;
   var progressString = "".obs;
-
-    
-
- 
 }

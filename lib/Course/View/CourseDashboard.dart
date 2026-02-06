@@ -16,7 +16,7 @@ class CourseDashboard extends StatefulWidget {
 
 class _CourseDashboardState extends State<CourseDashboard> {
   //  SEARCH CONTROLLER
-  final TextEditingController searchCtrl = TextEditingController();
+  final TextEditingController _searchController = TextEditingController();
   final courseController = Get.find<Coursecontroller>();
   final getx = Get.find<GetController>();
   late Future<CourseModel> _futureCourseData;
@@ -57,43 +57,61 @@ class _CourseDashboardState extends State<CourseDashboard> {
       Dialog(
         insetPadding: const EdgeInsets.all(16),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-        child: SizedBox(
-          height: 400,
+        child: Container(
+          padding: const EdgeInsets.symmetric(vertical: 10),
+          height: 500,
           child: Column(
             children: [
               Padding(
                 padding: const EdgeInsets.all(12),
                 child: TextField(
-                  decoration: const InputDecoration(
-                    hintText: "Search course or lesson",
-                    prefixIcon: Icon(Icons.search),
+                  autofocus: true,
+                  onChanged: (value) => courseController.searchItems(value),
+                  decoration: InputDecoration(
+                    hintText: "Search course or lesson...",
+                    prefixIcon: const Icon(Icons.search),
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(12),
+                    ),
                   ),
-                  onChanged: (value) {
-                    // Get.find<Coursecontroller>().searchCourse(value);
-                  },
                 ),
               ),
-              const Divider(height: 1),
-
+              const Divider(),
               Expanded(
                 child: Obx(() {
-                  final controller = Get.find<Coursecontroller>();
-
-                  if (controller.filteredCourses.isEmpty) {
-                    return const Center(child: Text("No course found"));
+                  if (courseController.filteredSearchList.isEmpty) {
+                    return const Center(child: Text("No results found"));
                   }
-
                   return ListView.builder(
-                    itemCount: controller.filteredCourses.length,
+                    itemCount: courseController.filteredSearchList.length,
                     itemBuilder: (context, index) {
-                      final course = controller.filteredCourses[index];
-
-                      return ListTile(
-                        title: Text(course['course_code']),
-                        onTap: () {
-                          Get.back(); // close dialog
-                          // Get.to(() => CourseDetailsPage(reciveData: course));
-                        },
+                      final item = courseController.filteredSearchList[index];
+                      bool isCourse = item['type'] == "Course";
+                      return Card(
+                        margin: const EdgeInsets.symmetric(
+                          horizontal: 12,
+                          vertical: 6,
+                        ),
+                        child: ListTile(
+                          leading: Icon(
+                            isCourse ? Icons.book : Icons.play_lesson_outlined,
+                            color: isCourse ? Colors.amber : Colors.green,
+                          ),
+                          title: Text(
+                            item['title'],
+                            style: const TextStyle(fontWeight: FontWeight.bold),
+                          ),
+                          subtitle: Text(item['subtitle']),
+                          onTap: () {
+                            Get.back(); // close dialog
+                            Get.to(
+                              () => CourseDetailsPage(
+                                reciveData: item['data'],
+                                id: item['data']['id'],
+                              ),
+                            );
+                          },
+                        ),
                       );
                     },
                   );
@@ -110,30 +128,35 @@ class _CourseDashboardState extends State<CourseDashboard> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        surfaceTintColor: Color.fromARGB(255, 241, 248, 244),
+        surfaceTintColor: Colors.transparent,
         elevation: 0,
         leading: IconButton(
-          onPressed: () => Navigator.pop(context),
-          icon: Icon(Icons.arrow_back_ios_new),
+          onPressed: () {
+            Get.back();
+            _searchController.clear();
+            courseController.searchItems("");
+          },
+          icon: const Icon(Icons.arrow_back_ios_new),
         ),
         title: header(),
       ),
-
-      body: FutureBuilder(
+      body: FutureBuilder<CourseModel>(
         future: _futureCourseData,
         builder: (context, snapshot) {
           if (snapshot.connectionState == ConnectionState.waiting) {
-            return Center(
+            return const Center(
               child: CircularProgressIndicator(color: Colors.amber),
             );
           } else if (snapshot.hasError) {
-            return Center(child: Text("Something went wrong"));
+            return const Center(child: Text("Something went wrong"));
           } else if (!snapshot.hasData) {
-            return Center(child: Text("No data found"));
+            return const Center(child: Text("No data found"));
           }
+
           final data = snapshot.data!;
           current_course = data.currentCourse;
           all_courses = data.allCourses;
+
           return SingleChildScrollView(
             padding: const EdgeInsets.symmetric(horizontal: 16),
             child: Column(
@@ -141,40 +164,55 @@ class _CourseDashboardState extends State<CourseDashboard> {
               children: [
                 const SizedBox(height: 18),
                 searchBar(),
-                const SizedBox(height: 18),
-                section("Current Course"),
-                const SizedBox(height: 14),
-                dailyGoal(),
-                const SizedBox(height: 22),
-                stats(),
-                const SizedBox(height: 26),
-                section("Recommended for You"),
-                const SizedBox(height: 14),
-                recommended(),
-                const SizedBox(height: 26),
-                section("Suggested Workshops"),
-                const SizedBox(height: 14),
-                workshop(),
-                const SizedBox(height: 26),
-                section("Recent Lessons"),
-                const SizedBox(height: 14),
-                lesson(
-                  title: "UI/UX Design Fundamentals",
-                  author: "SARAH JENKINS",
-                  progress: "45% Completed",
-                ),
-                const SizedBox(height: 12),
-                lesson(
-                  title: "Data Structures in C++",
-                  author: "DR. AMIT VERMA",
-                  progress: "12% Completed",
-                ),
-                const SizedBox(height: 30),
+                Obx(() {
+                  if (courseController.isSearching.value) {
+                    return searchResultList();
+                  } else {
+                    return dashboardContent();
+                  }
+                }),
               ],
             ),
           );
         },
       ),
+    );
+  }
+
+  Widget dashboardContent() {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const SizedBox(height: 18),
+        section("Current Course"),
+        const SizedBox(height: 14),
+        dailyGoal(),
+        const SizedBox(height: 22),
+        stats(),
+        const SizedBox(height: 26),
+        section("Recommended for You"),
+        const SizedBox(height: 14),
+        recommended(),
+        // const SizedBox(height: 26),
+        // section("Suggested Workshops"),
+        // const SizedBox(height: 14),
+        // workshop(),
+        // const SizedBox(height: 26),
+        // section("Recent Lessons"),
+        // const SizedBox(height: 14),
+        // lesson(
+        //   title: "UI/UX Design Fundamentals",
+        //   author: "SARAH JENKINS",
+        //   progress: "45% Completed",
+        // ),
+        // const SizedBox(height: 12),
+        // lesson(
+        //   title: "Data Structures in C++",
+        //   author: "DR. AMIT VERMA",
+        //   progress: "12% Completed",
+        // ),
+        const SizedBox(height: 70),
+      ],
     );
   }
 
@@ -239,35 +277,83 @@ class _CourseDashboardState extends State<CourseDashboard> {
     );
   }
 
+  Widget searchResultList() {
+    if (courseController.filteredSearchList.isEmpty) {
+      return const Center(
+        child: Padding(
+          padding: EdgeInsets.only(top: 40),
+          child: Text("No courses or lessons found."),
+        ),
+      );
+    }
+    return ListView.builder(
+      shrinkWrap: true,
+      physics: const NeverScrollableScrollPhysics(),
+      itemCount: courseController.filteredSearchList.length,
+      itemBuilder: (context, index) {
+        final item = courseController.filteredSearchList[index];
+        return Card(
+          color: Theme.of(context).colorScheme.primaryContainer,
+          margin: const EdgeInsets.symmetric(vertical: 8),
+          child: ListTile(
+            leading: Icon(Icons.play_lesson_outlined, color: Colors.green),
+            title: Text(
+              item['title'],
+              style: TextStyle(
+                fontWeight: FontWeight.bold,
+                color: Theme.of(context).colorScheme.onTertiary,
+              ),
+            ),
+            subtitle: Text(
+              item['subtitle'],
+              style: TextStyle(color: Theme.of(context).colorScheme.scrim),
+            ),
+            onTap: () {
+              Get.to(
+                () => CourseDetailsPage(
+                  reciveData: item['data'],
+                  id: item['data']['id'],
+                ),
+              );
+            },
+          ),
+        );
+      },
+    );
+  }
+
   Widget searchBar() {
     return Container(
       height: 52,
-      padding: const EdgeInsets.symmetric(horizontal: 16),
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
       decoration: BoxDecoration(
-        color: Theme.of(context).colorScheme.primaryContainer,
+        color: Theme.of(context).colorScheme.surfaceBright,
         borderRadius: BorderRadius.circular(14),
       ),
       child: TextField(
-        controller: searchCtrl,
-        onChanged: (Value) {
-          // Get.find<Coursecontroller>().searchCourse(Value);
-        },
-        // onTap: () {
-        //   openCourseSearchDialog();
-        // },
-        onTapOutside: (_) {
-          FocusManager.instance.primaryFocus?.unfocus();
-        },
-        style: TextStyle(color: Theme.of(context).colorScheme.onTertiary),
+        controller: _searchController,
         cursorColor: Theme.of(context).colorScheme.onTertiary,
+        style: TextStyle(color: Theme.of(context).colorScheme.onTertiary),
+        onChanged: (value) => courseController.searchItems(value),
         decoration: InputDecoration(
           icon: Icon(
             Icons.search,
             color: Theme.of(context).colorScheme.onTertiary,
           ),
-          hintText: "Search courses, lessons, tutors...",
-          hintStyle: TextStyle(color: Theme.of(context).colorScheme.onTertiary),
+          hintText: "Search courses, lessons...",
+          hintStyle: TextStyle(color: Colors.grey.shade600),
           border: InputBorder.none,
+          suffixIcon: Obx(
+            () => courseController.isSearching.value
+                ? IconButton(
+                    icon: Icon(Icons.cancel, color: Colors.grey),
+                    onPressed: () {
+                      _searchController.clear();
+                      courseController.searchItems(""); // Reset search
+                    },
+                  )
+                : SizedBox.shrink(),
+          ),
         ),
       ),
     );
@@ -489,6 +575,12 @@ class _CourseDashboardState extends State<CourseDashboard> {
             height: 110,
             decoration: const BoxDecoration(
               color: Colors.black,
+              image: DecorationImage(
+                image: NetworkImage(
+                  'https://img.freepik.com/free-photo/learning-education-ideas-insight-intelligence-study-concept_53876-120116.jpg?semt=ais_hybrid&w=740&q=80',
+                ),
+                fit: BoxFit.cover,
+              ),
               borderRadius: BorderRadius.vertical(top: Radius.circular(18)),
             ),
             child: const Center(

@@ -152,9 +152,7 @@ class ExamController {
   static Future getExamData(studentId, token) async {
     try {
       final respons = await http.post(
-        Uri.parse(
-          "http://cclmsit.com/CCLMSEdutech_ERP/public/api/students/exams",
-        ),
+        Uri.parse("${studenturl}exams"),
         headers: {
           'Authorization': 'Bearer $token',
           "Content-Type": "application/json",
@@ -186,7 +184,11 @@ class ExamController {
     }
     getx.getxExamList.value = newList;
 
-    log(name: 'Examlist', getx.getxExamList.toString());
+    // log(name: 'Examlist', getx.getxExamList.toString());
+  }
+
+  static void upComming(Map data) {
+    getx.upCommingExam.add(data);
   }
 
   //================== Exam Protal Controller End ==================
