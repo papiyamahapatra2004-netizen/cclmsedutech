@@ -1,4 +1,3 @@
-
 import 'package:edutech/getController/getxController.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -223,7 +222,6 @@ class _AllBatchesPageState extends State<AllBatchesPage> {
 
                   const SizedBox(height: 16),
 
-                  /// PROGRESS
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 16),
                     child: Column(

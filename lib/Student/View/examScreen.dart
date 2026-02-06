@@ -65,12 +65,18 @@ class _ExamScreenState extends State<ExamScreen> with WidgetsBindingObserver {
 
   void detectCheating() {
     getx.examWarningCount.value++;
-
     if (getx.examWarningCount.value <= 3) {
       showExamWarningDialog(context);
     } else {
+      ExamController.submitExam(
+        context,
+        widget.examData["exam_id"],
+        getx.selectedAnswers,
+        getx.questionIds,
+        true,
+      );
       showViolationSubmitDialog(context, () {
-        Get.offAll(() => StudentDashboard());
+        Get.back(result: true);
       });
     }
   }
@@ -271,13 +277,13 @@ class _ExamScreenState extends State<ExamScreen> with WidgetsBindingObserver {
                               ),
                               ElevatedButton(
                                 onPressed: () {
-                                  submitExam(
+                                  submitExamDialog(
                                     context,
                                     ExamquestionData
                                         .examQuestionData!
                                         .questions
                                         .length,
-                                    ExamquestionData.examQuestionData!.exam_id,
+                                    widget.examData["exam_id"],
                                   );
                                 },
                                 style: ElevatedButton.styleFrom(
@@ -492,13 +498,13 @@ class _ExamScreenState extends State<ExamScreen> with WidgetsBindingObserver {
                         flex: 3,
                         child: ElevatedButton(
                           onPressed: () {
-                            submitExam(
+                            submitExamDialog(
                               context,
                               ExamquestionData
                                   .examQuestionData!
                                   .questions
                                   .length,
-                              ExamquestionData.examQuestionData!.exam_id,
+                              widget.examData["exam_id"],
                             );
                           },
                           style: ElevatedButton.styleFrom(

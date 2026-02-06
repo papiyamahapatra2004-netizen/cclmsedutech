@@ -10,6 +10,7 @@ import 'package:edutech/Student/Model/User.dart';
 import 'package:edutech/core/User_data.dart';
 import 'package:flutter/material.dart';
 import 'package:geolocator/geolocator.dart';
+import 'package:get/get_rx/get_rx.dart';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -20,6 +21,7 @@ class LoginController {
 
   bool isLoading = false;
   bool obscurePassword = true;
+  RxString deviceid = ''.obs;
 
   Future<void> saveUserSession(String token, Map<String, dynamic> info) async {
     final prefs = await SharedPreferences.getInstance();
@@ -86,11 +88,12 @@ class LoginController {
     try {
       final device = await getDeviceInfo();
       final location = await getLocation();
-      log(device["device_type"]);
-      log(location["latitude"].toString());
-      log(device["device_name"]);
-      log(location["longitude"].toString());
-      log(device["device_id"]);
+      // deviceid.value = device["device_id"];
+      // log(device["device_type"]);
+      // log(location["latitude"].toString());
+      // log(device["device_name"]);
+      // log(location["longitude"].toString());
+      // log(deviceid.toString());
       //========== Login Api Call Start=========
       final response = await http.post(
         Uri.parse("${studenturl}login"),
@@ -107,7 +110,7 @@ class LoginController {
       );
 
       final data = jsonDecode(response.body);
-      print(data.toString());
+      log(data.toString());
       if (data == null || data is! Map<String, dynamic>) {
         _showError(context, "Invalid response from server");
         return false;
@@ -136,9 +139,7 @@ class LoginController {
 
         Navigator.pushReplacement(
           context,
-          MaterialPageRoute(
-            builder: (context) => StudentMainLayout(currentIndex: 0),
-          ),
+          MaterialPageRoute(builder: (context) => StudentMainLayout()),
         );
         return true;
       } else {

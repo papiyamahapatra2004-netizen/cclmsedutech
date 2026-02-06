@@ -12,7 +12,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get/get_state_manager/src/rx_flutter/rx_obx_widget.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-
+import 'package:http/http.dart' as http;
 
 class Setting extends StatefulWidget {
   const Setting({super.key});
@@ -22,6 +22,33 @@ class Setting extends StatefulWidget {
 }
 
 class _SettingState extends State<Setting> {
+  // Future forgetpassword() async {
+  //   try {
+  //     final device_id = UserData.user!.device_id;
+  //     log(device_id.toString());
+  //     final token = UserData.token;
+  //     log(token.toString());
+
+  //     final response = await http.post(
+  //       Uri.parse(
+  //         "http://cclmsit.com/CCLMSEdutech_ERP/public/api/students/logout",
+  //       ),
+  //       headers: {
+  //         'Content-Type': 'application/json',
+  //         'Authorization': 'Bearer $token',
+  //       },
+  //       body: jsonEncode({'device_id': device_id}),
+  //     );
+  //     if (response.statusCode == 200) {
+  //       var datared = jsonDecode(response.body);
+
+  //       log(datared.toString());
+  //     }
+  //   } catch (e) {
+  //     log(e.toString());
+  //   }
+  // }
+
   final controller = Get.find<GetController>();
   void showLogoutDialog(BuildContext parentContext) {
     showDialog(
@@ -54,8 +81,8 @@ class _SettingState extends State<Setting> {
             ElevatedButton(
               style: ElevatedButton.styleFrom(backgroundColor: Colors.red),
               onPressed: () async {
-                Navigator.pop(dialogContext);
-                await performLogout(parentContext);
+                Get.offAll(() => Studentlogin());
+                performLogout(context);
               },
               child: const Text("OK"),
             ),
@@ -277,6 +304,7 @@ class _SettingState extends State<Setting> {
                       subtitle: "Switch to dark mode and experience the theme",
                       value: controller.isdarkMode.value,
                       onchange: (value) {
+                        // controller.changetheme();
                         controller.isdarkMode.value = value;
                       },
                     ),

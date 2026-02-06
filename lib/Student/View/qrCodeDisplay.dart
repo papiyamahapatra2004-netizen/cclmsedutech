@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'package:edutech/Student/widget/snakebar.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -16,20 +17,16 @@ class Qrcodedisplay extends StatefulWidget {
 class _QrcodedisplayState extends State<Qrcodedisplay> {
   String? tempImagePath;
 
-  // Share QR function
   Future<void> shareQr() async {
     try {
-      // Load image from assets
       final byteData = await rootBundle.load('Assets/images/qrCode.jpeg');
       final Uint8List bytes = byteData.buffer.asUint8List();
 
-      // Write to temporary file
       final tempDir = await getTemporaryDirectory();
       final file = File('${tempDir.path}/qrCode.jpeg');
       await file.writeAsBytes(bytes);
       tempImagePath = file.path;
 
-      // Share the file
       await Share.shareXFiles([
         XFile(tempImagePath!),
       ], text: 'Scan this QR code!');
@@ -149,7 +146,17 @@ class _QrcodedisplayState extends State<Qrcodedisplay> {
                                 const ClipboardData(text: "9382700106@paytm"),
                               );
                               ScaffoldMessenger.of(context).showSnackBar(
-                                SnackBar(content: Text("Copied to clipboard")),
+                                SnackBar(
+                                  duration: Duration(seconds: 1),
+                                  content: Text(
+                                    "Copied to clipboard",
+                                    style: TextStyle(
+                                      color: Theme.of(
+                                        context,
+                                      ).colorScheme.onTertiary,
+                                    ),
+                                  ),
+                                ),
                               );
                             },
                           ),

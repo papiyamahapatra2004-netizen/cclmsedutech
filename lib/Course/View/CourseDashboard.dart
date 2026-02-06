@@ -1,5 +1,6 @@
 import 'dart:developer';
 import 'package:edutech/Course/View/CourseDetailsPage.dart';
+import 'package:edutech/Course/View/curosorescreen.dart';
 import 'package:edutech/Course/controller/courseController.dart';
 import 'package:edutech/Course/model/courseModel.dart';
 import 'package:edutech/getController/getxController.dart';
@@ -117,7 +118,7 @@ class _CourseDashboardState extends State<CourseDashboard> {
         ),
         title: header(),
       ),
-      
+
       body: FutureBuilder(
         future: _futureCourseData,
         builder: (context, snapshot) {
@@ -374,17 +375,17 @@ class _CourseDashboardState extends State<CourseDashboard> {
                 children: [
                   GestureDetector(
                     onTap: () {
-                      // Get.to(() => SyllabusView());
+                      Get.to(() => SyllabusView());
                     },
                     child: Container(
-                      padding: EdgeInsets.all(5),
+                      padding: EdgeInsets.all(15),
                       decoration: BoxDecoration(
                         color: Color.fromARGB(255, 33, 197, 96),
                         borderRadius: BorderRadius.circular(10),
                       ),
                       child: Icon(
-                        Icons.play_arrow_outlined,
-                        size: 40,
+                        Icons.arrow_forward_ios,
+                        size: 20,
                         color: Colors.white,
                       ),
                     ),

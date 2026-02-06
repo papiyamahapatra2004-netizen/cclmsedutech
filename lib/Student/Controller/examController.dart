@@ -21,8 +21,10 @@ class ExamController {
   static void initAnswer(int totalQuestion) {
     getx.selectedAnswers.clear();
     getx.reViewQuestion.clear();
-    getx.selectedAnswers.value = List.filled(totalQuestion, 0);
-    getx.reViewQuestion.value = List.filled(totalQuestion, false);
+
+    getx.selectedAnswers.assignAll(List.generate(totalQuestion, (_) => 0));
+
+    getx.reViewQuestion.assignAll(List.generate(totalQuestion, (_) => false));
   }
 
   static void allQuestionId(List questions) {
@@ -79,16 +81,16 @@ class ExamController {
 
   static Future submitExam(
     BuildContext context,
-    examId,
-    selectedAnswers,
-    questionIds,
+    dynamic examId,
+    RxList selectedAnswers,
+    RxList questionIds,
+    bool isAutoSubmit,
   ) async {
     try {
       String token = UserData.token.toString();
 
-      int studentInt_id = int.parse(UserData.user!.stdId.toString());
+      int studentInt_id = int.parse(UserData.user!.id.toString());
       int exam_id = int.parse(examId.toString());
-
       getx.loadingFlag.value = true;
 
       final response = await http.post(
@@ -107,14 +109,40 @@ class ExamController {
       );
 
       if (response.statusCode == 200) {
-        log(response.body);
-        Navigator.pop(context);
-        Get.offAll(() => StudentMainLayout(currentIndex: 0));
+        final data = jsonDecode(response.body);
+        getx.examWarningCount.value = 0;
+        getx.changeQuestion.value = 0;
+        if (!isAutoSubmit) {
+          Navigator.pop(context);
+          Get.back(result: true);
+        }
+
+        showCustomSnackbar(
+          title: "Success",
+          subtitle: data["message"].toString(),
+          backgroundColor: Colors.blue,
+          icon: Icons.check,
+        );
+      } else {
+        showCustomSnackbar(
+          title: "Failed",
+          subtitle: "Something went wrong",
+          backgroundColor: Colors.red,
+          icon: Icons.error,
+        );
       }
 
       getx.loadingFlag.value = false;
     } catch (err) {
       log(err.toString());
+
+      showCustomSnackbar(
+        title: "Failed",
+        subtitle: "Server Error",
+        backgroundColor: Colors.red,
+        icon: Icons.error,
+      );
+
       getx.loadingFlag.value = false;
     }
   }
@@ -139,6 +167,26 @@ class ExamController {
     } catch (e) {
       log(name: 'ExamPortal', e.toString());
     }
+  }
+
+  static void search(String text) {
+    List newList = [];
+    if (text == "") {
+      getx.getxExamList.value = Examportaldata.expamportaldatas!.exams;
+      log(name: 'Examlist', getx.getxExamList.toString());
+      return;
+    }
+    for (int i = 0; i < getx.getxExamList.length; i++) {
+      if (getx.getxExamList[i]['subject_name']
+          .toString()
+          .toUpperCase()
+          .contains(text.toUpperCase())) {
+        newList.add(getx.getxExamList[i]);
+      }
+    }
+    getx.getxExamList.value = newList;
+
+    log(name: 'Examlist', getx.getxExamList.toString());
   }
 
   //================== Exam Protal Controller End ==================

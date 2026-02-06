@@ -18,6 +18,13 @@ class GetController extends GetxController {
 
   //========= Exam Screen getxController End=================
 
+  //=========Exam Protal Screen getxController Start====================
+  var certifications = [].obs;
+
+  RxList getxExamList = [].obs;
+
+  //=========Exam Protal Screen getxController End====================
+
   // =========== ChangePassword Controller Start =============
 
   // Observables for Visibility
@@ -95,4 +102,22 @@ class GetController extends GetxController {
 
   //================= Privacy And Security ================
   var address = "Searching...".obs;
+
+  // =========== theme==========
+  // @override
+  // void onInit() {
+  //   loadtheme();
+  //   super.onInit();
+  // }
+
+  // final RxString themekey = 'isdarkmode'.obs;
+  // void loadtheme() async {
+  //   SharedPreferences load = await SharedPreferences.getInstance();
+  //   load.getBool(themekey.value);
+  // }
+
+  // void changetheme() async {
+  //   SharedPreferences preferences = await SharedPreferences.getInstance();
+  //   preferences.setBool(themekey.value, isdarkMode.value);
+  // }
 }

@@ -11,7 +11,7 @@ import 'package:get/get_state_manager/src/rx_flutter/rx_obx_widget.dart';
 final getx = Get.find<GetController>();
 
 //=========SubmitBox Start===============
-void submitExam(BuildContext context, int totalQuestion, examId) {
+void submitExamDialog(BuildContext context, int totalQuestion, examId) {
   // final ExamController getx = Get.find<ExamController>();
 
   showGeneralDialog(
@@ -177,6 +177,7 @@ void submitExam(BuildContext context, int totalQuestion, examId) {
                               examId,
                               getx.selectedAnswers,
                               getx.questionIds,
+                              false
                             );
                           },
                           style: ElevatedButton.styleFrom(

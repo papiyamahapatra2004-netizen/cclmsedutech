@@ -381,8 +381,6 @@ class _SecuritypageState extends State<Securitypage> {
                           (devicen[index]['longitude'] as num?)?.toDouble() ??
                           0.0;
 
-                      log(longitude.toString());
-                      // double douLong = longtude.toDouble();
                       double latitude =
                           (devicen[index]['latitude'] as num?)?.toDouble() ??
                           0.0;
@@ -392,6 +390,7 @@ class _SecuritypageState extends State<Securitypage> {
                         "${devicen[index]['last_seen_at']}",
                         longitude,
                         latitude,
+                        "${devicen[index]['status']}",
                         context,
                       );
                     },
@@ -543,6 +542,7 @@ class _SecuritypageState extends State<Securitypage> {
     String lastseen,
     double long,
     double lat,
+    String status,
     BuildContext context,
   ) {
     return Container(
@@ -586,14 +586,19 @@ class _SecuritypageState extends State<Securitypage> {
                       ),
                     ),
                     const SizedBox(width: 8),
+
                     Container(
                       width: 8,
                       height: 8,
-                      decoration: const BoxDecoration(
-                        color: Color(0xFF6EDC00),
+                      decoration: BoxDecoration(
+                        color: status == 'active'
+                            ? Color(0xFF6EDC00)
+                            : Colors.red,
                         shape: BoxShape.circle,
                       ),
                     ),
+
+                    const SizedBox(width: 8),
                   ],
                 ),
 
@@ -656,7 +661,9 @@ class _SecuritypageState extends State<Securitypage> {
             style: ElevatedButton.styleFrom(
               backgroundColor: const Color(0xFFADFF2F),
               foregroundColor: Colors.black,
-              shape: const StadiumBorder(),
+              shape: ContinuousRectangleBorder(
+                borderRadius: BorderRadiusGeometry.circular(30),
+              ),
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
               elevation: 0,
             ),

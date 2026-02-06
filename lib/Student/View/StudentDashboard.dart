@@ -2,6 +2,7 @@ import 'dart:developer';
 
 import 'package:edutech/Batch/View/BatchAllViewStudent.dart';
 import 'package:edutech/Course/View/CourseDashboard.dart';
+import 'package:edutech/Student/Controller/examController.dart';
 import 'package:edutech/Student/View/AttendanceView.dart';
 import 'package:edutech/Student/View/LMSView.dart';
 import 'package:edutech/Student/View/PaymentDetails.dart';
@@ -369,6 +370,7 @@ class _StudentDashboardState extends State<StudentDashboard> {
 
   @override
   void initState() {
+    ExamController.getExamData(UserData.user!.id, UserData.token);
     super.initState();
   }
 
@@ -766,42 +768,19 @@ class _StudentDashboardState extends State<StudentDashboard> {
         return InkWell(
           onTap: () {
             if (labels[i] == "Fees") {
-              Navigator.push(
-                context,
-                MaterialPageRoute(
-                  builder: (_) => Paymentdetails(token: UserData.token!),
-                ),
-              );
+              Get.to(() => Paymentdetails(token: UserData.token!));
             } else if (labels[i] == "Courses") {
-              Navigator.push(
-                context,
-                MaterialPageRoute(builder: (_) => CourseDashboard()),
-              );
+              Get.to(() => CourseDashboard());
             } else if (labels[i] == "Results") {
-              Navigator.push(
-                context,
-                MaterialPageRoute(builder: (_) => Studentresultview()),
-              );
+              Get.to(() => Studentresultview());
             } else if (labels[i] == "Batch") {
-              Navigator.push(
-                context,
-                MaterialPageRoute(builder: (_) => AllBatchesPage()),
-              );
+              Get.to(() => AllBatchesPage());
             } else if (labels[i] == "Attendance") {
-              Navigator.push(
-                context,
-                MaterialPageRoute(builder: (_) => Attendanceview()),
-              );
+              Get.to(() => Attendanceview());
             } else if (labels[i] == "Certificate") {
-              Navigator.push(
-                context,
-                MaterialPageRoute(builder: (_) => CertificateScreen()),
-              );
+              Get.to(() => CertificateScreen());
             } else if (labels[i] == "Exam") {
-              Navigator.push(
-                context,
-                MaterialPageRoute(builder: (_) => ExamPortalScreen()),
-              );
+              Get.to(() => ExamPortalScreen());
             }
           },
           borderRadius: BorderRadius.circular(30),
@@ -923,21 +902,6 @@ class _StudentDashboardState extends State<StudentDashboard> {
         //     );
         //   },
         // ),
-        _deadlineItem(
-          "Friday",
-          "Lab",
-          "Lab Complex · 02:00 PM",
-          "PENDING",
-          Colors.orange,
-        ),
-        const SizedBox(height: 10),
-        _deadlineItem(
-          "Monday",
-          "Lab",
-          "Lab Complex · 02:00 PM",
-          "PENDING",
-          Colors.orange,
-        ),
       ],
     );
   }

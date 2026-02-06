@@ -4,6 +4,7 @@ import 'package:edutech/Student/Controller/LoginController.dart';
 import 'package:edutech/Student/widget/otpDialog.dart';
 import 'package:edutech/Student/widget/snakebar.dart';
 import 'package:edutech/getController/getxController.dart';
+import 'package:edutech/url.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:http/http.dart' as http;
@@ -30,7 +31,7 @@ class _StudentForgotPasswordState extends State<StudentForgotPassword> {
       final Stu_Id = id;
 
       final response = await http.post(
-        Uri.parse(forgeturl),
+        Uri.parse("${studenturl}forgot-password"),
         headers: {'Content-Type': 'application/json'},
         body: jsonEncode({'student_code': Stu_Id}),
       );
