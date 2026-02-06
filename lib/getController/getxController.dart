@@ -22,6 +22,7 @@ class GetController extends GetxController {
   var certifications = [].obs;
 
   RxList getxExamList = [].obs;
+  RxList upCommingExam = [].obs;
 
   //=========Exam Protal Screen getxController End====================
 

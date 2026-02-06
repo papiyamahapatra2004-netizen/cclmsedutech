@@ -31,8 +31,8 @@ class _ExamPortalScreenState extends State<ExamPortalScreen> {
   getData() async {
     await ExamController.getExamData(UserData.user!.id, UserData.token);
     getx.getxExamList.value = Examportaldata.expamportaldatas!.exams;
-    log(getx.getxExamList.toString());
-    log(UserData.token.toString());
+    // log(getx.getxExamList.toString());
+    // log(UserData.token.toString());
     setState(() {
       isLoad = false;
     });
@@ -45,6 +45,7 @@ class _ExamPortalScreenState extends State<ExamPortalScreen> {
       child: Scaffold(
         backgroundColor: const Color(0xFFF8F9FB),
         appBar: AppBar(
+          surfaceTintColor: Colors.transparent,
           backgroundColor: Colors.white,
           elevation: 0,
           leading: IconButton(
@@ -68,9 +69,9 @@ class _ExamPortalScreenState extends State<ExamPortalScreen> {
             : Obx(
                 () => Column(
                   children: [
-                    // Container(height: 100, color: Colors.amber,child: Row(children: [],),),
-                    Padding(
-                      padding: const EdgeInsets.all(8.0),
+                    Container(
+                      color: Colors.white,
+                      padding: const EdgeInsets.all(10.0),
                       child: TextFormField(
                         onChanged: (value) {
                           ExamController.search(value);
@@ -104,7 +105,6 @@ class _ExamPortalScreenState extends State<ExamPortalScreen> {
   }
 
   Widget _buildActiveTab(examLists) {
-    // var  = getx.getxExamList;
     return ListView.builder(
       itemCount: examLists.length,
       itemBuilder: (context, index) {
@@ -131,15 +131,15 @@ Widget _infoRow(IconData icon, String text) {
 
 Widget ExamCard(Map data, context) {
   String title = data['subject_name'] ?? "";
-  String duration = data['time_duration'] ?? "";
   String marks = data['full_marks'] ?? "";
-  String startTime = timeToAmPm(data['start_time'] ?? "00:00:00");
-  String endTime = timeToAmPm(data['end_time'] ?? "00:00:00");
+  String startTime = timeFormator(data['start_time'] ?? "00:00:00");
+  String endTime = timeFormator(data['end_time'] ?? "00:00:00");
   String status = data['exam_status'] ?? "";
-  String startDate = data['start_date'] ?? "";
-  String endDate = data['end_date'] ?? "";
-  log(DateFormat("dd-MM-yy").parse(startDate).toString());
-
+  String startDate = dateFormator(data['start_date']);
+  if (DateTime.parse(data['start_date']).isAfter(DateTime.now())) {
+    ExamController.upComming(data);
+  }
+  String duration = durationformater(data);
   return Container(
     margin: const EdgeInsets.only(bottom: 16),
     padding: const EdgeInsets.all(20),
@@ -206,10 +206,10 @@ Widget ExamCard(Map data, context) {
           ),
         ),
         const SizedBox(height: 16),
-        _infoRow(Icons.calendar_month, "Date: $startDate to $endDate"),
+        _infoRow(Icons.calendar_month, "Date: $startDate"),
         _infoRow(
           Icons.calendar_today_outlined,
-          "Time: $startTime to $endTime",
+          "Time: $startTime",
         ), //need to be update
         _infoRow(Icons.access_time, "Duration: ${duration}m"),
         _infoRow(Icons.stars_outlined, "Full Marks: $marks"),
@@ -217,29 +217,81 @@ Widget ExamCard(Map data, context) {
         SizedBox(
           width: double.infinity,
           height: 50,
-          child: ElevatedButton.icon(
-            onPressed: () {
-              // Attempt, completed
-              status ==
-                      "Not Attempted" //need to be update
-                  ? showAnimatedKeyInput(context, data)
-                  : null;
-            },
-            icon: const Text(
-              "Start Exam", //need to be update
-              style: TextStyle(fontWeight: FontWeight.bold),
-            ),
-            label: const Icon(Icons.arrow_forward_ios_rounded, size: 24),
-            style: ElevatedButton.styleFrom(
-              backgroundColor: Colors.blue,
-              foregroundColor: Colors.white,
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(10),
-              ),
-            ),
-          ),
+          child: button(status, context, data),
         ),
       ],
+    ),
+  );
+}
+
+Widget button(String text, context, data) {
+  Widget btn;
+  switch (text.toLowerCase()) {
+    case "pending":
+      btn = _button(
+        context,
+        data,
+        true,
+        Colors.blue,
+        Colors.white,
+        "Completed",
+        Icons.arrow_forward_ios_rounded,
+      );
+      break;
+    case "absent":
+      btn = _button(
+        context,
+        data,
+        false,
+        Colors.transparent,
+        colors(text),
+        "Absent",
+        Icons.block,
+      );
+      break;
+    // case "completed":
+    //   btn = _button(context, data, false);
+    //   break;
+    default:
+      btn = _button(
+        context,
+        data,
+        false,
+        Colors.transparent,
+        colors(text),
+        "Completed",
+        Icons.check,
+      );
+  }
+  return btn;
+}
+
+Widget _button(
+  context,
+  data,
+  bool isClick,
+  Color bgcolor,
+  Color forColor,
+  String text,
+  IconData icon,
+) {
+  return ElevatedButton.icon(
+    onPressed: () {
+      isClick ? showAnimatedKeyInput(context, data) : null;
+    },
+    icon: Text(
+      text, //need to be update
+      style: TextStyle(fontWeight: FontWeight.bold),
+    ),
+    label: Icon(icon, size: 24),
+    style: ElevatedButton.styleFrom(
+      elevation: 0,
+      backgroundColor: bgcolor,
+      foregroundColor: forColor,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(10),
+        // side: BorderSide(color: Colors.black),
+      ),
     ),
   );
 }
@@ -253,22 +305,31 @@ Color colors(String text) {
     case "absent":
       color = Colors.red;
       break;
-    case "completed":
-      color = Colors.green;
-      break;
+    // case "completed":
+    //   color = Colors.green;
+    //   break;
     default:
-      color = Colors.blue;
+      color = Colors.green;
   }
   return color;
 }
 
-String timeToAmPm(String time24) {
+String timeFormator(String time24) {
   DateTime dateTime = DateFormat("HH:mm:ss").parse(time24);
   String time12 = DateFormat("hh:mm a").format(dateTime);
   return time12;
 }
 
-DateTime timeToRealTime(String time24) {
-  DateTime dateTime = DateFormat("HH:mm:ss").parse(time24);
-  return dateTime;
+String durationformater(data) {
+  DateTime start = DateTime.parse(
+    '${data['start_date']} ${data['start_time']}',
+  );
+  DateTime end = DateTime.parse('${data['end_date']} ${data['end_time']}');
+  return end.difference(start).inMinutes.toString();
+}
+
+String dateFormator(String date) {
+  DateTime dateTime = DateTime.parse(date);
+  String dt = DateFormat('dd-MM-yyyy').format(dateTime);
+  return dt;
 }
