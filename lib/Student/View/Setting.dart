@@ -82,6 +82,7 @@ class _SettingState extends State<Setting> {
               style: ElevatedButton.styleFrom(backgroundColor: Colors.red),
               onPressed: () async {
                 Get.offAll(() => Studentlogin());
+                performLogout(context);
               },
               child: const Text("OK"),
             ),
