@@ -1,10 +1,12 @@
 import 'dart:convert';
 import 'dart:developer';
 
+import 'package:edutech/Student/Model/examPortal.dart';
 import 'package:edutech/Student/Model/examQuestionModel.dart';
 import 'package:edutech/Student/widget/snakebar.dart';
 import 'package:edutech/core/ExamQuestion_data.dart';
 import 'package:edutech/core/User_data.dart';
+import 'package:edutech/core/examPortalData.dart';
 import 'package:edutech/getController/getxController.dart';
 import 'package:edutech/url.dart';
 import 'package:flutter/material.dart';
@@ -53,4 +55,28 @@ class ExamController {
       return false;
     }
   }
+
+  //================== Exam Protal Controller Start ==================
+
+    static Future getExamData(studentId, token) async {
+    try {
+      final respons = await http.post(
+        Uri.parse(
+          "http://cclmsit.com/CCLMSEdutech_ERP/public/api/students/exams",
+        ),
+        headers: {
+          'Authorization': 'Bearer $token',
+          "Content-Type": "application/json",
+        },
+        body: jsonEncode({"student_id": studentId}),
+      );
+      final datas = await jsonDecode(respons.body);
+      Examportaldata.expamportaldatas = ExamPortalModel.fromJson(datas);
+      log(name: 'ExamPortal', datas.toString());
+    } catch (e) {
+      log(name: 'ExamPortal', e.toString());
+    }
+  }
+
+  //================== Exam Protal Controller End ==================
 }

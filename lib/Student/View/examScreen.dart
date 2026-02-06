@@ -1,7 +1,3 @@
-import 'dart:async';
-import 'dart:developer';
-
-import 'package:edutech/Student/Controller/examController.dart';
 import 'package:edutech/Student/widget/examScreenWidgets.dart';
 import 'package:edutech/core/ExamQuestion_data.dart';
 import 'package:edutech/getController/getxController.dart';
@@ -19,293 +15,13 @@ class ExamScreen extends StatefulWidget {
 
 final getx = Get.find<GetController>();
 final GlobalKey<ScaffoldState> _drawerKey = GlobalKey<ScaffoldState>();
-final List questionAndOption = [
-  {
-    "question":
-        "Which feature in Microsoft Word allows you to maintain consistent formatting throughout a large document by applying a set of predefined styles?",
-    "options": [
-      {"A": "Format Painter tool"},
-      {"B": "Style Gallery and Themes"},
-      {"C": "AutoCorrect settings"},
-      {"D": "Track Changes and Reviewing"},
-    ],
-  },
-  {
-    "question":
-        "Which option in Microsoft Word is used to check spelling and grammar errors in a document?",
-    "options": [
-      {"A": "Word Count"},
-      {"B": "Spelling & Grammar"},
-      {"C": "Track Changes"},
-      {"D": "Thesaurus"},
-    ],
-  },
-  {
-    "question":
-        "Which feature allows you to see edits made by different users in a shared Word document?",
-    "options": [
-      {"A": "Comments"},
-      {"B": "Track Changes"},
-      {"C": "Compare Documents"},
-      {"D": "AutoSave"},
-    ],
-  },
-  {
-    "question":
-        "Which tool in Microsoft Word helps you quickly apply formatting from one part of a document to another?",
-    "options": [
-      {"A": "Themes"},
-      {"B": "Format Painter"},
-      {"C": "Styles Pane"},
-      {"D": "Find and Replace"},
-    ],
-  },
-  {
-    "question":
-        "Which feature is used to automatically generate a table of contents in Microsoft Word?",
-    "options": [
-      {"A": "Index"},
-      {"B": "Styles"},
-      {"C": "Table of Contents"},
-      {"D": "References"},
-    ],
-  },
-  {
-    "question":
-        "Which tab in Microsoft Word contains the option to insert headers and footers?",
-    "options": [
-      {"A": "Home"},
-      {"B": "Insert"},
-      {"C": "Layout"},
-      {"D": "View"},
-    ],
-  },
-  {
-    "question":
-        "Which feature helps protect a document from unauthorized editing?",
-    "options": [
-      {"A": "Restrict Editing"},
-      {"B": "Track Changes"},
-      {"C": "Comments"},
-      {"D": "Compare"},
-    ],
-  },
-  {
-    "question": "Which option is used to change page orientation in Word?",
-    "options": [
-      {"A": "Margins"},
-      {"B": "Size"},
-      {"C": "Orientation"},
-      {"D": "Columns"},
-    ],
-  },
-  {
-    "question":
-        "Which feature allows you to insert predefined text blocks like addresses or signatures?",
-    "options": [
-      {"A": "Quick Parts"},
-      {"B": "Text Box"},
-      {"C": "WordArt"},
-      {"D": "SmartArt"},
-    ],
-  },
-  {
-    "question":
-        "Which tool helps you find and replace words throughout a document?",
-    "options": [
-      {"A": "Find"},
-      {"B": "Replace"},
-      {"C": "Find and Replace"},
-      {"D": "Navigation Pane"},
-    ],
-  },
-  {
-    "question":
-        "Which feature allows automatic saving of documents to OneDrive?",
-    "options": [
-      {"A": "AutoCorrect"},
-      {"B": "AutoSave"},
-      {"C": "Version History"},
-      {"D": "Cloud Sync"},
-    ],
-  },
-  {
-    "question": "Which option is used to insert page numbers in a document?",
-    "options": [
-      {"A": "Header"},
-      {"B": "Footer"},
-      {"C": "Page Number"},
-      {"D": "Page Setup"},
-    ],
-  },
-  {
-    "question": "Which feature allows you to view multiple pages side by side?",
-    "options": [
-      {"A": "Split View"},
-      {"B": "Multiple Pages"},
-      {"C": "Read Mode"},
-      {"D": "Zoom"},
-    ],
-  },
-  {
-    "question":
-        "Which option helps to check the total number of words in a document?",
-    "options": [
-      {"A": "Word Count"},
-      {"B": "Proofing"},
-      {"C": "Statistics"},
-      {"D": "Review Pane"},
-    ],
-  },
-  {
-    "question": "Which feature is used to insert charts and diagrams?",
-    "options": [
-      {"A": "WordArt"},
-      {"B": "SmartArt"},
-      {"C": "Shapes"},
-      {"D": "Icons"},
-    ],
-  },
-  {
-    "question":
-        "Which tool allows you to add comments for review without changing text?",
-    "options": [
-      {"A": "Notes"},
-      {"B": "Track Changes"},
-      {"C": "Comments"},
-      {"D": "Compare"},
-    ],
-  },
-  {
-    "question": "Which option is used to change line spacing in a paragraph?",
-    "options": [
-      {"A": "Indent"},
-      {"B": "Line Spacing"},
-      {"C": "Alignment"},
-      {"D": "Margins"},
-    ],
-  },
-  {
-    "question":
-        "Which feature allows merging data from Excel into Word documents?",
-    "options": [
-      {"A": "Mail Merge"},
-      {"B": "Quick Parts"},
-      {"C": "References"},
-      {"D": "Links"},
-    ],
-  },
-  {
-    "question":
-        "Which tab contains options related to citations and bibliography?",
-    "options": [
-      {"A": "Review"},
-      {"B": "Insert"},
-      {"C": "References"},
-      {"D": "Layout"},
-    ],
-  },
-  {
-    "question": "Which feature allows comparison between two Word documents?",
-    "options": [
-      {"A": "Track Changes"},
-      {"B": "Compare"},
-      {"C": "Comments"},
-      {"D": "Review Pane"},
-    ],
-  },
-  {
-    "question": "Which option is used to apply columns to text?",
-    "options": [
-      {"A": "Indent"},
-      {"B": "Columns"},
-      {"C": "Spacing"},
-      {"D": "Alignment"},
-    ],
-  },
-  {
-    "question": "Which feature allows inserting mathematical equations?",
-    "options": [
-      {"A": "Symbols"},
-      {"B": "Equation"},
-      {"C": "WordArt"},
-      {"D": "SmartArt"},
-    ],
-  },
-  {
-    "question": "Which tool helps to zoom in or out of a document?",
-    "options": [
-      {"A": "Scale"},
-      {"B": "Zoom"},
-      {"C": "View Mode"},
-      {"D": "Magnifier"},
-    ],
-  },
-  {
-    "question": "Which feature allows you to lock formatting styles?",
-    "options": [
-      {"A": "Restrict Editing"},
-      {"B": "Protect Document"},
-      {"C": "Styles Lock"},
-      {"D": "Track Changes"},
-    ],
-  },
-  {
-    "question": "Which option is used to insert a watermark?",
-    "options": [
-      {"A": "Header"},
-      {"B": "Footer"},
-      {"C": "Watermark"},
-      {"D": "Page Color"},
-    ],
-  },
-  {
-    "question": "Which feature allows automatic correction of typing mistakes?",
-    "options": [
-      {"A": "AutoText"},
-      {"B": "AutoCorrect"},
-      {"C": "Spell Check"},
-      {"D": "Grammar Check"},
-    ],
-  },
-  {
-    "question": "Which tool is used to insert hyperlinks?",
-    "options": [
-      {"A": "Link"},
-      {"B": "Hyperlink"},
-      {"C": "Bookmark"},
-      {"D": "Reference"},
-    ],
-  },
-  {
-    "question": "Which feature allows saving previous versions of a document?",
-    "options": [
-      {"A": "History"},
-      {"B": "AutoSave"},
-      {"C": "Version History"},
-      {"D": "Backup"},
-    ],
-  },
-  {
-    "question":
-        "Which option is used to align text to both left and right margins?",
-    "options": [
-      {"A": "Left Align"},
-      {"B": "Right Align"},
-      {"C": "Center"},
-      {"D": "Justify"},
-    ],
-  },
-];
 
 class _ExamScreenState extends State<ExamScreen> {
   @override
   void initState() {
     super.initState();
     getx.initAnswer(ExamquestionData.examQuestionData!.questions.length);
-    startTimer(
-      "${widget.examData["time_duration"]} minute 20 second",
-    );
+    startTimer("${widget.examData["time_duration"]} minute 20 second");
   }
 
   @override
@@ -326,7 +42,7 @@ class _ExamScreenState extends State<ExamScreen> {
             onTap: () {
               _drawerKey.currentState?.openDrawer();
             },
-            child: Icon(Icons.menu, size: 30),
+            child: Icon(Icons.menu, size: 30, color: Colors.black),
           ),
         ),
         centerTitle: true,
@@ -418,7 +134,7 @@ class _ExamScreenState extends State<ExamScreen> {
                   children: [
                     Obx(
                       () => Text(
-                        "Question ${getx.changeQuestion.value + 1} of ${questionAndOption.length}",
+                        "Question ${getx.changeQuestion.value + 1} of ${ExamquestionData.examQuestionData!.questions.length}",
                         style: TextStyle(
                           color: Colors.black,
                           fontWeight: FontWeight.bold,
@@ -428,7 +144,10 @@ class _ExamScreenState extends State<ExamScreen> {
                     Obx(() {
                       final percent =
                           ((getx.changeQuestion.value + 1) /
-                              questionAndOption.length) *
+                              ExamquestionData
+                                  .examQuestionData!
+                                  .questions
+                                  .length) *
                           100;
 
                       return Text(
@@ -445,7 +164,7 @@ class _ExamScreenState extends State<ExamScreen> {
                     child: LinearProgressIndicator(
                       value:
                           (getx.changeQuestion.value + 1) /
-                          questionAndOption.length,
+                          ExamquestionData.examQuestionData!.questions.length,
                       minHeight: 8,
                       backgroundColor: Colors.grey.shade200,
                       valueColor: AlwaysStoppedAnimation<Color>(kPrimaryGreen),
@@ -466,7 +185,8 @@ class _ExamScreenState extends State<ExamScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               spacing: 12,
               children: [
-                getx.changeQuestion.value != questionAndOption.length - 1
+                getx.changeQuestion.value !=
+                        ExamquestionData.examQuestionData!.questions.length - 1
                     ? Container(
                         padding: const EdgeInsets.all(10),
                         decoration: BoxDecoration(
@@ -489,7 +209,13 @@ class _ExamScreenState extends State<ExamScreen> {
                             ),
                             ElevatedButton(
                               onPressed: () {
-                                submitExam(context, questionAndOption.length);
+                                submitExam(
+                                  context,
+                                  ExamquestionData
+                                      .examQuestionData!
+                                      .questions
+                                      .length,
+                                );
                               },
                               style: ElevatedButton.styleFrom(
                                 backgroundColor: const Color(0xFF8EE600),
@@ -523,7 +249,9 @@ class _ExamScreenState extends State<ExamScreen> {
                   children: [
                     Expanded(
                       child: Text(
-                        questionAndOption[getx.changeQuestion.value]["question"]
+                        ExamquestionData
+                            .examQuestionData!
+                            .questions[getx.changeQuestion.value]["questions"]
                             .toString(),
                         style: TextStyle(
                           fontSize: 22,
@@ -586,12 +314,8 @@ class _ExamScreenState extends State<ExamScreen> {
                 // --- Options Section ---
                 ListView.builder(
                   shrinkWrap: true,
-                  itemCount:
-                      questionAndOption[getx.changeQuestion.value]["options"]
-                          .length,
+                  itemCount: 4,
                   itemBuilder: (context, index) {
-                    final option =
-                        questionAndOption[getx.changeQuestion.value]["options"];
                     return Padding(
                       padding: const EdgeInsets.symmetric(vertical: 5.0),
                       child: InkWell(
@@ -600,8 +324,18 @@ class _ExamScreenState extends State<ExamScreen> {
                               index;
                         },
                         child: _buildOptionCard(
-                          option[index].keys.first.toString(), // A,B,C,D
-                          option[index][option[index].keys.first]
+                          index == 0
+                              ? "A"
+                              : index == 1
+                              ? "B"
+                              : index == 2
+                              ? "C"
+                              : "D", // A,B,C,D
+                          ExamquestionData
+                              .examQuestionData!
+                              .questions[getx
+                                  .changeQuestion
+                                  .value]["option${index + 1}"]
                               .toString(), // Options
                           index,
                           Color(0xFF10162F),
@@ -659,13 +393,18 @@ class _ExamScreenState extends State<ExamScreen> {
                   ),
                 ),
               ),
-              getx.changeQuestion.value != questionAndOption.length - 1
+              getx.changeQuestion.value !=
+                      ExamquestionData.examQuestionData!.questions.length - 1
                   ? Expanded(
                       flex: 2,
                       child: ElevatedButton(
                         onPressed: () {
                           if (getx.changeQuestion.value <
-                              questionAndOption.length - 1) {
+                              ExamquestionData
+                                      .examQuestionData!
+                                      .questions
+                                      .length -
+                                  1) {
                             getx.changeQuestion.value++;
                           }
                         },
@@ -694,7 +433,10 @@ class _ExamScreenState extends State<ExamScreen> {
                       flex: 3,
                       child: ElevatedButton(
                         onPressed: () {
-                          submitExam(context, questionAndOption.length);
+                          submitExam(
+                            context,
+                            ExamquestionData.examQuestionData!.questions.length,
+                          );
                         },
                         style: ElevatedButton.styleFrom(
                           backgroundColor: kPrimaryGreen,
@@ -892,7 +634,7 @@ class _MyWidgetState extends State<Drayar> {
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 15.0),
               child: GridView.builder(
-                itemCount: questionAndOption.length,
+                itemCount: ExamquestionData.examQuestionData!.questions.length,
                 shrinkWrap: true,
                 gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                   crossAxisCount: 5,
@@ -1095,7 +837,7 @@ class _MyWidgetState extends State<Drayar> {
                     }
                   }
                   return Text(
-                    "${giveans}/${questionAndOption.length}",
+                    "${giveans}/${ExamquestionData.examQuestionData!.questions.length}",
                     style: TextStyle(
                       fontSize: 20,
                       fontWeight: FontWeight.bold,

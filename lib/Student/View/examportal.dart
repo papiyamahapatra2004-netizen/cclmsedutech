@@ -1,12 +1,8 @@
-import 'dart:developer';
-
-import 'package:edutech/Student/Controller/exapPortalController.dart';
+import 'package:edutech/Student/Controller/examController.dart';
 import 'package:edutech/Student/widget/examKeyDialog.dart';
 import 'package:edutech/core/User_data.dart';
 import 'package:edutech/core/examPortalData.dart';
-import 'package:edutech/getController/getxController.dart';
 import 'package:flutter/material.dart';
-import 'package:get/get.dart';
 
 class ExamPortalScreen extends StatefulWidget {
   const ExamPortalScreen({super.key});
@@ -25,7 +21,7 @@ class _ExamPortalScreenState extends State<ExamPortalScreen> {
   }
 
   getData() async {
-    await ExamPortalcontroller.getExamData(UserData.user!.id, UserData.token);
+    await ExamController.getExamData(UserData.user!.id, UserData.token);
     setState(() {
       isLoad = false;
     });

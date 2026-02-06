@@ -5,6 +5,7 @@ import 'package:edutech/Student/View/examScreen.dart';
 import 'package:edutech/Student/widget/snakebar.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get_core/src/get_main.dart';
+import 'package:get/get_state_manager/src/rx_flutter/rx_obx_widget.dart';
 import 'package:get/route_manager.dart';
 
 class ExamKeyDialog extends StatefulWidget {
@@ -114,37 +115,48 @@ class _ExamKeyDialogState extends State<ExamKeyDialog> {
                     ),
                   ),
                   Expanded(
-                    child: ElevatedButton(
-                      onPressed: () async {
-                        if (_formKey.currentState!.validate()) {
-                          if (_controller.text == widget.data["exam_key"]) {
-                            final bool result =
-                                await ExamController.examQuestions();
-                            if (result) {
-                              Navigator.pop(context);
-                              Get.offAll(
-                                () => ExamScreen(examData: widget.data),
+                    child: Obx(
+                      () => ElevatedButton(
+                        onPressed: () async {
+                          if (_formKey.currentState!.validate()) {
+                            if (_controller.text == widget.data["exam_key"]) {
+                              final bool result =
+                                  await ExamController.examQuestions();
+                              if (result) {
+                                Navigator.pop(context);
+                                Get.offAll(
+                                  () => ExamScreen(examData: widget.data),
+                                );
+                              }
+                            } else {
+                              showCustomSnackbar(
+                                title: "Invalid",
+                                subtitle: "Enter valid Exam Key",
+                                backgroundColor: Colors.red,
+                                icon: Icons.info,
                               );
                             }
-                          } else {
-                            showCustomSnackbar(
-                              title: "Invalid",
-                              subtitle: "Enter valid Exam Key",
-                              backgroundColor: Colors.red,
-                              icon: Icons.info,
-                            );
                           }
-                        }
-                      },
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: Color(0xFF1565C0),
-                        foregroundColor: Colors.white,
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(8),
+                        },
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: Color(0xFF1565C0),
+                          foregroundColor: Colors.white,
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(8),
+                          ),
+                          padding: EdgeInsets.symmetric(vertical: 12),
                         ),
-                        padding: EdgeInsets.symmetric(vertical: 12),
+                        child: getx.examLoader.value
+                            ? SizedBox(
+                                height: 20,
+                                width: 20,
+                                child: CircularProgressIndicator(
+                                  color: Colors.white,
+                                  strokeWidth: 2,
+                                ),
+                              )
+                            : Text("START"),
                       ),
-                      child: Text("START"),
                     ),
                   ),
                 ],
