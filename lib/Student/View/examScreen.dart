@@ -90,19 +90,19 @@ class _ExamScreenState extends State<ExamScreen> with WidgetsBindingObserver {
     return PopScope(
       canPop: false,
       child: Scaffold(
-        backgroundColor: Colors.white,
+        // backgroundColor: Colors.white,
         key: _drawerKey,
         appBar: AppBar(
           surfaceTintColor: Colors.transparent,
           toolbarHeight: 70,
-          backgroundColor: Color.fromRGBO(249, 250, 252, 1),
+
           leading: Padding(
             padding: const EdgeInsets.only(left: 10.0),
             child: InkWell(
               onTap: () {
                 _drawerKey.currentState?.openDrawer();
               },
-              child: Icon(Icons.menu, size: 30, color: Colors.black),
+              child: Icon(Icons.menu, size: 30),
             ),
           ),
           centerTitle: true,
@@ -142,7 +142,7 @@ class _ExamScreenState extends State<ExamScreen> with WidgetsBindingObserver {
                   style: TextStyle(
                     fontSize: 14,
                     fontWeight: FontWeight.w800,
-                    color: Colors.black,
+                    color: Theme.of(context).colorScheme.onTertiary,
                   ),
                 ),
               ],
@@ -201,7 +201,7 @@ class _ExamScreenState extends State<ExamScreen> with WidgetsBindingObserver {
                         () => Text(
                           "Question ${getx.changeQuestion.value + 1} of ${ExamquestionData.examQuestionData!.questions.length}",
                           style: TextStyle(
-                            color: Colors.black,
+                            color: Theme.of(context).colorScheme.onTertiary,
                             fontWeight: FontWeight.bold,
                           ),
                         ),
@@ -217,7 +217,10 @@ class _ExamScreenState extends State<ExamScreen> with WidgetsBindingObserver {
 
                         return Text(
                           "${percent.toInt()}%",
-                          style: const TextStyle(fontWeight: FontWeight.bold),
+                          style: TextStyle(
+                            fontWeight: FontWeight.bold,
+                            color: Theme.of(context).colorScheme.onTertiary,
+                          ),
                         );
                       }),
                     ],
@@ -233,7 +236,7 @@ class _ExamScreenState extends State<ExamScreen> with WidgetsBindingObserver {
                         minHeight: 8,
                         backgroundColor: Colors.grey.shade200,
                         valueColor: AlwaysStoppedAnimation<Color>(
-                          kPrimaryGreen,
+                          Color(0xFF22C55E),
                         ),
                       ),
                     ),
@@ -268,7 +271,14 @@ class _ExamScreenState extends State<ExamScreen> with WidgetsBindingObserver {
                                 child: Text(
                                   "This is your final submission after that you can't give the exam again.",
                                   style: TextStyle(
-                                    color: Colors.blueGrey,
+                                    color: getx.isdarkMode.value
+                                        ? const Color.fromARGB(
+                                            255,
+                                            168,
+                                            218,
+                                            243,
+                                          )
+                                        : Colors.blueGrey,
                                     fontSize: 14,
                                     fontWeight: FontWeight.bold,
                                     height: 1.2,
@@ -324,7 +334,7 @@ class _ExamScreenState extends State<ExamScreen> with WidgetsBindingObserver {
                             fontFamily:
                                 'Times New Roman', // Serif font matches image
                             height: 1.3,
-                            color: Colors.black87,
+                            color: Theme.of(context).colorScheme.onTertiary,
                           ),
                         ),
                       ),
@@ -336,7 +346,9 @@ class _ExamScreenState extends State<ExamScreen> with WidgetsBindingObserver {
                               decoration: BoxDecoration(
                                 borderRadius: BorderRadius.circular(300),
                                 border: Border.all(
-                                  color: Colors.grey.shade300,
+                                  color: Theme.of(
+                                    context,
+                                  ).colorScheme.surfaceBright,
                                   width: 0.8,
                                 ),
                               ),
@@ -351,19 +363,24 @@ class _ExamScreenState extends State<ExamScreen> with WidgetsBindingObserver {
                                 },
                                 child: CircleAvatar(
                                   radius: 20,
-                                  backgroundColor: Colors.grey.shade100,
+                                  backgroundColor: Theme.of(
+                                    context,
+                                  ).colorScheme.surfaceBright,
                                   child: Icon(
                                     getx.reViewQuestion[getx
                                             .changeQuestion
                                             .value]
                                         ? Icons.bookmark
                                         : Icons.bookmark_border_outlined,
+
                                     color:
                                         getx.reViewQuestion[getx
                                             .changeQuestion
                                             .value]
                                         ? kPrimaryGreen
-                                        : Colors.black,
+                                        : Theme.of(
+                                            context,
+                                          ).colorScheme.onTertiary,
                                     size: 25,
                                   ),
                                 ),
@@ -372,7 +389,10 @@ class _ExamScreenState extends State<ExamScreen> with WidgetsBindingObserver {
                           ),
                           Text(
                             "REVIEW",
-                            style: TextStyle(fontSize: 10, color: kGreyText),
+                            style: TextStyle(
+                              fontSize: 10,
+                              color: Theme.of(context).colorScheme.onTertiary,
+                            ),
                           ),
                         ],
                       ),
@@ -420,7 +440,7 @@ class _ExamScreenState extends State<ExamScreen> with WidgetsBindingObserver {
         Container(
           padding: EdgeInsets.all(16),
           decoration: BoxDecoration(
-            color: Colors.white,
+            color: Theme.of(context).colorScheme.primaryContainer,
             border: Border(top: BorderSide(color: Colors.grey.shade200)),
           ),
           child: Obx(
@@ -474,7 +494,7 @@ class _ExamScreenState extends State<ExamScreen> with WidgetsBindingObserver {
                             }
                           },
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: Color(0xFF10162F),
+                            backgroundColor: Color(0xFF22C55E),
                             foregroundColor: Colors.white,
                             padding: const EdgeInsets.symmetric(vertical: 16),
                             shape: RoundedRectangleBorder(
@@ -546,8 +566,10 @@ class _ExamScreenState extends State<ExamScreen> with WidgetsBindingObserver {
         padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 16),
         decoration: BoxDecoration(
           color: (index + 1) == getx.selectedAnswers[getx.changeQuestion.value]
-              ? activeBg
-              : Colors.white,
+              ? getx.isdarkMode.value
+                    ? Color(0xFFC3F25E).withOpacity(0.5)
+                    : activeBg
+              : Theme.of(context).colorScheme.primaryContainer,
           border: Border.all(
             color:
                 (index + 1) == getx.selectedAnswers[getx.changeQuestion.value]
@@ -567,7 +589,7 @@ class _ExamScreenState extends State<ExamScreen> with WidgetsBindingObserver {
                     (index + 1) ==
                         getx.selectedAnswers[getx.changeQuestion.value]
                     ? darkColor
-                    : Colors.white,
+                    : Theme.of(context).colorScheme.surfaceBright,
                 shape: BoxShape.circle,
                 border: Border.all(
                   color:
@@ -584,8 +606,8 @@ class _ExamScreenState extends State<ExamScreen> with WidgetsBindingObserver {
                     color:
                         (index + 1) ==
                             getx.selectedAnswers[getx.changeQuestion.value]
-                        ? Colors.white
-                        : Colors.grey.shade400,
+                        ? Theme.of(context).colorScheme.onTertiary
+                        : Theme.of(context).colorScheme.onTertiary,
                     fontWeight: FontWeight.bold,
                   ),
                 ),
@@ -599,8 +621,8 @@ class _ExamScreenState extends State<ExamScreen> with WidgetsBindingObserver {
                   color:
                       (index + 1) ==
                           getx.selectedAnswers[getx.changeQuestion.value]
-                      ? Colors.black
-                      : Colors.grey.shade700,
+                      ? Theme.of(context).colorScheme.onTertiary
+                      : Theme.of(context).colorScheme.onTertiary,
                   fontSize: 16,
                   fontWeight:
                       (index + 1) ==
@@ -628,7 +650,7 @@ class _MyWidgetState extends State<Drayar> {
   @override
   Widget build(BuildContext context) {
     return Container(
-      color: Colors.white,
+      color: Theme.of(context).colorScheme.surface,
       child: Column(
         mainAxisAlignment: MainAxisAlignment.start,
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -649,7 +671,9 @@ class _MyWidgetState extends State<Drayar> {
                       style: TextStyle(
                         fontSize: 25,
                         fontWeight: FontWeight.bold,
-                        color: Color(0xff061D5A),
+                        color: getx.isdarkMode.value
+                            ? Color.fromARGB(255, 26, 68, 186)
+                            : Color(0xff061D5A),
                       ),
                     ),
                     InkWell(
@@ -668,7 +692,9 @@ class _MyWidgetState extends State<Drayar> {
                             fontSize: 13,
                             letterSpacing: 2,
                             fontWeight: FontWeight.bold,
-                            color: Color(0xFF0A57A4),
+                            color: getx.isdarkMode.value
+                                ? Color.fromARGB(255, 56, 103, 234)
+                                : Color(0xFF0A57A4),
                           ),
                         ),
                       ),
@@ -692,7 +718,7 @@ class _MyWidgetState extends State<Drayar> {
                                 fontSize: 13,
                                 letterSpacing: 2,
                                 fontWeight: FontWeight.bold,
-                                color: Color.fromARGB(185, 158, 158, 158),
+                                color: Theme.of(context).colorScheme.onTertiary,
                               ),
                             ),
                           ),
@@ -740,6 +766,10 @@ class _MyWidgetState extends State<Drayar> {
                                   ? Color(0xff002365)
                                   : getx.selectedAnswers[index] != 0
                                   ? Color(0xff32CD33)
+                                  : getx.isdarkMode.value
+                                  ? Theme.of(
+                                      context,
+                                    ).colorScheme.primaryContainer
                                   : Colors.white,
                               border: Border.all(
                                 width: 1,
@@ -754,6 +784,8 @@ class _MyWidgetState extends State<Drayar> {
                                   color: getx.reViewQuestion[index]
                                       ? Colors.white
                                       : getx.selectedAnswers[index] != 0
+                                      ? Colors.white
+                                      : getx.isdarkMode.value
                                       ? Colors.white
                                       : Colors.black,
                                 ),
@@ -796,7 +828,9 @@ class _MyWidgetState extends State<Drayar> {
                 child: Text(
                   "LEGEND",
                   style: TextStyle(
-                    color: Color(0xff002365),
+                    color: getx.isdarkMode.value
+                        ? Color.fromARGB(255, 26, 68, 186)
+                        : Color(0xff002365),
                     fontSize: 18,
                     height: 1,
                     fontWeight: FontWeight.bold,
@@ -811,7 +845,7 @@ class _MyWidgetState extends State<Drayar> {
                 minTileHeight: 20,
                 leading: Icon(
                   Icons.check_circle_outline_rounded,
-                  color: Color(0xff002365),
+                  color: Theme.of(context).colorScheme.onTertiary,
                 ),
                 title: Text(
                   "Answered",
@@ -819,6 +853,7 @@ class _MyWidgetState extends State<Drayar> {
                     fontSize: 16,
                     height: 2,
                     fontWeight: FontWeight.w500,
+                    color: Theme.of(context).colorScheme.onTertiary,
                   ),
                 ),
                 trailing: Obx(() {
@@ -840,13 +875,17 @@ class _MyWidgetState extends State<Drayar> {
               ),
               ListTile(
                 minTileHeight: 10,
-                leading: Icon(Icons.circle_outlined),
+                leading: Icon(
+                  Icons.circle_outlined,
+                  color: Theme.of(context).colorScheme.onTertiary,
+                ),
                 title: Text(
                   "Unanswered",
                   style: TextStyle(
                     fontSize: 16,
                     height: 2,
                     fontWeight: FontWeight.w500,
+                    color: Theme.of(context).colorScheme.onTertiary,
                   ),
                 ),
                 trailing: Obx(() {
@@ -876,6 +915,7 @@ class _MyWidgetState extends State<Drayar> {
                     fontSize: 16,
                     height: 2,
                     fontWeight: FontWeight.w500,
+                    color: Theme.of(context).colorScheme.onTertiary,
                   ),
                 ),
                 trailing: Obx(() {
@@ -918,7 +958,7 @@ class _MyWidgetState extends State<Drayar> {
                     style: TextStyle(
                       fontSize: 20,
                       fontWeight: FontWeight.bold,
-                      color: Color(0xff323569),
+                      color: Theme.of(context).colorScheme.onTertiary,
                     ),
                   );
                 }),

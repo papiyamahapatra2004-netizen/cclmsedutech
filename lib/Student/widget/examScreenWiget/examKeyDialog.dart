@@ -30,7 +30,7 @@ class _ExamKeyDialogState extends State<ExamKeyDialog> {
       child: Container(
         padding: EdgeInsets.all(20),
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: Theme.of(context).colorScheme.primaryContainer,
           borderRadius: BorderRadius.circular(20),
           boxShadow: [
             BoxShadow(
@@ -48,7 +48,7 @@ class _ExamKeyDialogState extends State<ExamKeyDialog> {
               Container(
                 padding: EdgeInsets.all(15),
                 decoration: BoxDecoration(
-                  color: Colors.blue.shade50,
+                  color: Theme.of(context).colorScheme.surfaceBright,
                   shape: BoxShape.circle,
                 ),
                 child: Icon(
@@ -72,13 +72,18 @@ class _ExamKeyDialogState extends State<ExamKeyDialog> {
               TextFormField(
                 controller: _controller,
                 textAlign: TextAlign.center,
-                style: TextStyle(fontWeight: FontWeight.bold, letterSpacing: 2),
+                style: TextStyle(
+                  fontWeight: FontWeight.bold,
+                  letterSpacing: 2,
+                  color: Theme.of(context).colorScheme.onTertiary,
+                ),
+                cursorColor: Theme.of(context).colorScheme.onTertiary,
 
                 decoration: InputDecoration(
                   hintText: "TYPE CODE HERE",
                   hintStyle: TextStyle(color: Colors.grey),
                   filled: true,
-                  fillColor: Color(0xFFF5F7FA),
+                  fillColor: Theme.of(context).colorScheme.surfaceBright,
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(10),
                     borderSide: BorderSide.none,
@@ -179,6 +184,7 @@ class _ExamKeyDialogState extends State<ExamKeyDialog> {
 
 void showAnimatedKeyInput(BuildContext context, data) {
   showGeneralDialog(
+    // barrierColor: Colors.red,
     context: context,
     barrierDismissible: false,
     barrierLabel: "Key Input",

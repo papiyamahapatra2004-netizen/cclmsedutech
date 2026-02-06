@@ -62,7 +62,10 @@ class _CourseDetailsPageState extends State<CourseDetailsPage> {
       );
       Get.defaultDialog(
         title: "Success",
-        titleStyle: TextStyle(fontWeight: FontWeight.bold),
+        titleStyle: TextStyle(
+          fontWeight: FontWeight.bold,
+          color: Theme.of(context).colorScheme.onTertiary,
+        ),
         content: Column(
           children: [
             Icon(Icons.check_circle, color: Colors.green, size: 60),
@@ -104,8 +107,9 @@ class _CourseDetailsPageState extends State<CourseDetailsPage> {
         ),
         centerTitle: true,
         title: Text(
-          "COURSE DETAILS",
+          "Course Details",
           style: TextStyle(
+            fontSize: 25,
             color: Theme.of(context).colorScheme.onTertiary,
             fontWeight: FontWeight.w600,
             letterSpacing: 1,
@@ -539,7 +543,9 @@ class _CourseDetailsPageState extends State<CourseDetailsPage> {
                                 SizedBox(
                                   height: 25,
                                   width: 25,
-                                  child: const CircularProgressIndicator(),
+                                  child: CircularProgressIndicator(
+                                    color: Colors.white,
+                                  ),
                                 ),
                                 const SizedBox(height: 10),
                                 Text(
@@ -548,6 +554,7 @@ class _CourseDetailsPageState extends State<CourseDetailsPage> {
                                     // color: Theme.of(
                                     //   context,
                                     // ).colorScheme.onTertiary,
+                                    color: Colors.white,
                                   ),
                                 ),
                               ],
