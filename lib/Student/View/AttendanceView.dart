@@ -1,6 +1,8 @@
 import 'dart:developer';
 
 import 'package:edutech/core/Attendance_data.dart';
+import 'package:edutech/core/User_data.dart';
+import 'package:edutech/url.dart';
 import 'package:flutter/material.dart';
 import 'package:table_calendar/table_calendar.dart';
 
@@ -102,7 +104,7 @@ class _AttendanceviewState extends State<Attendanceview> {
           IconButton(
             onPressed: () => Navigator.pop(context),
             icon: Icon(
-              Icons.arrow_back_ios_new,
+              Icons.arrow_back,
               color: Theme.of(context).colorScheme.onTertiary,
             ),
           ),
@@ -131,15 +133,19 @@ class _AttendanceviewState extends State<Attendanceview> {
             ],
           ),
           const Spacer(),
-          Container(
-            height: 40,
-            width: 40,
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              border: Border.all(color: const Color(0xff7ED957), width: 2),
-              image: const DecorationImage(
-                image: NetworkImage("https://i.pravatar.cc/150"),
-                fit: BoxFit.cover,
+          Padding(
+            padding: const EdgeInsets.only(right: 0),
+            child: Container(
+              padding: const EdgeInsets.all(2),
+              decoration: const BoxDecoration(
+                shape: BoxShape.circle,
+                color: Color(0xFF22C55E),
+              ),
+              child: CircleAvatar(
+                radius: 20,
+                backgroundImage: UserData.user!.image == "no image"
+                    ? AssetImage("Assets/images/defaultProfileImg.png")
+                    : NetworkImage("$studentimageurl${UserData.user!.image}"),
               ),
             ),
           ),

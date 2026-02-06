@@ -6,6 +6,7 @@ import 'package:edutech/Student/widget/examScreenWiget/examKeyDialog.dart';
 import 'package:edutech/core/User_data.dart';
 import 'package:edutech/core/examPortalData.dart';
 import 'package:edutech/getController/getxController.dart';
+import 'package:edutech/url.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get_instance/get_instance.dart';
 import 'package:get/state_manager.dart';
@@ -44,24 +45,35 @@ class _ExamPortalScreenState extends State<ExamPortalScreen> {
     return DefaultTabController(
       length: 4,
       child: Scaffold(
-        backgroundColor: const Color(0xFFF8F9FB),
+        // backgroundColor: const Color(0xFFF8F9FB),
         appBar: AppBar(
           surfaceTintColor: Colors.transparent,
-          backgroundColor: Colors.white,
+          // backgroundColor: Colors.white,
           elevation: 0,
-          leading: IconButton(
-            icon: const Icon(
-              Icons.arrow_back_ios,
-              color: Colors.blue,
-              size: 20,
+          actions: [
+            Padding(
+              padding: const EdgeInsets.only(right: 16),
+              child: Container(
+                padding: const EdgeInsets.all(2),
+                decoration: const BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: Color(0xFF22C55E),
+                ),
+                child: CircleAvatar(
+                  radius: 20,
+                  backgroundImage: UserData.user!.image == "no image"
+                      ? AssetImage("Assets/images/defaultProfileImg.png")
+                      : NetworkImage("$studentimageurl${UserData.user!.image}"),
+                ),
+              ),
             ),
-            onPressed: () {
-              Navigator.pop(context);
-            },
-          ),
-          title: const Text(
-            "Exams",
-            style: TextStyle(color: Colors.black, fontWeight: FontWeight.bold),
+          ],
+          title: Text(
+            "Exams Portal",
+            style: TextStyle(
+              color: Theme.of(context).colorScheme.onTertiary,
+              fontWeight: FontWeight.bold,
+            ),
           ),
           centerTitle: true,
         ),
@@ -71,28 +83,46 @@ class _ExamPortalScreenState extends State<ExamPortalScreen> {
                 () => Column(
                   children: [
                     Container(
-                      color: Colors.white,
-                      padding: const EdgeInsets.all(10.0),
+                      // color: Theme.of(context).colorScheme.primaryContainer,
+                      padding: const EdgeInsets.symmetric(horizontal: 15.0),
                       child: TextFormField(
+                        style: TextStyle(
+                          color: Theme.of(context).colorScheme.onTertiary,
+                        ),
+                        cursorColor: Theme.of(context).colorScheme.onTertiary,
                         onChanged: (value) {
                           ExamController.search(value);
                         },
                         onTapOutside: (event) =>
                             FocusManager.instance.primaryFocus!.unfocus(),
                         decoration: InputDecoration(
-                          prefixIcon: Icon(Icons.search),
-                          hintText: 'Search by Exam name',
-                          hintStyle: TextStyle(),
-                          fillColor: Colors.white,
+                          prefixIcon: Icon(
+                            Icons.search,
+                            color: Theme.of(context).colorScheme.onTertiary,
+                          ),
+                          hintText: 'Search by Exam Subjects',
+                          hintStyle: TextStyle(
+                            color: Theme.of(context).colorScheme.onTertiary,
+                          ),
+                          fillColor: Theme.of(
+                            context,
+                          ).colorScheme.primaryContainer,
                           filled: true,
                           border: OutlineInputBorder(
-                            borderSide: BorderSide(color: Colors.black),
+                            borderSide: BorderSide(
+                              color: Theme.of(context).colorScheme.onTertiary,
+                            ),
+                            borderRadius: BorderRadius.circular(15),
                           ),
                           enabledBorder: OutlineInputBorder(
-                            borderSide: BorderSide(color: Colors.black),
+                            borderSide: BorderSide(
+                              color: Theme.of(context).colorScheme.onTertiary,
+                            ),
+                            borderRadius: BorderRadius.circular(15),
                           ),
                           focusedBorder: OutlineInputBorder(
                             borderSide: BorderSide(color: Colors.blue),
+                            borderRadius: BorderRadius.circular(15),
                           ),
                         ),
                       ),
@@ -117,14 +147,20 @@ class _ExamPortalScreenState extends State<ExamPortalScreen> {
   }
 }
 
-Widget _infoRow(IconData icon, String text) {
+Widget _infoRow(IconData icon, String text, BuildContext context) {
   return Padding(
     padding: const EdgeInsets.only(bottom: 8),
     child: Row(
       children: [
-        Icon(icon, size: 18, color: Colors.blueGrey[400]),
+        Icon(icon, size: 18, color: Theme.of(context).colorScheme.onTertiary),
         const SizedBox(width: 10),
-        Text(text, style: TextStyle(color: Colors.blueGrey[700], fontSize: 14)),
+        Text(
+          text,
+          style: TextStyle(
+            color: Theme.of(context).colorScheme.onTertiary,
+            fontSize: 14,
+          ),
+        ),
       ],
     ),
   );
@@ -145,7 +181,7 @@ Widget ExamCard(Map data, context) {
     margin: const EdgeInsets.only(bottom: 16),
     padding: const EdgeInsets.all(20),
     decoration: BoxDecoration(
-      color: Colors.white,
+      color: Theme.of(context).colorScheme.primaryContainer,
       borderRadius: BorderRadius.circular(16),
       boxShadow: [
         BoxShadow(
@@ -200,20 +236,21 @@ Widget ExamCard(Map data, context) {
         const SizedBox(height: 8),
         Text(
           title,
-          style: const TextStyle(
+          style: TextStyle(
             fontSize: 18,
             fontWeight: FontWeight.bold,
-            color: Colors.black,
+            color: Theme.of(context).colorScheme.onTertiary,
           ),
         ),
         const SizedBox(height: 16),
-        _infoRow(Icons.calendar_month, "Date: $startDate"),
+        _infoRow(Icons.calendar_month, "Date: $startDate", context),
         _infoRow(
           Icons.calendar_today_outlined,
           "Time: $startTime",
+          context,
         ), //need to be update
-        _infoRow(Icons.access_time, "Duration: ${duration}m"),
-        _infoRow(Icons.stars_outlined, "Full Marks: $marks"),
+        _infoRow(Icons.access_time, "Duration: ${duration}m", context),
+        _infoRow(Icons.stars_outlined, "Full Marks: $marks", context),
         const SizedBox(height: 20),
         SizedBox(
           width: double.infinity,

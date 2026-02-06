@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:easy_date_timeline/easy_date_timeline.dart';
 import 'package:edutech/Course/View/CourseDetailsPage.dart';
 import 'package:edutech/Course/controller/courseController.dart';
@@ -25,6 +27,89 @@ class _LmsviewState extends State<Lmsview> {
     // TODO: implement initState
     super.initState();
     _futureCourseData = courseController.fetchData();
+  }
+
+  double calculateWeeklyTheoryHours({
+    required String startDateStr, // Format: "2026-01-27"
+    required String endDateStr, // Format: "2027-01-27"
+    required List<DateTime> holidaysList,
+    // API theke asha [{holiday_date: ...}]
+    required String startTimeStr, // Format: "09:00:00" ba "09:00"
+    required String endTimeStr, // Format: "12:30:00" ba "12:30"
+    required int classDay, // DateTime.sunday = 7
+  }) {
+    // ১. Date Parsing
+    DateTime startDate = DateTime.parse(startDateStr);
+    DateTime endDate = DateTime.parse(endDateStr);
+
+    // ২. Time Parsing (String to Double Hours)
+    double timeToDouble(String timeStr) {
+      List<String> parts = timeStr.split(':');
+      int hour = int.parse(parts[0]);
+      int minute = int.parse(parts[1]);
+      return hour + (minute / 60.0);
+    }
+
+    double startInDouble = timeToDouble(startTimeStr);
+    double endInDouble = timeToDouble(endTimeStr);
+    double hoursPerClass = endInDouble - startInDouble;
+
+    // ৩. Holiday Parsing (List<dynamic> to List<DateTime>)
+    List<DateTime> holidays = holidaysList;
+
+    int totalClassDays = 0;
+
+    // ৪. Loop for calculation
+    for (int i = 0; i <= endDate.difference(startDate).inDays; i++) {
+      DateTime currentDay = startDate.add(Duration(days: i));
+
+      if (currentDay.weekday == classDay) {
+        bool isHoliday = holidays.any(
+          (h) =>
+              h.year == currentDay.year &&
+              h.month == currentDay.month &&
+              h.day == currentDay.day,
+        );
+
+        if (!isHoliday) {
+          totalClassDays++;
+        }
+      }
+    }
+
+    return totalClassDays * hoursPerClass;
+  }
+
+  void getResult() {
+    DateTime start = DateTime(2026, 01, 27);
+    DateTime end = DateTime(2027, 01, 27);
+
+    List<DateTime> publicHolidays = [
+      DateTime(2026, 02, 21),
+      DateTime(2026, 03, 26),
+    ];
+
+    double totalHours = calculateWeeklyTheoryHours(
+      startDateStr: start.toString(),
+      endDateStr: end.toString(),
+      holidaysList: publicHolidays,
+      startTimeStr: "09:00:00",
+      endTimeStr: "12:30:00",
+      classDay: DateTime.sunday,
+      // startDate: start,
+      // endDate: end,
+      // holidays: publicHolidays,
+      // // Ekhane class-er starting ebong ending time set korun
+      // startTime: const TimeOfDay(hour: 9, minute: 0), // 09:00 AM
+      // endTime: const TimeOfDay(
+      //   hour: 12,
+      //   minute: 30,
+      // ), // 12:30 PM (mane 3.5 hours)
+      // classDay: DateTime.sunday,
+    );
+    print(
+      "Total Theory Hours based on time range: ${totalHours.toStringAsFixed(2)} hours",
+    );
   }
 
   @override
@@ -102,84 +187,119 @@ class _LmsviewState extends State<Lmsview> {
             Text(
               "Learning Summary",
               style: TextStyle(
-                fontSize: 26,
-                fontWeight: FontWeight.w700,
-                color: colorScheme.onTertiary,
+                fontSize: 20,
+                fontWeight: FontWeight.bold,
+                color: Theme.of(context).colorScheme.onTertiary,
               ),
             ),
-
             const SizedBox(height: 16),
-            Row(
-              children: [
-                _summaryCard(
-                  title: "TOTAL HOURS",
-                  value: "42.5h",
-                  subtitle: "+15% vs last month",
-                  icon: Icons.access_time,
-                  context: context,
-                ),
-                const SizedBox(width: 14),
-                _summaryCard(
-                  title: "COMPLETED",
-                  value: "12",
-                  subtitle: "+2 new certificates",
-                  icon: Icons.check_circle_outline,
-                  context: context,
-                ),
-              ],
+            FutureBuilder<List<dynamic>>(
+              future: LmsController().fetchAllData(),
+              builder: (context, snapshot) {
+                if (snapshot.connectionState == ConnectionState.waiting) {
+                  return const Center(child: CircularProgressIndicator());
+                } else if (snapshot.hasError) {
+                  return const Center(child: Text("Something went wrong"));
+                } else if (!snapshot.hasData || snapshot.data == null) {
+                  return const Center(child: Text("No data found"));
+                }
+
+                // API response extraction
+                var Data = snapshot.data![0];
+                var holidayJsonList = snapshot.data![1];
+                log(Data.toString());
+                final startDate =
+                    Data['current_batch_learning']['batch']['start_date'];
+                final endDate =
+                    Data['current_batch_learning']['batch']['end_date'];
+                final starttime =
+                    Data['current_batch_learning']['batch']['start_time'];
+                final endtime =
+                    Data['current_batch_learning']['batch']['end_time'];
+                final holiday = holidayJsonList['info'];
+                List<DateTime> holidayDates = [];
+
+                for (var i = 0; i < holiday.length; i++) {
+                  String fullDate = holiday[i]['holiday_date'];
+                  String onlyDate = fullDate.split('T')[0]; // 2025-12-31
+
+                  DateTime date = DateTime.parse(onlyDate);
+                  holidayDates.add(date);
+                }
+                double totalHours = calculateWeeklyTheoryHours(
+                  startDateStr: startDate.toString(),
+                  endDateStr: endDate.toString(),
+                  holidaysList: holidayDates,
+                  startTimeStr: starttime.toString(),
+                  endTimeStr: endtime.toString(),
+                  classDay: DateTime.sunday,
+                );
+
+                return Row(
+                  children: [
+                    _summaryCard(
+                      title: "TOTAL HOURS",
+                      value: "${totalHours}h",
+                      subtitle: "Scheduled theory time",
+                      icon: Icons.access_time,
+                      context: context,
+                    ),
+                    const SizedBox(width: 14),
+                    _summaryCard(
+                      title: "COMPLETED",
+                      value: "12",
+                      subtitle: "+2 new certificates",
+                      icon: Icons.check_circle_outline,
+                      context: context,
+                    ),
+                  ],
+                );
+              },
             ),
 
             /// RECENT ACTIVITY
-            const SizedBox(height: 32),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Text(
-                  "Recent Activity",
-                  style: TextStyle(
-                    fontSize: 26,
-                    fontWeight: FontWeight.w700,
-                    color: colorScheme.onTertiary,
-                  ),
-                ),
-                Text(
-                  "VIEW ALL",
-                  style: GoogleFonts.inter(
-                    fontSize: 13,
-                    fontWeight: FontWeight.w600,
-                    color: Colors.blue,
-                  ),
-                ),
-              ],
-            ),
+            // const SizedBox(height: 32),
+            // Row(
+            //   mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            //   children: [
+            //     Text(
+            //       "Recent Activity",
+            //       style: TextStyle(
+            //         fontSize: 20,
+            //         fontWeight: FontWeight.bold,
+            //         color: Theme.of(context).colorScheme.onTertiary,
+            //       ),
+            //     ),
+            //   ],
+            // ),
 
-            const SizedBox(height: 18),
-            _activityTile(
-              title: "Strategic Management",
-              subtitle: "Class Note • 15 mins ago",
-              // resume: true,
-              context: context,
-            ),
-            SizedBox(height: 5),
-            _activityTile(
-              title: "Advanced Data Analytics",
-              subtitle: "Study Material • Yesterday",
-              context: context,
-            ),
-            SizedBox(height: 5),
-            _activityTile(
-              title: "Business Ethics 101",
-              subtitle: "Class Note • 2 days ago",
-              context: context,
-            ),
+            // const SizedBox(height: 18),
+            // _activityTile(
+            //   title: "Strategic Management",
+            //   subtitle: "Class Note • 15 mins ago",
+            //   // resume: true,
+            //   context: context,
+            // ),
+            // SizedBox(height: 5),
+            // _activityTile(
+            //   title: "Advanced Data Analytics",
+            //   subtitle: "Study Material • Yesterday",
+            //   context: context,
+            // ),
+            // SizedBox(height: 5),
+            // _activityTile(
+            //   title: "Business Ethics 101",
+            //   subtitle: "Class Note • 2 days ago",
+            //   context: context,
+            // ),
 
             /// RECOMMENDED
             const SizedBox(height: 32),
             Text(
               "Recommended for You",
               style: TextStyle(
-                fontSize: 26,
-                fontWeight: FontWeight.w700,
+                fontSize: 20,
+                fontWeight: FontWeight.bold,
                 color: colorScheme.onTertiary,
               ),
             ),
@@ -197,12 +317,13 @@ class _LmsviewState extends State<Lmsview> {
                   } else if (snapshot.hasError) {
                     return Center(child: Text("Something went wrong"));
                   } else if (!snapshot.hasData) {
-                    return Center(child: Text("No data found"));
+                    return Center(
+                      child: SizedBox(height: 50, child: Text("No data found")),
+                    );
                   }
                   final data = snapshot.data!;
                   //current_course = data.currentCourse;
                   all_courses = data.allCourses;
-
                   return ListView.builder(
                     scrollDirection: Axis.horizontal,
                     itemCount: all_courses.length,
@@ -239,9 +360,9 @@ class _LmsviewState extends State<Lmsview> {
             const SizedBox(height: 32),
             Text(
               "Holidays & Campus Events",
-              style: GoogleFonts.playfairDisplay(
-                fontSize: 24,
-                fontWeight: FontWeight.w700,
+              style: TextStyle(
+                fontSize: 20,
+                fontWeight: FontWeight.bold,
                 color: colorScheme.onTertiary,
               ),
             ),
@@ -254,7 +375,6 @@ class _LmsviewState extends State<Lmsview> {
                 if (snapshot.connectionState == ConnectionState.waiting) {
                   return const Center(child: CircularProgressIndicator());
                 }
-
                 if (snapshot.hasError) {
                   return Center(
                     child: Text(
@@ -263,12 +383,14 @@ class _LmsviewState extends State<Lmsview> {
                     ),
                   );
                 }
-
                 if (!snapshot.hasData || snapshot.data == null) {
                   return const Center(
-                    child: Text(
-                      "No Data Found",
-                      style: TextStyle(color: Colors.grey),
+                    child: SizedBox(
+                      height: 100,
+                      child: Text(
+                        "No Holidays",
+                        style: TextStyle(color: Colors.grey),
+                      ),
                     ),
                   );
                 }

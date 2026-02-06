@@ -9,6 +9,7 @@ import 'package:edutech/getController/getxController.dart';
 import 'package:edutech/url.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:get/utils.dart';
 import 'package:pinput/pinput.dart';
 import 'package:http/http.dart' as http;
 
@@ -32,8 +33,8 @@ Future divicelogout() async {
       var datared = jsonDecode(response.body);
       // logout('${datared['message']}');
       Get.back();
-      getx.devicen.removeAt(getx.index.value); 
-    getx.devicen.refresh();
+      getx.devicen.removeAt(getx.index.value);
+      getx.devicen.refresh();
       showCustomSnackbar(
         title: 'Log Out',
         subtitle: '${datared['message']}',
@@ -70,7 +71,7 @@ Future<dynamic> otpDialog(BuildContext context, otp, type) {
       fontWeight: FontWeight.w600,
     ),
     decoration: BoxDecoration(
-      border: Border.all(color: Colors.black),
+      border: Border.all(color: Theme.of(context).colorScheme.onTertiary),
       borderRadius: BorderRadius.circular(20),
     ),
   );
@@ -83,6 +84,7 @@ Future<dynamic> otpDialog(BuildContext context, otp, type) {
   final submittedPinTheme = defaultPinTheme.copyWith(
     decoration: defaultPinTheme.decoration!.copyWith(
       color: Color.fromRGBO(234, 239, 243, 1),
+      // color: Theme.of(context).colorScheme.primaryContainer,
     ),
   );
   final GlobalKey<FormState> otpKey = GlobalKey<FormState>();
@@ -91,7 +93,7 @@ Future<dynamic> otpDialog(BuildContext context, otp, type) {
     barrierDismissible: false,
     builder: (context) {
       return Dialog(
-        backgroundColor: Colors.transparent,
+        // backgroundColor: Colors.transparent,
         insetPadding: const EdgeInsets.symmetric(horizontal: 20),
         child: SingleChildScrollView(
           padding: EdgeInsets.only(
@@ -102,7 +104,7 @@ Future<dynamic> otpDialog(BuildContext context, otp, type) {
               Container(
                 padding: const EdgeInsets.fromLTRB(24, 40, 24, 30),
                 decoration: BoxDecoration(
-                  color: Colors.white,
+                  color: Theme.of(context).colorScheme.primaryContainer,
                   borderRadius: BorderRadius.circular(22),
                 ),
                 child: Form(
@@ -115,7 +117,7 @@ Future<dynamic> otpDialog(BuildContext context, otp, type) {
                         height: 90,
                         decoration: BoxDecoration(
                           shape: BoxShape.circle,
-                          color: const Color(0xFFE5EEF4),
+                          color: Theme.of(context).colorScheme.onTertiary,
                         ),
                         child: Center(
                           child: const Icon(
@@ -128,23 +130,27 @@ Future<dynamic> otpDialog(BuildContext context, otp, type) {
 
                       const SizedBox(height: 28),
 
-                      const Text(
+                      Text(
                         "Verify OTP",
                         textAlign: TextAlign.center,
                         style: TextStyle(
                           fontSize: 26,
                           fontWeight: FontWeight.w700,
-                          color: Color(0xFF0E2246),
+                          color: getx.isdarkMode.value
+                              ? Color.fromARGB(255, 78, 126, 215)
+                              : Color(0xFF0E2246),
                           height: 1.3,
                           fontFamily: "Serif",
                         ),
                       ),
                       SizedBox(height: 5),
-                      const Text(
+                      Text(
                         "Enter the 4-digit code sent to your\nregistered email",
                         textAlign: TextAlign.center,
                         style: TextStyle(
-                          color: Color(0xFF0E2246),
+                          color: getx.isdarkMode.value
+                              ? Color.fromARGB(255, 78, 126, 215)
+                              : Color(0xFF0E2246),
                           height: 1.3,
                           fontFamily: "Serif",
                         ),
@@ -175,8 +181,17 @@ Future<dynamic> otpDialog(BuildContext context, otp, type) {
                           child: !getx.submitOtpFlag.value
                               ? ElevatedButton(
                                   style: ElevatedButton.styleFrom(
-                                    foregroundColor: Colors.white,
-                                    backgroundColor: const Color(0xff015697),
+                                    foregroundColor: Theme.of(
+                                      context,
+                                    ).colorScheme.scrim,
+                                    backgroundColor: getx.isdarkMode.value
+                                        ? const Color.fromARGB(
+                                            255,
+                                            51,
+                                            131,
+                                            193,
+                                          )
+                                        : const Color(0xff015697),
                                     shape: RoundedRectangleBorder(
                                       borderRadius: BorderRadius.circular(14),
                                     ),
@@ -216,6 +231,7 @@ Future<dynamic> otpDialog(BuildContext context, otp, type) {
                                     style: TextStyle(
                                       fontSize: 18,
                                       fontWeight: FontWeight.w700,
+                                      color: Colors.white,
                                     ),
                                   ),
                                 )
@@ -231,14 +247,19 @@ Future<dynamic> otpDialog(BuildContext context, otp, type) {
                           TextButton(
                             onPressed: () {
                               // Code to resend OTP
+                              SettingsScreenController.Studentforgetpassword(
+                                getx.forgetstudemtid.value,
+                              );
                             },
 
-                            child: const Text(
+                            child: Text(
                               "Resend OTP",
                               style: TextStyle(
                                 fontSize: 16,
                                 fontWeight: FontWeight.w600,
-                                color: Color(0xFF0E2246),
+                                color: getx.isdarkMode.value
+                                    ? Color.fromARGB(255, 78, 126, 215)
+                                    : Color(0xFF0E2246),
                               ),
                             ),
                           ),
@@ -258,10 +279,10 @@ Future<dynamic> otpDialog(BuildContext context, otp, type) {
                     Navigator.pop(context);
                   },
 
-                  child: const Icon(
+                  child: Icon(
                     Icons.close,
                     size: 22,
-                    color: Color(0xFF0E2246),
+                    color: Theme.of(context).colorScheme.onTertiary,
                   ),
                 ),
               ),

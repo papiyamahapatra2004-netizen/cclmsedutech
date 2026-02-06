@@ -15,7 +15,7 @@ class GetController extends GetxController {
   RxInt examWarningCount = 0.obs;
 
   RxInt remainingSeconds = 0.obs;
-
+  RxString forgetstudemtid = ''.obs;
   //========= Exam Screen getxController End=================
 
   //=========Exam Protal Screen getxController Start====================

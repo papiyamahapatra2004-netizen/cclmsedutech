@@ -3,7 +3,9 @@ import 'package:edutech/Course/View/CourseDetailsPage.dart';
 import 'package:edutech/Course/View/curosorescreen.dart';
 import 'package:edutech/Course/controller/courseController.dart';
 import 'package:edutech/Course/model/courseModel.dart';
+import 'package:edutech/core/User_data.dart';
 import 'package:edutech/getController/getxController.dart';
+import 'package:edutech/url.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -130,15 +132,26 @@ class _CourseDashboardState extends State<CourseDashboard> {
       appBar: AppBar(
         surfaceTintColor: Colors.transparent,
         elevation: 0,
-        leading: IconButton(
-          onPressed: () {
-            Get.back();
-            _searchController.clear();
-            courseController.searchItems("");
-          },
-          icon: const Icon(Icons.arrow_back_ios_new),
-        ),
         title: header(),
+        leadingWidth: 30,
+        actions: [
+          Padding(
+            padding: const EdgeInsets.only(right: 16),
+            child: Container(
+              padding: const EdgeInsets.all(2),
+              decoration: const BoxDecoration(
+                shape: BoxShape.circle,
+                color: Color(0xFF22C55E),
+              ),
+              child: CircleAvatar(
+                radius: 20,
+                backgroundImage: UserData.user!.image == "no image"
+                    ? AssetImage("Assets/images/defaultProfileImg.png")
+                    : NetworkImage("$studentimageurl${UserData.user!.image}"),
+              ),
+            ),
+          ),
+        ],
       ),
       body: FutureBuilder<CourseModel>(
         future: _futureCourseData,
@@ -242,27 +255,6 @@ class _CourseDashboardState extends State<CourseDashboard> {
             ),
           ],
         ),
-        Stack(
-          children: [
-            const CircleAvatar(
-              radius: 22,
-              // backgroundColor: Color(0xffE9F7EF),
-              child: Icon(Icons.person, color: Colors.green),
-            ),
-            Positioned(
-              right: 0,
-              top: 0,
-              child: CircleAvatar(
-                radius: 7,
-                backgroundColor: Colors.red,
-                child: const Text(
-                  "2",
-                  style: TextStyle(fontSize: 9, color: Colors.white),
-                ),
-              ),
-            ),
-          ],
-        ),
       ],
     );
   }
@@ -361,126 +353,127 @@ class _CourseDashboardState extends State<CourseDashboard> {
 
   // DAILY GOAL
   Widget dailyGoal() {
-    int completedDays = 8;
-    int totalDays = 10;
-
-    return Container(
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        gradient: LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [Color(0xFF123B33), Color(0xFF0B1A18)],
+    return GestureDetector(
+      onTap: () {
+        Get.to(() => SyllabusView());
+      },
+      child: Container(
+        padding: const EdgeInsets.all(16),
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: [Color(0xFF123B33), Color(0xFF0B1A18)],
+          ),
+          borderRadius: BorderRadius.circular(18),
+          border: BoxBorder.all(color: Color.fromARGB(255, 34, 78, 58)),
         ),
-        //color: Theme.of(context).colorScheme.primaryContainer,
-        borderRadius: BorderRadius.circular(18),
-        border: BoxBorder.all(color: Color.fromARGB(255, 34, 78, 58)),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Row(
-                children: [
-                  Container(
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(5),
-                      color: Color.fromARGB(255, 12, 32, 27),
-                    ),
-                    child: Padding(
-                      padding: EdgeInsetsGeometry.symmetric(
-                        horizontal: 6,
-                        vertical: 4,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Row(
+                  children: [
+                    Container(
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(5),
+                        color: Color.fromARGB(255, 12, 32, 27),
                       ),
-                      child: Text(
-                        current_course['course_name'],
-                        style: TextStyle(
-                          color: Color.fromARGB(255, 34, 197, 94),
-                          fontWeight: FontWeight.bold,
+                      child: Padding(
+                        padding: EdgeInsetsGeometry.symmetric(
+                          horizontal: 6,
+                          vertical: 4,
+                        ),
+                        child: Text(
+                          current_course['course_name'],
+                          style: TextStyle(
+                            color: Color.fromARGB(255, 34, 197, 94),
+                            fontWeight: FontWeight.bold,
+                          ),
                         ),
                       ),
                     ),
-                  ),
-                ],
-              ),
-              Row(
-                children: [
-                  Icon(Icons.schedule, color: Colors.grey, size: 18),
-                  SizedBox(width: 5),
-                  Text(
-                    "${current_course['duration']} Months",
-                    style: TextStyle(color: Colors.grey, fontSize: 15),
-                  ),
-                ],
-              ),
-            ],
-          ),
-          const SizedBox(height: 14),
-          SizedBox(
-            width: 300,
-            child: Text(
-              current_course['course_code'],
-              style: TextStyle(
-                fontSize: 20,
-                color: Colors.white,
-                fontWeight: FontWeight.bold,
-                overflow: TextOverflow.ellipsis,
+                  ],
+                ),
+                Row(
+                  children: [
+                    Icon(Icons.schedule, color: Colors.grey, size: 18),
+                    SizedBox(width: 5),
+                    Text(
+                      "${current_course['duration']} Months",
+                      style: TextStyle(color: Colors.grey, fontSize: 15),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+            const SizedBox(height: 14),
+            SizedBox(
+              width: 300,
+              child: Text(
+                current_course['course_code'],
+                style: TextStyle(
+                  fontSize: 20,
+                  color: Colors.white,
+                  fontWeight: FontWeight.bold,
+                  overflow: TextOverflow.ellipsis,
+                ),
               ),
             ),
-          ),
-          Text(
-            "Description",
-            style: TextStyle(color: Theme.of(context).colorScheme.scrim),
-          ),
-          SizedBox(height: 10),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Column(
-                children: [
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Column(
-                        children: [
-                          Text("data", style: TextStyle(color: Colors.white)),
-                        ],
-                      ),
-                      Column(
-                        children: [
-                          Text("data", style: TextStyle(color: Colors.white)),
-                        ],
-                      ),
-                    ],
-                  ),
-                ],
-              ),
-              Column(
-                children: [
-                  GestureDetector(
-                    onTap: () {
-                      Get.to(() => SyllabusView());
-                    },
-                    child: Container(
-                      padding: EdgeInsets.all(15),
-                      decoration: BoxDecoration(
-                        color: Color.fromARGB(255, 33, 197, 96),
-                        borderRadius: BorderRadius.circular(10),
-                      ),
-                      child: Icon(
-                        Icons.arrow_forward_ios,
-                        size: 20,
-                        color: Colors.white,
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ],
-          ),
-        ],
+            Text(
+              "No Description Found",
+              style: TextStyle(color: Theme.of(context).colorScheme.scrim),
+            ),
+            SizedBox(height: 10),
+            // Row(
+            //   mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            //   children: [
+            //     Column(
+            //       children: [
+            //         Row(
+            //           mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            //           children: [
+            //             Column(
+            //               children: [
+            //                 Text("data", style: TextStyle(color: Colors.white)),
+            //               ],
+            //             ),
+            //             Column(
+            //               children: [
+            //                 Text("data", style: TextStyle(color: Colors.white)),
+            //               ],
+            //             ),
+            //           ],
+            //         ),
+            //       ],
+            //     ),
+            //     Column(
+            //       children: [
+            //         GestureDetector(
+            //           onTap: () {
+
+            //           },
+            //           child: Container(
+            //             padding: EdgeInsets.all(15),
+            //             decoration: BoxDecoration(
+            //               color: Color.fromARGB(255, 33, 197, 96),
+            //               borderRadius: BorderRadius.circular(10),
+            //             ),
+            //             child: Icon(
+            //               Icons.arrow_forward_ios,
+            //               size: 20,
+            //               color: Colors.white,
+            //             ),
+            //           ),
+            //         ),
+            //       ],
+            //     ),
+            //   ],
+            // ),
+          ],
+        ),
       ),
     );
   }

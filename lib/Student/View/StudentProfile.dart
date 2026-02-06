@@ -33,91 +33,107 @@ class _StudentprofileState extends State<Studentprofile> {
         ),
       ),
       body: SingleChildScrollView(
-        padding: const EdgeInsets.symmetric(horizontal: 20),
+        padding: const EdgeInsets.symmetric(horizontal: 15),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            const SizedBox(height: 16),
-
             /// Avatar
-            Stack(
-              alignment: Alignment.bottomRight,
-              children: [
-                Container(
-                  padding: const EdgeInsets.all(4),
-                  decoration: const BoxDecoration(
-                    shape: BoxShape.circle,
-                    color: Color(0xFF22C55E),
-                  ),
-                  child: CircleAvatar(
-                    radius: 52,
-                    backgroundImage: UserData.user!.image == "no image"
-                        ? AssetImage("Assets/images/defaultProfileImg.png")
-                        : NetworkImage(
-                            "$studentimageurl${UserData.user!.image}",
-                          ),
-                  ),
-                ),
-                Container(
-                  height: 22,
-                  width: 22,
-                  margin: EdgeInsets.only(bottom: 10),
-                  decoration: const BoxDecoration(
-                    color: Color(0xFF22C55E),
-                    shape: BoxShape.circle,
-                  ),
-                  child: const Icon(Icons.check, size: 14, color: Colors.white),
-                ),
-              ],
-            ),
-
-            const SizedBox(height: 16),
-
-            Text(
-              UserData.user!.stdName,
-              style: TextStyle(
-                fontSize: 28,
-                fontWeight: FontWeight.w600,
-                color: colorScheme.onTertiary,
-              ),
-            ),
-            const SizedBox(height: 6),
-            Text(
-              "ID : ${UserData.user!.stdId}",
-              style: TextStyle(
-                fontSize: 14,
-                fontWeight: FontWeight.w500,
-                color: Theme.of(context).colorScheme.scrim,
-              ),
-            ),
-
-            const SizedBox(height: 14),
-
             Container(
-              padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 8),
+              width: double.infinity,
+              padding: const EdgeInsets.all(20),
               decoration: BoxDecoration(
-                color: Color(0xFF22C55E),
+                color: colorScheme.primaryContainer,
                 borderRadius: BorderRadius.circular(20),
-                boxShadow: [
-                  BoxShadow(
-                    color: const Color(0xFF2E7D32).withOpacity(0.3),
-                    blurRadius: 8,
-                    offset: const Offset(0, 4),
+              ),
+              child: Column(
+                children: [
+                  /// Avatar
+                  Stack(
+                    alignment: Alignment.bottomRight,
+                    children: [
+                      Container(
+                        padding: const EdgeInsets.all(4),
+                        decoration: const BoxDecoration(
+                          shape: BoxShape.circle,
+                          color: Color(0xFF22C55E),
+                        ),
+                        child: CircleAvatar(
+                          radius: 52,
+                          backgroundImage: UserData.user!.image == "no image"
+                              ? AssetImage(
+                                  "Assets/images/defaultProfileImg.png",
+                                )
+                              : NetworkImage(
+                                  "$studentimageurl${UserData.user!.image}",
+                                ),
+                        ),
+                      ),
+                      Container(
+                        height: 22,
+                        width: 22,
+                        margin: EdgeInsets.only(bottom: 10),
+                        decoration: const BoxDecoration(
+                          color: Color(0xFF22C55E),
+                          shape: BoxShape.circle,
+                        ),
+                        child: const Icon(
+                          Icons.check,
+                          size: 14,
+                          color: Colors.white,
+                        ),
+                      ),
+                    ],
+                  ),
+
+                  const SizedBox(height: 14),
+                  Text(
+                    UserData.user!.stdName,
+                    style: TextStyle(
+                      fontSize: 20,
+                      fontWeight: FontWeight.w700,
+                      color: colorScheme.onTertiary,
+                    ),
+                  ),
+                  const SizedBox(height: 6),
+                  Text(
+                    "ID : ${UserData.user!.stdId}",
+                    style: TextStyle(
+                      fontSize: 14,
+                      fontWeight: FontWeight.w500,
+                      color: Theme.of(context).colorScheme.scrim,
+                    ),
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    UserData.user!.emailId == ""
+                        ? "No Email"
+                        : UserData.user!.emailId,
+                    style: TextStyle(fontSize: 14, color: Colors.grey),
+                  ),
+                  const SizedBox(height: 14),
+                  Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 16,
+                      vertical: 8,
+                    ),
+                    decoration: BoxDecoration(
+                      color: Color(0xFF22C55E),
+                      borderRadius: BorderRadius.circular(30),
+                    ),
+                    child: Text(
+                      "ACCOUNT STATUS: ACTIVE",
+                      style: TextStyle(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w700,
+                        color: Colors.white,
+                      ),
+                    ),
                   ),
                 ],
               ),
-              child: const Text(
-                'ACTIVE STUDENT',
-                style: TextStyle(
-                  fontWeight: FontWeight.w600,
-                  fontSize: 12,
-                  color: Colors.white, // সাদা টেক্সট
-                  letterSpacing: 0.5,
-                ),
-              ),
             ),
 
-            const SizedBox(height: 28),
+            const SizedBox(height: 16),
 
             /// 2FA Card
             _card(
@@ -217,7 +233,7 @@ class _StudentprofileState extends State<Studentprofile> {
               ),
             ),
 
-            const SizedBox(height: 28),
+            const SizedBox(height: 10),
 
             _sectionTitle('Academic Information', context),
             _infoTile(
@@ -248,7 +264,6 @@ class _StudentprofileState extends State<Studentprofile> {
               ],
             ),
 
-            const SizedBox(height: 28),
             _sectionTitle('Personal & Contact', context),
             _infoTile(
               icon: Icons.email,

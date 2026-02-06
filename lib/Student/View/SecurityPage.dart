@@ -1,22 +1,21 @@
-import 'dart:convert';
 import 'dart:developer';
 
 import 'package:edutech/Student/Controller/settingsScreenController.dart';
 import 'package:edutech/Student/View/ChangePassword.dart';
 import 'package:edutech/Student/View/TwoFactorPage.dart';
+import 'package:edutech/Student/widget/logoutDeviceDialog.dart';
 import 'package:edutech/Student/widget/otpDialog.dart';
 import 'package:edutech/Student/widget/snakebar.dart';
 import 'package:edutech/biometric_service.dart';
 import 'package:edutech/core/User_data.dart';
 import 'package:edutech/getController/getxController.dart';
-import 'package:edutech/url.dart';
 import 'package:flutter/material.dart';
 import 'package:geocoding/geocoding.dart';
+import 'package:get/get.dart';
 import 'package:get/get_instance/src/extension_instance.dart';
 import 'package:get/state_manager.dart';
 import 'package:percent_indicator/circular_percent_indicator.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:http/http.dart' as http;
 
 class Securitypage extends StatefulWidget {
   const Securitypage({super.key});
@@ -41,9 +40,6 @@ class _SecuritypageState extends State<Securitypage> {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setBool('biometricEnabled', value);
   }
-
-  // final deviceurl =
-  //     'http://cclmsit.com/CCLMSEdutech_ERP/public/api/students/devices/login-info';
 
   Future<String> getAddressFromLatLongRaw(double lat, double long) async {
     if (lat == 0.0 && long == 0.0) {
@@ -72,14 +68,51 @@ class _SecuritypageState extends State<Securitypage> {
   @override
   void initState() {
     super.initState();
+    getx.loadingFlag.value = false;
 
-    _loadBiometricState().then((_) {
+    _loadBiometricState().then((_) async {
       if (biometricEnabled) {
-        getx.privacyPercentage.value += 25;
-        biometricService.authenticate();
+        getx.privacyPercentage.value += 50;
+        if (await biometricService.authenticate()) {
+          showCustomSnackbar(
+            title: "Welcome Back",
+            subtitle: "Biometric authentication successful",
+            backgroundColor: Colors.green,
+            icon: Icons.check,
+          );
+        } else {
+          setState(() => biometricEnabled = false);
+          _saveBiometricState(false);
+          getx.privacyPercentage.value -= 50;
+          showCustomSnackbar(
+            title: "Authentication Failed",
+            subtitle: "Biometric authentication failed, disabled for security",
+            backgroundColor: Colors.redAccent,
+            icon: Icons.error,
+          );
+          Get.back();
+        }
       }
     });
     devicelogin();
+    if (isExpired(getx.two_factor_expires_at.value)) {
+      getx.privacyPercentage.value -= 50;
+      showCustomSnackbar(
+        title: "Two-Factor Expired",
+        subtitle:
+            "Please re-enable two-factor authentication for enhanced security",
+        backgroundColor: Colors.orangeAccent,
+        icon: Icons.warning,
+      );
+    } else {
+      getx.privacyPercentage.value += 50;
+    }
+  }
+
+  @override
+  void dispose() {
+    super.dispose();
+    getx.privacyPercentage.value = 0;
   }
 
   void devicelogin() async {
@@ -94,10 +127,6 @@ class _SecuritypageState extends State<Securitypage> {
         backgroundColor: colorScheme.primary,
         surfaceTintColor: Colors.transparent,
         elevation: 0,
-        leading: IconButton(
-          onPressed: () => Navigator.pop(context),
-          icon: Icon(Icons.arrow_back_ios_new, color: colorScheme.onTertiary),
-        ),
         centerTitle: true,
         title: Text(
           "Privacy & Security",
@@ -141,7 +170,7 @@ class _SecuritypageState extends State<Securitypage> {
                       animation: true,
                       circularStrokeCap: CircularStrokeCap.round,
                       backgroundColor: const Color(0xFFE6EAF2),
-                      progressColor: const Color(0xFF7CFC00),
+                      progressColor: Color(0xFF22C55E),
                       center: Column(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
@@ -316,17 +345,15 @@ class _SecuritypageState extends State<Securitypage> {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 _sectionTitle("ACTIVE SESSIONS"),
-                Text(
-                  "End All",
-                  style: TextStyle(
-                    fontWeight: FontWeight.w600,
-                    color: Theme.of(context).colorScheme.onTertiary,
-                  ),
-                ),
+                // Text(
+                //   "End All",
+                //   style: TextStyle(
+                //     fontWeight: FontWeight.w600,
+                //     color: Theme.of(context).colorScheme.onTertiary,
+                //   ),
+                // ),
               ],
             ),
-
-            const SizedBox(height: 12),
 
             Obx(
               () => getx.devicen.isEmpty
@@ -369,13 +396,13 @@ class _SecuritypageState extends State<Securitypage> {
                     ),
             ),
 
-            const SizedBox(height: 10),
-            const Center(
-              child: Text(
-                "Last security audit: Oct 24, 2023",
-                style: TextStyle(color: Colors.grey),
-              ),
-            ),
+            // const SizedBox(height: 10),
+            // const Center(
+            //   child: Text(
+            //     "Last security audit: Oct 24, 2023",
+            //     style: TextStyle(color: Colors.grey),
+            //   ),
+            // ),
             const SizedBox(height: 8),
             const Center(
               child: Text(
@@ -446,7 +473,7 @@ class _SecuritypageState extends State<Securitypage> {
     final circulercolor = Theme.of(context).colorScheme.surfaceDim;
     return ListTile(
       leading: CircleAvatar(
-        backgroundColor: circulercolor,
+        // backgroundColor: circulercolor,
         child: Icon(icon, color: Theme.of(context).colorScheme.onTertiary),
       ),
       title: Text(
@@ -523,19 +550,38 @@ class _SecuritypageState extends State<Securitypage> {
       margin: const EdgeInsets.symmetric(vertical: 5),
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: const Color(0xFF1A1D26),
-        borderRadius: BorderRadius.circular(30),
+        color: Theme.of(context).colorScheme.primaryContainer,
+        borderRadius: BorderRadius.circular(15),
       ),
       child: Row(
         children: [
-          Container(
-            width: 50,
-            height: 50,
-            decoration: BoxDecoration(
-              color: const Color(0xFF252936),
-              borderRadius: BorderRadius.circular(15),
-            ),
-            child: icondata(devicetype),
+          Stack(
+            clipBehavior: Clip.none,
+            children: [
+              Container(
+                width: 50,
+                height: 50,
+                decoration: BoxDecoration(
+                  color: const Color(0xFF252936),
+                  borderRadius: BorderRadius.circular(10),
+                ),
+                child: icondata(devicetype),
+              ),
+              if (status == "active")
+                Positioned(
+                  bottom: -2,
+                  right: -3,
+                  child: Container(
+                    width: 15,
+                    height: 15,
+                    decoration: BoxDecoration(
+                      color: Colors.greenAccent,
+                      shape: BoxShape.circle,
+                      border: Border.all(color: Colors.black, width: 2),
+                    ),
+                  ),
+                ),
+            ],
           ),
           const SizedBox(width: 15),
 
@@ -551,28 +597,14 @@ class _SecuritypageState extends State<Securitypage> {
                         devicename == "null" || devicename.isEmpty
                             ? "Unknown Device"
                             : devicename,
-                        style: const TextStyle(
-                          color: Colors.white,
+                        style: TextStyle(
+                          color: Theme.of(context).colorScheme.onTertiary,
                           fontSize: 18,
                           fontWeight: FontWeight.bold,
                         ),
                         overflow: TextOverflow.ellipsis,
                       ),
                     ),
-                    const SizedBox(width: 8),
-
-                    Container(
-                      width: 8,
-                      height: 8,
-                      decoration: BoxDecoration(
-                        color: status == 'active'
-                            ? Color(0xFF6EDC00)
-                            : Colors.red,
-                        shape: BoxShape.circle,
-                      ),
-                    ),
-
-                    const SizedBox(width: 8),
                   ],
                 ),
 
@@ -632,25 +664,30 @@ class _SecuritypageState extends State<Securitypage> {
           ),
           ElevatedButton(
             onPressed: () async {
-              log(index.toString());
-              await SettingsScreenController.forgetpassword();
-              getx.device_id.value = getx.devicen[index]['device_id'];
-              getx.index.value = index;
-              var result = await otpDialog(
+              showLogoutOtpConfirmation(
                 context,
-                getx.data.value,
-                "Securitypage",
+                UserData.user!.emailId,
+                () async {
+                  await SettingsScreenController.deviceLogoutOtp();
+                  getx.device_id.value = getx.devicen[index]['device_id'];
+                  getx.index.value = index;
+                  var result = await otpDialog(
+                    context,
+                    getx.data.value,
+                    "Securitypage",
+                  );
+                  if (result == true) {
+                    SettingsScreenController.devicecheck();
+                  }
+                  await SettingsScreenController.devicecheck();
+                },
               );
-              if (result == true) {
-                SettingsScreenController.devicecheck();
-              }
-              await SettingsScreenController.devicecheck();
             },
             style: ElevatedButton.styleFrom(
-              backgroundColor: const Color(0xFFADFF2F),
+              backgroundColor: const Color.fromARGB(169, 244, 67, 54),
               foregroundColor: Colors.black,
               shape: ContinuousRectangleBorder(
-                borderRadius: BorderRadiusGeometry.circular(30),
+                borderRadius: BorderRadiusGeometry.circular(15),
               ),
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
               elevation: 0,
@@ -665,7 +702,13 @@ class _SecuritypageState extends State<Securitypage> {
                 //         ),
                 //       )
                 //     :
-                Text("End", style: TextStyle(fontWeight: FontWeight.bold)),
+                Text(
+                  "Logout",
+                  style: TextStyle(
+                    fontWeight: FontWeight.bold,
+                    color: Colors.white,
+                  ),
+                ),
           ),
         ],
       ),

@@ -46,7 +46,7 @@ class _ChangepasswordState extends State<Changepassword> {
   void onNewPasswordChanged(String value) {
     getx.newPassText.value = value;
     // Strength Validation Logic
-    getx.hasMinLength.value = value.length >= 8;
+    getx.hasMinLength.value = value.length >= 6;
     getx.hasUppercase.value = value.contains(RegExp(r'[A-Z]'));
     getx.hasNumber.value = value.contains(RegExp(r'[0-9]'));
     getx.hasSpecialChar.value = value.contains(
@@ -63,20 +63,27 @@ class _ChangepasswordState extends State<Changepassword> {
         newPassCtrl.text,
         confirmPassCtrl.text,
       );
-
       if (result["status"]) {
-        // currentPassFocus.unfocus();
-        // newPassFocus.unfocus();
-        // confirmPassFocus.unfocus();
-        currentPassCtrl.clear();
-        newPassCtrl.clear();
+        confirmPassFocus.unfocus();
+        currentPassFocus.unfocus();
+        newPassFocus.unfocus();
         confirmPassCtrl.clear();
-        _formKey.currentState!.reset();
+        currentPassCtrl.text = "";
+        newPassCtrl.text = "";
+        confirmPassCtrl.text = "";
+        // _formKey.currentState?.reset();
+
+        // reset getx state
+        getx.newPassText.value = "";
+        getx.confirmPassText.value = "";
+
         getx.hasMinLength.value = false;
         getx.hasUppercase.value = false;
         getx.hasNumber.value = false;
         getx.hasSpecialChar.value = false;
-        getx.hasSpecialChar.value = false;
+
+        getx.loadingFlag.value = false;
+        setState(() {});
       }
       showCustomSnackbar(
         title: !result["status"] ? "Failed" : "Sucess",
@@ -95,6 +102,13 @@ class _ChangepasswordState extends State<Changepassword> {
     getx.hasUppercase.value = false;
     getx.hasNumber.value = false;
     getx.hasSpecialChar.value = false;
+    currentPassCtrl.dispose();
+    newPassCtrl.dispose();
+    confirmPassCtrl.dispose();
+
+    currentPassFocus.dispose();
+    newPassFocus.dispose();
+    confirmPassFocus.dispose();
     super.dispose();
   }
 
@@ -106,10 +120,6 @@ class _ChangepasswordState extends State<Changepassword> {
     return Scaffold(
       appBar: AppBar(
         elevation: 0,
-        leading: IconButton(
-          onPressed: () => Get.back(),
-          icon: const Icon(Icons.arrow_back_ios_new),
-        ),
         title: Text(
           "Change Password",
           style: TextStyle(
@@ -149,8 +159,8 @@ class _ChangepasswordState extends State<Changepassword> {
                   onEyeClick: () => getx.showCurrent.toggle(),
                   bgColor: fieldColor,
                   textColor: cs,
-                  validator: (val) =>
-                      val!.isEmpty ? "Current password required" : null,
+                  // validator: (val) =>
+                  //     val!.isEmpty ? "Current password required" : null,
                 ),
               ),
 
@@ -264,7 +274,7 @@ class _ChangepasswordState extends State<Changepassword> {
                               ),
                               const SizedBox(height: 12),
                               _reqRow(
-                                "At least 8 characters long",
+                                "At least 6 characters long",
                                 getx.hasMinLength.value,
                                 cs,
                               ),
@@ -402,7 +412,7 @@ class _ChangepasswordState extends State<Changepassword> {
       style: TextStyle(color: textColor),
       obscureText: !isVisible,
       onChanged: onChanged,
-      maxLength: 8,
+      maxLength: 6,
       cursorColor: Colors.blue,
       focusNode: focusNodeController,
       decoration: InputDecoration(

@@ -70,7 +70,7 @@ class _StudentDashboardState extends State<StudentDashboard> {
           child: Container(
             padding: const EdgeInsets.fromLTRB(24, 40, 24, 30),
             decoration: BoxDecoration(
-              color: Colors.white,
+              color: Theme.of(context).colorScheme.primaryContainer,
               borderRadius: BorderRadius.circular(22),
             ),
             child: Column(
@@ -78,9 +78,13 @@ class _StudentDashboardState extends State<StudentDashboard> {
               children: [
                 const Icon(Icons.verified_user, size: 50, color: Colors.green),
                 const SizedBox(height: 20),
-                const Text(
+                Text(
                   "Enhance Your Security",
-                  style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
+                  style: TextStyle(
+                    fontSize: 22,
+                    fontWeight: FontWeight.bold,
+                    color: Theme.of(context).colorScheme.onTertiary,
+                  ),
                 ),
                 const SizedBox(height: 10),
                 const Text(
@@ -91,7 +95,9 @@ class _StudentDashboardState extends State<StudentDashboard> {
                 const SizedBox(height: 20),
                 ElevatedButton(
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFF5CFF1A),
+                    backgroundColor: getx.isdarkMode.value
+                        ? const Color.fromARGB(255, 64, 171, 21)
+                        : const Color(0xFF5CFF1A),
                     minimumSize: const Size(double.infinity, 50),
                   ),
                   onPressed: () async {
@@ -108,7 +114,12 @@ class _StudentDashboardState extends State<StudentDashboard> {
                     await _dismiss2FADialog();
                     Get.back();
                   },
-                  child: const Text("Remind Me Later"),
+                  child: Text(
+                    "Remind Me Later",
+                    style: TextStyle(
+                      color: Theme.of(context).colorScheme.onTertiary,
+                    ),
+                  ),
                 ),
               ],
             ),
@@ -311,9 +322,7 @@ class _StudentDashboardState extends State<StudentDashboard> {
                 ),
               ],
             ),
-
-            const SizedBox(height: 25),
-
+            const SizedBox(height: 15),
             // 3. Quick Actions Grid
             GridView.builder(
               shrinkWrap: true,
@@ -322,7 +331,7 @@ class _StudentDashboardState extends State<StudentDashboard> {
                 crossAxisCount: 4,
                 mainAxisSpacing: 10,
                 crossAxisSpacing: 10,
-                childAspectRatio: MediaQuery.heightOf(context) / 1200, //edited
+                childAspectRatio: MediaQuery.heightOf(context) / 1000, //edited
               ),
               itemCount: actions.length,
               itemBuilder: (context, i) {
@@ -357,7 +366,7 @@ class _StudentDashboardState extends State<StudentDashboard> {
               },
             ),
 
-            const SizedBox(height: 25),
+            const SizedBox(height: 15),
 
             // 4. Deadlines List
             Row(

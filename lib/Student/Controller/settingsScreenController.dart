@@ -17,7 +17,7 @@ class SettingsScreenController {
   static Future changePasswordFun(oldPass, newPass, confirmPass) async {
     try {
       String token = UserData.token.toString();
-      String student_id = UserData.user!.stdId.toString();
+      String student_id = UserData.user!.id.toString();
       final response = await http.post(
         Uri.parse("${studenturl}change-password"),
         headers: {
@@ -32,6 +32,7 @@ class SettingsScreenController {
           "new_password_confirmation": confirmPass.toString(),
         },
       );
+      log(response.body.toString());
       getx.loadingFlag.value = false;
       return jsonDecode(response.body);
     } catch (err) {
@@ -39,8 +40,6 @@ class SettingsScreenController {
       return err;
     }
   }
- 
-
 
   //========== 2FA Authontication Start ==================
   static Future enabled2FaAuth(BuildContext context) async {
@@ -147,11 +146,10 @@ class SettingsScreenController {
   //========== 2FA Authontication End ==================
 
   // ================= Logout Function Other Device Start ==================
-  
+
   // ================= Logout Function Other Device End ==================
 
-
- static  Future<void> devicecheck() async {
+  static Future<void> devicecheck() async {
     var token = UserData.token;
     var id = UserData.user;
     var Stu_id = id!.id;
@@ -171,7 +169,6 @@ class SettingsScreenController {
         var ligindevise = devicename['login_devices'];
 
         getx.devicen.value = ligindevise['devices'];
-       
       } else {
         log(response.body.toString());
       }
@@ -180,34 +177,51 @@ class SettingsScreenController {
     }
   }
 
-
- static Future forgetpassword() async {
+  static Future deviceLogoutOtp() async {
     try {
       final Stu_Id = UserData.user!.stdId;
       log(Stu_Id.toString());
-
+      getx.loadingFlag.value = true;
       final response = await http.post(
         Uri.parse("${studenturl}forgot-password"),
         headers: {'Content-Type': 'application/json'},
         body: jsonEncode({'student_code': Stu_Id}),
       );
+      var datared;
       if (response.statusCode == 200) {
-        var datared = jsonDecode(response.body);
-        getx.isloding.value = false;
-        
-         getx.data.value = datared['otp'].toString();
-          // Status = datared['status'].toString();
-       
+        getx.loadingFlag.value = false;
+        datared = jsonDecode(response.body);
 
+        getx.data.value = datared['otp'].toString();
+        showCustomSnackbar(
+          title: "Sucess",
+          subtitle: "Otp Send Successfully on your EmailId",
+          backgroundColor: Colors.blue,
+          icon: Icons.check_circle_outline_outlined,
+        );
         log(datared.toString());
+      } else {
+        getx.isloding.value = false;
+        showCustomSnackbar(
+          title: "Failed",
+          subtitle: datared["message"],
+          backgroundColor: Colors.red,
+          icon: Icons.check_circle_outline_outlined,
+        );
       }
     } catch (e) {
       log(e.toString());
+      getx.loadingFlag.value = false;
+      showCustomSnackbar(
+        title: "Failed",
+        subtitle: "Server Error",
+        backgroundColor: Colors.red,
+        icon: Icons.check_circle_outline_outlined,
+      );
     }
   }
 
-
- static Future Studentforgetpassword(String id) async {
+  static Future Studentforgetpassword(String id) async {
     try {
       final Stu_Id = id;
       final response = await http.post(
@@ -217,12 +231,11 @@ class SettingsScreenController {
       );
       if (response.statusCode == 200) {
         var datared = jsonDecode(response.body);
-       
-         getx. otpdata.value = datared['otp'].toString();
-          getx. otpStatus.value = datared['status'].toString();
-          var studeid = datared['student'];
-          getx.StudentId.value = studeid['student_id'];
-       
+
+        getx.otpdata.value = datared['otp'].toString();
+        getx.otpStatus.value = datared['status'].toString();
+        var studeid = datared['student'];
+        getx.StudentId.value = studeid['student_id'];
 
         log(datared.toString());
       }
@@ -230,5 +243,4 @@ class SettingsScreenController {
       log(e.toString());
     }
   }
-
 }
