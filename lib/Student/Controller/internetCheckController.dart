@@ -1,76 +1,57 @@
-// import 'dart:async';
-// import 'dart:developer';
-// import 'package:edutech/Student/Controller/internetCheck.dart';
-// import 'package:flutter/services.dart';
-// import 'package:get/get.dart';
-// import 'package:connectivity_plus/connectivity_plus.dart';
+import 'dart:async';
+import 'package:connectivity_plus/connectivity_plus.dart';
+import 'package:edutech/Student/Controller/internetCheck.dart';
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 
-// class Internetcheckcontroller extends GetxController {
-//   @override
-//   void onInit() {
-//     super.onInit();
-//     ever(checkInterNet, (bool hasInternet) {
-//       if (!hasInternet) {
-//         Get.to(
-//           () => const NetworkLostScreen(),
-//           transition: Transition.fade,
-//           routeName: '/network-lost',
-//         );
-//       } else {
-//         if (Get.currentRoute == '/network-lost') {
-//           Get.back();
-//         }
-//       }
-//     });
-//   }
-//   List<ConnectivityResult> _connectionStatus = [ConnectivityResult.none];
-//   final Connectivity connectivity = Connectivity();
-//   // late StreamSubscription<List<ConnectivityResult>> _connectivitySubscription;
+class NetworkController extends GetxController {
+  final Connectivity _connectivity = Connectivity();
+  late StreamSubscription<List<ConnectivityResult>> _streamSubscription;
 
-//   Future<void> initConnectivity() async {
-//     late List<ConnectivityResult> result;
-//     // Platform messages may fail, so we use a try/catch PlatformException.
-//     try {
-//       result = await connectivity.checkConnectivity();
-//     } on PlatformException catch (e) {
-//       log('Couldn\'t check connectivity status', error: e);
-//       return;
-//     }
+  var isConnected = true.obs;
+  bool _dialogOpen = false;
 
-//     return updateConnectionStatus(result);
-//   }
+  @override
+  void onInit() {
+    super.onInit();
+    _checkInitialConnection();
+    _streamSubscription = _connectivity.onConnectivityChanged.listen(
+      _updateConnectionStatus,
+    );
+  }
 
-//   Future<void> updateConnectionStatus(List<ConnectivityResult> result) async {
-//     _connectionStatus = result;
-//     //   final bool data =
-//     //       _connectionStatus.isNotEmpty &&
-//     //       _connectionStatus[0] != ConnectivityResult.none;
-//     //   getxObj.checkInterNet.value = data;
-//   }
-// }
+  Future<void> _checkInitialConnection() async {
+    List<ConnectivityResult> results = await _connectivity.checkConnectivity();
+    _updateConnectionStatus(results);
+  }
 
-// // List<ConnectivityResult> _connectionStatus = [ConnectivityResult.none];
-// // final Connectivity connectivity = Connectivity();
-// // // late StreamSubscription<List<ConnectivityResult>> _connectivitySubscription;
+  void _updateConnectionStatus(List<ConnectivityResult> results) {
+    if (results.contains(ConnectivityResult.none)) {
+      isConnected.value = false;
 
-// // Future<void> initConnectivity() async {
-// //   late List<ConnectivityResult> result;
-// //   // Platform messages may fail, so we use a try/catch PlatformException.
-// //   try {
-// //     result = await connectivity.checkConnectivity();
-// //   } on PlatformException catch (e) {
-// //     log('Couldn\'t check connectivity status', error: e);
-// //     return;
-// //   }
+      if (!_dialogOpen) {
+        _dialogOpen = true;
+        Get.dialog(const NetworkLostScreen(), barrierDismissible: false);
+      }
+    } else {
+      isConnected.value = true;
 
-// //   return updateConnectionStatus(result);
-// // }
+      if (_dialogOpen) {
+        _dialogOpen = false;
+        Get.back(); // dialog close
+      }
+    }
+  }
 
-// // Future<void> updateConnectionStatus(List<ConnectivityResult> result) async {
-// //   // final getxObj = Get.find<getController>();
-// //   _connectionStatus = result;
-// //   //   final bool data =
-// //   //       _connectionStatus.isNotEmpty &&
-// //   //       _connectionStatus[0] != ConnectivityResult.none;
-// //   //   getxObj.checkInterNet.value = data;
-// // }
+  @override
+  void onClose() {
+    _streamSubscription.cancel();
+    super.onClose();
+  }
+}
+
+class DependencyInjection {
+  static void init() {
+    Get.put(NetworkController(), permanent: true);
+  }
+}

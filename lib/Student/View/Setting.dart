@@ -249,10 +249,7 @@ class _SettingState extends State<Setting> {
 
                   InkWell(
                     onTap: () {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(builder: (context) => Securitypage()),
-                      );
+                      Get.to(() => Securitypage());
                     },
                     child: SettingsTile(
                       icon: Icons.lock_outline,
