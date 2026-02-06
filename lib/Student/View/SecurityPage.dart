@@ -8,6 +8,7 @@ import 'package:edutech/biometric_service.dart';
 import 'package:edutech/core/User_data.dart';
 import 'package:edutech/getController/getxController.dart';
 import 'package:flutter/material.dart';
+import 'package:geocoding/geocoding.dart';
 import 'package:get/get_instance/src/extension_instance.dart';
 import 'package:get/state_manager.dart';
 import 'package:percent_indicator/circular_percent_indicator.dart';
@@ -49,7 +50,6 @@ class _SecuritypageState extends State<Securitypage> {
     var token = UserData.token;
     var id = UserData.user;
     var Stu_id = id!.id;
-
     log(id.toString());
     try {
       final response = await http.post(
@@ -76,6 +76,30 @@ class _SecuritypageState extends State<Securitypage> {
     }
   }
 
+  Future<String> getAddressFromLatLongRaw(double lat, double long) async {
+    if (lat == 0.0 && long == 0.0) {
+      return "Location unavailable";
+    }
+
+    try {
+      List<Placemark> placemarks = await placemarkFromCoordinates(lat, long);
+      if (placemarks.isNotEmpty) {
+        Placemark p = placemarks.first;
+        String city = p.locality ?? p.subAdministrativeArea ?? "";
+        String country = p.country ?? "";
+
+        if (city.isNotEmpty && country.isNotEmpty) {
+          return "$city, $country";
+        } else {
+          return city + country;
+        }
+      }
+      return "Address not found";
+    } catch (e) {
+      return "Location Error";
+    }
+  }
+
   @override
   void initState() {
     super.initState();
@@ -96,7 +120,6 @@ class _SecuritypageState extends State<Securitypage> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
-
     return Scaffold(
       appBar: AppBar(
         backgroundColor: colorScheme.primary,
@@ -337,21 +360,44 @@ class _SecuritypageState extends State<Securitypage> {
 
             const SizedBox(height: 12),
 
-            ListView.builder(
-              physics: NeverScrollableScrollPhysics(),
-              itemCount: devicen.length,
-              shrinkWrap: true,
-              itemBuilder: (context, index) {
-                return _sessionTile(
-                  "${devicen[index]['device_name']}",
-                  "${devicen[index]['device_type']}",
-                  "${devicen[index]['last_seen_at']}",
-                  context,
-                );
-              },
-            ),
+            devicen.isEmpty
+                ? Center(
+                    child: SizedBox(
+                      height: 100,
+                      child: Text(
+                        "No device login",
+                        style: TextStyle(
+                          color: Theme.of(context).colorScheme.onTertiary,
+                        ),
+                      ),
+                    ),
+                  )
+                : ListView.builder(
+                    physics: NeverScrollableScrollPhysics(),
+                    itemCount: devicen.length,
+                    shrinkWrap: true,
+                    itemBuilder: (context, index) {
+                      double longitude =
+                          (devicen[index]['longitude'] as num?)?.toDouble() ??
+                          0.0;
 
-            const SizedBox(height: 32),
+                      log(longitude.toString());
+                      // double douLong = longtude.toDouble();
+                      double latitude =
+                          (devicen[index]['latitude'] as num?)?.toDouble() ??
+                          0.0;
+                      return _sessionTile(
+                        "${devicen[index]['device_name']}",
+                        "${devicen[index]['device_type']}",
+                        "${devicen[index]['last_seen_at']}",
+                        longitude,
+                        latitude,
+                        context,
+                      );
+                    },
+                  ),
+
+            const SizedBox(height: 10),
             const Center(
               child: Text(
                 "Last security audit: Oct 24, 2023",
@@ -495,10 +541,12 @@ class _SecuritypageState extends State<Securitypage> {
     String devicename,
     String devicetype,
     String lastseen,
+    double long,
+    double lat,
     BuildContext context,
   ) {
     return Container(
-      margin: EdgeInsets.symmetric(vertical: 5),
+      margin: const EdgeInsets.symmetric(vertical: 5),
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: const Color(0xFF1A1D26),
@@ -524,16 +572,20 @@ class _SecuritypageState extends State<Securitypage> {
               children: [
                 Row(
                   children: [
-                    Text(
-                      devicename,
-                      style: TextStyle(
-                        color: Colors.white,
-                        fontSize: 18,
-                        fontWeight: FontWeight.bold,
+                    Expanded(
+                      child: Text(
+                        devicename == "null" || devicename.isEmpty
+                            ? "Unknown Device"
+                            : devicename,
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontSize: 18,
+                          fontWeight: FontWeight.bold,
+                        ),
+                        overflow: TextOverflow.ellipsis,
                       ),
                     ),
                     const SizedBox(width: 8),
-
                     Container(
                       width: 8,
                       height: 8,
@@ -544,32 +596,68 @@ class _SecuritypageState extends State<Securitypage> {
                     ),
                   ],
                 ),
-                Text(
-                  "${devicetype}.${lastseen}",
-                  style: TextStyle(color: Colors.grey, fontSize: 14),
+
+                SizedBox(
+                  width: 150,
+                  child: Text(
+                    "${devicetype == "null" ? "Device" : devicetype} • $lastseen",
+                    style: const TextStyle(color: Colors.grey, fontSize: 14),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
                 ),
                 const SizedBox(height: 4),
+
                 Row(
-                  children: const [
-                    Icon(Icons.location_on, color: Colors.grey, size: 14),
-                    SizedBox(width: 4),
-                    Text(
-                      "Dhaka, Bangladesh",
-                      style: TextStyle(color: Colors.grey, fontSize: 12),
+                  children: [
+                    const Icon(Icons.location_on, color: Colors.grey, size: 14),
+                    const SizedBox(width: 4),
+                    Expanded(
+                      child: FutureBuilder<String>(
+                        future: getAddressFromLatLongRaw(lat, long),
+                        builder: (context, snapshot) {
+                          if (snapshot.connectionState ==
+                              ConnectionState.waiting) {
+                            return const Text(
+                              "Finding location...",
+                              style: TextStyle(
+                                color: Colors.grey,
+                                fontSize: 12,
+                              ),
+                            );
+                          }
+                          if (snapshot.hasError) {
+                            return const Text(
+                              "Location Error",
+                              style: TextStyle(
+                                color: Colors.redAccent,
+                                fontSize: 12,
+                              ),
+                            );
+                          }
+                          return Text(
+                            snapshot.data ?? "Unknown",
+                            style: const TextStyle(
+                              color: Colors.grey,
+                              fontSize: 12,
+                            ),
+                            overflow: TextOverflow.ellipsis,
+                          );
+                        },
+                      ),
                     ),
                   ],
                 ),
               ],
             ),
           ),
-
           ElevatedButton(
             onPressed: () {},
             style: ElevatedButton.styleFrom(
               backgroundColor: const Color(0xFFADFF2F),
               foregroundColor: Colors.black,
-              shape: StadiumBorder(),
-              padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
+              shape: const StadiumBorder(),
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
               elevation: 0,
             ),
             child: const Text(
@@ -581,24 +669,25 @@ class _SecuritypageState extends State<Securitypage> {
       ),
     );
   }
-}
 
-bool isExpired(String dateTime) {
-  if (dateTime == "") {
-    return false;
+  bool isExpired(String dateTime) {
+    if (dateTime == "") {
+      return false;
+    }
+    DateTime expiry = DateTime.parse(dateTime.replaceAll(' ', 'T'));
+    DateTime now = DateTime.now();
+    return now.isAfter(expiry);
   }
-  DateTime expiry = DateTime.parse(dateTime.replaceAll(' ', 'T'));
-  DateTime now = DateTime.now();
-  return now.isAfter(expiry);
-}
 
-icondata(String devisetype) {
-  if (devisetype == 'android') {
-    return Icon(Icons.phone_iphone, color: Colors.white70, size: 28);
-  } else if (devisetype == 'desktop') {
-    return Icon(Icons.desktop_mac_outlined, color: Colors.white70, size: 28);
+  icondata(String devisetype) {
+    if (devisetype == 'android') {
+      return Icon(Icons.android_rounded, color: Colors.white70, size: 28);
+    } else if (devisetype == 'desktop') {
+      return Icon(Icons.desktop_mac_outlined, color: Colors.white70, size: 28);
+    } else if (devisetype == 'ios') {
+      return Icon(Icons.phone_iphone);
+    } else {
+      return Icon(Icons.help_outline);
+    }
   }
-  //  else if (devisetype == 'ios') {
-  //   return Icon(CupertinoIcons.settings)
-  // }
 }
