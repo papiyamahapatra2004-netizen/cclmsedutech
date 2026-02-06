@@ -31,6 +31,7 @@ class UserModel {
   final String practicalTime;
   final String two_factor_key;
   final String two_factor_expires_at;
+  final String device_id;
   UserModel({
     required this.id,
     required this.status,
@@ -64,6 +65,7 @@ class UserModel {
     required this.practicalTime,
     required this.two_factor_key,
     required this.two_factor_expires_at,
+    required this.device_id,
   });
 
   factory UserModel.fromJson(Map<String, dynamic> json) {
@@ -120,6 +122,7 @@ class UserModel {
       practicalTime: json['practicalTime']?.toString() ?? "",
       two_factor_key: json['two_factor_key']?.toString() ?? "",
       two_factor_expires_at: json['two_factor_expires_at']?.toString() ?? "",
+      device_id: json['device_id']?.toString() ?? "",
     );
   }
 }

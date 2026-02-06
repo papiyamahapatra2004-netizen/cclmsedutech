@@ -88,12 +88,12 @@ class LoginController {
     try {
       final device = await getDeviceInfo();
       final location = await getLocation();
-      deviceid.value = device["device_id"];
+      // deviceid.value = device["device_id"];
       // log(device["device_type"]);
       // log(location["latitude"].toString());
       // log(device["device_name"]);
       // log(location["longitude"].toString());
-      log(deviceid.toString());
+      // log(deviceid.toString());
       //========== Login Api Call Start=========
       final response = await http.post(
         Uri.parse("${studenturl}login"),
