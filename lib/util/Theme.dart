@@ -43,6 +43,7 @@ class Appcolor {
     surfaceBright: Color.fromARGB(255, 50, 55, 61),
   );
   static final ThemeData lightthem = ThemeData(
+    
     bottomAppBarTheme: BottomAppBarThemeData(color: Colors.white),
 
     useMaterial3: true,
@@ -54,9 +55,9 @@ class Appcolor {
     // iconTheme: IconThemeData(color: dark.onTertiary, size: 25),
   );
   static final ThemeData darkthem = ThemeData(
-    // popupMenuTheme: PopupMenuThemeData(),
+    
     bottomAppBarTheme: BottomAppBarThemeData(color: dark.primaryContainer),
-  
+
     useMaterial3: true,
     colorScheme: dark,
     scaffoldBackgroundColor: dark.surface,

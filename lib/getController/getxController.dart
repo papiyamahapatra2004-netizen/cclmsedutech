@@ -59,6 +59,10 @@ class GetController extends GetxController {
   RxBool loginAlertSwitch = false.obs;
   RxBool previcyShild = false.obs;
 
+  RxString data = ''.obs;
+  RxString otpdata = ''.obs;
+  RxString otpStatus = ''.obs;
+
   // ================================Getx Fees Controller===========
 
   RxInt days = 0.obs;

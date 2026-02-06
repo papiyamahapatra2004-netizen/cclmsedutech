@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:developer';
 import 'package:edutech/Student/Controller/LoginController.dart';
+import 'package:edutech/Student/Controller/settingsScreenController.dart';
 import 'package:edutech/Student/widget/otpDialog.dart';
 import 'package:edutech/Student/widget/snakebar.dart';
 import 'package:edutech/getController/getxController.dart';
@@ -16,8 +17,6 @@ class StudentForgotPassword extends StatefulWidget {
   State<StudentForgotPassword> createState() => _StudentForgotPasswordState();
 }
 
-String data = '';
-String Status = '';
 final getx = Get.find<GetController>();
 
 class _StudentForgotPasswordState extends State<StudentForgotPassword> {
@@ -25,31 +24,6 @@ class _StudentForgotPasswordState extends State<StudentForgotPassword> {
   //     'http://cclmsit.com/CCLMSEdutech_ERP/public/api/students/forgot-password';
   final GlobalKey<FormState> forgotPasswordKey = GlobalKey<FormState>();
   final idEmailController = TextEditingController();
-
-  Future forgetpassword(String id) async {
-    try {
-      final Stu_Id = id;
-      final response = await http.post(
-        Uri.parse("${studenturl}forgot-password"),
-        headers: {'Content-Type': 'application/json'},
-        body: jsonEncode({'student_code': Stu_Id}),
-      );
-      if (response.statusCode == 200) {
-        var datared = jsonDecode(response.body);
-        getx.isloding.value = false;
-        setState(() {
-          data = datared['otp'].toString();
-          Status = datared['status'].toString();
-          var studeid = datared['student'];
-          getx.StudentId.value = studeid['student_id'];
-        });
-
-        log(datared.toString());
-      }
-    } catch (e) {
-      log(e.toString());
-    }
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -290,8 +264,10 @@ class _StudentForgotPasswordState extends State<StudentForgotPassword> {
                             ),
                             onPressed: () async {
                               if (forgotPasswordKey.currentState!.validate()) {
-                                await forgetpassword(idEmailController.text);
-                                if (Status == '') {
+                                await SettingsScreenController.Studentforgetpassword(
+                                  idEmailController.text,
+                                );
+                                if (getx.otpStatus.value == '') {
                                   showCustomSnackbar(
                                     title: 'Sudent ID',
                                     subtitle: "Student Id Not Found",
@@ -301,11 +277,11 @@ class _StudentForgotPasswordState extends State<StudentForgotPassword> {
                                 } else {
                                   otpDialog(
                                     context,
-                                    data,
+                                    getx.otpdata.value,
                                     'StudentForgotPassword',
                                   );
-                                  log(Status);
-                                  Status = '';
+                                 
+                                  getx.otpStatus.value = '';
                                 }
                               }
                               // if (controller.isLoading) return;

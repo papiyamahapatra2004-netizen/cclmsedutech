@@ -152,7 +152,7 @@ class _StudentDashboardState extends State<StudentDashboard> {
         "icon": Icons.group,
         "label": "Batch",
         "color": const Color(0xFFC585FE),
-        "page": () =>  AllBatchesPage(token: UserData.token!),
+        "page": () => AllBatchesPage(token: UserData.token!),
       },
       {
         "icon": Icons.calendar_month_outlined,
@@ -624,6 +624,7 @@ int getTotalAttendancePercentageInt() {
 }
 
 bool isExpired(String dateTime) {
+  if (dateTime.isEmpty) return true;
   DateTime expiry = DateTime.parse(dateTime.replaceAll(' ', 'T'));
   return DateTime.now().isAfter(expiry);
 }
