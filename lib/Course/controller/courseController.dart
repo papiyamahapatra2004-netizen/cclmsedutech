@@ -9,6 +9,7 @@ class Coursecontroller extends GetxController {
   var allData = Rxn<CourseModel>();
   var filteredCourses = [].obs;
   RxInt selectedIndex = (-1).obs;
+RxString course_Id = ''.obs;
 
   ///====================== Course Dashboard Data =====================
   Future<CourseModel> fetchData() async {
@@ -34,37 +35,6 @@ class Coursecontroller extends GetxController {
   }
 
   ///====================== Course Dashboard Search funtion =====================
-  void searchCourse(String keyword) {
-    log(keyword);
-    if (keyword.isEmpty) {
-      filteredCourses.value = allData.value!.allCourses;
-      return;
-    }
-    log(keyword);
-    // keyword = keyword.toLowerCase();
-    // final lowercaseKeyword = keyword.toLowerCase();
-
-    // filteredCourses.value = allData.value!.allCourses.where((course) {
-    //   // Check course code
-    //   final bool courseCodeMatch =
-    //       course['course_code']?.toString().toLowerCase().contains(
-    //         lowercaseKeyword,
-    //       ) ??
-    //       false;
-
-    //   // Check lessons list
-    //   final List lessons = course['lessons'] ?? [];
-    //   final bool lessonMatch = lessons.any((lesson) {
-    //     return lesson['lesson_title']?.toString().toLowerCase().contains(
-    //           lowercaseKeyword,
-    //         ) ??
-    //         false;
-    //   });
-
-    //   return courseCodeMatch || lessonMatch;
-    // }).toList();
-  }
-
   ///====================== Course Details Data =====================
   Future<CourseData> getCourseDetails({required String courseId}) async {
     final String token = '82|2mfPpCf3WriYcWE6tMoE7Cp81ufxZ84O3Rb994xf7f32f40d';
@@ -90,9 +60,11 @@ class Coursecontroller extends GetxController {
     }
   }
 
-  //====================== Download pdf funtion =============================
+  //====================== Download pdf variable =============================
   var isDownloading = false.obs;
   var progressString = "".obs;
+
+    
 
  
 }

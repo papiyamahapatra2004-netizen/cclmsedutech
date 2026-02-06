@@ -1,15 +1,19 @@
+import 'dart:convert';
 import 'dart:developer';
 
 import 'package:edutech/Student/View/ChangePassword.dart';
 import 'package:edutech/Student/View/TwoFactorPage.dart';
 import 'package:edutech/Student/widget/snakebar.dart';
 import 'package:edutech/biometric_service.dart';
+import 'package:edutech/core/User_data.dart';
 import 'package:edutech/getController/getxController.dart';
 import 'package:flutter/material.dart';
+import 'package:geocoding/geocoding.dart';
 import 'package:get/get_instance/src/extension_instance.dart';
 import 'package:get/state_manager.dart';
 import 'package:percent_indicator/circular_percent_indicator.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:http/http.dart' as http;
 
 class Securitypage extends StatefulWidget {
   const Securitypage({super.key});
@@ -18,7 +22,11 @@ class Securitypage extends StatefulWidget {
   State<Securitypage> createState() => _SecuritypageState();
 }
 
+List devicen = [];
+
 class _SecuritypageState extends State<Securitypage> {
+  var devicecount;
+
   final getx = Get.find<GetController>();
   bool biometricEnabled = false;
 
@@ -35,21 +43,83 @@ class _SecuritypageState extends State<Securitypage> {
     await prefs.setBool('biometricEnabled', value);
   }
 
+  final deviceurl =
+      'http://cclmsit.com/CCLMSEdutech_ERP/public/api/students/devices/login-info';
+
+  Future<void> devicecheck() async {
+    var token = UserData.token;
+    var id = UserData.user;
+    var Stu_id = id!.id;
+    log(id.toString());
+    try {
+      final response = await http.post(
+        Uri.parse(deviceurl),
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': 'Bearer $token',
+        },
+        body: jsonEncode({'student_id': Stu_id}),
+      );
+
+      if (response.statusCode == 200) {
+        var devicename = jsonDecode(response.body);
+        var ligindevise = devicename['login_devices'];
+        setState(() {
+          devicecount = ligindevise['count'];
+          devicen = ligindevise['devices'];
+        });
+      } else {
+        log(response.body.toString());
+      }
+    } catch (e) {
+      log("Error connecting to server: ${e.toString()}");
+    }
+  }
+
+  Future<String> getAddressFromLatLongRaw(double lat, double long) async {
+    if (lat == 0.0 && long == 0.0) {
+      return "Location unavailable";
+    }
+
+    try {
+      List<Placemark> placemarks = await placemarkFromCoordinates(lat, long);
+      if (placemarks.isNotEmpty) {
+        Placemark p = placemarks.first;
+        String city = p.locality ?? p.subAdministrativeArea ?? "";
+        String country = p.country ?? "";
+
+        if (city.isNotEmpty && country.isNotEmpty) {
+          return "$city, $country";
+        } else {
+          return city + country;
+        }
+      }
+      return "Address not found";
+    } catch (e) {
+      return "Location Error";
+    }
+  }
+
   @override
   void initState() {
     super.initState();
+
     _loadBiometricState().then((_) {
       if (biometricEnabled) {
         getx.privacyPercentage.value += 25;
         biometricService.authenticate();
       }
     });
+    devicelogin();
+  }
+
+  void devicelogin() async {
+    await devicecheck();
   }
 
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
-
     return Scaffold(
       appBar: AppBar(
         backgroundColor: colorScheme.primary,
@@ -289,14 +359,45 @@ class _SecuritypageState extends State<Securitypage> {
             ),
 
             const SizedBox(height: 12),
-            _sessionTile("iPhone 15 Pro", "London, UK • Active Now", context),
-            _sessionTile(
-              "MacBook Pro M3",
-              "Manchester, UK • 2 hours ago",
-              context,
-            ),
 
-            const SizedBox(height: 32),
+            devicen.isEmpty
+                ? Center(
+                    child: SizedBox(
+                      height: 100,
+                      child: Text(
+                        "No device login",
+                        style: TextStyle(
+                          color: Theme.of(context).colorScheme.onTertiary,
+                        ),
+                      ),
+                    ),
+                  )
+                : ListView.builder(
+                    physics: NeverScrollableScrollPhysics(),
+                    itemCount: devicen.length,
+                    shrinkWrap: true,
+                    itemBuilder: (context, index) {
+                      double longitude =
+                          (devicen[index]['longitude'] as num?)?.toDouble() ??
+                          0.0;
+
+                      log(longitude.toString());
+                      // double douLong = longtude.toDouble();
+                      double latitude =
+                          (devicen[index]['latitude'] as num?)?.toDouble() ??
+                          0.0;
+                      return _sessionTile(
+                        "${devicen[index]['device_name']}",
+                        "${devicen[index]['device_type']}",
+                        "${devicen[index]['last_seen_at']}",
+                        longitude,
+                        latitude,
+                        context,
+                      );
+                    },
+                  ),
+
+            const SizedBox(height: 10),
             const Center(
               child: Text(
                 "Last security audit: Oct 24, 2023",
@@ -436,51 +537,157 @@ class _SecuritypageState extends State<Securitypage> {
     );
   }
 
-  Widget _sessionTile(String device, String location, BuildContext context) {
-    final theme = Theme.of(context);
-    final colorScheme = theme.colorScheme;
+  Widget _sessionTile(
+    String devicename,
+    String devicetype,
+    String lastseen,
+    double long,
+    double lat,
+    BuildContext context,
+  ) {
     return Container(
-      margin: const EdgeInsets.only(bottom: 12),
+      margin: const EdgeInsets.symmetric(vertical: 5),
       padding: const EdgeInsets.all(16),
-      decoration: _cardDecoration(context),
+      decoration: BoxDecoration(
+        color: const Color(0xFF1A1D26),
+        borderRadius: BorderRadius.circular(30),
+      ),
       child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                device,
-                style: TextStyle(
-                  fontWeight: FontWeight.w600,
-                  color: Theme.of(context).colorScheme.onTertiary,
+          Container(
+            width: 50,
+            height: 50,
+            decoration: BoxDecoration(
+              color: const Color(0xFF252936),
+              borderRadius: BorderRadius.circular(15),
+            ),
+            child: icondata(devicetype),
+          ),
+          const SizedBox(width: 15),
+
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        devicename == "null" || devicename.isEmpty
+                            ? "Unknown Device"
+                            : devicename,
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontSize: 18,
+                          fontWeight: FontWeight.bold,
+                        ),
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                    Container(
+                      width: 8,
+                      height: 8,
+                      decoration: const BoxDecoration(
+                        color: Color(0xFF6EDC00),
+                        shape: BoxShape.circle,
+                      ),
+                    ),
+                  ],
                 ),
-              ),
-              const SizedBox(height: 4),
-              Text(location, style: const TextStyle(color: Colors.grey)),
-            ],
+
+                SizedBox(
+                  width: 150,
+                  child: Text(
+                    "${devicetype == "null" ? "Device" : devicetype} • $lastseen",
+                    style: const TextStyle(color: Colors.grey, fontSize: 14),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
+                const SizedBox(height: 4),
+
+                Row(
+                  children: [
+                    const Icon(Icons.location_on, color: Colors.grey, size: 14),
+                    const SizedBox(width: 4),
+                    Expanded(
+                      child: FutureBuilder<String>(
+                        future: getAddressFromLatLongRaw(lat, long),
+                        builder: (context, snapshot) {
+                          if (snapshot.connectionState ==
+                              ConnectionState.waiting) {
+                            return const Text(
+                              "Finding location...",
+                              style: TextStyle(
+                                color: Colors.grey,
+                                fontSize: 12,
+                              ),
+                            );
+                          }
+                          if (snapshot.hasError) {
+                            return const Text(
+                              "Location Error",
+                              style: TextStyle(
+                                color: Colors.redAccent,
+                                fontSize: 12,
+                              ),
+                            );
+                          }
+                          return Text(
+                            snapshot.data ?? "Unknown",
+                            style: const TextStyle(
+                              color: Colors.grey,
+                              fontSize: 12,
+                            ),
+                            overflow: TextOverflow.ellipsis,
+                          );
+                        },
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            ),
           ),
           ElevatedButton(
-            style: ElevatedButton.styleFrom(
-              backgroundColor: colorScheme.tertiary,
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(20),
-              ),
-            ),
             onPressed: () {},
-            child: const Text("End"),
+            style: ElevatedButton.styleFrom(
+              backgroundColor: const Color(0xFFADFF2F),
+              foregroundColor: Colors.black,
+              shape: const StadiumBorder(),
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+              elevation: 0,
+            ),
+            child: const Text(
+              "End",
+              style: TextStyle(fontWeight: FontWeight.bold),
+            ),
           ),
         ],
       ),
     );
   }
-}
 
-bool isExpired(String dateTime) {
-  if (dateTime == "") {
-    return false;
+  bool isExpired(String dateTime) {
+    if (dateTime == "") {
+      return false;
+    }
+    DateTime expiry = DateTime.parse(dateTime.replaceAll(' ', 'T'));
+    DateTime now = DateTime.now();
+    return now.isAfter(expiry);
   }
-  DateTime expiry = DateTime.parse(dateTime.replaceAll(' ', 'T'));
-  DateTime now = DateTime.now();
-  return now.isAfter(expiry);
+
+  icondata(String devisetype) {
+    if (devisetype == 'android') {
+      return Icon(Icons.android_rounded, color: Colors.white70, size: 28);
+    } else if (devisetype == 'desktop') {
+      return Icon(Icons.desktop_mac_outlined, color: Colors.white70, size: 28);
+    } else if (devisetype == 'ios') {
+      return Icon(Icons.phone_iphone);
+    } else {
+      return Icon(Icons.help_outline);
+    }
+  }
 }

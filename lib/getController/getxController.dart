@@ -152,5 +152,6 @@ class GetController extends GetxController {
 
   // ===============fees Controller Finished==========
 
-  
+  //================= Privacy And Security ================
+  var address = "Searching...".obs;
 }
