@@ -32,6 +32,7 @@ class _ExamPortalScreenState extends State<ExamPortalScreen> {
     await ExamController.getExamData(UserData.user!.id, UserData.token);
     getx.getxExamList.value = Examportaldata.expamportaldatas!.exams;
     log(getx.getxExamList.toString());
+    log(UserData.token.toString());
     setState(() {
       isLoad = false;
     });
@@ -137,7 +138,7 @@ Widget ExamCard(Map data, context) {
   String status = data['exam_status'] ?? "";
   String startDate = data['start_date'] ?? "";
   String endDate = data['end_date'] ?? "";
-  // log(DateFormat("dd-MM-yy").parse(startDate).toString());
+  log(DateFormat("dd-MM-yy").parse(startDate).toString());
 
   return Container(
     margin: const EdgeInsets.only(bottom: 16),
