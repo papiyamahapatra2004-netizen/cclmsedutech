@@ -1,10 +1,7 @@
-import 'dart:developer';
-
 import 'package:edutech/Batch/View/BatchAllViewStudent.dart';
 import 'package:edutech/Course/View/CourseDashboard.dart';
 import 'package:edutech/Student/Controller/examController.dart';
 import 'package:edutech/Student/View/AttendanceView.dart';
-import 'package:edutech/Student/View/LMSView.dart';
 import 'package:edutech/Student/View/PaymentDetails.dart';
 import 'package:edutech/Student/View/Setting.dart';
 import 'package:edutech/Student/View/StudentProfile.dart';
@@ -28,200 +25,41 @@ class StudentDashboard extends StatefulWidget {
 }
 
 class _StudentDashboardState extends State<StudentDashboard> {
-  Future<bool> canShow2FADialog() async {
-    final prefs = await SharedPreferences.getInstance();
+  final getx = Get.find<GetController>();
 
-    if (isTwoFactorEnabled(UserData.user?.two_factor_key)) {
-      return false;
+  @override
+  void initState() {
+    super.initState();
+    // Fetch Exam Data
+    if (UserData.user != null) {
+      ExamController.getExamData(UserData.user!.id, UserData.token);
     }
 
+    // 2FA Check Logic
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      if (await _canShow2FADialog() &&
+          isExpired(getx.two_factor_expires_at.value)) {
+        _showEnable2FADialog(context);
+      }
+    });
+  }
+
+  // --- 2FA Logic ---
+  Future<bool> _canShow2FADialog() async {
+    final prefs = await SharedPreferences.getInstance();
+    if (UserData.user?.two_factor_key != null &&
+        UserData.user!.two_factor_key.isNotEmpty) {
+      return false;
+    }
     return !(prefs.getBool('2fa_dialog_dismissed') ?? false);
   }
 
-  Future<void> dismiss2FADialog() async {
+  Future<void> _dismiss2FADialog() async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setBool('2fa_dialog_dismissed', true);
   }
 
-  bool isTwoFactorEnabled(String? twoFactorKey) {
-    if (twoFactorKey == "" || twoFactorKey == null) {
-      return false;
-    }
-    return true;
-  }
-
-  void showEnable2FADialog(BuildContext context) {
-    if (isTwoFactorEnabled(UserData.user?.two_factor_key)) {
-      showDialog(
-        context: context,
-        barrierDismissible: false,
-        builder: (context) {
-          return Dialog(
-            backgroundColor: Colors.transparent,
-            insetPadding: const EdgeInsets.symmetric(horizontal: 18),
-            child: Container(
-              decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(22),
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.black.withOpacity(.2),
-                    blurRadius: 30,
-                    offset: const Offset(0, 20),
-                  ),
-                ],
-              ),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Padding(
-                    padding: const EdgeInsets.fromLTRB(16, 14, 16, 10),
-                    child: Row(
-                      children: [
-                        InkWell(
-                          onTap: () => Navigator.pop(context),
-                          child: const Icon(Icons.arrow_back_ios_new, size: 18),
-                        ),
-                        const Spacer(),
-                        const Text(
-                          "CCLMS EDUTECH",
-                          style: TextStyle(
-                            fontWeight: FontWeight.w700,
-                            fontSize: 15,
-                          ),
-                        ),
-                        const Spacer(),
-                      ],
-                    ),
-                  ),
-
-                  const Divider(height: 1),
-
-                  Padding(
-                    padding: const EdgeInsets.fromLTRB(24, 26, 24, 28),
-                    child: Column(
-                      children: [
-                        // Shield Icon
-                        Container(
-                          height: 72,
-                          width: 72,
-                          decoration: BoxDecoration(
-                            color: const Color(0xFFF1F8F4),
-                            shape: BoxShape.circle,
-                          ),
-                          child: Center(
-                            child: Icon(
-                              Icons.verified_user,
-                              size: 40,
-                              color: Colors.lightGreen.shade600,
-                            ),
-                          ),
-                        ),
-
-                        const SizedBox(height: 22),
-
-                        const Text(
-                          "Security Verification",
-                          style: TextStyle(
-                            fontSize: 22,
-                            fontWeight: FontWeight.w800,
-                          ),
-                        ),
-
-                        const SizedBox(height: 12),
-
-                        const Text(
-                          "To further secure your account, a 6-digit\nverification code has been sent to your\nregistered email: al***@cclms.com",
-                          textAlign: TextAlign.center,
-                          style: TextStyle(
-                            fontSize: 14,
-                            height: 1.6,
-                            color: Color(0xFF6B7280),
-                          ),
-                        ),
-
-                        const SizedBox(height: 26),
-
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: List.generate(
-                            6,
-                            (index) => Container(
-                              margin: const EdgeInsets.symmetric(horizontal: 6),
-                              height: 12,
-                              width: 12,
-                              decoration: BoxDecoration(
-                                color: Colors.grey.shade400,
-                                shape: BoxShape.circle,
-                              ),
-                            ),
-                          ),
-                        ),
-
-                        const SizedBox(height: 26),
-
-                        SizedBox(
-                          width: double.infinity,
-                          height: 54,
-                          child: ElevatedButton(
-                            style: ElevatedButton.styleFrom(
-                              backgroundColor: const Color(0xFF0F172A),
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(14),
-                              ),
-                              elevation: 0,
-                            ),
-                            onPressed: () {
-                              // Verify OTP
-                            },
-                            child: const Text(
-                              "Verify Account",
-                              style: TextStyle(
-                                fontSize: 17,
-                                fontWeight: FontWeight.w700,
-                                color: Colors.white,
-                              ),
-                            ),
-                          ),
-                        ),
-
-                        const SizedBox(height: 18),
-
-                        TextButton(
-                          onPressed: () {
-                            // Resend OTP
-                          },
-                          child: const Text(
-                            "Resend Code",
-                            style: TextStyle(
-                              fontSize: 15,
-                              fontWeight: FontWeight.w600,
-                              color: Colors.black,
-                            ),
-                          ),
-                        ),
-
-                        const SizedBox(height: 10),
-
-                        const Text(
-                          "PROTECTED BY CCLMS SECURITY",
-                          style: TextStyle(
-                            fontSize: 11,
-                            letterSpacing: 2,
-                            color: Color(0xFF9CA3AF),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          );
-        },
-      );
-    }
-
+  void _showEnable2FADialog(BuildContext context) {
     showDialog(
       context: context,
       barrierDismissible: false,
@@ -229,906 +67,527 @@ class _StudentDashboardState extends State<StudentDashboard> {
         return Dialog(
           backgroundColor: Colors.transparent,
           insetPadding: const EdgeInsets.symmetric(horizontal: 20),
-          child: Stack(
-            children: [
-              Container(
-                padding: const EdgeInsets.fromLTRB(24, 40, 24, 30),
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.circular(22),
+          child: Container(
+            padding: const EdgeInsets.fromLTRB(24, 40, 24, 30),
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(22),
+            ),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const Icon(Icons.verified_user, size: 50, color: Colors.green),
+                const SizedBox(height: 20),
+                const Text(
+                  "Enhance Your Security",
+                  style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
                 ),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Container(
-                      width: 90,
-                      height: 90,
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        color: const Color(0xFF0E2246),
-                        border: Border.all(
-                          color: const Color(0xFF1F4D3B),
-                          width: 4,
-                        ),
-                      ),
-                      child: Center(
-                        child: Container(
-                          width: 46,
-                          height: 46,
-                          decoration: const BoxDecoration(
-                            color: Color(0xFF5CFF1A),
-                            shape: BoxShape.circle,
-                          ),
-                          child: const Icon(
-                            Icons.lock,
-                            size: 26,
-                            color: Color(0xFF0E2246),
-                          ),
-                        ),
-                      ),
-                    ),
-
-                    const SizedBox(height: 28),
-
-                    const Text(
-                      "Enhance Your\nSecurity",
-                      textAlign: TextAlign.center,
-                      style: TextStyle(
-                        fontSize: 26,
-                        fontWeight: FontWeight.w700,
-                        color: Color(0xFF0E2246),
-                        height: 1.3,
-                        fontFamily: "Serif",
-                      ),
-                    ),
-
-                    const SizedBox(height: 18),
-
-                    const Text(
-                      "Protect your CCLMS EDUTECH account. Enabling 2FA adds an extra layer of protection by sending a secure code to your registered email during login.",
-                      textAlign: TextAlign.center,
-                      style: TextStyle(
-                        fontSize: 15,
-                        height: 1.6,
-                        color: Color(0xFF5A6B84),
-                      ),
-                    ),
-
-                    const SizedBox(height: 28),
-
-                    SizedBox(
-                      width: double.infinity,
-                      height: 52,
-                      child: ElevatedButton(
-                        style: ElevatedButton.styleFrom(
-                          backgroundColor: const Color(0xFF5CFF1A),
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(14),
-                          ),
-                          elevation: 0,
-                        ),
-                        onPressed: () async {
-                          await dismiss2FADialog();
-                          Navigator.pop(context);
-                          // Call Enable 2FA API here
-                        },
-
-                        child: const Text(
-                          "Enable Now",
-                          style: TextStyle(
-                            fontSize: 18,
-                            fontWeight: FontWeight.w700,
-                            color: Color(0xFF0E2246),
-                          ),
-                        ),
-                      ),
-                    ),
-
-                    const SizedBox(height: 18),
-
-                    TextButton(
-                      onPressed: () async {
-                        await dismiss2FADialog();
-                        Navigator.pop(context);
-                      },
-
-                      child: const Text(
-                        "Remind Me Later",
-                        style: TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.w600,
-                          color: Color(0xFF0E2246),
-                        ),
-                      ),
-                    ),
-                  ],
+                const SizedBox(height: 10),
+                const Text(
+                  "Enable 2FA for better protection.",
+                  textAlign: TextAlign.center,
+                  style: TextStyle(color: Colors.grey),
                 ),
-              ),
-
-              Positioned(
-                top: 12,
-                right: 12,
-                child: InkWell(
-                  onTap: () async {
-                    await dismiss2FADialog();
-                    Navigator.pop(context);
+                const SizedBox(height: 20),
+                ElevatedButton(
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: const Color(0xFF5CFF1A),
+                    minimumSize: const Size(double.infinity, 50),
+                  ),
+                  onPressed: () async {
+                    await _dismiss2FADialog();
+                    Get.back();
                   },
-
-                  child: const Icon(
-                    Icons.close,
-                    size: 22,
-                    color: Color(0xFF0E2246),
+                  child: const Text(
+                    "Enable Now",
+                    style: TextStyle(color: Colors.black),
                   ),
                 ),
-              ),
-            ],
+                TextButton(
+                  onPressed: () async {
+                    await _dismiss2FADialog();
+                    Get.back();
+                  },
+                  child: const Text("Remind Me Later"),
+                ),
+              ],
+            ),
           ),
         );
       },
     );
   }
-
-  @override
-  void initState() {
-    ExamController.getExamData(UserData.user!.id, UserData.token);
-    super.initState();
-  }
-
-  void auth2FaDialog() async {
-    final prefs = await SharedPreferences.getInstance();
-
-    WidgetsBinding.instance.addPostFrameCallback((_) async {
-      if (await canShow2FADialog() &&
-          isExpired(getx.two_factor_expires_at.value)) {
-        showEnable2FADialog(context);
-      }
-    });
-  }
-
-  final getx = Get.find<GetController>();
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context).colorScheme;
 
+    // Quick Action Items Data
+    final actions = [
+      {
+        "icon": Icons.account_balance_wallet,
+        "label": "Fees",
+        "color": const Color(0xFF61A5FD),
+        "page": () => Paymentdetails(token: UserData.token!),
+      },
+      {
+        "icon": Icons.menu_book,
+        "label": "Courses",
+        "color": const Color(0xFF818CF5),
+        "page": () => const CourseDashboard(),
+      },
+      {
+        "icon": Icons.assignment_turned_in,
+        "label": "Results",
+        "color": const Color(0xFF4BE188),
+        "page": () => const Studentresultview(),
+      },
+      {
+        "icon": Icons.description,
+        "label": "Exam",
+        "color": const Color(0xFFFB923D),
+        "page": () => const ExamPortalScreen(),
+      },
+      {
+        "icon": Icons.group,
+        "label": "Batch",
+        "color": const Color(0xFFC585FE),
+        "page": () =>  AllBatchesPage(token: UserData.token!),
+      },
+      {
+        "icon": Icons.calendar_month_outlined,
+        "label": "Attendance",
+        "color": const Color(0xFFF670B4),
+        "page": () => const Attendanceview(),
+      },
+      {
+        "icon": Icons.verified,
+        "label": "Certificate",
+        "color": const Color(0xFFFB923D),
+        "page": () => const CertificateScreen(),
+      },
+    ];
+
     return Scaffold(
       backgroundColor: theme.surface,
+      // --- Top App Bar ---
       appBar: AppBar(
         backgroundColor: theme.surface,
-        surfaceTintColor: theme.surface,
-        title: _topBar(),
-      ),
-      body: SingleChildScrollView(
-        padding: const EdgeInsets.all(12),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
+        automaticallyImplyLeading: false,
+        title: Row(
           children: [
-            _profileCard(),
-            const SizedBox(height: 18),
-            // _gpaCard(),
-            // const SizedBox(height: 18),
-            _statsRow(),
-            const SizedBox(height: 22),
-            _quickActions(),
-            const SizedBox(height: 22),
-            _deadlines(),
-            const SizedBox(height: 18),
-            _upcomingClass(),
-            const SizedBox(height: 100),
-          ],
-        ),
-      ),
-    );
-  }
-
-  //  Top Bar
-  Widget _topBar() {
-    final theme = Theme.of(context).colorScheme;
-    return Row(
-      children: [
-        const CircleAvatar(
-          radius: 22,
-          backgroundColor: Color(0xFF1E3A8A),
-          child: Text("C", style: TextStyle(color: Colors.white, fontSize: 20)),
-        ),
-        const SizedBox(width: 12),
-        Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              "CCLMS EduTech",
-              style: TextStyle(fontSize: 12, color: theme.onTertiary),
-            ),
-            Text(
-              "Student Portal",
-              style: TextStyle(
-                fontSize: 16,
-                fontWeight: FontWeight.w600,
-                color: theme.onTertiary,
+            const CircleAvatar(
+              radius: 20,
+              backgroundColor: Color(0xFF1E3A8A),
+              child: Text(
+                "C",
+                style: TextStyle(color: Colors.white, fontSize: 18),
               ),
             ),
-          ],
-        ),
-        const Spacer(),
-
-        Stack(
-          children: [
-            IconButton(
-              onPressed: () {},
-              icon: Icon(Icons.notifications_none, color: theme.onTertiary),
-            ),
-            Positioned(
-              right: 10,
-              top: 10,
-              child: Container(
-                height: 8,
-                width: 8,
-                decoration: const BoxDecoration(
-                  color: Colors.green,
-                  shape: BoxShape.circle,
-                ),
-              ),
-            ),
-          ],
-        ),
-      ],
-    );
-  }
-
-  //  Profile
-  Widget _profileCard() {
-    final theme = Theme.of(context).colorScheme;
-    return Row(
-      children: [
-        /// Avatar
-        Stack(
-          alignment: Alignment.bottomRight,
-          children: [
-            Container(
-              padding: const EdgeInsets.all(3),
-              decoration: const BoxDecoration(
-                shape: BoxShape.circle,
-                color: Color(0xFF8CF400),
-              ),
-              child: CircleAvatar(
-                radius: 25,
-                backgroundImage: UserData.user!.image == "no image"
-                    ? AssetImage("Assets/images/defaultProfileImg.png")
-                    : NetworkImage("$studentimageurl${UserData.user!.image}"),
-              ),
-            ),
-            Container(
-              height: 15,
-              width: 15,
-              margin: EdgeInsets.only(bottom: 6),
-              decoration: const BoxDecoration(
-                color: Color(0xFF22C55E),
-                shape: BoxShape.circle,
-              ),
-              child: const Icon(Icons.check, size: 14, color: Colors.white),
-            ),
-          ],
-        ),
-        const SizedBox(width: 14),
-        Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              UserData.user!.stdName,
-              style: TextStyle(
-                fontSize: 20,
-                fontWeight: FontWeight.bold,
-                color: theme.onTertiary,
-              ),
-            ),
-            Row(
+            const SizedBox(width: 12),
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 8,
-                    vertical: 3,
-                  ),
-                  decoration: BoxDecoration(
-                    color: const Color(0xFF1E3A8A),
-                    borderRadius: BorderRadius.circular(6),
-                  ),
-                  child: Text(
-                    UserData.user!.batchName,
-                    style: TextStyle(
-                      color: Colors.white,
-                      fontSize: 12,
-                      fontWeight: FontWeight.w500,
-                    ),
-                  ),
-                ),
-                const SizedBox(width: 8),
                 Text(
-                  UserData.user!.stdId,
-                  style: TextStyle(color: Colors.grey, fontSize: 12),
+                  "CCLMS EduTech",
+                  style: TextStyle(fontSize: 12, color: theme.onTertiary),
                 ),
-              ],
-            ),
-          ],
-        ),
-      ],
-    );
-  }
-
-  //  GPA Card
-  Widget _gpaCard() {
-    return Container(
-      padding: const EdgeInsets.all(20),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(22),
-        gradient: getx.isdarkMode.value
-            ? LinearGradient(
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-                colors: [
-                  Color(0xFF0E1A1F),
-                  Color(0xFF13262C),
-                  Color(0xFF18352F),
-                ],
-              )
-            : LinearGradient(colors: [Color(0xFF1E3A8A), Color(0xFF1E4FFF)]),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.7),
-            blurRadius: 18,
-            offset: Offset(0, 8),
-          ),
-          BoxShadow(
-            color: Color(0xFF8DFF1A).withValues(alpha: 0.25),
-            blurRadius: 2,
-            spreadRadius: 1,
-          ),
-        ],
-      ),
-      child: Row(
-        children: [
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: const [
-              Text(
-                "CUMULATIVE GPA",
-                style: TextStyle(
-                  color: Colors.white70,
-                  fontWeight: FontWeight.w500,
-                ),
-              ),
-              SizedBox(height: 10),
-              Row(
-                children: [
-                  Text(
-                    "3.85",
-                    style: TextStyle(
-                      fontSize: 38,
-                      fontWeight: FontWeight.bold,
-                      color: Colors.white,
-                    ),
-                  ),
-                  Text(
-                    " / 4.0",
-                    style: TextStyle(
-                      color: Colors.white70,
-                      fontWeight: FontWeight.w500,
-                    ),
-                  ),
-                ],
-              ),
-              SizedBox(height: 6),
-              Text(
-                "+0.12 this sem",
-                style: TextStyle(
-                  color: Colors.lightGreenAccent,
-                  fontWeight: FontWeight.w500,
-                ),
-              ),
-            ],
-          ),
-          const Spacer(),
-          SizedBox(
-            height: 90,
-            width: 90,
-            child: CircularProgressIndicator(
-              value: .85,
-              strokeWidth: 8,
-              backgroundColor: Colors.white24,
-              valueColor: AlwaysStoppedAnimation(Colors.lightGreenAccent),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  // Attendance & Marks
-  Widget _statsRow() {
-    return Row(
-      children: [
-        _statCard(
-          "ATTENDANCE",
-          "${getTotalAttendancePercentageInt()}%",
-          "STABLE",
-          Colors.green,
-          Icons.calendar_month,
-        ),
-        const SizedBox(width: 14),
-        _statCard(
-          "INTERNAL MARKS",
-          "88%",
-          "AVG +12%",
-          Colors.orange,
-          Icons.bar_chart,
-        ),
-      ],
-    );
-  }
-
-  Widget _statCard(
-    String title,
-    String value,
-    String badge,
-    Color badgeColor,
-    IconData icon,
-  ) {
-    final theme = Theme.of(context).colorScheme;
-    return Expanded(
-      child: Container(
-        padding: const EdgeInsets.all(18),
-        decoration: BoxDecoration(
-          color: theme.primaryContainer,
-          borderRadius: BorderRadius.circular(18),
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              children: [
-                Icon(icon, size: 20, color: badgeColor),
-                const SizedBox(width: 6),
-                const Spacer(),
-                Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 8,
-                    vertical: 3,
-                  ),
-                  decoration: BoxDecoration(
-                    color: badgeColor.withValues(alpha: .15),
-                    borderRadius: BorderRadius.circular(8),
-                  ),
-                  child: Text(
-                    badge,
-                    style: TextStyle(fontSize: 10, color: badgeColor),
-                  ),
-                ),
-              ],
-            ),
-            const SizedBox(height: 14),
-            Text(
-              title,
-              style: const TextStyle(fontSize: 12, color: Colors.grey),
-            ),
-            const SizedBox(height: 14),
-            Text(
-              value,
-              style: TextStyle(
-                fontSize: 28,
-                fontWeight: FontWeight.bold,
-                color: badgeColor,
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  Widget _quickActions() {
-    final theme = Theme.of(context).colorScheme;
-    final items = [
-      Icons.account_balance_wallet,
-      Icons.menu_book,
-      Icons.assignment_turned_in,
-      Icons.description,
-      Icons.group,
-      Icons.calendar_month_outlined,
-      Icons.verified,
-    ];
-    final colors = [
-      Color(0xFF61A5FD),
-      Color(0xFF818CF5),
-      Color(0xFF4BE188),
-      Color(0xFFFB923D),
-      Color(0xFFC585FE),
-      Color(0xFFF670B4),
-      Color(0xFFFB923D),
-    ];
-    final labels = [
-      "Fees",
-      "Courses",
-      "Results",
-      "Exam",
-      "Batch",
-      "Attendance",
-      "Certificate",
-    ];
-
-    return GridView.builder(
-      shrinkWrap: true,
-      physics: const NeverScrollableScrollPhysics(),
-      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-        crossAxisCount: 4,
-        mainAxisSpacing: 16,
-        crossAxisSpacing: 16,
-        childAspectRatio: 0.85,
-      ),
-      itemCount: labels.length,
-      itemBuilder: (context, i) {
-        return InkWell(
-          onTap: () {
-            if (labels[i] == "Fees") {
-              Get.to(() => Paymentdetails(token: UserData.token!));
-            } else if (labels[i] == "Courses") {
-              Get.to(() => CourseDashboard());
-            } else if (labels[i] == "Results") {
-              Get.to(() => Studentresultview());
-            } else if (labels[i] == "Batch") {
-
-              Get.to(() => AllBatchesPage( token: UserData.token!));
-             
-
-            } else if (labels[i] == "Attendance") {
-              Get.to(() => Attendanceview());
-            } else if (labels[i] == "Certificate") {
-              Get.to(() => CertificateScreen());
-            } else if (labels[i] == "Exam") {
-              Get.to(() => ExamPortalScreen());
-            }
-          },
-          borderRadius: BorderRadius.circular(30),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              CircleAvatar(
-                radius: 26,
-                backgroundColor: Theme.of(context).colorScheme.primaryContainer,
-                child: Icon(items[i], color: colors[i]),
-              ),
-              const SizedBox(height: 6),
-              Text(
-                labels[i],
-                style: TextStyle(fontSize: 12, color: theme.onTertiary),
-                textAlign: TextAlign.center,
-              ),
-            ],
-          ),
-        );
-      },
-    );
-  }
-
-  //  Deadlines
-  Widget _deadlines() {
-    final theme = Theme.of(context).colorScheme;
-    final theoryDays = UserData.user!.theoryWeekday.split(",");
-    final theoryStartTime = UserData.user!.theoryStartTime.split(",");
-    final theoryEndTime = UserData.user!.theoryEndTime.split(",");
-    final practicalDays = UserData.user!.practicalDay.split(",");
-    final practicalTime = UserData.user!.practicalTime.split(",");
-    return Column(
-      children: [
-        Row(
-          children: [
-            Text(
-              "Deadlines",
-              style: TextStyle(
-                fontSize: 20,
-                fontWeight: FontWeight.bold,
-                color: theme.onTertiary,
-              ),
-            ),
-          ],
-        ),
-        const SizedBox(height: 14),
-        // ======= Theroy ===========
-        ListView.builder(
-          shrinkWrap: true,
-          physics: const NeverScrollableScrollPhysics(),
-          itemCount: theoryDays.length,
-          itemBuilder: (context, index) {
-            DateTime today = DateTime.now(); // Current date & time
-            //  Day name
-            String dayName = DateFormat('EEEE').format(today);
-
-            final day = theoryDays[index];
-            DateTime startingTime = DateFormat(
-              "HH:mm:ss",
-            ).parse(theoryStartTime[index]);
-            DateTime endingTime = DateFormat(
-              "HH:mm:ss",
-            ).parse(theoryEndTime[index]);
-            // ============== Check if the Student Attend or Not ==============
-            return _deadlineItem(
-              day.toString(),
-              "Theory",
-              "Start- ${DateFormat('hh:mm a').format(startingTime)}\t End- ${DateFormat('hh:mm a').format(endingTime)}",
-              dayName.toLowerCase() == day.toLowerCase()
-                  ? "Today"
-                  : isMondayAlreadyPassed()
-                  ? currentWeekIsMondayAttended()
-                        ? "Attend"
-                        : "Not Attend"
-                  : "PENDING",
-
-              dayName.toLowerCase() == day.toLowerCase()
-                  ? Colors.green
-                  : isMondayAlreadyPassed()
-                  ? currentWeekIsMondayAttended()
-                        ? Colors.blue
-                        : Colors.red
-                  : Colors.orange,
-            );
-          },
-        ),
-        const SizedBox(height: 10),
-
-        // ======= Practical ===========
-        // ListView.builder(
-        //   shrinkWrap: true,
-        //   itemCount: practicalDays.length,
-        //   itemBuilder: (context, index) {
-        //     DateTime today = DateTime.now(); // Current date & time
-        //     //  Day name
-        //     String dayName = DateFormat('EEEE').format(today);
-
-        //     final day = theoryDays[index];
-        //     DateTime labTime = DateFormat(
-        //       "HH:mm:ss",
-        //     ).parse(practicalTime[index]);
-
-        //     return _deadlineItem(
-        //       day.toString(),
-        //       "Lab",
-        //       "Lab Complex - ${labTime}",
-        //       dayName.toLowerCase() == day.toLowerCase() ? "Today" : "PENDING",
-        //       dayName.toLowerCase() == day.toLowerCase()
-        //           ? Colors.green
-        //           : Colors.orange,
-        //     );
-        //   },
-        // ),
-      ],
-    );
-  }
-
-  Widget _deadlineItem(
-    String date,
-    String title,
-    String sub,
-    String tag,
-    Color color,
-  ) {
-    final theme = Theme.of(context).colorScheme;
-    return Container(
-      padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(
-        color: theme.primaryContainer,
-        borderRadius: BorderRadius.circular(16),
-      ),
-      child: Row(
-        children: [
-          Column(
-            children: date.split(" ").map((e) {
-              return SizedBox(
-                width: 75,
-                child: Text(
-                  e,
+                Text(
+                  "Student Portal",
                   style: TextStyle(
+                    fontSize: 16,
                     fontWeight: FontWeight.bold,
                     color: theme.onTertiary,
                   ),
                 ),
-              );
-            }).toList(),
+              ],
+            ),
+            const Spacer(),
+            IconButton(
+              onPressed: () => Get.to(() => const Studentprofile()),
+              icon: Icon(Icons.person_outline, color: theme.onTertiary),
+            ),
+            IconButton(
+              onPressed: () => Get.to(() => const Studentprofile()),
+              icon: Icon(Icons.notifications_none, color: theme.onTertiary),
+            ),
+          ],
+        ),
+      ),
+
+      // --- Body ---
+      body: SingleChildScrollView(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            // 1. Profile Card
+            if (UserData.user != null)
+              Row(
+                children: [
+                  Stack(
+                    alignment: Alignment.bottomRight,
+                    children: [
+                      CircleAvatar(
+                        radius: 30,
+                        backgroundColor: const Color(0xFF8CF400),
+                        child: CircleAvatar(
+                          radius: 27,
+                          backgroundImage: UserData.user!.image == "no image"
+                              ? const AssetImage(
+                                  "Assets/images/defaultProfileImg.png",
+                                )
+                              : NetworkImage(
+                                      "$studentimageurl${UserData.user!.image}",
+                                    )
+                                    as ImageProvider,
+                        ),
+                      ),
+                      const CircleAvatar(
+                        radius: 8,
+                        backgroundColor: Color(0xFF22C55E),
+                        child: Icon(Icons.check, size: 10, color: Colors.white),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(width: 14),
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        UserData.user!.stdName,
+                        style: TextStyle(
+                          fontSize: 18,
+                          fontWeight: FontWeight.bold,
+                          color: theme.onTertiary,
+                        ),
+                      ),
+                      Container(
+                        margin: const EdgeInsets.only(top: 4),
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 8,
+                          vertical: 2,
+                        ),
+                        decoration: BoxDecoration(
+                          color: const Color(0xFF1E3A8A),
+                          borderRadius: BorderRadius.circular(4),
+                        ),
+                        child: Text(
+                          "${UserData.user!.batchName}  |  ${UserData.user!.stdId}",
+                          style: const TextStyle(
+                            color: Colors.white,
+                            fontSize: 11,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+
+            const SizedBox(height: 20),
+
+            // 2. Stats Row (Attendance & Marks)
+            Row(
+              children: [
+                Expanded(
+                  child: _buildStatCard(
+                    context,
+                    "ATTENDANCE",
+                    "${getTotalAttendancePercentageInt()}%",
+                    Colors.green,
+                    Icons.calendar_month,
+                  ),
+                ),
+                const SizedBox(width: 14),
+                Expanded(
+                  child: _buildStatCard(
+                    context,
+                    "INTERNAL MARKS",
+                    "88%",
+                    Colors.orange,
+                    Icons.bar_chart,
+                  ),
+                ),
+              ],
+            ),
+
+            const SizedBox(height: 25),
+
+            // 3. Quick Actions Grid
+            GridView.builder(
+              shrinkWrap: true,
+              physics: const NeverScrollableScrollPhysics(),
+              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: 4,
+                mainAxisSpacing: 16,
+                crossAxisSpacing: 16,
+                childAspectRatio: 0.90,
+              ),
+              itemCount: actions.length,
+              itemBuilder: (context, i) {
+                final item = actions[i];
+                return InkWell(
+                  onTap: () => Get.to(item['page']), // GetX Navigation
+                  borderRadius: BorderRadius.circular(15),
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      CircleAvatar(
+                        radius: 30,
+                        backgroundColor: theme.primaryContainer,
+                        child: Icon(
+                          item['icon'] as IconData,
+                          color: item['color'] as Color,
+                          size: 27,
+                        ),
+                      ),
+                      const SizedBox(height: 6),
+                      Text(
+                        item['label'] as String,
+                        style: TextStyle(fontSize: 11, color: theme.onTertiary),
+                        textAlign: TextAlign.center,
+                      ),
+                    ],
+                  ),
+                );
+              },
+            ),
+
+            const SizedBox(height: 25),
+
+            // 4. Deadlines List
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(
+                  "Deadlines",
+                  style: TextStyle(
+                    fontSize: 18,
+                    fontWeight: FontWeight.bold,
+                    color: theme.onTertiary,
+                  ),
+                ),
+                Text("View Schedule", style: TextStyle(color: theme.tertiary)),
+              ],
+            ),
+            const SizedBox(height: 14),
+            // Theory Days List
+            if (UserData.user != null) ...[
+              for (
+                int i = 0;
+                i < UserData.user!.theoryWeekday.split(",").length;
+                i++
+              )
+                _buildDeadlineItem(context, i),
+            ],
+
+            const SizedBox(height: 20),
+
+            // 5. Upcoming Class
+            Container(
+              padding: const EdgeInsets.all(16),
+              decoration: BoxDecoration(
+                color: theme.primaryContainer,
+                borderRadius: BorderRadius.circular(16),
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text(
+                        "UPCOMING NEXT",
+                        style: TextStyle(color: theme.tertiary),
+                      ),
+                      Text(
+                        "Starts From 15th Feb",
+                        style: TextStyle(color: theme.tertiary),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 8),
+                  Text(
+                    "Excel Test",
+                    style: TextStyle(
+                      fontSize: 18,
+                      fontWeight: FontWeight.bold,
+                      color: theme.onTertiary,
+                    ),
+                  ),
+                  const SizedBox(height: 5),
+                  Row(
+                    children: [
+                      Icon(
+                        Icons.location_on_outlined,
+                        size: 16,
+                        color: theme.onTertiary,
+                      ),
+                      Text(" Lab", style: TextStyle(color: theme.onTertiary)),
+                      const SizedBox(width: 15),
+                      Icon(
+                        Icons.person_outline,
+                        size: 16,
+                        color: theme.onTertiary,
+                      ),
+                      Text(
+                        " Dr. Sarah Miller",
+                        style: TextStyle(color: theme.onTertiary),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  // --- Helper Widgets ---
+
+  Widget _buildStatCard(
+    BuildContext context,
+    String title,
+    String value,
+    Color color,
+    IconData icon,
+  ) {
+    final theme = Theme.of(context).colorScheme;
+    return Container(
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: theme.primaryContainer,
+        borderRadius: BorderRadius.circular(16),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Icon(icon, color: color),
+          const SizedBox(height: 10),
+          Text(title, style: const TextStyle(fontSize: 11, color: Colors.grey)),
+          Text(
+            value,
+            style: TextStyle(
+              fontSize: 22,
+              fontWeight: FontWeight.bold,
+              color: color,
+            ),
           ),
-          const SizedBox(width: 14),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildDeadlineItem(BuildContext context, int index) {
+    final theme = Theme.of(context).colorScheme;
+    final theoryDays = UserData.user!.theoryWeekday.split(",");
+    final theoryStartTime = UserData.user!.theoryStartTime.split(",");
+    final theoryEndTime = UserData.user!.theoryEndTime.split(",");
+
+    final day = theoryDays[index];
+    DateTime startingTime = DateFormat(
+      "HH:mm:ss",
+    ).parse(theoryStartTime[index]);
+    DateTime endingTime = DateFormat("HH:mm:ss").parse(theoryEndTime[index]);
+
+    DateTime today = DateTime.now();
+    String dayName = DateFormat('EEEE').format(today);
+    bool isToday = dayName.toLowerCase() == day.toLowerCase();
+
+    // Logic for Status Tag
+    String statusText = "PENDING";
+    Color statusColor = Colors.orange;
+
+    if (isToday) {
+      statusText = "Today";
+      statusColor = Colors.green;
+    } else if (isMondayAlreadyPassed()) {
+      if (currentWeekIsMondayAttended()) {
+        statusText = "Attend";
+        statusColor = Colors.blue;
+      } else {
+        statusText = "Not Attend";
+        statusColor = Colors.red;
+      }
+    }
+
+    return Container(
+      margin: const EdgeInsets.only(bottom: 10),
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color: theme.primaryContainer,
+        borderRadius: BorderRadius.circular(14),
+      ),
+      child: Row(
+        children: [
+          // Day Text
+          SizedBox(
+            width: 80,
+            child: Text(
+              day,
+              style: TextStyle(
+                fontWeight: FontWeight.bold,
+                color: theme.onTertiary,
+              ),
+            ),
+          ),
+          const SizedBox(width: 10),
+          // Details
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  title,
+                  "Theory",
                   style: TextStyle(
                     fontWeight: FontWeight.w600,
                     color: theme.tertiary,
                   ),
                 ),
                 Text(
-                  sub,
-                  style: const TextStyle(color: Colors.grey, fontSize: 12),
+                  "${DateFormat('hh:mm a').format(startingTime)} - ${DateFormat('hh:mm a').format(endingTime)}",
+                  style: const TextStyle(color: Colors.grey, fontSize: 11),
                 ),
               ],
             ),
           ),
+          // Status Tag
           Container(
-            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
             decoration: BoxDecoration(
-              color: color.withValues(alpha: .15),
-              borderRadius: BorderRadius.circular(12),
+              color: statusColor.withOpacity(0.15),
+              borderRadius: BorderRadius.circular(8),
             ),
-            child: Text(tag, style: TextStyle(color: color, fontSize: 11)),
+            child: Text(
+              statusText,
+              style: TextStyle(color: statusColor, fontSize: 10),
+            ),
           ),
         ],
       ),
     );
   }
-
-  //  Upcoming Class
-  Widget _upcomingClass() {
-    final theme = Theme.of(context).colorScheme;
-    return Container(
-      padding: const EdgeInsets.all(20),
-      decoration: BoxDecoration(
-        color: theme.primaryContainer,
-        borderRadius: BorderRadius.circular(22),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              Text(
-                "UPCOMING NEXT",
-                style: TextStyle(
-                  color: theme.tertiary,
-                  fontWeight: FontWeight.w500,
-                ),
-              ),
-              Spacer(),
-              Text(
-                "Starts From 15th Feb",
-                style: TextStyle(
-                  color: theme.tertiary,
-                  fontWeight: FontWeight.w500,
-                ),
-              ),
-            ],
-          ),
-          SizedBox(height: 12),
-          Text(
-            "Excel Test",
-            style: TextStyle(
-              fontSize: 20,
-              fontWeight: FontWeight.bold,
-              color: theme.onTertiary,
-            ),
-          ),
-          SizedBox(height: 8),
-          Row(
-            children: [
-              Icon(Icons.location_on_outlined, size: 16),
-              SizedBox(width: 4),
-              Text(
-                "Lab",
-                style: TextStyle(
-                  color: theme.onTertiary,
-                  fontWeight: FontWeight.w500,
-                ),
-              ),
-              SizedBox(width: 14),
-              Icon(Icons.person_outline, size: 16),
-              SizedBox(width: 4),
-              Text(
-                "Dr. Sarah Miller",
-                style: TextStyle(
-                  color: theme.onTertiary,
-                  fontWeight: FontWeight.w500,
-                ),
-              ),
-            ],
-          ),
-        ],
-      ),
-    );
-  }
-
-  //  Bottom Nav
-  Widget _bottomNav() {
-    return BottomAppBar(
-      shape: const CircularNotchedRectangle(),
-      notchMargin: 8,
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 20),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            _NavItem(Icons.home, "Home", true),
-            InkWell(
-              onTap: () {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(builder: (context) => const Lmsview()),
-                );
-              },
-              child: _NavItem(Icons.school_outlined, "LMS", false),
-            ),
-            InkWell(
-              onTap: () {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (context) => const Studentprofile(),
-                  ),
-                );
-              },
-              child: _NavItem(Icons.person_2_sharp, "Profile", false),
-            ),
-            InkWell(
-              onTap: () {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(builder: (context) => const Setting()),
-                );
-              },
-              child: _NavItem(Icons.settings, "Setting", false),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
 }
 
-class _NavItem extends StatelessWidget {
-  final IconData icon;
-  final String label;
-  final bool active;
-
-  const _NavItem(this.icon, this.label, this.active);
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Icon(icon, color: active ? Colors.green : Colors.grey),
-        Text(
-          label,
-          style: TextStyle(
-            fontSize: 12,
-            color: active ? Colors.green : Colors.grey,
-          ),
-        ),
-      ],
-    );
-  }
-}
+// --- Logic Helpers ---
 
 bool isMondayAlreadyPassed() {
   DateTime today = DateTime.now();
-
   DateTime monday = today.subtract(Duration(days: today.weekday - 1));
-
   return today.isAfter(monday);
 }
 
 bool currentWeekIsMondayAttended() {
   DateTime today = DateTime.now();
+  if (today.weekday == DateTime.monday) return false;
 
-  if (today.weekday == DateTime.monday) {
-    return false;
-  }
-
-  // Current month (e.g. February 2026)
   String currentMonth = DateFormat('MMMM yyyy').format(today);
-
-  // Current week Monday
   DateTime weekMonday = today.subtract(Duration(days: today.weekday - 1));
 
-  // 🔹 Find current month data safely
   Map<String, dynamic>? monthData;
-
   try {
     monthData = AttendanceData.userAttendance!.data.firstWhere(
       (m) => m['month'] == currentMonth,
@@ -1137,29 +596,20 @@ bool currentWeekIsMondayAttended() {
     monthData = null;
   }
 
-  if (monthData == null || monthData['dates'] == null) {
-    return false;
-  }
+  if (monthData == null || monthData['dates'] == null) return false;
 
-  // 🔹 Check Monday attendance
-  bool isMondayPresent = monthData['dates'].any((d) {
+  return monthData['dates'].any((d) {
     DateTime dt = DateTime.parse(d['date']);
     return dt.year == weekMonday.year &&
         dt.month == weekMonday.month &&
         dt.day == weekMonday.day &&
         d['status'] == "Present";
   });
-
-  return isMondayPresent;
 }
 
 int getTotalAttendancePercentageInt() {
   final attendance = AttendanceData.userAttendance;
-
-  if (attendance == null || attendance.data.isEmpty) {
-    log("message");
-    return 0;
-  }
+  if (attendance == null || attendance.data.isEmpty) return 0;
 
   int totalPresent = 0;
   int totalClasses = 0;
@@ -1170,12 +620,11 @@ int getTotalAttendancePercentageInt() {
   }
 
   if (totalClasses == 0) return 0;
-  log(((totalPresent * 100) / totalClasses).round().toString());
   return ((totalPresent * 100) / totalClasses).round();
 }
 
 bool isExpired(String dateTime) {
-  DateTime expiry = DateTime.parse(dateTime.replaceAll(' ', 'T'));
-  DateTime now = DateTime.now();
-  return now.isAfter(expiry);
+  if (dateTime.isEmpty) return true;
+   DateTime expiry = DateTime.parse(dateTime.replaceAll(' ', 'T'));
+  return DateTime.now().isAfter(expiry);
 }

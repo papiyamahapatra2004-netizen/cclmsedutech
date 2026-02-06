@@ -455,16 +455,17 @@ class _AllBatchesPageState extends State<AllBatchesPage> {
                     shrinkWrap: true,
                     physics: NeverScrollableScrollPhysics(),
                     itemBuilder: (context, index) {
-                      final batch = batchData.otherBatchesLearning[index];
+                      final batchOther = batchData.otherBatchesLearning[index];
                       return _otherBatch(
-                        title: batch.course.title ?? "No title",
-                        teacher: batch.batch.teacher ?? "No teacher",
+                        title: batchOther.course.title ?? "No title",
+                        teacher: batchOther.batch.teacher ?? "Edutech faculty",
                         lessonNo:
-                            "Lesson ${batch.currentLesson?.lessonNo ?? '-'} : ",
-                        lesson: batch.currentLesson?.lessonTitle ?? "-",
-                        weekDay: batch.batch.weekday,
+                            "Lesson ${batchOther.currentLesson?.lessonNo ?? '-'} : ",
+                        lesson: batchOther.currentLesson?.lessonTitle ?? "-",
+                        weekDay: batchOther.batch.weekday,
                         time:
-                            "${formatTime(batch.batch.startTime)} - ${formatTime(batch.batch.endTime)} ",
+                            "${formatTime(batchOther.batch.startTime)} - ${formatTime(batchOther.batch.endTime)} ",
+                        thumbnail: batchOther.course.thumbnail ?? "",
                       );
                     },
                   ),
@@ -517,6 +518,7 @@ class _AllBatchesPageState extends State<AllBatchesPage> {
     required String time,
     required String weekDay,
     required String lessonNo,
+    required String thumbnail,
   }) {
     return Container(
       margin: const EdgeInsets.only(bottom: 14),
@@ -534,6 +536,17 @@ class _AllBatchesPageState extends State<AllBatchesPage> {
                 width: 60,
                 height: 60,
                 decoration: BoxDecoration(
+                  image: thumbnail.isNotEmpty
+                      ? DecorationImage(
+                          image: NetworkImage(thumbnail),
+                          fit: BoxFit.cover,
+                        )
+                      : DecorationImage(
+                          image: AssetImage(
+                            "Assets/images/defaultProfileImg.png",
+                          ),
+                          fit: BoxFit.cover,
+                        ),
                   borderRadius: BorderRadius.circular(14),
                   gradient: const LinearGradient(
                     colors: [Color(0xFFE7BBA8), Color(0xFF8A5A52)],

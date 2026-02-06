@@ -170,7 +170,7 @@ class _SettingState extends State<Setting> {
                               padding: const EdgeInsets.all(4),
                               decoration: const BoxDecoration(
                                 shape: BoxShape.circle,
-                                color: Color(0xFF8CF400),
+                                color: Color(0xFF22C55E),
                               ),
                               child: CircleAvatar(
                                 radius: 52,
@@ -223,22 +223,16 @@ class _SettingState extends State<Setting> {
                             vertical: 8,
                           ),
                           decoration: BoxDecoration(
-                            color: const Color(0xFFB7F000),
+                            color: Color(0xFF22C55E),
                             borderRadius: BorderRadius.circular(30),
                           ),
-                          child: Row(
-                            mainAxisSize: MainAxisSize.min,
-                            children: const [
-                              Icon(Icons.circle, size: 8, color: Colors.black),
-                              SizedBox(width: 8),
-                              Text(
-                                "ACCOUNT STATUS: ACTIVE",
-                                style: TextStyle(
-                                  fontSize: 12,
-                                  fontWeight: FontWeight.w700,
-                                ),
-                              ),
-                            ],
+                          child: Text(
+                            "ACCOUNT STATUS: ACTIVE",
+                            style: TextStyle(
+                              fontSize: 12,
+                              fontWeight: FontWeight.w700,
+                              color: Colors.white,
+                            ),
                           ),
                         ),
                       ],

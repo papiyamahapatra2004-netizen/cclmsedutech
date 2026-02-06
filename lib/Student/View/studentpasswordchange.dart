@@ -103,7 +103,7 @@ class _ConfirempasswordState extends State<Confirempassword> {
     double screenwidth = MediaQuery.of(context).size.width;
     double screenheight = MediaQuery.of(context).size.height;
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FBFF),
+      // backgroundColor: const Color(0xFFF8FBFF),
       body: SingleChildScrollView(
         physics: AlwaysScrollableScrollPhysics(),
         child: Column(
@@ -119,7 +119,7 @@ class _ConfirempasswordState extends State<Confirempassword> {
                     height: 300,
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
-                      color: const Color(0xFFDFF0C8),
+                      color: Theme.of(context).colorScheme.surface,
                     ),
                   ),
                 ),
@@ -133,7 +133,7 @@ class _ConfirempasswordState extends State<Confirempassword> {
                     height: 360,
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
-                      color: const Color(0xFFD6E6EA),
+                      color: Theme.of(context).colorScheme.surface,
                     ),
                   ),
                 ),
@@ -157,7 +157,9 @@ class _ConfirempasswordState extends State<Confirempassword> {
                               height: 103,
                               decoration: BoxDecoration(
                                 shape: BoxShape.circle,
-                                color: Colors.white,
+                                color: Theme.of(
+                                  context,
+                                ).colorScheme.primaryContainer,
                                 border: Border.all(
                                   color: const Color(0xFF9ACD32),
                                   width: 2,
@@ -216,14 +218,16 @@ class _ConfirempasswordState extends State<Confirempassword> {
                               ),
                             ),
                             // SUB TITLE
-                            const Padding(
+                            Padding(
                               padding: EdgeInsets.symmetric(horizontal: 30),
                               child: Text(
                                 "Empowering your future",
                                 textAlign: TextAlign.center,
                                 style: TextStyle(
                                   fontSize: 15,
-                                  color: Colors.black54,
+                                  color: Theme.of(
+                                    context,
+                                  ).colorScheme.onTertiary,
                                   fontStyle: FontStyle.italic,
                                 ),
                               ),
@@ -241,7 +245,9 @@ class _ConfirempasswordState extends State<Confirempassword> {
                                 color: Colors.black38,
                               ),
                             ],
-                            color: Colors.white,
+                            color: Theme.of(
+                              context,
+                            ).colorScheme.primaryContainer,
                             borderRadius: BorderRadius.circular(20),
                           ),
                           child: Form(
@@ -258,6 +264,9 @@ class _ConfirempasswordState extends State<Confirempassword> {
                                       style: TextStyle(
                                         fontSize: 20,
                                         fontWeight: FontWeight.bold,
+                                        color: Theme.of(
+                                          context,
+                                        ).colorScheme.onTertiary,
                                       ),
                                     ),
                                   ],
@@ -267,7 +276,9 @@ class _ConfirempasswordState extends State<Confirempassword> {
                                   style: TextStyle(
                                     fontSize: 15,
                                     fontWeight: FontWeight.w500,
-                                    color: Colors.black54,
+                                    color: Theme.of(
+                                      context,
+                                    ).colorScheme.onTertiary,
                                   ),
                                 ),
 
@@ -279,8 +290,12 @@ class _ConfirempasswordState extends State<Confirempassword> {
                                     focusNodeController: newPassFocus,
                                     onEyeClick: () => getx.showNew.toggle(),
                                     onChanged: onNewPasswordChanged,
-                                    bgColor: Colors.grey,
-                                    textColor: Colors.black,
+                                    bgColor: Theme.of(
+                                      context,
+                                    ).colorScheme.surfaceBright,
+                                    textColor: Theme.of(
+                                      context,
+                                    ).colorScheme.onTertiary,
                                     validator: (val) {
                                       if (val == null || val.isEmpty)
                                         return "Please enter new password";
@@ -299,8 +314,12 @@ class _ConfirempasswordState extends State<Confirempassword> {
                                     onEyeClick: () => getx.showConfirm.toggle(),
                                     onChanged: (val) =>
                                         getx.confirmPassText.value = val,
-                                    bgColor: Colors.grey,
-                                    textColor: Colors.black,
+                                    bgColor: Theme.of(
+                                      context,
+                                    ).colorScheme.surfaceBright,
+                                    textColor: Theme.of(
+                                      context,
+                                    ).colorScheme.onTertiary,
                                     // ==== MATCHING VALIDATOR HERE ====
                                     validator: (val) {
                                       if (val == null || val.isEmpty)
@@ -350,7 +369,9 @@ class _ConfirempasswordState extends State<Confirempassword> {
                                         child: Icon(
                                           Icons.info_outline,
                                           size: 20,
-                                          color: Colors.black,
+                                          color: Theme.of(
+                                            context,
+                                          ).colorScheme.onTertiary,
                                         ),
                                       ),
                                       Text.rich(
@@ -359,7 +380,9 @@ class _ConfirempasswordState extends State<Confirempassword> {
                                           style: TextStyle(
                                             fontSize: 13,
                                             fontWeight: FontWeight.w500,
-                                            color: Colors.black,
+                                            color: Theme.of(
+                                              context,
+                                            ).colorScheme.onTertiary,
                                           ),
                                           children: [
                                             TextSpan(
@@ -610,7 +633,7 @@ class _ConfirempasswordState extends State<Confirempassword> {
       obscureText: !isVisible,
       onChanged: onChanged,
       maxLength: 8,
-      cursorColor: Colors.blue,
+      cursorColor: Theme.of(context).colorScheme.onTertiary,
       focusNode: focusNodeController,
       decoration: InputDecoration(
         filled: true,
@@ -632,10 +655,10 @@ class _ConfirempasswordState extends State<Confirempassword> {
           borderSide: const BorderSide(color: Colors.red),
           borderRadius: BorderRadius.circular(26),
         ),
-        prefixIcon: const Icon(
+        prefixIcon: Icon(
           Icons.lock_outline,
           size: 18,
-          color: Colors.black,
+          color: Theme.of(context).colorScheme.onTertiary,
         ),
 
         // Hint Text
@@ -651,7 +674,7 @@ class _ConfirempasswordState extends State<Confirempassword> {
           icon: Icon(
             isVisible ? Icons.visibility : Icons.visibility_off,
             size: 18,
-            color: Colors.black,
+            color: Theme.of(context).colorScheme.onTertiary,
           ),
         ),
 

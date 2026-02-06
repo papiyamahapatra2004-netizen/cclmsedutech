@@ -69,7 +69,7 @@ class _SplashState extends State<Splash> {
         );
       }
 
-      // GO TO DASHBOARD
+      //GO TO DASHBOARD
       if (mounted) {
         Get.off(() => const StudentMainLayout());
       }
@@ -90,7 +90,6 @@ class _SplashState extends State<Splash> {
 
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FBFF),
       body: Stack(
         children: [
           // TOP RIGHT CURVE
@@ -102,7 +101,9 @@ class _SplashState extends State<Splash> {
               height: 300,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                color: const Color(0xFFDFF0C8),
+                color: getx.isdarkMode.value
+                    ? Color.fromRGBO(9, 12, 19, 1)
+                    : Color(0xFFDFF0C8),
               ),
             ),
           ),
@@ -116,7 +117,9 @@ class _SplashState extends State<Splash> {
               height: 360,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                color: const Color(0xFFD6E6EA),
+                color: getx.isdarkMode.value
+                    ? Color.fromRGBO(9, 12, 19, 1)
+                    : Color(0xFFD6E6EA),
               ),
             ),
           ),
