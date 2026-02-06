@@ -143,7 +143,7 @@ class LoginController {
         );
         return true;
       } else {
-        _showError(context, data["message"] ?? "Invalid Details");
+        _showError(context, data["error_message"] ?? "Invalid Details");
         return false;
       }
     } catch (e) {
