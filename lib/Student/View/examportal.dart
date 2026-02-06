@@ -203,7 +203,7 @@ Widget ExamCard(Map data, context) {
                   width: 8,
                   height: 8,
                   decoration: BoxDecoration(
-                    color: colors(status),
+                    color: colors(status, data),
                     shape: BoxShape.circle,
                   ),
                 ),
@@ -211,7 +211,7 @@ Widget ExamCard(Map data, context) {
                 Text(
                   status,
                   style: TextStyle(
-                    color: colors(status),
+                    color: colors(status, data),
                     fontWeight: FontWeight.bold,
                     fontSize: 12,
                     letterSpacing: 1.1,
@@ -264,6 +264,17 @@ Widget ExamCard(Map data, context) {
 
 Widget button(String text, context, data) {
   Widget btn;
+  if (DateTime.parse(data['start_date']).isAfter(DateTime.now())) {
+    return _button(
+      context,
+      data,
+      false,
+      Colors.transparent,
+      Colors.orange,
+      "Upcomming",
+      Icons.access_time,
+    );
+  }
   switch (text.toLowerCase()) {
     case "not attempted":
       btn = _button(
@@ -282,7 +293,7 @@ Widget button(String text, context, data) {
         data,
         false,
         Colors.transparent,
-        colors(text),
+        colors(text, data),
         "Absent",
         Icons.block,
       );
@@ -296,7 +307,7 @@ Widget button(String text, context, data) {
         data,
         false,
         Colors.transparent,
-        colors(text),
+        colors(text, data),
         "Completed",
         Icons.check,
       );
@@ -334,8 +345,11 @@ Widget _button(
   );
 }
 
-Color colors(String text) {
+Color colors(String text, data) {
   Color color;
+  if (DateTime.parse(data['start_date']).isAfter(DateTime.now())) {
+    return Colors.amber;
+  }
   switch (text.toLowerCase()) {
     case "not attempted":
       color = Colors.amber;
