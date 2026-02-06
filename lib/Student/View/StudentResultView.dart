@@ -1,6 +1,15 @@
+import 'dart:developer';
+
+import 'package:edutech/Student/Controller/examController.dart';
+import 'package:edutech/Student/Controller/exam_ResultController.dart';
 import 'package:edutech/Student/View/InternalExamResult.dart';
 import 'package:edutech/Student/View/examScreen.dart';
+import 'package:edutech/Student/View/exam_Review.dart';
+import 'package:edutech/core/User_data.dart';
+import 'package:edutech/core/examPortalData.dart';
+import 'package:edutech/url.dart';
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 
 class Studentresultview extends StatefulWidget {
   const Studentresultview({super.key});
@@ -10,6 +19,30 @@ class Studentresultview extends StatefulWidget {
 }
 
 class _StudentresultviewState extends State<Studentresultview> {
+  bool isLoad = true;
+
+  @override
+  void initState() {
+    getData();
+    // TODO: implement initState
+    super.initState();
+  }
+
+  getData() async {
+    await ExamController.getExamData(UserData.user!.id, UserData.token);
+    setState(() {
+      isLoad = false;
+    });
+  }
+
+  // isPublished(examId) async {
+  //   await ExamResultController.getResultDate(
+  //     examId,
+  //     UserData.token,
+  //     UserData.user!.id,
+  //   );
+  // }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -18,22 +51,33 @@ class _StudentresultviewState extends State<Studentresultview> {
             ? Color.fromARGB(255, 2, 0, 1)
             : const Color(0xFFF8FAFC),
         elevation: 0,
-        toolbarHeight: 72,
         centerTitle: true,
-
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back_ios_new),
-
-          onPressed: () => Navigator.pop(context),
-        ),
 
         actions: [
           Padding(
-            padding: const EdgeInsets.only(right: 20),
-            child: Icon(Icons.notifications_none_rounded),
+            padding: const EdgeInsets.only(right: 16),
+            child: Container(
+              padding: const EdgeInsets.all(2),
+              decoration: const BoxDecoration(
+                shape: BoxShape.circle,
+                color: Color(0xFF22C55E),
+              ),
+              child: CircleAvatar(
+                radius: 20,
+                backgroundImage: UserData.user!.image == "no image"
+                    ? AssetImage("Assets/images/defaultProfileImg.png")
+                    : NetworkImage("$studentimageurl${UserData.user!.image}"),
+              ),
+            ),
           ),
         ],
 
+        // actions: [
+        //   Padding(
+        //     padding: const EdgeInsets.only(right: 20),
+        //     child: Icon(Icons.notifications_none_rounded),
+        //   ),
+        // ],
         title: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
@@ -149,45 +193,34 @@ class _StudentresultviewState extends State<Studentresultview> {
             const SizedBox(height: 28),
 
             /// Recent Results
-            Row(
-              children: [
-                Text(
-                  "Recent Results",
-                  style: TextStyle(
-                    fontSize: 18,
-                    fontWeight: FontWeight.w700,
-                    color: Theme.of(context).colorScheme.onTertiary,
+            isLoad
+                ? Center(child: CircularProgressIndicator())
+                : Row(
+                    children: [
+                      Text(
+                        "Recent Results",
+                        style: TextStyle(
+                          fontSize: 18,
+                          fontWeight: FontWeight.w700,
+                          color: Theme.of(context).colorScheme.onTertiary,
+                        ),
+                      ),
+                      // const Spacer(),
+                      // Text(
+                      //   "VIEW ALL",
+                      //   style: TextStyle(
+                      //     fontWeight: FontWeight.w600,
+                      //     color: Theme.of(context).colorScheme.onTertiary,
+                      //   ),
+                      // ),
+                    ],
                   ),
-                ),
-                const Spacer(),
-                Text(
-                  "VIEW ALL",
-                  style: TextStyle(
-                    fontWeight: FontWeight.w600,
-                    color: Theme.of(context).colorScheme.onTertiary,
-                  ),
-                ),
-              ],
-            ),
 
             const SizedBox(height: 16),
-
-            InkWell(
-              onTap: () {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(builder: (context) => Internalexamresult()),
-                );
-              },
-              child: resultTile(
-                "Advanced Algorithms",
-                "CS-401 • Dec 12, 2024",
-                "A+",
-              ),
+            ...List.generate(
+              Examportaldata.expamportaldatas!.exams.length,
+              (index) => results(Examportaldata.expamportaldatas!.exams, index),
             ),
-            resultTile("Data Structures", "CS-302 • Dec 10, 2024", "O"),
-            resultTile("System Design", "CS-405 • Dec 08, 2024", "A"),
-            resultTile("Network Security", "CS-409 • Dec 05, 2024", "B+"),
 
             const SizedBox(height: 30),
           ],
@@ -242,8 +275,33 @@ class _StudentresultviewState extends State<Studentresultview> {
     );
   }
 
+  Widget results(List data, index) {
+    // isPublished(data[index]['exam_id']);
+    // log(ExamResult.resultdata!.all.containsKey('result').toString());
+    if (data[index]['exam_status'].toString().toLowerCase() == "completed") {
+      return InkWell(
+        onTap: () {
+          Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (context) =>
+                  ExamReviewPage(examId: data[index]['exam_id']),
+            ),
+          );
+        },
+        child: resultTile(
+          data[index]['subject_name'],
+          DateFormat(
+            'dd-MM-yyyy',
+          ).format(DateTime.parse(data[index]['start_date'])),
+        ),
+      );
+    }
+    return SizedBox();
+  }
+
   /// Result tile
-  Widget resultTile(String title, String sub, String grade) {
+  Widget resultTile(String title, String sub) {
     return Container(
       margin: const EdgeInsets.only(bottom: 12),
       padding: const EdgeInsets.all(14),
@@ -253,7 +311,7 @@ class _StudentresultviewState extends State<Studentresultview> {
       ),
       child: Row(
         children: [
-          const Icon(Icons.code_rounded),
+          const Icon(Icons.school),
           const SizedBox(width: 12),
           Expanded(
             child: Column(
@@ -277,13 +335,10 @@ class _StudentresultviewState extends State<Studentresultview> {
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
             decoration: BoxDecoration(
-              color: const Color(0xFF8FFF2F),
+              // color: const Color(0xFF22C55E),
               borderRadius: BorderRadius.circular(12),
             ),
-            child: Text(
-              grade,
-              style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 14),
-            ),
+            child: Icon(Icons.arrow_forward_ios, size: 18),
           ),
         ],
       ),
@@ -296,9 +351,7 @@ class BarColumn extends StatelessWidget {
   final String percent;
   final double height;
   final String label;
-
   const BarColumn(this.percent, this.height, this.label, {super.key});
-
   @override
   Widget build(BuildContext context) {
     return Expanded(

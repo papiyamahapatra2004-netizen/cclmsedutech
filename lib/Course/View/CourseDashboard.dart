@@ -3,7 +3,9 @@ import 'package:edutech/Course/View/CourseDetailsPage.dart';
 import 'package:edutech/Course/View/curosorescreen.dart';
 import 'package:edutech/Course/controller/courseController.dart';
 import 'package:edutech/Course/model/courseModel.dart';
+import 'package:edutech/core/User_data.dart';
 import 'package:edutech/getController/getxController.dart';
+import 'package:edutech/url.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -130,15 +132,26 @@ class _CourseDashboardState extends State<CourseDashboard> {
       appBar: AppBar(
         surfaceTintColor: Colors.transparent,
         elevation: 0,
-        leading: IconButton(
-          onPressed: () {
-            Get.back();
-            _searchController.clear();
-            courseController.searchItems("");
-          },
-          icon: const Icon(Icons.arrow_back_ios_new),
-        ),
         title: header(),
+        leadingWidth: 30,
+        actions: [
+          Padding(
+            padding: const EdgeInsets.only(right: 16),
+            child: Container(
+              padding: const EdgeInsets.all(2),
+              decoration: const BoxDecoration(
+                shape: BoxShape.circle,
+                color: Color(0xFF22C55E),
+              ),
+              child: CircleAvatar(
+                radius: 20,
+                backgroundImage: UserData.user!.image == "no image"
+                    ? AssetImage("Assets/images/defaultProfileImg.png")
+                    : NetworkImage("$studentimageurl${UserData.user!.image}"),
+              ),
+            ),
+          ),
+        ],
       ),
       body: FutureBuilder<CourseModel>(
         future: _futureCourseData,
@@ -240,26 +253,6 @@ class _CourseDashboardState extends State<CourseDashboard> {
                 fontSize: 22,
                 fontWeight: FontWeight.w700,
                 color: Theme.of(context).colorScheme.onTertiary,
-              ),
-            ),
-          ],
-        ),
-        Stack(
-          children: [
-            const CircleAvatar(
-              radius: 22,
-              child: Icon(Icons.person, color: Colors.green),
-            ),
-            Positioned(
-              right: 0,
-              top: 0,
-              child: CircleAvatar(
-                radius: 7,
-                backgroundColor: Colors.red,
-                child: const Text(
-                  "2",
-                  style: TextStyle(fontSize: 9, color: Colors.white),
-                ),
               ),
             ),
           ],

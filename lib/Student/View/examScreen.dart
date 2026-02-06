@@ -1,7 +1,4 @@
-import 'dart:developer';
-
 import 'package:edutech/Student/Controller/examController.dart';
-import 'package:edutech/Student/View/StudentDashboard.dart';
 import 'package:edutech/Student/widget/examScreenWiget/autoSubmitWaringDialog.dart';
 import 'package:edutech/Student/widget/examScreenWiget/examScreenWidgets.dart';
 import 'package:edutech/Student/widget/examScreenWiget/warningAlert.dart';
@@ -85,7 +82,6 @@ class _ExamScreenState extends State<ExamScreen> with WidgetsBindingObserver {
   Widget build(BuildContext context) {
     final Color kPrimaryGreen = const Color(0xFFC3F25E);
     final Color kLightGreenBg = const Color(0xFFF2FCD6);
-    final Color kGreyText = Colors.grey.shade600;
 
     return PopScope(
       canPop: false,
