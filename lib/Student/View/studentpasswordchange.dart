@@ -6,6 +6,7 @@ import 'package:edutech/Student/View/StudentLogin.dart';
 import 'package:edutech/Student/widget/otpDialog.dart';
 import 'package:edutech/Student/widget/snakebar.dart';
 import 'package:edutech/getController/getxController.dart';
+import 'package:edutech/url.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:http/http.dart' as http;
@@ -72,7 +73,7 @@ class _ConfirempasswordState extends State<Confirempassword> {
   Future<void> updatepassword(String stud_Id, String Password) async {
     try {
       final response = await http.post(
-        Uri.parse(updateurl),
+        Uri.parse("${studenturl}update-password"),
         headers: {'Content-Type': 'application/json'},
         body: jsonEncode({'student_id': stud_Id, 'new_password': Password}),
       );

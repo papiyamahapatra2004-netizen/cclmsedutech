@@ -22,6 +22,33 @@ class Setting extends StatefulWidget {
 }
 
 class _SettingState extends State<Setting> {
+  // Future forgetpassword() async {
+  //   try {
+  //     final device_id = UserData.user!.device_id;
+  //     log(device_id.toString());
+  //     final token = UserData.token;
+  //     log(token.toString());
+
+  //     final response = await http.post(
+  //       Uri.parse(
+  //         "http://cclmsit.com/CCLMSEdutech_ERP/public/api/students/logout",
+  //       ),
+  //       headers: {
+  //         'Content-Type': 'application/json',
+  //         'Authorization': 'Bearer $token',
+  //       },
+  //       body: jsonEncode({'device_id': device_id}),
+  //     );
+  //     if (response.statusCode == 200) {
+  //       var datared = jsonDecode(response.body);
+
+  //       log(datared.toString());
+  //     }
+  //   } catch (e) {
+  //     log(e.toString());
+  //   }
+  // }
+
   final controller = Get.find<GetController>();
   void showLogoutDialog(BuildContext parentContext) {
     showDialog(
@@ -54,7 +81,7 @@ class _SettingState extends State<Setting> {
             ElevatedButton(
               style: ElevatedButton.styleFrom(backgroundColor: Colors.red),
               onPressed: () async {
-                log(UserData.user!.device_id);
+                Get.offAll(() => Studentlogin());
               },
               child: const Text("OK"),
             ),
