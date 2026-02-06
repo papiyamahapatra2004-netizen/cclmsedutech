@@ -77,6 +77,7 @@ class GetController extends GetxController {
   // }
 
   RxList getxExamList = [].obs;
+  RxList upCommingExam = [].obs;
 
   //=========Exam Protal Screen getxController End====================
 
