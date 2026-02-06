@@ -3,6 +3,7 @@ import 'dart:developer';
 
 import 'package:edutech/Student/View/ChangePassword.dart';
 import 'package:edutech/Student/View/TwoFactorPage.dart';
+import 'package:edutech/Student/widget/otpDialog.dart';
 import 'package:edutech/Student/widget/snakebar.dart';
 import 'package:edutech/biometric_service.dart';
 import 'package:edutech/core/User_data.dart';
@@ -23,8 +24,6 @@ class Securitypage extends StatefulWidget {
   State<Securitypage> createState() => _SecuritypageState();
 }
 
-List devicen = [];
-
 class _SecuritypageState extends State<Securitypage> {
   var devicecount;
 
@@ -44,6 +43,8 @@ class _SecuritypageState extends State<Securitypage> {
     await prefs.setBool('biometricEnabled', value);
   }
 
+  final deviceurl =
+      'http://cclmsit.com/CCLMSEdutech_ERP/public/api/students/devices/login-info';
 
   Future<void> devicecheck() async {
     var token = UserData.token;
@@ -52,7 +53,7 @@ class _SecuritypageState extends State<Securitypage> {
     log(id.toString());
     try {
       final response = await http.post(
-        Uri.parse("${studenturl}devices/login-info"),
+        Uri.parse(deviceurl),
         headers: {
           'Content-Type': 'application/json',
           'Authorization': 'Bearer $token',
@@ -65,7 +66,7 @@ class _SecuritypageState extends State<Securitypage> {
         var ligindevise = devicename['login_devices'];
         setState(() {
           devicecount = ligindevise['count'];
-          devicen = ligindevise['devices'];
+          getx.devicen.value = ligindevise['devices'];
         });
       } else {
         log(response.body.toString());
@@ -96,6 +97,32 @@ class _SecuritypageState extends State<Securitypage> {
       return "Address not found";
     } catch (e) {
       return "Location Error";
+    }
+  }
+
+  String data = '';
+  Future forgetpassword() async {
+    try {
+      final Stu_Id = UserData.user!.stdId;
+      log(Stu_Id.toString());
+
+      final response = await http.post(
+        Uri.parse("${studenturl}forgot-password"),
+        headers: {'Content-Type': 'application/json'},
+        body: jsonEncode({'student_code': Stu_Id}),
+      );
+      if (response.statusCode == 200) {
+        var datared = jsonDecode(response.body);
+        getx.isloding.value = false;
+        setState(() {
+          data = datared['otp'].toString();
+          // Status = datared['status'].toString();
+        });
+
+        log(datared.toString());
+      }
+    } catch (e) {
+      log(e.toString());
     }
   }
 
@@ -359,7 +386,7 @@ class _SecuritypageState extends State<Securitypage> {
 
             const SizedBox(height: 12),
 
-            devicen.isEmpty
+            getx.devicen.isEmpty
                 ? Center(
                     child: SizedBox(
                       height: 100,
@@ -371,28 +398,33 @@ class _SecuritypageState extends State<Securitypage> {
                       ),
                     ),
                   )
-                : ListView.builder(
-                    physics: NeverScrollableScrollPhysics(),
-                    itemCount: devicen.length,
-                    shrinkWrap: true,
-                    itemBuilder: (context, index) {
-                      double longitude =
-                          (devicen[index]['longitude'] as num?)?.toDouble() ??
-                          0.0;
+                : Obx(
+                    () => ListView.builder(
+                      physics: NeverScrollableScrollPhysics(),
+                      itemCount: getx.devicen.length,
+                      shrinkWrap: true,
+                      itemBuilder: (context, index) {
+                        double longitude =
+                            (getx.devicen[index]['longitude'] as num?)
+                                ?.toDouble() ??
+                            0.0;
 
-                      double latitude =
-                          (devicen[index]['latitude'] as num?)?.toDouble() ??
-                          0.0;
-                      return _sessionTile(
-                        "${devicen[index]['device_name']}",
-                        "${devicen[index]['device_type']}",
-                        "${devicen[index]['last_seen_at']}",
-                        longitude,
-                        latitude,
-                        "${devicen[index]['status']}",
-                        context,
-                      );
-                    },
+                        double latitude =
+                            (getx.devicen[index]['latitude'] as num?)
+                                ?.toDouble() ??
+                            0.0;
+                        return _sessionTile(
+                          "${getx.devicen[index]['device_name']}",
+                          "${getx.devicen[index]['device_type']}",
+                          "${getx.devicen[index]['last_seen_at']}",
+                          longitude,
+                          latitude,
+                          "${getx.devicen[index]['status']}",
+                          index,
+                          context,
+                        );
+                      },
+                    ),
                   ),
 
             const SizedBox(height: 10),
@@ -542,6 +574,7 @@ class _SecuritypageState extends State<Securitypage> {
     double long,
     double lat,
     String status,
+    int index,
     BuildContext context,
   ) {
     return Container(
@@ -656,7 +689,17 @@ class _SecuritypageState extends State<Securitypage> {
             ),
           ),
           ElevatedButton(
-            onPressed: () {},
+            onPressed: () async {
+              log(index.toString());
+              await forgetpassword();
+              getx.device_id.value = getx.devicen[index]['device_id'];
+              getx.index.value = index;
+              var result = await otpDialog(context, data, "Securitypage");
+              if (result == true) {
+                devicecheck();
+              }
+              await devicecheck();
+            },
             style: ElevatedButton.styleFrom(
               backgroundColor: const Color(0xFFADFF2F),
               foregroundColor: Colors.black,
@@ -666,10 +709,17 @@ class _SecuritypageState extends State<Securitypage> {
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
               elevation: 0,
             ),
-            child: const Text(
-              "End",
-              style: TextStyle(fontWeight: FontWeight.bold),
-            ),
+            child:
+                // !getx.isloding.value
+                //     ? Center(
+                //         child: SizedBox(
+                //           width: 20,
+                //           height: 20,
+                //           child: CircularProgressIndicator(),
+                //         ),
+                //       )
+                //     :
+                Text("End", style: TextStyle(fontWeight: FontWeight.bold)),
           ),
         ],
       ),

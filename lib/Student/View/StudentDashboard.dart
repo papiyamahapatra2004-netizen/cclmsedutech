@@ -152,7 +152,7 @@ class _StudentDashboardState extends State<StudentDashboard> {
         "icon": Icons.group,
         "label": "Batch",
         "color": const Color(0xFFC585FE),
-        "page": () => const AllBatchesPage(),
+        "page": () =>  AllBatchesPage(token: UserData.token!),
       },
       {
         "icon": Icons.calendar_month_outlined,

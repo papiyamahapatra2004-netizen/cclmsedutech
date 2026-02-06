@@ -1,53 +1,78 @@
 import 'dart:io';
-import 'package:edutech/Student/widget/snakebar.dart';
+import 'dart:typed_data';
+import 'dart:ui';
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:flutter/services.dart';
 import 'package:path_provider/path_provider.dart';
+import 'package:qr_flutter/qr_flutter.dart';
 import 'package:share_plus/share_plus.dart';
 
 class Qrcodedisplay extends StatefulWidget {
-  const Qrcodedisplay({super.key});
+  final String upiId;
+  final String instType;
+  final String payAmount;
+
+  const Qrcodedisplay({
+    super.key,
+    required this.upiId,
+    required this.instType,
+    required this.payAmount,
+  });
 
   @override
   State<Qrcodedisplay> createState() => _QrcodedisplayState();
 }
 
 class _QrcodedisplayState extends State<Qrcodedisplay> {
-  String? tempImagePath;
+  final GlobalKey qrKey = GlobalKey();
+
+  String getUPIUrl() {
+    return "upi://pay?pa=${widget.upiId}"
+        "&pn="
+        "&am=${widget.payAmount}"
+        "&tn=${widget.instType}"
+        "&cu=INR";
+  }
 
   Future<void> shareQr() async {
     try {
-      final byteData = await rootBundle.load('Assets/images/qrCode.jpeg');
-      final Uint8List bytes = byteData.buffer.asUint8List();
+      final boundary =
+          qrKey.currentContext!.findRenderObject() as RenderRepaintBoundary;
+      final image = await boundary.toImage(pixelRatio: 3.0);
+      final byteData = await image.toByteData(format: ImageByteFormat.png);
+      final Uint8List pngBytes = byteData!.buffer.asUint8List();
 
       final tempDir = await getTemporaryDirectory();
-      final file = File('${tempDir.path}/qrCode.jpeg');
-      await file.writeAsBytes(bytes);
-      tempImagePath = file.path;
+      final file = File('${tempDir.path}/upi_qr.png');
+      await file.writeAsBytes(pngBytes);
 
       await Share.shareXFiles([
-        XFile(tempImagePath!),
-      ], text: 'Scan this QR code!');
+        XFile(file.path),
+      ], text: 'Scan to pay ₹${widget.payAmount}');
     } catch (e) {
       ScaffoldMessenger.of(
         context,
-      ).showSnackBar(SnackBar(content: Text("Error sharing QR Code: $e")));
+      ).showSnackBar(SnackBar(content: Text("Error sharing QR: $e")));
     }
   }
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context).colorScheme;
+    final qrData = getUPIUrl();
+
     return Scaffold(
-      backgroundColor: Theme.of(context).colorScheme.background,
+      backgroundColor: theme.background,
       appBar: AppBar(
         centerTitle: true,
         leading: InkWell(onTap: Get.back, child: const Icon(Icons.close)),
         title: Text(
-          "QR Code",
+          "QR Payment",
           style: TextStyle(
-            color: Theme.of(context).colorScheme.onTertiary,
+            color: theme.onTertiary,
             fontWeight: FontWeight.w700,
           ),
         ),
@@ -56,10 +81,10 @@ class _QrcodedisplayState extends State<Qrcodedisplay> {
       ),
       body: Center(
         child: Padding(
-          padding: const EdgeInsets.all(20.0),
+          padding: const EdgeInsets.all(20),
           child: Container(
             decoration: BoxDecoration(
-              color: Theme.of(context).colorScheme.primaryContainer,
+              color: theme.primaryContainer,
               borderRadius: BorderRadius.circular(30),
               boxShadow: [
                 BoxShadow(
@@ -76,63 +101,80 @@ class _QrcodedisplayState extends State<Qrcodedisplay> {
                   mainAxisAlignment: MainAxisAlignment.end,
                   children: [
                     Padding(
-                      padding: EdgeInsets.all(18.0),
+                      padding: const EdgeInsets.all(18),
                       child: InkWell(
                         onTap: shareQr,
-                        child: Icon(Icons.share, size: 30, color: Colors.blue),
+                        child: const Icon(
+                          Icons.share,
+                          size: 30,
+                          color: Colors.blue,
+                        ),
                       ),
                     ),
                   ],
                 ),
 
+                /// QR CODE
                 Padding(
-                  padding: EdgeInsets.all(10.0),
-                  child: Container(
-                    height: 280,
-                    decoration: BoxDecoration(
-                      color: Theme.of(context).colorScheme.surface,
-                      borderRadius: BorderRadius.circular(25),
-                      boxShadow: [
-                        BoxShadow(
-                          color: Colors.black.withOpacity(0.05),
-                          blurRadius: 10,
-                          offset: const Offset(0, 5),
-                        ),
-                      ],
-                    ),
-                    padding: const EdgeInsets.all(12),
-                    child: Image.asset(
-                      "Assets/images/qrCode.jpeg",
-                      fit: BoxFit.contain,
+                  padding: const EdgeInsets.all(10),
+                  child: RepaintBoundary(
+                    key: qrKey,
+                    child: Container(
+                      height: 280,
+                      width: 280,
+                      decoration: BoxDecoration(
+                        color: Colors.white,
+                        borderRadius: BorderRadius.circular(25),
+                      ),
+                      child: QrImageView(
+                        data: qrData,
+                        version: QrVersions.auto,
+                        size: 240,
+                      ),
                     ),
                   ),
                 ),
 
+                /// Amount
+                Text(
+                  "₹ ${widget.payAmount}",
+                  style: GoogleFonts.poppins(
+                    fontSize: 22,
+                    fontWeight: FontWeight.bold,
+                    color: theme.tertiary,
+                  ),
+                ),
+
+                const SizedBox(height: 10),
+
+                Text(
+                  widget.instType,
+                  style: GoogleFonts.poppins(
+                    fontSize: 16,
+                    color: theme.onTertiary,
+                  ),
+                ),
+
+                const SizedBox(height: 16),
+
                 Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 18.0),
+                  padding: const EdgeInsets.symmetric(horizontal: 18),
                   child: Container(
                     height: 50,
                     padding: const EdgeInsets.symmetric(horizontal: 16),
                     decoration: BoxDecoration(
-                      color: Theme.of(context).colorScheme.surface,
+                      color: theme.surface,
                       borderRadius: BorderRadius.circular(20),
-                      boxShadow: [
-                        BoxShadow(
-                          color: Colors.black.withOpacity(0.05),
-                          blurRadius: 5,
-                          offset: const Offset(0, 2),
-                        ),
-                      ],
                     ),
                     child: Stack(
                       alignment: Alignment.center,
                       children: [
                         Center(
                           child: Text(
-                            "9382700106@paytm",
+                            widget.upiId,
                             style: GoogleFonts.poppins(
                               fontSize: 16,
-                              color: Theme.of(context).colorScheme.onTertiary,
+                              color: theme.onTertiary,
                               fontWeight: FontWeight.w500,
                             ),
                           ),
@@ -143,19 +185,12 @@ class _QrcodedisplayState extends State<Qrcodedisplay> {
                             icon: const Icon(Icons.copy, color: Colors.blue),
                             onPressed: () {
                               Clipboard.setData(
-                                const ClipboardData(text: "9382700106@paytm"),
+                                ClipboardData(text: widget.upiId),
                               );
                               ScaffoldMessenger.of(context).showSnackBar(
                                 SnackBar(
+                                  content: Text("UPI ID copied"),
                                   duration: Duration(seconds: 1),
-                                  content: Text(
-                                    "Copied to clipboard",
-                                    style: TextStyle(
-                                      color: Theme.of(
-                                        context,
-                                      ).colorScheme.onTertiary,
-                                    ),
-                                  ),
                                 ),
                               );
                             },

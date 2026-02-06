@@ -8,8 +8,8 @@ import 'package:edutech/core/Attendance_data.dart';
 import 'package:edutech/core/User_data.dart';
 import 'package:edutech/getController/getxController.dart';
 import 'package:flutter/material.dart';
-import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_instance/src/extension_instance.dart';
+import 'package:get/route_manager.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class Splash extends StatefulWidget {
@@ -71,18 +71,12 @@ class _SplashState extends State<Splash> {
 
       // GO TO DASHBOARD
       if (mounted) {
-        Navigator.pushReplacement(
-          context,
-          MaterialPageRoute(builder: (_) => const StudentMainLayout()),
-        );
+        Get.off(() => const StudentMainLayout());
       }
     } else {
       // GO TO LOGIN
       if (mounted) {
-        Navigator.pushReplacement(
-          context,
-          MaterialPageRoute(builder: (_) => const Studentlogin()),
-        );
+        Get.off(() => const Studentlogin());
       }
     }
   }

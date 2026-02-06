@@ -45,6 +45,10 @@ class GetController extends GetxController {
   RxString two_factor_expires_at = "".obs;
   RxBool isloding = true.obs;
   RxString StudentId = ''.obs;
+
+  RxString device_id = ''.obs;
+  RxList devicen = [].obs;
+  RxInt index = 0.obs;
   // =========== ChangePassword Controller End =============
 
   //============ SettingsScreen Controller ===============
