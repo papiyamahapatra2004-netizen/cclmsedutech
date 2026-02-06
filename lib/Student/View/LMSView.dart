@@ -258,40 +258,40 @@ class _LmsviewState extends State<Lmsview> {
             ),
 
             /// RECENT ACTIVITY
-            const SizedBox(height: 32),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Text(
-                  "Recent Activity",
-                  style: TextStyle(
-                    fontSize: 20,
-                    fontWeight: FontWeight.bold,
-                    color: Theme.of(context).colorScheme.onTertiary,
-                  ),
-                ),
-              ],
-            ),
+            // const SizedBox(height: 32),
+            // Row(
+            //   mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            //   children: [
+            //     Text(
+            //       "Recent Activity",
+            //       style: TextStyle(
+            //         fontSize: 20,
+            //         fontWeight: FontWeight.bold,
+            //         color: Theme.of(context).colorScheme.onTertiary,
+            //       ),
+            //     ),
+            //   ],
+            // ),
 
-            const SizedBox(height: 18),
-            _activityTile(
-              title: "Strategic Management",
-              subtitle: "Class Note • 15 mins ago",
-              // resume: true,
-              context: context,
-            ),
-            SizedBox(height: 5),
-            _activityTile(
-              title: "Advanced Data Analytics",
-              subtitle: "Study Material • Yesterday",
-              context: context,
-            ),
-            SizedBox(height: 5),
-            _activityTile(
-              title: "Business Ethics 101",
-              subtitle: "Class Note • 2 days ago",
-              context: context,
-            ),
+            // const SizedBox(height: 18),
+            // _activityTile(
+            //   title: "Strategic Management",
+            //   subtitle: "Class Note • 15 mins ago",
+            //   // resume: true,
+            //   context: context,
+            // ),
+            // SizedBox(height: 5),
+            // _activityTile(
+            //   title: "Advanced Data Analytics",
+            //   subtitle: "Study Material • Yesterday",
+            //   context: context,
+            // ),
+            // SizedBox(height: 5),
+            // _activityTile(
+            //   title: "Business Ethics 101",
+            //   subtitle: "Class Note • 2 days ago",
+            //   context: context,
+            // ),
 
             /// RECOMMENDED
             const SizedBox(height: 32),
@@ -388,7 +388,7 @@ class _LmsviewState extends State<Lmsview> {
                     child: SizedBox(
                       height: 100,
                       child: Text(
-                        "No Data Found",
+                        "No Holidays",
                         style: TextStyle(color: Colors.grey),
                       ),
                     ),
