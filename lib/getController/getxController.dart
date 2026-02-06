@@ -107,7 +107,8 @@ class GetController extends GetxController {
 
   //================= Privacy And Security ================
   var address = "Searching...".obs;
-
+  // =============== Exam portal===========
+  RxBool isLoadExamPortal = false.obs;
   // =========== theme==========
   // @override
   // void onInit() {

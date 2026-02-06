@@ -152,7 +152,7 @@ class _StudentDashboardState extends State<StudentDashboard> {
         "icon": Icons.group,
         "label": "Batch",
         "color": const Color(0xFFC585FE),
-        "page": () =>  AllBatchesPage(token: UserData.token!),
+        "page": () => AllBatchesPage(token: UserData.token!),
       },
       {
         "icon": Icons.calendar_month_outlined,
@@ -318,11 +318,11 @@ class _StudentDashboardState extends State<StudentDashboard> {
             GridView.builder(
               shrinkWrap: true,
               physics: const NeverScrollableScrollPhysics(),
-              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+              gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                 crossAxisCount: 4,
                 mainAxisSpacing: 16,
                 crossAxisSpacing: 16,
-                childAspectRatio: 0.90,
+                childAspectRatio: MediaQuery.heightOf(context) / 1000, //edited
               ),
               itemCount: actions.length,
               itemBuilder: (context, i) {
@@ -625,6 +625,6 @@ int getTotalAttendancePercentageInt() {
 
 bool isExpired(String dateTime) {
   if (dateTime.isEmpty) return true;
-   DateTime expiry = DateTime.parse(dateTime.replaceAll(' ', 'T'));
+  DateTime expiry = DateTime.parse(dateTime.replaceAll(' ', 'T'));
   return DateTime.now().isAfter(expiry);
 }

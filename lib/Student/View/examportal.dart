@@ -33,73 +33,76 @@ class _ExamPortalScreenState extends State<ExamPortalScreen> {
     getx.getxExamList.value = Examportaldata.expamportaldatas!.exams;
     // log(getx.getxExamList.toString());
     // log(UserData.token.toString());
-    setState(() {
-      isLoad = false;
-    });
+    getx.isLoadExamPortal.value = false;
   }
 
   @override
   Widget build(BuildContext context) {
-    return DefaultTabController(
-      length: 4,
-      child: Scaffold(
-        backgroundColor: const Color(0xFFF8F9FB),
-        appBar: AppBar(
-          surfaceTintColor: Colors.transparent,
-          backgroundColor: Colors.white,
-          elevation: 0,
-          leading: IconButton(
-            icon: const Icon(
-              Icons.arrow_back_ios,
-              color: Colors.blue,
-              size: 20,
+    return Obx(
+      () => DefaultTabController(
+        length: 4,
+        child: Scaffold(
+          backgroundColor: const Color(0xFFF8F9FB),
+          appBar: AppBar(
+            surfaceTintColor: Colors.transparent,
+            backgroundColor: Colors.white,
+            elevation: 0,
+            leading: IconButton(
+              icon: const Icon(
+                Icons.arrow_back_ios,
+                color: Colors.blue,
+                size: 20,
+              ),
+              onPressed: () {
+                Navigator.pop(context);
+              },
             ),
-            onPressed: () {
-              Navigator.pop(context);
-            },
+            title: const Text(
+              "Exams",
+              style: TextStyle(
+                color: Colors.black,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+            centerTitle: true,
           ),
-          title: const Text(
-            "Exams",
-            style: TextStyle(color: Colors.black, fontWeight: FontWeight.bold),
-          ),
-          centerTitle: true,
-        ),
-        body: isLoad
-            ? Center(child: CircularProgressIndicator())
-            : Obx(
-                () => Column(
-                  children: [
-                    Container(
-                      color: Colors.white,
-                      padding: const EdgeInsets.all(10.0),
-                      child: TextFormField(
-                        onChanged: (value) {
-                          ExamController.search(value);
-                        },
-                        onTapOutside: (event) =>
-                            FocusManager.instance.primaryFocus!.unfocus(),
-                        decoration: InputDecoration(
-                          prefixIcon: Icon(Icons.search),
-                          hintText: 'Search by Exam name',
-                          hintStyle: TextStyle(),
-                          fillColor: Colors.white,
-                          filled: true,
-                          border: OutlineInputBorder(
-                            borderSide: BorderSide(color: Colors.black),
-                          ),
-                          enabledBorder: OutlineInputBorder(
-                            borderSide: BorderSide(color: Colors.black),
-                          ),
-                          focusedBorder: OutlineInputBorder(
-                            borderSide: BorderSide(color: Colors.blue),
+          body: isLoad
+              ? Center(child: CircularProgressIndicator())
+              : Obx(
+                  () => Column(
+                    children: [
+                      Container(
+                        color: Colors.white,
+                        padding: const EdgeInsets.all(10.0),
+                        child: TextFormField(
+                          onChanged: (value) {
+                            ExamController.search(value);
+                          },
+                          onTapOutside: (event) =>
+                              FocusManager.instance.primaryFocus!.unfocus(),
+                          decoration: InputDecoration(
+                            prefixIcon: Icon(Icons.search),
+                            hintText: 'Search by Exam name',
+                            hintStyle: TextStyle(),
+                            fillColor: Colors.white,
+                            filled: true,
+                            border: OutlineInputBorder(
+                              borderSide: BorderSide(color: Colors.black),
+                            ),
+                            enabledBorder: OutlineInputBorder(
+                              borderSide: BorderSide(color: Colors.black),
+                            ),
+                            focusedBorder: OutlineInputBorder(
+                              borderSide: BorderSide(color: Colors.blue),
+                            ),
                           ),
                         ),
                       ),
-                    ),
-                    Expanded(child: _buildActiveTab(getx.getxExamList)),
-                  ],
+                      Expanded(child: _buildActiveTab(getx.getxExamList)),
+                    ],
+                  ),
                 ),
-              ),
+        ),
       ),
     );
   }
