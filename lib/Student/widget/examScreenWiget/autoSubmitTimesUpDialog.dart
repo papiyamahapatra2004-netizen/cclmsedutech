@@ -27,7 +27,6 @@ class AutoSubmitDialog extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            // --- 1. Timer Icon (Warning/Time Up Color) ---
             Container(
               padding: const EdgeInsets.all(18),
               decoration: BoxDecoration(
@@ -35,7 +34,7 @@ class AutoSubmitDialog extends StatelessWidget {
                 shape: BoxShape.circle,
               ),
               child: const Icon(
-                Icons.timer_off_rounded, // স্টপওয়াচ বা টাইম অফ আইকন
+                Icons.timer_off_rounded,
                 color: Color(0xFFEF6C00), // Dark Orange
                 size: 45,
               ),
@@ -77,8 +76,6 @@ class AutoSubmitDialog extends StatelessWidget {
             ),
 
             const SizedBox(height: 25),
-
-            // --- 4. Loading Indicator (Submitting effect) ---
             const SizedBox(
               height: 25,
               width: 25,
@@ -89,14 +86,12 @@ class AutoSubmitDialog extends StatelessWidget {
             ),
             
             const SizedBox(height: 25),
-
-            // --- 5. Action Button ---
             SizedBox(
               width: double.infinity,
               child: ElevatedButton(
                 onPressed: () {
-                  Navigator.pop(context); // ডায়ালগ বন্ধ করবে
-                  onGoHome(); // আপনার দেওয়া ফাংশন কল করবে
+                  Navigator.pop(context); 
+                  onGoHome(); 
                 },
                 style: ElevatedButton.styleFrom(
                   backgroundColor: const Color(0xFFEF6C00), // Orange Theme

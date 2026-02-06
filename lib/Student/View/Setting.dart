@@ -1,18 +1,11 @@
-import 'dart:convert';
-import 'dart:developer';
-
-import 'package:edutech/Student/Model/User.dart';
 import 'package:edutech/Student/View/SecurityPage.dart';
 import 'package:edutech/Student/View/StudentLogin.dart';
-import 'package:edutech/Student/View/examScreen.dart';
 import 'package:edutech/core/User_data.dart';
 import 'package:edutech/getController/getxController.dart';
 import 'package:edutech/url.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:get/get_state_manager/src/rx_flutter/rx_obx_widget.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:http/http.dart' as http;
 
 class Setting extends StatefulWidget {
   const Setting({super.key});
@@ -200,6 +193,7 @@ class _SettingState extends State<Setting> {
                             ),
                           ],
                         ),
+
                         const SizedBox(height: 14),
                         Text(
                           UserData.user!.stdName,
@@ -207,6 +201,15 @@ class _SettingState extends State<Setting> {
                             fontSize: 20,
                             fontWeight: FontWeight.w700,
                             color: colorScheme.onTertiary,
+                          ),
+                        ),
+                        const SizedBox(height: 6),
+                        Text(
+                          "ID : ${UserData.user!.stdId}",
+                          style: TextStyle(
+                            fontSize: 14,
+                            fontWeight: FontWeight.w500,
+                            color: Theme.of(context).colorScheme.scrim,
                           ),
                         ),
                         const SizedBox(height: 4),
@@ -239,7 +242,7 @@ class _SettingState extends State<Setting> {
                     ),
                   ),
 
-                  const SizedBox(height: 28),
+                  const SizedBox(height: 10),
 
                   // ================= ACCOUNT & SECURITY =================
                   const SectionTitle(title: "ACCOUNT & SECURITY"),
@@ -254,7 +257,7 @@ class _SettingState extends State<Setting> {
                     child: SettingsTile(
                       icon: Icons.lock_outline,
                       title: "Security & Password",
-                      subtitle: "Last updated 3 months ago",
+                      subtitle: "Update account security",
                       trailing: const Icon(Icons.chevron_right),
                     ),
                   ),
@@ -266,22 +269,21 @@ class _SettingState extends State<Setting> {
                   //   value: true,
                   //   onchange: (_) {},
                   // ),
-                  const SizedBox(height: 24),
 
                   // ================= PREFERENCES =================
-                  const SectionTitle(title: "PREFERENCES"),
+                  // const SectionTitle(title: "PREFERENCES"),
 
-                  Obx(
-                    () => SettingsSwitchTile(
-                      icon: Icons.notifications_none,
-                      title: "Academic Alerts",
-                      subtitle: "Grades, deadlines & updates",
-                      value: getx.acadamicAlert.value,
-                      onchange: (value) {
-                        getx.acadamicAlert.value = value;
-                      },
-                    ),
-                  ),
+                  // Obx(
+                  //   () => SettingsSwitchTile(
+                  //     icon: Icons.notifications_none,
+                  //     title: "Academic Alerts",
+                  //     subtitle: "Grades, deadlines & updates",
+                  //     value: getx.acadamicAlert.value,
+                  //     onchange: (value) {
+                  //       getx.acadamicAlert.value = value;
+                  //     },
+                  //   ),
+                  // ),
 
                   // SettingsTile(
                   //   icon: Icons.language,
@@ -289,7 +291,6 @@ class _SettingState extends State<Setting> {
                   //   subtitle: "English (US), GMT+8",
                   //   trailing: const Icon(Icons.chevron_right),
                   // ),
-                  const SizedBox(height: 24),
 
                   // ================= SUPPORT =================
                   const SectionTitle(title: "SUPPORT & INFORMATION"),
@@ -297,7 +298,7 @@ class _SettingState extends State<Setting> {
                     () => SettingsSwitchTile(
                       icon: Icons.dark_mode,
                       title: "Dark Mode",
-                      subtitle: "Switch to dark mode and experience the theme",
+                      subtitle: "Change app theme to dark",
                       value: controller.isdarkMode.value,
                       onchange: (value) {
                         // controller.changetheme();
@@ -321,7 +322,7 @@ class _SettingState extends State<Setting> {
                     subtitle: "v4.1.2 Academic",
                   ),
 
-                  const SizedBox(height: 32),
+                  const SizedBox(height: 2),
 
                   InkWell(
                     onTap: () async {
@@ -334,8 +335,9 @@ class _SettingState extends State<Setting> {
                       height: 52,
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(14),
+                        color: const Color.fromARGB(33, 198, 40, 40),
                         border: Border.all(
-                          color: colorScheme.scrim,
+                          color: Colors.red.shade800,
                           width: 1.5,
                         ),
                       ),
@@ -346,7 +348,7 @@ class _SettingState extends State<Setting> {
                             Icon(
                               Icons.logout,
                               size: 18,
-                              color: colorScheme.onTertiary,
+                              color: Colors.red.shade800,
                             ),
                             SizedBox(width: 8),
                             Text(
@@ -354,7 +356,7 @@ class _SettingState extends State<Setting> {
                               style: TextStyle(
                                 fontSize: 16,
                                 fontWeight: FontWeight.w600,
-                                color: colorScheme.onTertiary,
+                                color: Colors.red.shade800,
                               ),
                             ),
                           ],
@@ -363,7 +365,7 @@ class _SettingState extends State<Setting> {
                     ),
                   ),
 
-                  const SizedBox(height: 28),
+                  const SizedBox(height: 16),
 
                   Center(
                     child: Text(
