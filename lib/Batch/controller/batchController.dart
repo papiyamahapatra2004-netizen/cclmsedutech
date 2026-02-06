@@ -22,7 +22,7 @@ class Batchcontroller {
     );
 
     if (response.statusCode == 200) {
-      return StudentBatchDetails.fromJson(json.decode(response.body));
+      return BatchLearning.fromJson(json.decode(response.body));
     } else {
       throw Exception('Failed to fetch fees');
     }

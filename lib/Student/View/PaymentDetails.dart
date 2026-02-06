@@ -132,36 +132,38 @@ class _PaymentdetailsState extends State<Paymentdetails> {
 
                               SizedBox(height: 28),
 
-                              Row(
-                                mainAxisAlignment:
-                                    MainAxisAlignment.spaceBetween,
-                                children: [
-                                  Text(
-                                    "Payment History",
-                                    style: TextStyle(
-                                      fontSize: 18,
-                                      fontWeight: FontWeight.w600,
-                                      color: Theme.of(
-                                        context,
-                                      ).colorScheme.onTertiary,
-                                    ),
-                                  ),
-                                  Obx(
-                                    () => GestureDetector(
-                                      onTap: () {
-                                        getx.showAll.value =
-                                            !getx.showAll.value;
-                                      },
-                                      child: Text(
-                                        getx.showAll.value
-                                            ? "View Less"
-                                            : "View All",
-                                        style: TextStyle(color: Colors.blue),
-                                      ),
-                                    ),
-                                  ),
-                                ],
-                              ),
+                              fees.paidFees.isNotEmpty
+                                  ? Row(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.spaceBetween,
+                                      children: [
+                                        Text(
+                                          "Payment History",
+                                          style: TextStyle(
+                                            fontSize: 18,
+                                            fontWeight: FontWeight.w600,
+                                            color: Theme.of(
+                                              context,
+                                            ).colorScheme.onTertiary,
+                                          ),
+                                        ),
+                                        GestureDetector(
+                                          onTap: () {
+                                            getx.showAll.value =
+                                                !getx.showAll.value;
+                                          },
+                                          child: Text(
+                                            getx.showAll.value
+                                                ? "View Less"
+                                                : "View All",
+                                            style: const TextStyle(
+                                              color: Colors.blue,
+                                            ),
+                                          ),
+                                        ),
+                                      ],
+                                    )
+                                  : SizedBox.shrink(),
 
                               SizedBox(height: 12),
                             ],
@@ -175,10 +177,10 @@ class _PaymentdetailsState extends State<Paymentdetails> {
 
                     if (filteredPaid.isEmpty) {
                       return Container(
-                        height: 600,
+                        height: 200,
                         child: Center(
                           child: Text(
-                            "No results found",
+                            getx.checkSearch.value ? "No results found" : "",
                             style: TextStyle(
                               color: Colors.grey.shade600,
                               fontSize: 16,
@@ -187,6 +189,7 @@ class _PaymentdetailsState extends State<Paymentdetails> {
                         ),
                       );
                     }
+
                     final displayedPaid = getx.showAll.value
                         ? filteredPaid
                         : filteredPaid.take(3).toList();
@@ -350,11 +353,11 @@ class _PaymentdetailsState extends State<Paymentdetails> {
                           vertical: 6,
                         ),
                         decoration: BoxDecoration(
-                          color: Colors.deepOrange,
+                          color: const Color.fromARGB(136, 231, 82, 36),
                           borderRadius: BorderRadius.circular(20),
                         ),
                         child: Text(
-                          "DUE",
+                          "Upcoming",
                           style: TextStyle(
                             // color: Theme.of(context).colorScheme.onTertiary,
                             fontWeight: FontWeight.bold,
@@ -450,7 +453,14 @@ class _PaymentdetailsState extends State<Paymentdetails> {
                   ),
                   child: InkWell(
                     onTap: () {
-                      Get.to(Qrcodedisplay(), transition: Transition.downToUp);
+                      Get.to(
+                        Qrcodedisplay(
+                          upiId: "dask20314@oksbi",
+                          instType: upcomingFee.instType,
+                          payAmount: upcomingFee.amount.toString(),
+                        ),
+                        transition: Transition.downToUp,
+                      );
                     },
                     child: Text(
                       "Pay Now",

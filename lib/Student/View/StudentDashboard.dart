@@ -774,7 +774,10 @@ class _StudentDashboardState extends State<StudentDashboard> {
             } else if (labels[i] == "Results") {
               Get.to(() => Studentresultview());
             } else if (labels[i] == "Batch") {
-              Get.to(() => AllBatchesPage());
+
+              Get.to(() => AllBatchesPage( token: UserData.token!));
+             
+
             } else if (labels[i] == "Attendance") {
               Get.to(() => Attendanceview());
             } else if (labels[i] == "Certificate") {
