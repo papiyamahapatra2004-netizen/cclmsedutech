@@ -49,6 +49,7 @@ dependencies:
   open_file: ^3.3.0
   geocoding: ^3.0.0
   persistent_bottom_nav_bar: ^6.2.1
+  screen_protector: ^1.5.1
   flutter:
     sdk: flutter
 

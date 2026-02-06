@@ -110,7 +110,7 @@ class LoginController {
       );
 
       final data = jsonDecode(response.body);
-      print(data.toString());
+      log(data.toString());
       if (data == null || data is! Map<String, dynamic>) {
         _showError(context, "Invalid response from server");
         return false;

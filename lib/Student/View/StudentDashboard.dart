@@ -2,6 +2,7 @@ import 'dart:developer';
 
 import 'package:edutech/Batch/View/BatchAllViewStudent.dart';
 import 'package:edutech/Course/View/CourseDashboard.dart';
+import 'package:edutech/Student/Controller/examController.dart';
 import 'package:edutech/Student/View/AttendanceView.dart';
 import 'package:edutech/Student/View/LMSView.dart';
 import 'package:edutech/Student/View/PaymentDetails.dart';
@@ -369,6 +370,7 @@ class _StudentDashboardState extends State<StudentDashboard> {
 
   @override
   void initState() {
+    ExamController.getExamData(UserData.user!.id, UserData.token);
     super.initState();
   }
 
@@ -900,21 +902,6 @@ class _StudentDashboardState extends State<StudentDashboard> {
         //     );
         //   },
         // ),
-        _deadlineItem(
-          "Friday",
-          "Lab",
-          "Lab Complex · 02:00 PM",
-          "PENDING",
-          Colors.orange,
-        ),
-        const SizedBox(height: 10),
-        _deadlineItem(
-          "Monday",
-          "Lab",
-          "Lab Complex · 02:00 PM",
-          "PENDING",
-          Colors.orange,
-        ),
       ],
     );
   }
@@ -937,11 +924,14 @@ class _StudentDashboardState extends State<StudentDashboard> {
         children: [
           Column(
             children: date.split(" ").map((e) {
-              return Text(
-                e,
-                style: TextStyle(
-                  fontWeight: FontWeight.bold,
-                  color: theme.onTertiary,
+              return SizedBox(
+                width: 75,
+                child: Text(
+                  e,
+                  style: TextStyle(
+                    fontWeight: FontWeight.bold,
+                    color: theme.onTertiary,
+                  ),
                 ),
               );
             }).toList(),
