@@ -24,12 +24,9 @@ class Securitypage extends StatefulWidget {
   State<Securitypage> createState() => _SecuritypageState();
 }
 
-<<<<<<< Updated upstream
-=======
 List devicen = [];
 
 
->>>>>>> Stashed changes
 class _SecuritypageState extends State<Securitypage> {
   var devicecount;
 
@@ -393,12 +390,7 @@ class _SecuritypageState extends State<Securitypage> {
               ],
             ),
             const SizedBox(height: 12),
-<<<<<<< Updated upstream
-
-            getx.devicen.isEmpty
-=======
             devicen.isEmpty
->>>>>>> Stashed changes
                 ? Center(
                     child: SizedBox(
                       height: 100,
@@ -421,24 +413,6 @@ class _SecuritypageState extends State<Securitypage> {
                                 ?.toDouble() ??
                             0.0;
 
-<<<<<<< Updated upstream
-                        double latitude =
-                            (getx.devicen[index]['latitude'] as num?)
-                                ?.toDouble() ??
-                            0.0;
-                        return _sessionTile(
-                          "${getx.devicen[index]['device_name']}",
-                          "${getx.devicen[index]['device_type']}",
-                          "${getx.devicen[index]['last_seen_at']}",
-                          longitude,
-                          latitude,
-                          "${getx.devicen[index]['status']}",
-                          index,
-                          context,
-                        );
-                      },
-                    ),
-=======
                       double latitude =
                           (devicen[index]['latitude'] as num?)?.toDouble() ??
                           0.0;
@@ -456,7 +430,6 @@ class _SecuritypageState extends State<Securitypage> {
                         context,
                       );
                     },
->>>>>>> Stashed changes
                   ),
 
             const SizedBox(height: 10),
@@ -741,24 +714,10 @@ class _SecuritypageState extends State<Securitypage> {
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
               elevation: 0,
             ),
-<<<<<<< Updated upstream
-            child:
-                // !getx.isloding.value
-                //     ? Center(
-                //         child: SizedBox(
-                //           width: 20,
-                //           height: 20,
-                //           child: CircularProgressIndicator(),
-                //         ),
-                //       )
-                //     :
-                Text("End", style: TextStyle(fontWeight: FontWeight.bold)),
-=======
             child: const Text(
               "Log Out",
               style: TextStyle(fontWeight: FontWeight.bold),
             ),
->>>>>>> Stashed changes
           ),
         ],
       ),
