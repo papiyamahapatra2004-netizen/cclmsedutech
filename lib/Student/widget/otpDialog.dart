@@ -9,7 +9,6 @@ import 'package:edutech/getController/getxController.dart';
 import 'package:edutech/url.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:get/utils.dart';
 import 'package:pinput/pinput.dart';
 import 'package:http/http.dart' as http;
 

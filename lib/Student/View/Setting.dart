@@ -311,16 +311,16 @@ class _SettingState extends State<Setting> {
                       },
                     ),
                   ),
-                  SettingsTile(
-                    icon: Icons.help_outline,
-                    title: "Knowledge Base",
-                    trailing: Icon(
-                      Icons.open_in_new,
-                      size: 18,
-                      color: colorScheme.onTertiary,
-                    ),
-                  ),
 
+                  // SettingsTile(
+                  //   icon: Icons.help_outline,
+                  //   title: "Knowledge Base",
+                  //   trailing: Icon(
+                  //     Icons.open_in_new,
+                  //     size: 18,
+                  //     color: colorScheme.onTertiary,
+                  //   ),
+                  // ),
                   SettingsTile(
                     icon: Icons.info_outline,
                     title: "Platform Version",

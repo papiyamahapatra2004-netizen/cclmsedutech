@@ -8,10 +8,8 @@ import 'package:edutech/Student/View/qrCodeDisplay.dart';
 import 'package:edutech/getController/getxController.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-
 import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
-
 import 'package:intl/intl.dart';
 
 class Paymentdetails extends StatefulWidget {

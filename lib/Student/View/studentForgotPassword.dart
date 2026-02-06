@@ -29,7 +29,6 @@ class _StudentForgotPasswordState extends State<StudentForgotPassword> {
   Future forgetpassword(String id) async {
     try {
       final Stu_Id = id;
-
       final response = await http.post(
         Uri.parse("${studenturl}forgot-password"),
         headers: {'Content-Type': 'application/json'},

@@ -828,20 +828,13 @@ class _StudentDashboardState extends State<StudentDashboard> {
                 color: theme.onTertiary,
               ),
             ),
-            Spacer(),
-            Text(
-              "View Schedule",
-              style: TextStyle(
-                color: theme.tertiary,
-                fontWeight: FontWeight.w500,
-              ),
-            ),
           ],
         ),
         const SizedBox(height: 14),
         // ======= Theroy ===========
         ListView.builder(
           shrinkWrap: true,
+          physics: const NeverScrollableScrollPhysics(),
           itemCount: theoryDays.length,
           itemBuilder: (context, index) {
             DateTime today = DateTime.now(); // Current date & time

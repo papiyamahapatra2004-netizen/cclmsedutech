@@ -44,8 +44,8 @@ class Feescontroller {
   }
 }
 void searchFeesHistory(String value) {
-   getx. searchText.value = value;
-   getx. checkSearch.value = value.isNotEmpty;
+   getx.searchText.value = value;
+   getx.checkSearch.value = value.isNotEmpty;
   }
 
   List<PaidFee> filteredPaidFees(List<PaidFee> allFees) {
