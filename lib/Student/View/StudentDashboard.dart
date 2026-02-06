@@ -322,7 +322,7 @@ class _StudentDashboardState extends State<StudentDashboard> {
                 crossAxisCount: 4,
                 mainAxisSpacing: 10,
                 crossAxisSpacing: 10,
-                childAspectRatio: MediaQuery.heightOf(context) / 1000, //edited
+                childAspectRatio: MediaQuery.heightOf(context) / 1200, //edited
               ),
               itemCount: actions.length,
               itemBuilder: (context, i) {
