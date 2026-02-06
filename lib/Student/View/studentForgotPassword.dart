@@ -21,8 +21,8 @@ String Status = '';
 final getx = Get.find<GetController>();
 
 class _StudentForgotPasswordState extends State<StudentForgotPassword> {
-  var forgeturl =
-      'http://cclmsit.com/CCLMSEdutech_ERP/public/api/students/forgot-password';
+  // var forgeturl =
+  //     'http://cclmsit.com/CCLMSEdutech_ERP/public/api/students/forgot-password';
   final GlobalKey<FormState> forgotPasswordKey = GlobalKey<FormState>();
   final idEmailController = TextEditingController();
 
