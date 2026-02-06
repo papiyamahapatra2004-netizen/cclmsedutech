@@ -193,7 +193,7 @@ class _StudentForgotPasswordState extends State<StudentForgotPassword> {
                             ],
                           ),
                           Text(
-                            "STUDENT ID OR EMAIL",
+                            "STUDENT ID",
                             style: TextStyle(
                               fontSize: 15,
                               fontWeight: FontWeight.w500,
@@ -264,6 +264,8 @@ class _StudentForgotPasswordState extends State<StudentForgotPassword> {
                             ),
                             onPressed: () async {
                               if (forgotPasswordKey.currentState!.validate()) {
+                                getx.forgetstudemtid.value =
+                                    idEmailController.text;
                                 await SettingsScreenController.Studentforgetpassword(
                                   idEmailController.text,
                                 );
@@ -280,7 +282,7 @@ class _StudentForgotPasswordState extends State<StudentForgotPassword> {
                                     getx.otpdata.value,
                                     'StudentForgotPassword',
                                   );
-                                 
+
                                   getx.otpStatus.value = '';
                                 }
                               }
