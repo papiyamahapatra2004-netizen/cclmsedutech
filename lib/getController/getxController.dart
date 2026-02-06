@@ -59,6 +59,10 @@ class GetController extends GetxController {
   RxBool loginAlertSwitch = false.obs;
   RxBool previcyShild = false.obs;
 
+  RxString data = ''.obs;
+  RxString otpdata = ''.obs;
+  RxString otpStatus = ''.obs;
+
   // ================================Getx Fees Controller===========
 
   RxInt days = 0.obs;
@@ -107,7 +111,8 @@ class GetController extends GetxController {
 
   //================= Privacy And Security ================
   var address = "Searching...".obs;
-
+  // =============== Exam portal===========
+  RxBool isLoadExamPortal = false.obs;
   // =========== theme==========
   // @override
   // void onInit() {

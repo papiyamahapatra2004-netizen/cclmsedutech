@@ -318,11 +318,11 @@ class _StudentDashboardState extends State<StudentDashboard> {
             GridView.builder(
               shrinkWrap: true,
               physics: const NeverScrollableScrollPhysics(),
-              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+              gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                 crossAxisCount: 4,
                 mainAxisSpacing: 10,
                 crossAxisSpacing: 10,
-                childAspectRatio: 0.90,
+                childAspectRatio: MediaQuery.heightOf(context) / 1000, //edited
               ),
               itemCount: actions.length,
               itemBuilder: (context, i) {
