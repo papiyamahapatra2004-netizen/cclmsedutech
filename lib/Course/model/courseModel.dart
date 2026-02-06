@@ -1,4 +1,4 @@
-import 'dart:ffi';
+
 
 class CourseModel {
   bool status;
@@ -11,7 +11,7 @@ class CourseModel {
     required this.studentId,
     required this.currentCourse,
     required this.allCourses,
-  });
+  }); 
 
   factory CourseModel.fromJson(Map<String, dynamic> json) {
     return CourseModel(
