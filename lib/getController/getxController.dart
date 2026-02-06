@@ -62,18 +62,20 @@ class GetController extends GetxController {
   //   ];
   // }
 
-  void handleAction(Map item) {
-    String status = item['status'];
-    String code = item['code'];
+  // void handleAction(Map item) {
+  //   String status = item['status'];
+  //   String code = item['code'];
 
-    if (status == 'completed') {
-      Get.snackbar("Result", "viewResult");
-    } else if (status == 'pending') {
-      Get.snackbar("Exam", "ExamStart");
-    } else {
-      Get.snackbar("Re-Apply", "hello");
-    }
-  }
+  //   if (status == 'completed') {
+  //     Get.snackbar("Result", "viewResult");
+  //   } else if (status == 'pending') {
+  //     Get.snackbar("Exam", "ExamStart");
+  //   } else {
+  //     Get.snackbar("Re-Apply", "hello");
+  //   }
+  // }
+
+  RxList getxExamList = [].obs;
 
   //=========Exam Protal Screen getxController End====================
 

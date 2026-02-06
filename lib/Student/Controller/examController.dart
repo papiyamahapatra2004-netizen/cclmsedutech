@@ -58,7 +58,7 @@ class ExamController {
 
   //================== Exam Protal Controller Start ==================
 
-    static Future getExamData(studentId, token) async {
+  static Future getExamData(studentId, token) async {
     try {
       final respons = await http.post(
         Uri.parse(
@@ -76,6 +76,26 @@ class ExamController {
     } catch (e) {
       log(name: 'ExamPortal', e.toString());
     }
+  }
+
+  static void search(String text) {
+    List newList = [];
+    if (text == "") {
+      getx.getxExamList.value = Examportaldata.expamportaldatas!.exams;
+      log(name: 'Examlist', getx.getxExamList.toString());
+      return;
+    }
+    for (int i = 0; i < getx.getxExamList.length; i++) {
+      if (getx.getxExamList[i]['subject_name']
+          .toString()
+          .toUpperCase()
+          .contains(text.toUpperCase())) {
+        newList.add(getx.getxExamList[i]);
+      }
+    }
+    getx.getxExamList.value = newList;
+
+    log(name: 'Examlist', getx.getxExamList.toString());
   }
 
   //================== Exam Protal Controller End ==================
