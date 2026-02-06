@@ -149,4 +149,86 @@ class SettingsScreenController {
   // ================= Logout Function Other Device Start ==================
   
   // ================= Logout Function Other Device End ==================
+
+
+ static  Future<void> devicecheck() async {
+    var token = UserData.token;
+    var id = UserData.user;
+    var Stu_id = id!.id;
+    log(id.toString());
+    try {
+      final response = await http.post(
+        Uri.parse("${studenturl}devices/login-info"),
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': 'Bearer $token',
+        },
+        body: jsonEncode({'student_id': Stu_id}),
+      );
+
+      if (response.statusCode == 200) {
+        var devicename = jsonDecode(response.body);
+        var ligindevise = devicename['login_devices'];
+
+        getx.devicen.value = ligindevise['devices'];
+       
+      } else {
+        log(response.body.toString());
+      }
+    } catch (e) {
+      log("Error connecting to server: ${e.toString()}");
+    }
+  }
+
+
+ static Future forgetpassword() async {
+    try {
+      final Stu_Id = UserData.user!.stdId;
+      log(Stu_Id.toString());
+
+      final response = await http.post(
+        Uri.parse("${studenturl}forgot-password"),
+        headers: {'Content-Type': 'application/json'},
+        body: jsonEncode({'student_code': Stu_Id}),
+      );
+      if (response.statusCode == 200) {
+        var datared = jsonDecode(response.body);
+        getx.isloding.value = false;
+        
+         getx.data.value = datared['otp'].toString();
+          // Status = datared['status'].toString();
+       
+
+        log(datared.toString());
+      }
+    } catch (e) {
+      log(e.toString());
+    }
+  }
+
+
+ static Future Studentforgetpassword(String id) async {
+    try {
+      final Stu_Id = id;
+      final response = await http.post(
+        Uri.parse("${studenturl}forgot-password"),
+        headers: {'Content-Type': 'application/json'},
+        body: jsonEncode({'student_code': Stu_Id}),
+      );
+      if (response.statusCode == 200) {
+        var datared = jsonDecode(response.body);
+       
+         getx. otpdata.value = datared['otp'].toString();
+          getx. otpStatus.value = datared['status'].toString();
+          var studeid = datared['student'];
+          getx.StudentId.value = studeid['student_id'];
+       
+
+        log(datared.toString());
+      }
+    } catch (e) {
+      log(e.toString());
+    }
+  }
+
 }

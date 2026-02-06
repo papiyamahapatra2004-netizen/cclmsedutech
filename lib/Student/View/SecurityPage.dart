@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:developer';
 
+import 'package:edutech/Student/Controller/settingsScreenController.dart';
 import 'package:edutech/Student/View/ChangePassword.dart';
 import 'package:edutech/Student/View/TwoFactorPage.dart';
 import 'package:edutech/Student/widget/otpDialog.dart';
@@ -25,8 +26,6 @@ class Securitypage extends StatefulWidget {
 }
 
 class _SecuritypageState extends State<Securitypage> {
-  var devicecount;
-
   final getx = Get.find<GetController>();
   bool biometricEnabled = false;
 
@@ -43,38 +42,8 @@ class _SecuritypageState extends State<Securitypage> {
     await prefs.setBool('biometricEnabled', value);
   }
 
-  final deviceurl =
-      'http://cclmsit.com/CCLMSEdutech_ERP/public/api/students/devices/login-info';
-
-  Future<void> devicecheck() async {
-    var token = UserData.token;
-    var id = UserData.user;
-    var Stu_id = id!.id;
-    log(id.toString());
-    try {
-      final response = await http.post(
-        Uri.parse(deviceurl),
-        headers: {
-          'Content-Type': 'application/json',
-          'Authorization': 'Bearer $token',
-        },
-        body: jsonEncode({'student_id': Stu_id}),
-      );
-
-      if (response.statusCode == 200) {
-        var devicename = jsonDecode(response.body);
-        var ligindevise = devicename['login_devices'];
-        setState(() {
-          devicecount = ligindevise['count'];
-          getx.devicen.value = ligindevise['devices'];
-        });
-      } else {
-        log(response.body.toString());
-      }
-    } catch (e) {
-      log("Error connecting to server: ${e.toString()}");
-    }
-  }
+  // final deviceurl =
+  //     'http://cclmsit.com/CCLMSEdutech_ERP/public/api/students/devices/login-info';
 
   Future<String> getAddressFromLatLongRaw(double lat, double long) async {
     if (lat == 0.0 && long == 0.0) {
@@ -100,32 +69,6 @@ class _SecuritypageState extends State<Securitypage> {
     }
   }
 
-  String data = '';
-  Future forgetpassword() async {
-    try {
-      final Stu_Id = UserData.user!.stdId;
-      log(Stu_Id.toString());
-
-      final response = await http.post(
-        Uri.parse("${studenturl}forgot-password"),
-        headers: {'Content-Type': 'application/json'},
-        body: jsonEncode({'student_code': Stu_Id}),
-      );
-      if (response.statusCode == 200) {
-        var datared = jsonDecode(response.body);
-        getx.isloding.value = false;
-        setState(() {
-          data = datared['otp'].toString();
-          // Status = datared['status'].toString();
-        });
-
-        log(datared.toString());
-      }
-    } catch (e) {
-      log(e.toString());
-    }
-  }
-
   @override
   void initState() {
     super.initState();
@@ -140,7 +83,7 @@ class _SecuritypageState extends State<Securitypage> {
   }
 
   void devicelogin() async {
-    await devicecheck();
+    await SettingsScreenController.devicecheck();
   }
 
   Widget build(BuildContext context) {
@@ -283,7 +226,7 @@ class _SecuritypageState extends State<Securitypage> {
                     if (authenticated) {
                       setState(() => biometricEnabled = true);
                       _saveBiometricState(true);
-                      getx.privacyPercentage.value += 25;
+                      getx.privacyPercentage.value += 50;
                       showCustomSnackbar(
                         title: "Enabled",
                         subtitle: "Biometric disabled Successfully",
@@ -294,7 +237,7 @@ class _SecuritypageState extends State<Securitypage> {
                   } else {
                     setState(() => biometricEnabled = false);
                     _saveBiometricState(false);
-                    getx.privacyPercentage.value -= 25;
+                    getx.privacyPercentage.value -= 50;
                     showCustomSnackbar(
                       title: "Disabled",
                       subtitle: "Biometric disabled Successfully",
@@ -305,23 +248,23 @@ class _SecuritypageState extends State<Securitypage> {
                 },
               ),
 
-              Obx(
-                () => _switchTile(
-                  Icons.notifications_none,
-                  "Login Alerts",
-                  "Get notified of new sign-ins",
-                  getx.loginAlertSwitch.value,
-                  context: context,
-                  onChanged: (value) {
-                    getx.loginAlertSwitch.value = value;
-                    if (value) {
-                      getx.privacyPercentage.value += 25;
-                    } else {
-                      getx.privacyPercentage.value -= 25;
-                    }
-                  },
-                ),
-              ),
+              // Obx(
+              //   () => _switchTile(
+              //     Icons.notifications_none,
+              //     "Login Alerts",
+              //     "Get notified of new sign-ins",
+              //     getx.loginAlertSwitch.value,
+              //     context: context,
+              //     onChanged: (value) {
+              //       getx.loginAlertSwitch.value = value;
+              //       if (value) {
+              //         getx.privacyPercentage.value += 25;
+              //       } else {
+              //         getx.privacyPercentage.value -= 25;
+              //       }
+              //     },
+              //   ),
+              // ),
               InkWell(
                 onTap: () {
                   Navigator.push(
@@ -339,36 +282,35 @@ class _SecuritypageState extends State<Securitypage> {
               ),
             ]),
 
-            const SizedBox(height: 24),
-            _sectionTitle("PRIVACY CONTROLS"),
+            // const SizedBox(height: 24),
+            // _sectionTitle("PRIVACY CONTROLS"),
 
-            _settingsCard([
-              Obx(
-                () => _switchTile(
-                  Icons.shield,
-                  "Privacy Shield",
-                  "Anonymize usage statistics",
+            // _settingsCard([
+            //   Obx(
+            //     () => _switchTile(
+            //       Icons.shield,
+            //       "Privacy Shield",
+            //       "Anonymize usage statistics",
 
-                  getx.previcyShild.value,
-                  context: context,
-                  onChanged: (value) {
-                    getx.previcyShild.value = value;
-                    if (value) {
-                      getx.privacyPercentage.value += 25;
-                    } else {
-                      getx.privacyPercentage.value -= 25;
-                    }
-                  },
-                ),
-              ),
-              _tile(
-                Icons.remove_red_eye_outlined,
-                "Profile Visibility",
-                "Visible to instructors only",
-                context: context,
-              ),
-            ]),
-
+            //       getx.previcyShild.value,
+            //       context: context,
+            //       onChanged: (value) {
+            //         getx.previcyShild.value = value;
+            //         if (value) {
+            //           getx.privacyPercentage.value += 25;
+            //         } else {
+            //           getx.privacyPercentage.value -= 25;
+            //         }
+            //       },
+            //     ),
+            //   ),
+            //   _tile(
+            //     Icons.remove_red_eye_outlined,
+            //     "Profile Visibility",
+            //     "Visible to instructors only",
+            //     context: context,
+            //   ),
+            // ]),
             const SizedBox(height: 24),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -386,20 +328,20 @@ class _SecuritypageState extends State<Securitypage> {
 
             const SizedBox(height: 12),
 
-            getx.devicen.isEmpty
-                ? Center(
-                    child: SizedBox(
-                      height: 100,
-                      child: Text(
-                        "No device login",
-                        style: TextStyle(
-                          color: Theme.of(context).colorScheme.onTertiary,
+            Obx(
+              () => getx.devicen.isEmpty
+                  ? Center(
+                      child: SizedBox(
+                        height: 100,
+                        child: Text(
+                          "No device login",
+                          style: TextStyle(
+                            color: Theme.of(context).colorScheme.onTertiary,
+                          ),
                         ),
                       ),
-                    ),
-                  )
-                : Obx(
-                    () => ListView.builder(
+                    )
+                  : ListView.builder(
                       physics: NeverScrollableScrollPhysics(),
                       itemCount: getx.devicen.length,
                       shrinkWrap: true,
@@ -425,7 +367,7 @@ class _SecuritypageState extends State<Securitypage> {
                         );
                       },
                     ),
-                  ),
+            ),
 
             const SizedBox(height: 10),
             const Center(
@@ -691,14 +633,18 @@ class _SecuritypageState extends State<Securitypage> {
           ElevatedButton(
             onPressed: () async {
               log(index.toString());
-              await forgetpassword();
+              await SettingsScreenController.forgetpassword();
               getx.device_id.value = getx.devicen[index]['device_id'];
               getx.index.value = index;
-              var result = await otpDialog(context, data, "Securitypage");
+              var result = await otpDialog(
+                context,
+                getx.data.value,
+                "Securitypage",
+              );
               if (result == true) {
-                devicecheck();
+                SettingsScreenController.devicecheck();
               }
-              await devicecheck();
+              await SettingsScreenController.devicecheck();
             },
             style: ElevatedButton.styleFrom(
               backgroundColor: const Color(0xFFADFF2F),

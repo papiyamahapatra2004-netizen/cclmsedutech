@@ -141,11 +141,9 @@ class _AllBatchesPageState extends State<AllBatchesPage> {
                         _tab("All", 0),
                         _tab("Ongoing", 1),
                         _tab("Upcoming", 2),
-                        _tab("History", 3),
                       ],
                     ),
                   ),
-
                   const SizedBox(height: 24),
 
                   /// ACTIVE HEADER

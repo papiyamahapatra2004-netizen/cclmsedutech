@@ -407,7 +407,9 @@ class _ConfirempasswordState extends State<Confirempassword> {
                                       ? Container(
                                           padding: const EdgeInsets.all(16),
                                           decoration: BoxDecoration(
-                                            color: Colors.grey,
+                                            color: Theme.of(
+                                              context,
+                                            ).colorScheme.surfaceBright,
                                             borderRadius: BorderRadius.circular(
                                               14,
                                             ),
@@ -422,29 +424,39 @@ class _ConfirempasswordState extends State<Confirempassword> {
                                                   style: TextStyle(
                                                     fontSize: 13,
                                                     fontWeight: FontWeight.w700,
-                                                    color: Colors.black,
+                                                    color: Theme.of(
+                                                      context,
+                                                    ).colorScheme.onTertiary,
                                                   ),
                                                 ),
                                                 const SizedBox(height: 12),
                                                 _reqRow(
                                                   "At least 8 characters long",
                                                   getx.hasMinLength.value,
-                                                  Colors.black,
+                                                  Theme.of(
+                                                    context,
+                                                  ).colorScheme.onTertiary,
                                                 ),
                                                 _reqRow(
                                                   "Must contain one special character",
                                                   getx.hasSpecialChar.value,
-                                                  Colors.black,
+                                                  Theme.of(
+                                                    context,
+                                                  ).colorScheme.onTertiary,
                                                 ),
                                                 _reqRow(
                                                   "Include at least one uppercase letter",
                                                   getx.hasUppercase.value,
-                                                  Colors.black,
+                                                  Theme.of(
+                                                    context,
+                                                  ).colorScheme.onTertiary,
                                                 ),
                                                 _reqRow(
                                                   "Must contain at least one number",
                                                   getx.hasNumber.value,
-                                                  Colors.black,
+                                                  Theme.of(
+                                                    context,
+                                                  ).colorScheme.onTertiary,
                                                 ),
                                               ],
                                             ),
@@ -538,7 +550,14 @@ class _ConfirempasswordState extends State<Confirempassword> {
                                       child: Text(
                                         "Back to Login",
                                         style: TextStyle(
-                                          color: Color(0xff015697),
+                                          color: getx.isdarkMode.value
+                                              ? Color.fromARGB(
+                                                  255,
+                                                  63,
+                                                  152,
+                                                  220,
+                                                )
+                                              : Color(0xff015697),
                                           fontSize: 16,
                                         ),
                                       ),

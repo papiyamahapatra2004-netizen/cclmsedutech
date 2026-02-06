@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:edutech/Batch/model/batchModel.dart';
+import 'package:edutech/url.dart';
 import 'package:http/io_client.dart';
 
 class Batchcontroller {
@@ -12,9 +13,7 @@ class Batchcontroller {
             (X509Certificate cert, String host, int port) => true,
     );
 
-    final url = Uri.parse(
-      'https://cclmsit.com/CCLMSEdutech_ERP/public/api/students/batch',
-    );
+    final url = Uri.parse('${studenturl}batch');
 
     final response = await client.get(
       url,
