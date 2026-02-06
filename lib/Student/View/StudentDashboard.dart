@@ -13,7 +13,9 @@ import 'package:edutech/core/User_data.dart';
 import 'package:edutech/getController/getxController.dart';
 import 'package:edutech/url.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:get/get.dart';
+import 'package:get/get_connect/http/src/utils/utils.dart';
 import 'package:intl/intl.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -129,6 +131,71 @@ class _StudentDashboardState extends State<StudentDashboard> {
     );
   }
 
+  Future<bool> _onWillPop(BuildContext context) async {
+    return await showDialog<bool>(
+          context: context,
+          builder: (context) => AlertDialog(
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(20), // গোল কর্নার
+            ),
+            elevation: 10,
+            backgroundColor: Theme.of(context).colorScheme.primaryContainer,
+            title: Row(
+              children: [
+                Icon(
+                  Icons.warning_amber_rounded,
+                  color: Colors.orange,
+                  size: 28,
+                ),
+                SizedBox(width: 10),
+                Text(
+                  "Exit App?",
+                  style: TextStyle(
+                    fontWeight: FontWeight.bold,
+                    color: Theme.of(context).colorScheme.onTertiary,
+                  ),
+                ),
+              ],
+            ),
+            content: Text(
+              "Are you sure you want to exit the application?",
+              style: TextStyle(
+                color: Theme.of(context).colorScheme.onTertiary,
+                fontSize: 16,
+              ),
+            ),
+            actionsPadding: EdgeInsets.symmetric(horizontal: 20, vertical: 15),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.of(context).pop(false),
+                style: TextButton.styleFrom(foregroundColor: Colors.grey[700]),
+                child: Text(
+                  "Cancel",
+                  style: TextStyle(
+                    fontSize: 16,
+                    color: Theme.of(context).colorScheme.onTertiary,
+                  ),
+                ),
+              ),
+              SizedBox(width: 60),
+              ElevatedButton(
+                onPressed: () => Navigator.of(context).pop(true),
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: Colors.redAccent,
+                  foregroundColor: Colors.white,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                  elevation: 0,
+                ),
+                child: const Text("Yes, Exit", style: TextStyle(fontSize: 16)),
+              ),
+            ],
+          ),
+        ) ??
+        false;
+  }
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context).colorScheme;
@@ -179,288 +246,307 @@ class _StudentDashboardState extends State<StudentDashboard> {
       },
     ];
 
-    return Scaffold(
-      backgroundColor: theme.surface,
-      // --- Top App Bar ---
-      appBar: AppBar(
+    return PopScope(
+      canPop: false,
+      onPopInvoked: (didPop) async {
+        if (didPop) return;
+        bool exit = await _onWillPop(context);
+        if (exit) {
+          // Get.back();
+          SystemNavigator.pop();
+        }
+      },
+      child: Scaffold(
         backgroundColor: theme.surface,
-        automaticallyImplyLeading: false,
-        title: Row(
-          children: [
-            const CircleAvatar(
-              radius: 20,
-              backgroundColor: Color(0xFF1E3A8A),
-              child: Text(
-                "C",
-                style: TextStyle(color: Colors.white, fontSize: 18),
+        // --- Top App Bar ---
+        appBar: AppBar(
+          backgroundColor: theme.surface,
+          automaticallyImplyLeading: false,
+          title: Row(
+            children: [
+              const CircleAvatar(
+                radius: 20,
+                backgroundColor: Color(0xFF1E3A8A),
+                child: Text(
+                  "C",
+                  style: TextStyle(color: Colors.white, fontSize: 18),
+                ),
               ),
-            ),
-            const SizedBox(width: 12),
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  "CCLMS EduTech",
-                  style: TextStyle(fontSize: 12, color: theme.onTertiary),
-                ),
-                Text(
-                  "Student Portal",
-                  style: TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.bold,
-                    color: theme.onTertiary,
-                  ),
-                ),
-              ],
-            ),
-            const Spacer(),
-            IconButton(
-              onPressed: () => Get.to(() => const Studentprofile()),
-              icon: Icon(Icons.person_outline, color: theme.onTertiary),
-            ),
-            IconButton(
-              onPressed: () => Get.to(() => const Studentprofile()),
-              icon: Icon(Icons.notifications_none, color: theme.onTertiary),
-            ),
-          ],
-        ),
-      ),
-
-      // --- Body ---
-      body: SingleChildScrollView(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            // 1. Profile Card
-            if (UserData.user != null)
-              Row(
+              const SizedBox(width: 12),
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Stack(
-                    alignment: Alignment.bottomRight,
-                    children: [
-                      CircleAvatar(
-                        radius: 30,
-                        backgroundColor: const Color(0xFF8CF400),
-                        child: CircleAvatar(
-                          radius: 27,
-                          backgroundImage: UserData.user!.image == "no image"
-                              ? const AssetImage(
-                                  "Assets/images/defaultProfileImg.png",
-                                )
-                              : NetworkImage(
-                                      "$studentimageurl${UserData.user!.image}",
-                                    )
-                                    as ImageProvider,
-                        ),
-                      ),
-                      const CircleAvatar(
-                        radius: 8,
-                        backgroundColor: Color(0xFF22C55E),
-                        child: Icon(Icons.check, size: 10, color: Colors.white),
-                      ),
-                    ],
+                  Text(
+                    "CCLMS EduTech",
+                    style: TextStyle(fontSize: 12, color: theme.onTertiary),
                   ),
-                  const SizedBox(width: 14),
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        UserData.user!.stdName,
-                        style: TextStyle(
-                          fontSize: 18,
-                          fontWeight: FontWeight.bold,
-                          color: theme.onTertiary,
-                        ),
-                      ),
-                      Container(
-                        margin: const EdgeInsets.only(top: 4),
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 8,
-                          vertical: 2,
-                        ),
-                        decoration: BoxDecoration(
-                          color: const Color(0xFF1E3A8A),
-                          borderRadius: BorderRadius.circular(4),
-                        ),
-                        child: Text(
-                          "${UserData.user!.batchName}  |  ${UserData.user!.stdId}",
-                          style: const TextStyle(
-                            color: Colors.white,
-                            fontSize: 11,
-                          ),
-                        ),
-                      ),
-                    ],
+                  Text(
+                    "Student Portal",
+                    style: TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.bold,
+                      color: theme.onTertiary,
+                    ),
                   ),
                 ],
               ),
-
-            const SizedBox(height: 20),
-
-            // 2. Stats Row (Attendance & Marks)
-            Row(
-              children: [
-                Expanded(
-                  child: _buildStatCard(
-                    context,
-                    "ATTENDANCE",
-                    "${getTotalAttendancePercentageInt()}%",
-                    Colors.green,
-                    Icons.calendar_month,
-                  ),
-                ),
-                const SizedBox(width: 14),
-                Expanded(
-                  child: _buildStatCard(
-                    context,
-                    "INTERNAL MARKS",
-                    "88%",
-                    Colors.orange,
-                    Icons.bar_chart,
-                  ),
-                ),
-              ],
-            ),
-            const SizedBox(height: 15),
-            // 3. Quick Actions Grid
-            GridView.builder(
-              shrinkWrap: true,
-              physics: const NeverScrollableScrollPhysics(),
-              gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                crossAxisCount: 4,
-                mainAxisSpacing: 10,
-                crossAxisSpacing: 10,
-                childAspectRatio: MediaQuery.heightOf(context) / 1000, //edited
+              const Spacer(),
+              IconButton(
+                onPressed: () => Get.to(() => const Studentprofile()),
+                icon: Icon(Icons.person_outline, color: theme.onTertiary),
               ),
-              itemCount: actions.length,
-              itemBuilder: (context, i) {
-                final item = actions[i];
-                return InkWell(
-                  onTap: () => Get.to(item['page']), // GetX Navigation
-                  borderRadius: BorderRadius.circular(15),
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      CircleAvatar(
-                        radius: 30,
-                        backgroundColor: theme.primaryContainer,
-                        child: Icon(
-                          item['icon'] as IconData,
-                          color: item['color'] as Color,
-                          size: 27,
-                        ),
-                      ),
-                      const SizedBox(height: 6),
-                      Text(
-                        item['label'] as String,
-                        style: TextStyle(
-                          fontWeight: FontWeight.bold,
-                          color: theme.onTertiary,
-                        ),
-                        textAlign: TextAlign.center,
-                      ),
-                    ],
-                  ),
-                );
-              },
-            ),
-
-            const SizedBox(height: 15),
-
-            // 4. Deadlines List
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Text(
-                  "Deadlines",
-                  style: TextStyle(
-                    fontSize: 18,
-                    fontWeight: FontWeight.bold,
-                    color: theme.onTertiary,
-                  ),
-                ),
-                Text("View Schedule", style: TextStyle(color: theme.tertiary)),
-              ],
-            ),
-            const SizedBox(height: 14),
-            // Theory Days List
-            if (UserData.user != null) ...[
-              for (
-                int i = 0;
-                i < UserData.user!.theoryWeekday.split(",").length;
-                i++
-              )
-                _buildDeadlineItem(context, i),
+              IconButton(
+                onPressed: () => Get.to(() => const Studentprofile()),
+                icon: Icon(Icons.notifications_none, color: theme.onTertiary),
+              ),
             ],
+          ),
+        ),
 
-            const SizedBox(height: 5),
-            Text(
-              "Upcoming Exams",
-              style: TextStyle(
-                fontSize: 18,
-                fontWeight: FontWeight.bold,
-                color: theme.onTertiary,
-              ),
-            ),
-            const SizedBox(height: 15),
-            // 5. Upcoming Class
-            Container(
-              padding: const EdgeInsets.all(16),
-              decoration: BoxDecoration(
-                color: theme.primaryContainer,
-                borderRadius: BorderRadius.circular(16),
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
+        // --- Body ---
+        body: SingleChildScrollView(
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              // 1. Profile Card
+              if (UserData.user != null)
+                Row(
+                  children: [
+                    Stack(
+                      alignment: Alignment.bottomRight,
+                      children: [
+                        CircleAvatar(
+                          radius: 30,
+                          backgroundColor: const Color(0xFF8CF400),
+                          child: CircleAvatar(
+                            radius: 27,
+                            backgroundImage: UserData.user!.image == "no image"
+                                ? const AssetImage(
+                                    "Assets/images/defaultProfileImg.png",
+                                  )
+                                : NetworkImage(
+                                        "$studentimageurl${UserData.user!.image}",
+                                      )
+                                      as ImageProvider,
+                          ),
+                        ),
+                        const CircleAvatar(
+                          radius: 8,
+                          backgroundColor: Color(0xFF22C55E),
+                          child: Icon(
+                            Icons.check,
+                            size: 10,
+                            color: Colors.white,
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(width: 14),
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          UserData.user!.stdName,
+                          style: TextStyle(
+                            fontSize: 18,
+                            fontWeight: FontWeight.bold,
+                            color: theme.onTertiary,
+                          ),
+                        ),
+                        Container(
+                          margin: const EdgeInsets.only(top: 4),
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 8,
+                            vertical: 2,
+                          ),
+                          decoration: BoxDecoration(
+                            color: const Color(0xFF1E3A8A),
+                            borderRadius: BorderRadius.circular(4),
+                          ),
+                          child: Text(
+                            "${UserData.user!.batchName}  |  ${UserData.user!.stdId}",
+                            style: const TextStyle(
+                              color: Colors.white,
+                              fontSize: 11,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+
+              const SizedBox(height: 20),
+
+              // 2. Stats Row (Attendance & Marks)
+              Row(
                 children: [
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Text(
-                        "UPCOMING NEXT",
-                        style: TextStyle(color: theme.tertiary),
-                      ),
-                      Text(
-                        "Starts From 15th Feb",
-                        style: TextStyle(color: theme.tertiary),
-                      ),
-                    ],
+                  Expanded(
+                    child: _buildStatCard(
+                      context,
+                      "ATTENDANCE",
+                      "${getTotalAttendancePercentageInt()}%",
+                      Colors.green,
+                      Icons.calendar_month,
+                    ),
                   ),
-                  const SizedBox(height: 8),
+                  const SizedBox(width: 14),
+                  Expanded(
+                    child: _buildStatCard(
+                      context,
+                      "INTERNAL MARKS",
+                      "88%",
+                      Colors.orange,
+                      Icons.bar_chart,
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 15),
+              // 3. Quick Actions Grid
+              GridView.builder(
+                shrinkWrap: true,
+                physics: const NeverScrollableScrollPhysics(),
+                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                  crossAxisCount: 4,
+                  mainAxisSpacing: 10,
+                  crossAxisSpacing: 10,
+                  childAspectRatio:
+                      MediaQuery.heightOf(context) / 1000, //edited
+                ),
+                itemCount: actions.length,
+                itemBuilder: (context, i) {
+                  final item = actions[i];
+                  return InkWell(
+                    onTap: () => Get.to(item['page']), // GetX Navigation
+                    borderRadius: BorderRadius.circular(15),
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        CircleAvatar(
+                          radius: 30,
+                          backgroundColor: theme.primaryContainer,
+                          child: Icon(
+                            item['icon'] as IconData,
+                            color: item['color'] as Color,
+                            size: 27,
+                          ),
+                        ),
+                        const SizedBox(height: 6),
+                        Text(
+                          item['label'] as String,
+                          style: TextStyle(
+                            fontWeight: FontWeight.bold,
+                            color: theme.onTertiary,
+                          ),
+                          textAlign: TextAlign.center,
+                        ),
+                      ],
+                    ),
+                  );
+                },
+              ),
+
+              const SizedBox(height: 15),
+
+              // 4. Deadlines List
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
                   Text(
-                    "Excel Test",
+                    "Deadlines",
                     style: TextStyle(
                       fontSize: 18,
                       fontWeight: FontWeight.bold,
                       color: theme.onTertiary,
                     ),
                   ),
-                  const SizedBox(height: 5),
-                  Row(
-                    children: [
-                      Icon(
-                        Icons.location_on_outlined,
-                        size: 16,
-                        color: theme.onTertiary,
-                      ),
-                      Text(" Lab", style: TextStyle(color: theme.onTertiary)),
-                      const SizedBox(width: 15),
-                      Icon(
-                        Icons.person_outline,
-                        size: 16,
-                        color: theme.onTertiary,
-                      ),
-                      Text(
-                        " Dr. Sarah Miller",
-                        style: TextStyle(color: theme.onTertiary),
-                      ),
-                    ],
+                  Text(
+                    "View Schedule",
+                    style: TextStyle(color: theme.tertiary),
                   ),
                 ],
               ),
-            ),
-          ],
+              const SizedBox(height: 14),
+              // Theory Days List
+              if (UserData.user != null) ...[
+                for (
+                  int i = 0;
+                  i < UserData.user!.theoryWeekday.split(",").length;
+                  i++
+                )
+                  _buildDeadlineItem(context, i),
+              ],
+
+              const SizedBox(height: 5),
+              Text(
+                "Upcoming Exams",
+                style: TextStyle(
+                  fontSize: 18,
+                  fontWeight: FontWeight.bold,
+                  color: theme.onTertiary,
+                ),
+              ),
+              const SizedBox(height: 15),
+              // 5. Upcoming Class
+              Container(
+                padding: const EdgeInsets.all(16),
+                decoration: BoxDecoration(
+                  color: theme.primaryContainer,
+                  borderRadius: BorderRadius.circular(16),
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Text(
+                          "UPCOMING NEXT",
+                          style: TextStyle(color: theme.tertiary),
+                        ),
+                        Text(
+                          "Starts From 15th Feb",
+                          style: TextStyle(color: theme.tertiary),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 8),
+                    Text(
+                      "Excel Test",
+                      style: TextStyle(
+                        fontSize: 18,
+                        fontWeight: FontWeight.bold,
+                        color: theme.onTertiary,
+                      ),
+                    ),
+                    const SizedBox(height: 5),
+                    Row(
+                      children: [
+                        Icon(
+                          Icons.location_on_outlined,
+                          size: 16,
+                          color: theme.onTertiary,
+                        ),
+                        Text(" Lab", style: TextStyle(color: theme.onTertiary)),
+                        const SizedBox(width: 15),
+                        Icon(
+                          Icons.person_outline,
+                          size: 16,
+                          color: theme.onTertiary,
+                        ),
+                        Text(
+                          " Dr. Sarah Miller",
+                          style: TextStyle(color: theme.onTertiary),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );
