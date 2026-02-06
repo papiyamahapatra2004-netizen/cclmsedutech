@@ -1,6 +1,6 @@
-// ignore: file_names
 import 'dart:convert';
 import 'dart:developer';
+
 import 'package:edutech/Student/View/ChangePassword.dart';
 import 'package:edutech/Student/View/TwoFactorPage.dart';
 import 'package:edutech/Student/widget/otpDialog.dart';
@@ -24,9 +24,6 @@ class Securitypage extends StatefulWidget {
   State<Securitypage> createState() => _SecuritypageState();
 }
 
-List devicen = [];
-
-
 class _SecuritypageState extends State<Securitypage> {
   var devicecount;
 
@@ -49,8 +46,6 @@ class _SecuritypageState extends State<Securitypage> {
   final deviceurl =
       'http://cclmsit.com/CCLMSEdutech_ERP/public/api/students/devices/login-info';
 
-      
-// ======================== device checking ==========================
   Future<void> devicecheck() async {
     var token = UserData.token;
     var id = UserData.user;
@@ -80,12 +75,12 @@ class _SecuritypageState extends State<Securitypage> {
       log("Error connecting to server: ${e.toString()}");
     }
   }
-  
-  //===============find address from longtude & latitude=====================
+
   Future<String> getAddressFromLatLongRaw(double lat, double long) async {
     if (lat == 0.0 && long == 0.0) {
       return "Location unavailable";
     }
+
     try {
       List<Placemark> placemarks = await placemarkFromCoordinates(lat, long);
       if (placemarks.isNotEmpty) {
@@ -273,7 +268,6 @@ class _SecuritypageState extends State<Securitypage> {
                         .isBiometricAvailable();
 
                     if (!available) {
-                      // ignore: use_build_context_synchronously
                       ScaffoldMessenger.of(context).showSnackBar(
                         const SnackBar(
                           content: Text(
@@ -389,8 +383,10 @@ class _SecuritypageState extends State<Securitypage> {
                 ),
               ],
             ),
+
             const SizedBox(height: 12),
-            devicen.isEmpty
+
+            getx.devicen.isEmpty
                 ? Center(
                     child: SizedBox(
                       height: 100,
@@ -413,23 +409,22 @@ class _SecuritypageState extends State<Securitypage> {
                                 ?.toDouble() ??
                             0.0;
 
-                      double latitude =
-                          (devicen[index]['latitude'] as num?)?.toDouble() ??
-                          0.0;
-                      List<String> parts = devicen[index]['last_seen_at'].split(
-                        " ",
-                      );
-                      String time = parts[1];
-                      return _sessionTile(
-                        "${devicen[index]['device_name']}",
-                        "${devicen[index]['device_type']}",
-                        time,
-                        longitude,
-                        latitude,
-                        "${devicen[index]['status']}",
-                        context,
-                      );
-                    },
+                        double latitude =
+                            (getx.devicen[index]['latitude'] as num?)
+                                ?.toDouble() ??
+                            0.0;
+                        return _sessionTile(
+                          "${getx.devicen[index]['device_name']}",
+                          "${getx.devicen[index]['device_type']}",
+                          "${getx.devicen[index]['last_seen_at']}",
+                          longitude,
+                          latitude,
+                          "${getx.devicen[index]['status']}",
+                          index,
+                          context,
+                        );
+                      },
+                    ),
                   ),
 
             const SizedBox(height: 10),
@@ -638,16 +633,16 @@ class _SecuritypageState extends State<Securitypage> {
                     const SizedBox(width: 8),
                   ],
                 ),
+
                 SizedBox(
                   width: 150,
                   child: Text(
-                    "${devicetype == "null" ? "Device" : devicetype} ${status == 'active' ? "" : "•"} ${status == 'active' ? "" : lastseen}",
+                    "${devicetype == "null" ? "Device" : devicetype} • $lastseen",
                     style: const TextStyle(color: Colors.grey, fontSize: 14),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                   ),
                 ),
-
                 const SizedBox(height: 4),
 
                 Row(
@@ -714,10 +709,17 @@ class _SecuritypageState extends State<Securitypage> {
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
               elevation: 0,
             ),
-            child: const Text(
-              "Log Out",
-              style: TextStyle(fontWeight: FontWeight.bold),
-            ),
+            child:
+                // !getx.isloding.value
+                //     ? Center(
+                //         child: SizedBox(
+                //           width: 20,
+                //           height: 20,
+                //           child: CircularProgressIndicator(),
+                //         ),
+                //       )
+                //     :
+                Text("End", style: TextStyle(fontWeight: FontWeight.bold)),
           ),
         ],
       ),
