@@ -320,8 +320,8 @@ class _StudentDashboardState extends State<StudentDashboard> {
               physics: const NeverScrollableScrollPhysics(),
               gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                 crossAxisCount: 4,
-                mainAxisSpacing: 16,
-                crossAxisSpacing: 16,
+                mainAxisSpacing: 10,
+                crossAxisSpacing: 10,
                 childAspectRatio: MediaQuery.heightOf(context) / 1000, //edited
               ),
               itemCount: actions.length,
@@ -345,7 +345,10 @@ class _StudentDashboardState extends State<StudentDashboard> {
                       const SizedBox(height: 6),
                       Text(
                         item['label'] as String,
-                        style: TextStyle(fontSize: 11, color: theme.onTertiary),
+                        style: TextStyle(
+                          fontWeight: FontWeight.bold,
+                          color: theme.onTertiary,
+                        ),
                         textAlign: TextAlign.center,
                       ),
                     ],
@@ -382,8 +385,16 @@ class _StudentDashboardState extends State<StudentDashboard> {
                 _buildDeadlineItem(context, i),
             ],
 
-            const SizedBox(height: 20),
-
+            const SizedBox(height: 5),
+            Text(
+              "Upcoming Exams",
+              style: TextStyle(
+                fontSize: 18,
+                fontWeight: FontWeight.bold,
+                color: theme.onTertiary,
+              ),
+            ),
+            const SizedBox(height: 15),
             // 5. Upcoming Class
             Container(
               padding: const EdgeInsets.all(16),
