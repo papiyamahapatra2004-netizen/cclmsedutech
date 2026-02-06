@@ -2,6 +2,7 @@ import 'dart:developer';
 
 import 'package:edutech/Batch/View/BatchAllViewStudent.dart';
 import 'package:edutech/Course/View/CourseDashboard.dart';
+import 'package:edutech/Student/Controller/examController.dart';
 import 'package:edutech/Student/View/AttendanceView.dart';
 import 'package:edutech/Student/View/LMSView.dart';
 import 'package:edutech/Student/View/PaymentDetails.dart';
@@ -369,6 +370,7 @@ class _StudentDashboardState extends State<StudentDashboard> {
 
   @override
   void initState() {
+    ExamController.getExamData(UserData.user!.id, UserData.token);
     super.initState();
   }
 
@@ -772,7 +774,10 @@ class _StudentDashboardState extends State<StudentDashboard> {
             } else if (labels[i] == "Results") {
               Get.to(() => Studentresultview());
             } else if (labels[i] == "Batch") {
-              Get.to(() => AllBatchesPage());
+
+              Get.to(() => AllBatchesPage( token: UserData.token!));
+             
+
             } else if (labels[i] == "Attendance") {
               Get.to(() => Attendanceview());
             } else if (labels[i] == "Certificate") {
@@ -823,20 +828,13 @@ class _StudentDashboardState extends State<StudentDashboard> {
                 color: theme.onTertiary,
               ),
             ),
-            Spacer(),
-            Text(
-              "View Schedule",
-              style: TextStyle(
-                color: theme.tertiary,
-                fontWeight: FontWeight.w500,
-              ),
-            ),
           ],
         ),
         const SizedBox(height: 14),
         // ======= Theroy ===========
         ListView.builder(
           shrinkWrap: true,
+          physics: const NeverScrollableScrollPhysics(),
           itemCount: theoryDays.length,
           itemBuilder: (context, index) {
             DateTime today = DateTime.now(); // Current date & time
@@ -900,21 +898,6 @@ class _StudentDashboardState extends State<StudentDashboard> {
         //     );
         //   },
         // ),
-        _deadlineItem(
-          "Friday",
-          "Lab",
-          "Lab Complex · 02:00 PM",
-          "PENDING",
-          Colors.orange,
-        ),
-        const SizedBox(height: 10),
-        _deadlineItem(
-          "Monday",
-          "Lab",
-          "Lab Complex · 02:00 PM",
-          "PENDING",
-          Colors.orange,
-        ),
       ],
     );
   }
@@ -937,11 +920,14 @@ class _StudentDashboardState extends State<StudentDashboard> {
         children: [
           Column(
             children: date.split(" ").map((e) {
-              return Text(
-                e,
-                style: TextStyle(
-                  fontWeight: FontWeight.bold,
-                  color: theme.onTertiary,
+              return SizedBox(
+                width: 75,
+                child: Text(
+                  e,
+                  style: TextStyle(
+                    fontWeight: FontWeight.bold,
+                    color: theme.onTertiary,
+                  ),
                 ),
               );
             }).toList(),

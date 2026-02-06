@@ -1,4 +1,4 @@
-import 'package:edutech/Student/widget/examScreenWidgets.dart';
+import 'package:edutech/Student/widget/examScreenWiget/examScreenWidgets.dart';
 import 'package:edutech/core/User_data.dart';
 import 'package:edutech/url.dart';
 import 'package:flutter/material.dart';

@@ -101,7 +101,7 @@ class _LmsviewState extends State<Lmsview> {
             // const SizedBox(height: 30),
             Text(
               "Learning Summary",
-              style: GoogleFonts.playfairDisplay(
+              style: TextStyle(
                 fontSize: 26,
                 fontWeight: FontWeight.w700,
                 color: colorScheme.onTertiary,
@@ -136,8 +136,8 @@ class _LmsviewState extends State<Lmsview> {
               children: [
                 Text(
                   "Recent Activity",
-                  style: GoogleFonts.playfairDisplay(
-                    fontSize: 24,
+                  style: TextStyle(
+                    fontSize: 26,
                     fontWeight: FontWeight.w700,
                     color: colorScheme.onTertiary,
                   ),
@@ -157,7 +157,7 @@ class _LmsviewState extends State<Lmsview> {
             _activityTile(
               title: "Strategic Management",
               subtitle: "Class Note • 15 mins ago",
-              resume: true,
+              // resume: true,
               context: context,
             ),
             SizedBox(height: 5),
@@ -177,8 +177,8 @@ class _LmsviewState extends State<Lmsview> {
             const SizedBox(height: 32),
             Text(
               "Recommended for You",
-              style: GoogleFonts.playfairDisplay(
-                fontSize: 24,
+              style: TextStyle(
+                fontSize: 26,
                 fontWeight: FontWeight.w700,
                 color: colorScheme.onTertiary,
               ),
@@ -415,8 +415,8 @@ class _LmsviewState extends State<Lmsview> {
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
     return Container(
+      padding: EdgeInsets.symmetric(vertical: 10, horizontal: 6),
       decoration: BoxDecoration(
-        // color: Color(0xFFD6FF4B).withOpacity(0.09),
         color: Theme.of(context).colorScheme.primaryContainer,
         borderRadius: BorderRadius.circular(8),
       ),
@@ -437,7 +437,7 @@ class _LmsviewState extends State<Lmsview> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   SizedBox(
-                    width: 160,
+                    width: 210,
                     child: Text(
                       title,
                       overflow: TextOverflow.ellipsis,
@@ -457,25 +457,25 @@ class _LmsviewState extends State<Lmsview> {
                 ],
               ),
             ),
-            if (resume)
-              Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 14,
-                  vertical: 8,
-                ),
-                decoration: BoxDecoration(
-                  color: const Color(0xFFD6FF4B),
-                  borderRadius: BorderRadius.circular(20),
-                ),
-                child: Text(
-                  "RESUME →",
-                  style: GoogleFonts.inter(
-                    fontSize: 12,
-                    fontWeight: FontWeight.w600,
-                    color: Colors.black,
-                  ),
-                ),
-              ),
+            // if (resume)
+            //   Container(
+            //     padding: const EdgeInsets.symmetric(
+            //       horizontal: 14,
+            //       vertical: 8,
+            //     ),
+            //     decoration: BoxDecoration(
+            //       color: const Color(0xFFD6FF4B),
+            //       borderRadius: BorderRadius.circular(20),
+            //     ),
+            //     child: Text(
+            //       "RESUME →",
+            //       style: GoogleFonts.inter(
+            //         fontSize: 12,
+            //         fontWeight: FontWeight.w600,
+            //         color: Colors.black,
+            //       ),
+            //     ),
+            //   ),
           ],
         ),
       ),

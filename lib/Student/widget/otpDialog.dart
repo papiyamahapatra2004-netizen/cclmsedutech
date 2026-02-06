@@ -1,14 +1,60 @@
+import 'dart:convert';
 import 'dart:developer';
 
 import 'package:edutech/Student/Controller/settingsScreenController.dart';
 import 'package:edutech/Student/View/studentpasswordchange.dart';
 import 'package:edutech/Student/widget/snakebar.dart';
+import 'package:edutech/core/User_data.dart';
 import 'package:edutech/getController/getxController.dart';
+import 'package:edutech/url.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:get/utils.dart';
 import 'package:pinput/pinput.dart';
+import 'package:http/http.dart' as http;
+
 // ============ OTP Dialog =============
+GetController getx = Get.find<GetController>();
+Future divicelogout() async {
+  log(getx.device_id.toString());
+  try {
+    // final Stu_Id = id;
+    final token = UserData.token;
+
+    final response = await http.post(
+      Uri.parse("${studenturl}logout/device"),
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': 'Bearer $token',
+      },
+      body: jsonEncode({'device_id': getx.device_id.value}),
+    );
+    if (response.statusCode == 200) {
+      var datared = jsonDecode(response.body);
+      // logout('${datared['message']}');
+      Get.back();
+      getx.devicen.removeAt(getx.index.value); 
+    getx.devicen.refresh();
+      showCustomSnackbar(
+        title: 'Log Out',
+        subtitle: '${datared['message']}',
+        backgroundColor: Colors.green,
+        icon: Icons.logout,
+      );
+    }
+  } catch (e) {
+    log(e.toString());
+  }
+}
+
+// void logout(String message) {
+//   showCustomSnackbar(
+//     title: 'Log Out',
+//     subtitle: message,
+//     backgroundColor: Colors.green,
+//     icon: Icons.logout,
+//   );
+//   Get.back();
+// }
 
 Future<dynamic> otpDialog(BuildContext context, otp, type) {
   final TextEditingController otpController = TextEditingController();
@@ -152,6 +198,8 @@ Future<dynamic> otpDialog(BuildContext context, otp, type) {
                                       } else if (type ==
                                           'StudentForgotPassword') {
                                         Get.to(() => Confirempassword());
+                                      } else if (type == 'Securitypage') {
+                                        divicelogout();
                                       }
                                     } else {
                                       showCustomSnackbar(

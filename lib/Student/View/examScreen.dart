@@ -1,9 +1,16 @@
-import 'package:edutech/Student/widget/examScreenWidgets.dart';
+import 'dart:developer';
+
+import 'package:edutech/Student/Controller/examController.dart';
+import 'package:edutech/Student/View/StudentDashboard.dart';
+import 'package:edutech/Student/widget/examScreenWiget/autoSubmitWaringDialog.dart';
+import 'package:edutech/Student/widget/examScreenWiget/examScreenWidgets.dart';
+import 'package:edutech/Student/widget/examScreenWiget/warningAlert.dart';
 import 'package:edutech/core/ExamQuestion_data.dart';
 import 'package:edutech/getController/getxController.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:screen_protector/screen_protector.dart';
 
 class ExamScreen extends StatefulWidget {
   final examData;
@@ -14,14 +21,64 @@ class ExamScreen extends StatefulWidget {
 }
 
 final getx = Get.find<GetController>();
+bool isWarningShown = false;
+List formatKey = ["A", "B", "C", "D"];
 final GlobalKey<ScaffoldState> _drawerKey = GlobalKey<ScaffoldState>();
 
-class _ExamScreenState extends State<ExamScreen> {
+class _ExamScreenState extends State<ExamScreen> with WidgetsBindingObserver {
   @override
   void initState() {
     super.initState();
-    getx.initAnswer(ExamquestionData.examQuestionData!.questions.length);
+    ExamController.initAnswer(
+      ExamquestionData.examQuestionData!.questions.length,
+    );
+    ExamController.allQuestionId(
+      ExamquestionData.examQuestionData!.questions.toList(),
+    );
     startTimer("${widget.examData["time_duration"]} minute 20 second");
+    // Desable Screen Shot
+    ScreenProtector.preventScreenshotOn();
+    // lifecycle observer start
+    WidgetsBinding.instance.addObserver(this);
+  }
+
+  @override
+  void dispose() {
+    ScreenProtector.preventScreenshotOff();
+    WidgetsBinding.instance.removeObserver(this);
+    getx.examWarningCount.value = 0;
+    super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if ((state == AppLifecycleState.inactive ||
+            state == AppLifecycleState.paused) &&
+        !isWarningShown) {
+      isWarningShown = true;
+      detectCheating();
+    }
+    if (state == AppLifecycleState.resumed) {
+      isWarningShown = false;
+    }
+  }
+
+  void detectCheating() {
+    getx.examWarningCount.value++;
+    if (getx.examWarningCount.value <= 3) {
+      showExamWarningDialog(context);
+    } else {
+      ExamController.submitExam(
+        context,
+        widget.examData["exam_id"],
+        getx.selectedAnswers,
+        getx.questionIds,
+        true,
+      );
+      showViolationSubmitDialog(context, () {
+        Get.back(result: true);
+      });
+    }
   }
 
   @override
@@ -30,433 +87,446 @@ class _ExamScreenState extends State<ExamScreen> {
     final Color kLightGreenBg = const Color(0xFFF2FCD6);
     final Color kGreyText = Colors.grey.shade600;
 
-    return Scaffold(
-      backgroundColor: Colors.white,
-      key: _drawerKey,
-      appBar: AppBar(
-        toolbarHeight: 70,
-        backgroundColor: Color.fromRGBO(249, 250, 252, 1),
-        leading: Padding(
-          padding: const EdgeInsets.only(left: 10.0),
-          child: InkWell(
-            onTap: () {
-              _drawerKey.currentState?.openDrawer();
-            },
-            child: Icon(Icons.menu, size: 30, color: Colors.black),
-          ),
-        ),
-        centerTitle: true,
-        title: Padding(
-          padding: const EdgeInsets.only(left: 5.0),
-          // --- Header Section ---
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            crossAxisAlignment: CrossAxisAlignment.center,
-            spacing: 3,
-            children: [
-              RichText(
-                text: const TextSpan(
-                  children: [
-                    TextSpan(
-                      text: "CCLMS",
-                      style: TextStyle(
-                        fontSize: 19,
-                        fontWeight: FontWeight.bold,
-                        color: Color(0xFF0A57A4),
-                      ),
-                    ),
-
-                    TextSpan(
-                      text: " EDUTECH",
-                      style: TextStyle(
-                        fontSize: 19,
-                        fontWeight: FontWeight.bold,
-                        color: Color(0xFF9ACD32),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              Text(
-                "Advanced Word Processing",
-                style: TextStyle(
-                  fontSize: 14,
-                  fontWeight: FontWeight.w800,
-                  color: Colors.black,
-                ),
-              ),
-            ],
-          ),
-        ),
-        actions: [
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-            decoration: BoxDecoration(
-              color: Colors.white,
-              borderRadius: BorderRadius.circular(20),
-              border: Border.all(color: const Color.fromARGB(147, 0, 0, 0)),
-            ),
-            child: Row(
-              children: [
-                Icon(
-                  Icons.access_time_filled,
-                  size: 16,
-                  color: Colors.amberAccent,
-                ),
-                const SizedBox(width: 6),
-                Obx(() {
-                  return Text(
-                    timeTextFun,
-                    style: const TextStyle(
-                      fontSize: 15,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  );
-                }),
-              ],
+    return PopScope(
+      canPop: false,
+      child: Scaffold(
+        backgroundColor: Colors.white,
+        key: _drawerKey,
+        appBar: AppBar(
+          surfaceTintColor: Colors.transparent,
+          toolbarHeight: 70,
+          backgroundColor: Color.fromRGBO(249, 250, 252, 1),
+          leading: Padding(
+            padding: const EdgeInsets.only(left: 10.0),
+            child: InkWell(
+              onTap: () {
+                _drawerKey.currentState?.openDrawer();
+              },
+              child: Icon(Icons.menu, size: 30, color: Colors.black),
             ),
           ),
-          SizedBox(width: 10),
-        ],
-        bottom: PreferredSize(
-          preferredSize: Size.fromHeight(50),
-          child: Container(
-            padding: EdgeInsets.only(left: 20, right: 20, bottom: 20, top: 10),
-            decoration: BoxDecoration(
-              border: Border(bottom: BorderSide(color: Colors.grey.shade300)),
-            ),
+          centerTitle: true,
+          title: Padding(
+            padding: const EdgeInsets.only(left: 5.0),
+            // --- Header Section ---
             child: Column(
-              spacing: 2,
+              mainAxisAlignment: MainAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              spacing: 3,
               children: [
-                // --- Progress Section ---
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Obx(
-                      () => Text(
-                        "Question ${getx.changeQuestion.value + 1} of ${ExamquestionData.examQuestionData!.questions.length}",
-                        style: TextStyle(
-                          color: Colors.black,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                    ),
-                    Obx(() {
-                      final percent =
-                          ((getx.changeQuestion.value + 1) /
-                              ExamquestionData
-                                  .examQuestionData!
-                                  .questions
-                                  .length) *
-                          100;
-
-                      return Text(
-                        "${percent.toInt()}%",
-                        style: const TextStyle(fontWeight: FontWeight.bold),
-                      );
-                    }),
-                  ],
-                ),
-                const SizedBox(height: 8),
-                Obx(
-                  () => ClipRRect(
-                    borderRadius: BorderRadius.circular(10),
-                    child: LinearProgressIndicator(
-                      value:
-                          (getx.changeQuestion.value + 1) /
-                          ExamquestionData.examQuestionData!.questions.length,
-                      minHeight: 8,
-                      backgroundColor: Colors.grey.shade200,
-                      valueColor: AlwaysStoppedAnimation<Color>(kPrimaryGreen),
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ),
-      ),
-      drawer: Drawer(child: Drayar()),
-      body: SafeArea(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.all(20.0),
-          child: Obx(
-            () => Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              spacing: 12,
-              children: [
-                getx.changeQuestion.value !=
-                        ExamquestionData.examQuestionData!.questions.length - 1
-                    ? Container(
-                        padding: const EdgeInsets.all(10),
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(10),
-                          color: kPrimaryGreen.withOpacity(0.5),
-                          border: Border.all(color: kPrimaryGreen, width: 2),
-                        ),
-                        child: Row(
-                          children: [
-                            Expanded(
-                              child: Text(
-                                "This is your final submission after that you can't give the exam again.",
-                                style: TextStyle(
-                                  color: Colors.blueGrey,
-                                  fontSize: 14,
-                                  fontWeight: FontWeight.bold,
-                                  height: 1.2,
-                                ),
-                              ),
-                            ),
-                            ElevatedButton(
-                              onPressed: () {
-                                submitExam(
-                                  context,
-                                  ExamquestionData
-                                      .examQuestionData!
-                                      .questions
-                                      .length,
-                                );
-                              },
-                              style: ElevatedButton.styleFrom(
-                                backgroundColor: const Color(0xFF8EE600),
-                                foregroundColor: Colors.black,
-                                elevation: 0,
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 18,
-                                  vertical: 12,
-                                ),
-                                shape: RoundedRectangleBorder(
-                                  borderRadius: BorderRadius.circular(20),
-                                ),
-                              ),
-                              child: const Text(
-                                "SUBMIT EXAM",
-                                style: TextStyle(
-                                  fontWeight: FontWeight.bold,
-                                  fontSize: 13,
-                                  letterSpacing: 0.8,
-                                ),
-                              ),
-                            ),
-                          ],
-                        ),
-                      )
-                    : SizedBox(),
-
-                // --- Question Section ---
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Expanded(
-                      child: Text(
-                        ExamquestionData
-                            .examQuestionData!
-                            .questions[getx.changeQuestion.value]["questions"]
-                            .toString(),
-                        style: TextStyle(
-                          fontSize: 22,
-                          fontFamily:
-                              'Times New Roman', // Serif font matches image
-                          height: 1.3,
-                          color: Colors.black87,
-                        ),
-                      ),
-                    ),
-                    Column(
-                      spacing: 4,
-                      children: [
-                        Obx(
-                          () => Container(
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(300),
-                              border: Border.all(
-                                color: Colors.grey.shade300,
-                                width: 0.8,
-                              ),
-                            ),
-                            child: InkWell(
-                              onTap: () {
-                                getx.reViewQuestion[getx.changeQuestion.value] =
-                                    !getx.reViewQuestion[getx
-                                        .changeQuestion
-                                        .value];
-                              },
-                              child: CircleAvatar(
-                                radius: 20,
-                                backgroundColor: Colors.grey.shade100,
-                                child: Icon(
-                                  getx.reViewQuestion[getx.changeQuestion.value]
-                                      ? Icons.bookmark
-                                      : Icons.bookmark_border_outlined,
-                                  color:
-                                      getx.reViewQuestion[getx
-                                          .changeQuestion
-                                          .value]
-                                      ? kPrimaryGreen
-                                      : Colors.black,
-                                  size: 25,
-                                ),
-                              ),
-                            ),
-                          ),
-                        ),
-                        Text(
-                          "REVIEW",
-                          style: TextStyle(fontSize: 10, color: kGreyText),
-                        ),
-                      ],
-                    ),
-                  ],
-                ),
-
-                const SizedBox(height: 10),
-
-                // --- Options Section ---
-                ListView.builder(
-                  shrinkWrap: true,
-                  itemCount: 4,
-                  itemBuilder: (context, index) {
-                    return Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 5.0),
-                      child: InkWell(
-                        onTap: () {
-                          getx.selectedAnswers[getx.changeQuestion.value] =
-                              index;
-                        },
-                        child: _buildOptionCard(
-                          index == 0
-                              ? "A"
-                              : index == 1
-                              ? "B"
-                              : index == 2
-                              ? "C"
-                              : "D", // A,B,C,D
-                          ExamquestionData
-                              .examQuestionData!
-                              .questions[getx
-                                  .changeQuestion
-                                  .value]["option${index + 1}"]
-                              .toString(), // Options
-                          index,
-                          Color(0xFF10162F),
-                          kPrimaryGreen,
-                          kLightGreenBg,
-                        ),
-                      ),
-                    );
-                  },
-                ),
-              ],
-            ),
-          ),
-        ),
-      ),
-      bottomNavigationBar: // --- Bottom Navigation Bar ---
-      Container(
-        padding: EdgeInsets.all(16),
-        decoration: BoxDecoration(
-          color: Colors.white,
-          border: Border(top: BorderSide(color: Colors.grey.shade200)),
-        ),
-        child: Obx(
-          () => Row(
-            spacing: 10,
-            children: [
-              Expanded(
-                flex: 2,
-                child: ElevatedButton(
-                  onPressed: () {
-                    if (getx.changeQuestion.value > 0) {
-                      getx.changeQuestion.value--;
-                    }
-                  },
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: Colors.white,
-                    foregroundColor: Colors.black,
-                    padding: EdgeInsets.symmetric(vertical: 16),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                    side: BorderSide(color: Colors.grey.shade300),
-                    elevation: 0,
-                  ),
-                  child: Row(
-                    spacing: 5,
-                    mainAxisSize: MainAxisSize.min,
+                RichText(
+                  text: const TextSpan(
                     children: [
-                      Icon(Icons.chevron_left, size: 20),
-                      Text(
-                        "PREVIOUS",
-                        style: TextStyle(fontWeight: FontWeight.bold),
+                      TextSpan(
+                        text: "CCLMS",
+                        style: TextStyle(
+                          fontSize: 19,
+                          fontWeight: FontWeight.bold,
+                          color: Color(0xFF0A57A4),
+                        ),
+                      ),
+
+                      TextSpan(
+                        text: " EDUTECH",
+                        style: TextStyle(
+                          fontSize: 19,
+                          fontWeight: FontWeight.bold,
+                          color: Color(0xFF9ACD32),
+                        ),
                       ),
                     ],
                   ),
                 ),
+                Text(
+                  "Advanced Word Processing",
+                  style: TextStyle(
+                    fontSize: 14,
+                    fontWeight: FontWeight.w800,
+                    color: Colors.black,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          actions: [
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(20),
+                border: Border.all(color: const Color.fromARGB(147, 0, 0, 0)),
               ),
-              getx.changeQuestion.value !=
-                      ExamquestionData.examQuestionData!.questions.length - 1
-                  ? Expanded(
-                      flex: 2,
-                      child: ElevatedButton(
-                        onPressed: () {
-                          if (getx.changeQuestion.value <
-                              ExamquestionData
-                                      .examQuestionData!
-                                      .questions
-                                      .length -
-                                  1) {
-                            getx.changeQuestion.value++;
-                          }
-                        },
-                        style: ElevatedButton.styleFrom(
-                          backgroundColor: Color(0xFF10162F),
-                          foregroundColor: Colors.white,
-                          padding: const EdgeInsets.symmetric(vertical: 16),
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(12),
+              child: Row(
+                children: [
+                  Icon(
+                    Icons.access_time_filled,
+                    size: 16,
+                    color: Colors.amberAccent,
+                  ),
+                  const SizedBox(width: 6),
+                  Obx(() {
+                    return Text(
+                      timeTextFun,
+                      style: const TextStyle(
+                        fontSize: 15,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    );
+                  }),
+                ],
+              ),
+            ),
+            SizedBox(width: 10),
+          ],
+          bottom: PreferredSize(
+            preferredSize: Size.fromHeight(50),
+            child: Container(
+              padding: EdgeInsets.only(
+                left: 20,
+                right: 20,
+                bottom: 20,
+                top: 10,
+              ),
+              decoration: BoxDecoration(
+                border: Border(bottom: BorderSide(color: Colors.grey.shade300)),
+              ),
+              child: Column(
+                spacing: 2,
+                children: [
+                  // --- Progress Section ---
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Obx(
+                        () => Text(
+                          "Question ${getx.changeQuestion.value + 1} of ${ExamquestionData.examQuestionData!.questions.length}",
+                          style: TextStyle(
+                            color: Colors.black,
+                            fontWeight: FontWeight.bold,
                           ),
-                        ),
-                        child: Row(
-                          spacing: 5,
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            Text(
-                              "NEXT",
-                              style: TextStyle(fontWeight: FontWeight.bold),
-                            ),
-                            Icon(Icons.chevron_right, size: 18),
-                          ],
                         ),
                       ),
-                    )
-                  : Expanded(
-                      flex: 3,
-                      child: ElevatedButton(
-                        onPressed: () {
-                          submitExam(
-                            context,
+                      Obx(() {
+                        final percent =
+                            ((getx.changeQuestion.value + 1) /
+                                ExamquestionData
+                                    .examQuestionData!
+                                    .questions
+                                    .length) *
+                            100;
+
+                        return Text(
+                          "${percent.toInt()}%",
+                          style: const TextStyle(fontWeight: FontWeight.bold),
+                        );
+                      }),
+                    ],
+                  ),
+                  const SizedBox(height: 8),
+                  Obx(
+                    () => ClipRRect(
+                      borderRadius: BorderRadius.circular(10),
+                      child: LinearProgressIndicator(
+                        value:
+                            (getx.changeQuestion.value + 1) /
                             ExamquestionData.examQuestionData!.questions.length,
-                          );
-                        },
-                        style: ElevatedButton.styleFrom(
-                          backgroundColor: kPrimaryGreen,
-                          foregroundColor: Colors.black,
-                          padding: const EdgeInsets.symmetric(
-                            vertical: 16,
-                            horizontal: 5,
-                          ),
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(12),
-                          ),
-                          elevation: 0,
-                        ),
-                        child: const Text(
-                          "SUBMIT EXAM",
-                          style: TextStyle(fontWeight: FontWeight.bold),
+                        minHeight: 8,
+                        backgroundColor: Colors.grey.shade200,
+                        valueColor: AlwaysStoppedAnimation<Color>(
+                          kPrimaryGreen,
                         ),
                       ),
                     ),
-            ],
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+        drawer: Drawer(child: Drayar()),
+        body: SafeArea(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.all(20.0),
+            child: Obx(
+              () => Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                spacing: 12,
+                children: [
+                  getx.changeQuestion.value !=
+                          ExamquestionData.examQuestionData!.questions.length -
+                              1
+                      ? Container(
+                          padding: const EdgeInsets.all(10),
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(10),
+                            color: kPrimaryGreen.withOpacity(0.5),
+                            border: Border.all(color: kPrimaryGreen, width: 2),
+                          ),
+                          child: Row(
+                            children: [
+                              Expanded(
+                                child: Text(
+                                  "This is your final submission after that you can't give the exam again.",
+                                  style: TextStyle(
+                                    color: Colors.blueGrey,
+                                    fontSize: 14,
+                                    fontWeight: FontWeight.bold,
+                                    height: 1.2,
+                                  ),
+                                ),
+                              ),
+                              ElevatedButton(
+                                onPressed: () {
+                                  submitExamDialog(
+                                    context,
+                                    ExamquestionData
+                                        .examQuestionData!
+                                        .questions
+                                        .length,
+                                    widget.examData["exam_id"],
+                                  );
+                                },
+                                style: ElevatedButton.styleFrom(
+                                  backgroundColor: const Color(0xFF8EE600),
+                                  foregroundColor: Colors.black,
+                                  elevation: 0,
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 18,
+                                    vertical: 12,
+                                  ),
+                                  shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(20),
+                                  ),
+                                ),
+                                child: const Text(
+                                  "SUBMIT EXAM",
+                                  style: TextStyle(
+                                    fontWeight: FontWeight.bold,
+                                    fontSize: 13,
+                                    letterSpacing: 0.8,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                        )
+                      : SizedBox(),
+
+                  // --- Question Section ---
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Expanded(
+                        child: Text(
+                          "${(getx.changeQuestion.value + 1).toString().padLeft(2, '0')}. ${ExamquestionData.examQuestionData!.questions[getx.changeQuestion.value]["questions"].toString().trim()}",
+                          style: TextStyle(
+                            fontSize: 22,
+                            fontFamily:
+                                'Times New Roman', // Serif font matches image
+                            height: 1.3,
+                            color: Colors.black87,
+                          ),
+                        ),
+                      ),
+                      Column(
+                        spacing: 4,
+                        children: [
+                          Obx(
+                            () => Container(
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(300),
+                                border: Border.all(
+                                  color: Colors.grey.shade300,
+                                  width: 0.8,
+                                ),
+                              ),
+                              child: InkWell(
+                                onTap: () {
+                                  getx.reViewQuestion[getx
+                                          .changeQuestion
+                                          .value] =
+                                      !getx.reViewQuestion[getx
+                                          .changeQuestion
+                                          .value];
+                                },
+                                child: CircleAvatar(
+                                  radius: 20,
+                                  backgroundColor: Colors.grey.shade100,
+                                  child: Icon(
+                                    getx.reViewQuestion[getx
+                                            .changeQuestion
+                                            .value]
+                                        ? Icons.bookmark
+                                        : Icons.bookmark_border_outlined,
+                                    color:
+                                        getx.reViewQuestion[getx
+                                            .changeQuestion
+                                            .value]
+                                        ? kPrimaryGreen
+                                        : Colors.black,
+                                    size: 25,
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ),
+                          Text(
+                            "REVIEW",
+                            style: TextStyle(fontSize: 10, color: kGreyText),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+
+                  const SizedBox(height: 10),
+
+                  // --- Options Section ---
+                  ListView.builder(
+                    shrinkWrap: true,
+                    itemCount: 4,
+                    physics: NeverScrollableScrollPhysics(),
+                    itemBuilder: (context, index) {
+                      return Padding(
+                        padding: const EdgeInsets.symmetric(vertical: 5.0),
+                        child: InkWell(
+                          onTap: () {
+                            getx.selectedAnswers[getx.changeQuestion.value] =
+                                index + 1;
+                          },
+                          child: _buildOptionCard(
+                            formatKey[index], // A,B,C,D
+                            ExamquestionData
+                                .examQuestionData!
+                                .questions[getx
+                                    .changeQuestion
+                                    .value]["option${index + 1}"]
+                                .toString(), // Options
+                            index,
+                            Color(0xFF10162F),
+                            kPrimaryGreen,
+                            kLightGreenBg,
+                          ),
+                        ),
+                      );
+                    },
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+        bottomNavigationBar: // --- Bottom Navigation Bar ---
+        Container(
+          padding: EdgeInsets.all(16),
+          decoration: BoxDecoration(
+            color: Colors.white,
+            border: Border(top: BorderSide(color: Colors.grey.shade200)),
+          ),
+          child: Obx(
+            () => Row(
+              spacing: 10,
+              children: [
+                Expanded(
+                  flex: 2,
+                  child: ElevatedButton(
+                    onPressed: () {
+                      if (getx.changeQuestion.value > 0) {
+                        getx.changeQuestion.value--;
+                      }
+                    },
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: Colors.white,
+                      foregroundColor: Colors.black,
+                      padding: EdgeInsets.symmetric(vertical: 16),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                      side: BorderSide(color: Colors.grey.shade300),
+                      elevation: 0,
+                    ),
+                    child: Row(
+                      spacing: 5,
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Icon(Icons.chevron_left, size: 20),
+                        Text(
+                          "PREVIOUS",
+                          style: TextStyle(fontWeight: FontWeight.bold),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+                getx.changeQuestion.value !=
+                        ExamquestionData.examQuestionData!.questions.length - 1
+                    ? Expanded(
+                        flex: 2,
+                        child: ElevatedButton(
+                          onPressed: () {
+                            if (getx.changeQuestion.value <
+                                ExamquestionData
+                                        .examQuestionData!
+                                        .questions
+                                        .length -
+                                    1) {
+                              getx.changeQuestion.value++;
+                            }
+                          },
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: Color(0xFF10162F),
+                            foregroundColor: Colors.white,
+                            padding: const EdgeInsets.symmetric(vertical: 16),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(12),
+                            ),
+                          ),
+                          child: Row(
+                            spacing: 5,
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Text(
+                                "NEXT",
+                                style: TextStyle(fontWeight: FontWeight.bold),
+                              ),
+                              Icon(Icons.chevron_right, size: 18),
+                            ],
+                          ),
+                        ),
+                      )
+                    : Expanded(
+                        flex: 3,
+                        child: ElevatedButton(
+                          onPressed: () {
+                            submitExamDialog(
+                              context,
+                              ExamquestionData
+                                  .examQuestionData!
+                                  .questions
+                                  .length,
+                              widget.examData["exam_id"],
+                            );
+                          },
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: kPrimaryGreen,
+                            foregroundColor: Colors.black,
+                            padding: const EdgeInsets.symmetric(
+                              vertical: 16,
+                              horizontal: 5,
+                            ),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(12),
+                            ),
+                            elevation: 0,
+                          ),
+                          child: const Text(
+                            "SUBMIT EXAM",
+                            style: TextStyle(fontWeight: FontWeight.bold),
+                          ),
+                        ),
+                      ),
+              ],
+            ),
           ),
         ),
       ),
@@ -475,11 +545,12 @@ class _ExamScreenState extends State<ExamScreen> {
       () => Container(
         padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 16),
         decoration: BoxDecoration(
-          color: index == getx.selectedAnswers[getx.changeQuestion.value]
+          color: (index + 1) == getx.selectedAnswers[getx.changeQuestion.value]
               ? activeBg
               : Colors.white,
           border: Border.all(
-            color: index == getx.selectedAnswers[getx.changeQuestion.value]
+            color:
+                (index + 1) == getx.selectedAnswers[getx.changeQuestion.value]
                 ? activeColor
                 : Colors.grey.shade200,
             width: 2,
@@ -492,13 +563,16 @@ class _ExamScreenState extends State<ExamScreen> {
               width: 32,
               height: 32,
               decoration: BoxDecoration(
-                color: index == getx.selectedAnswers[getx.changeQuestion.value]
+                color:
+                    (index + 1) ==
+                        getx.selectedAnswers[getx.changeQuestion.value]
                     ? darkColor
                     : Colors.white,
                 shape: BoxShape.circle,
                 border: Border.all(
                   color:
-                      index == getx.selectedAnswers[getx.changeQuestion.value]
+                      (index + 1) ==
+                          getx.selectedAnswers[getx.changeQuestion.value]
                       ? darkColor
                       : Colors.grey.shade300,
                 ),
@@ -508,7 +582,8 @@ class _ExamScreenState extends State<ExamScreen> {
                   letter,
                   style: TextStyle(
                     color:
-                        index == getx.selectedAnswers[getx.changeQuestion.value]
+                        (index + 1) ==
+                            getx.selectedAnswers[getx.changeQuestion.value]
                         ? Colors.white
                         : Colors.grey.shade400,
                     fontWeight: FontWeight.bold,
@@ -522,12 +597,14 @@ class _ExamScreenState extends State<ExamScreen> {
                 text,
                 style: TextStyle(
                   color:
-                      index == getx.selectedAnswers[getx.changeQuestion.value]
+                      (index + 1) ==
+                          getx.selectedAnswers[getx.changeQuestion.value]
                       ? Colors.black
                       : Colors.grey.shade700,
                   fontSize: 16,
                   fontWeight:
-                      index == getx.selectedAnswers[getx.changeQuestion.value]
+                      (index + 1) ==
+                          getx.selectedAnswers[getx.changeQuestion.value]
                       ? FontWeight.bold
                       : FontWeight.w500,
                 ),
@@ -661,7 +738,7 @@ class _MyWidgetState extends State<Drayar> {
                               borderRadius: BorderRadius.circular(50),
                               color: getx.reViewQuestion[index]
                                   ? Color(0xff002365)
-                                  : getx.selectedAnswers[index] != (-1)
+                                  : getx.selectedAnswers[index] != 0
                                   ? Color(0xff32CD33)
                                   : Colors.white,
                               border: Border.all(
@@ -676,7 +753,7 @@ class _MyWidgetState extends State<Drayar> {
                                   fontSize: 17,
                                   color: getx.reViewQuestion[index]
                                       ? Colors.white
-                                      : getx.selectedAnswers[index] != (-1)
+                                      : getx.selectedAnswers[index] != 0
                                       ? Colors.white
                                       : Colors.black,
                                 ),
@@ -747,7 +824,7 @@ class _MyWidgetState extends State<Drayar> {
                 trailing: Obx(() {
                   int ans = 0;
                   for (var i = 0; i < getx.selectedAnswers.length; i++) {
-                    if (getx.selectedAnswers[i] != (-1)) {
+                    if (getx.selectedAnswers[i] != 0) {
                       ans++;
                     }
                   }
@@ -775,7 +852,7 @@ class _MyWidgetState extends State<Drayar> {
                 trailing: Obx(() {
                   int notans = 0;
                   for (var i = 0; i < getx.selectedAnswers.length; i++) {
-                    if (getx.selectedAnswers[i] == (-1)) {
+                    if (getx.selectedAnswers[i] == 0) {
                       notans++;
                     }
                   }
@@ -832,7 +909,7 @@ class _MyWidgetState extends State<Drayar> {
                 trailing: Obx(() {
                   int giveans = 0;
                   for (var i = 0; i < getx.selectedAnswers.length; i++) {
-                    if (getx.selectedAnswers[i] != (-1)) {
+                    if (getx.selectedAnswers[i] != 0) {
                       giveans++;
                     }
                   }

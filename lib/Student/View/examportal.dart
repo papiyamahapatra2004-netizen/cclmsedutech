@@ -1,7 +1,7 @@
 import 'dart:developer';
 
 import 'package:edutech/Student/Controller/examController.dart';
-import 'package:edutech/Student/widget/examKeyDialog.dart';
+import 'package:edutech/Student/widget/examScreenWiget/examKeyDialog.dart';
 import 'package:edutech/core/User_data.dart';
 import 'package:edutech/core/examPortalData.dart';
 import 'package:edutech/getController/getxController.dart';

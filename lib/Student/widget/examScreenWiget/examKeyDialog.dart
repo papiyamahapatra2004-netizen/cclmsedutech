@@ -3,6 +3,7 @@ import 'dart:developer';
 import 'package:edutech/Student/Controller/examController.dart';
 import 'package:edutech/Student/View/examScreen.dart';
 import 'package:edutech/Student/widget/snakebar.dart';
+import 'package:edutech/core/User_data.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_state_manager/src/rx_flutter/rx_obx_widget.dart';
@@ -124,8 +125,15 @@ class _ExamKeyDialogState extends State<ExamKeyDialog> {
                                   await ExamController.examQuestions();
                               if (result) {
                                 Navigator.pop(context);
-                                Get.offAll(
-                                  () => ExamScreen(examData: widget.data),
+                                Get.to(ExamScreen(examData: widget.data))!.then(
+                                  (value) {
+                                    if (value == true) {
+                                      ExamController.getExamData(
+                                        UserData.user!.id,
+                                        UserData.token,
+                                      );
+                                    }
+                                  },
                                 );
                               }
                             } else {

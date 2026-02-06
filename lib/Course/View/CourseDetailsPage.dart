@@ -565,7 +565,7 @@ class _CourseDetailsPageState extends State<CourseDetailsPage> {
                                 downloadFile();
                               },
                               icon: const Icon(Icons.download),
-                              label: const Text("BROCHURE"),
+                              label: const Text("SYLLABUS"),
                             );
                           }
                         }),

@@ -22,7 +22,7 @@ class Setting extends StatefulWidget {
 }
 
 class _SettingState extends State<Setting> {
-  // Future forgetpassword() async {
+  // Future forgetpassword(BuildContext context) async {
   //   try {
   //     final device_id = UserData.user!.device_id;
   //     log(device_id.toString());
@@ -36,13 +36,15 @@ class _SettingState extends State<Setting> {
   //       headers: {
   //         'Content-Type': 'application/json',
   //         'Authorization': 'Bearer $token',
+  //         'Accept': 'application/json',
   //       },
   //       body: jsonEncode({'device_id': device_id}),
   //     );
+  //     log(response.body.toString());
   //     if (response.statusCode == 200) {
   //       var datared = jsonDecode(response.body);
-
   //       log(datared.toString());
+  //       // performLogout(datared['']);
   //     }
   //   } catch (e) {
   //     log(e.toString());
@@ -81,7 +83,6 @@ class _SettingState extends State<Setting> {
             ElevatedButton(
               style: ElevatedButton.styleFrom(backgroundColor: Colors.red),
               onPressed: () async {
-                Get.offAll(() => Studentlogin());
                 performLogout(context);
               },
               child: const Text("OK"),
@@ -108,12 +109,13 @@ class _SettingState extends State<Setting> {
     await Future.delayed(const Duration(milliseconds: 200));
 
     if (!context.mounted) return;
+    Get.offAll(() => Studentlogin());
 
-    Navigator.pushAndRemoveUntil(
-      context,
-      MaterialPageRoute(builder: (_) => const Studentlogin()),
-      (route) => false,
-    );
+    // Navigator.pushAndRemoveUntil(
+    //   context,
+    //   MaterialPageRoute(builder: (_) => const Studentlogin()),
+    //   (route) => false,
+    // );
   }
 
   @override
@@ -309,16 +311,16 @@ class _SettingState extends State<Setting> {
                       },
                     ),
                   ),
-                  SettingsTile(
-                    icon: Icons.help_outline,
-                    title: "Knowledge Base",
-                    trailing: Icon(
-                      Icons.open_in_new,
-                      size: 18,
-                      color: colorScheme.onTertiary,
-                    ),
-                  ),
 
+                  // SettingsTile(
+                  //   icon: Icons.help_outline,
+                  //   title: "Knowledge Base",
+                  //   trailing: Icon(
+                  //     Icons.open_in_new,
+                  //     size: 18,
+                  //     color: colorScheme.onTertiary,
+                  //   ),
+                  // ),
                   SettingsTile(
                     icon: Icons.info_outline,
                     title: "Platform Version",
@@ -328,8 +330,9 @@ class _SettingState extends State<Setting> {
                   const SizedBox(height: 32),
 
                   InkWell(
-                    onTap: () {
+                    onTap: () async {
                       showLogoutDialog(context);
+                      // await forgetpassword(context);
                     },
 
                     child: Container(
