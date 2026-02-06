@@ -7,6 +7,7 @@ import 'package:edutech/Student/widget/snakebar.dart';
 import 'package:edutech/biometric_service.dart';
 import 'package:edutech/core/User_data.dart';
 import 'package:edutech/getController/getxController.dart';
+import 'package:edutech/url.dart';
 import 'package:flutter/material.dart';
 import 'package:geocoding/geocoding.dart';
 import 'package:get/get_instance/src/extension_instance.dart';
@@ -43,8 +44,6 @@ class _SecuritypageState extends State<Securitypage> {
     await prefs.setBool('biometricEnabled', value);
   }
 
-  final deviceurl =
-      'http://cclmsit.com/CCLMSEdutech_ERP/public/api/students/devices/login-info';
 
   Future<void> devicecheck() async {
     var token = UserData.token;
@@ -53,7 +52,7 @@ class _SecuritypageState extends State<Securitypage> {
     log(id.toString());
     try {
       final response = await http.post(
-        Uri.parse(deviceurl),
+        Uri.parse("${studenturl}devices/login-info"),
         headers: {
           'Content-Type': 'application/json',
           'Authorization': 'Bearer $token',

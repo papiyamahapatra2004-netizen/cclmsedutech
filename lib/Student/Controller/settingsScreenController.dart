@@ -145,4 +145,8 @@ class SettingsScreenController {
   }
 
   //========== 2FA Authontication End ==================
+
+  // ================= Logout Function Other Device Start ==================
+  
+  // ================= Logout Function Other Device End ==================
 }

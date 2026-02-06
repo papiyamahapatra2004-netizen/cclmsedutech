@@ -4,7 +4,7 @@ import 'package:edutech/url.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get_state_manager/src/rx_flutter/rx_obx_widget.dart';
-import 'package:google_fonts/google_fonts.dart';
+import 'package:intl/intl.dart';
 
 class Studentprofile extends StatefulWidget {
   const Studentprofile({super.key});
@@ -47,7 +47,7 @@ class _StudentprofileState extends State<Studentprofile> {
                   padding: const EdgeInsets.all(4),
                   decoration: const BoxDecoration(
                     shape: BoxShape.circle,
-                    color: Color(0xFF8CF400),
+                    color: Color(0xFF22C55E),
                   ),
                   child: CircleAvatar(
                     radius: 52,
@@ -96,15 +96,23 @@ class _StudentprofileState extends State<Studentprofile> {
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 8),
               decoration: BoxDecoration(
-                color: Color(0xFF8CF400),
+                color: Color(0xFF22C55E),
                 borderRadius: BorderRadius.circular(20),
+                boxShadow: [
+                  BoxShadow(
+                    color: const Color(0xFF2E7D32).withOpacity(0.3),
+                    blurRadius: 8,
+                    offset: const Offset(0, 4),
+                  ),
+                ],
               ),
-              child: Text(
+              child: const Text(
                 'ACTIVE STUDENT',
                 style: TextStyle(
                   fontWeight: FontWeight.w600,
                   fontSize: 12,
-                  color: Theme.of(context).colorScheme.onTertiary,
+                  color: Colors.white, // সাদা টেক্সট
+                  letterSpacing: 0.5,
                 ),
               ),
             ),
@@ -231,7 +239,9 @@ class _StudentprofileState extends State<Studentprofile> {
                 Expanded(
                   child: _infoTile(
                     title: 'ENROLLED',
-                    value: UserData.user!.admissionDate,
+                    value: DateFormat(
+                      'dd-MMMM-yyyy',
+                    ).format(DateTime.parse(UserData.user!.admissionDate)),
                     context: context,
                   ),
                 ),
@@ -256,6 +266,18 @@ class _StudentprofileState extends State<Studentprofile> {
               context: context,
             ),
             _infoTile(
+              icon: Icons.perm_identity,
+              title: 'CASTE',
+              value: UserData.user!.caste,
+              context: context,
+            ),
+            _infoTile(
+              icon: Icons.perm_identity,
+              title: 'GENDER',
+              value: UserData.user!.gender,
+              context: context,
+            ),
+            _infoTile(
               icon: Icons.phone,
               title: 'PRIMARY PHONE',
               value: UserData.user!.stdMobile,
@@ -268,7 +290,19 @@ class _StudentprofileState extends State<Studentprofile> {
               value: UserData.user!.address,
               context: context,
             ),
-            const SizedBox(height: 40),
+            const SizedBox(height: 5),
+
+            Center(
+              child: Text(
+                "CCLMS EDUTECH ACADEMIC PORTAL",
+                style: TextStyle(
+                  fontSize: 11,
+                  color: Colors.grey.shade400,
+                  letterSpacing: 1,
+                ),
+              ),
+            ),
+            const SizedBox(height: 15),
           ],
         ),
       ),
