@@ -227,14 +227,14 @@ Widget ExamCard(Map data, context) {
 Widget button(String text, context, data) {
   Widget btn;
   switch (text.toLowerCase()) {
-    case "pending":
+    case "not attempted":
       btn = _button(
         context,
         data,
         true,
         Colors.blue,
         Colors.white,
-        "Completed",
+        "Start exam",
         Icons.arrow_forward_ios_rounded,
       );
       break;
@@ -283,7 +283,7 @@ Widget _button(
       text, //need to be update
       style: TextStyle(fontWeight: FontWeight.bold),
     ),
-    label: Icon(icon, size: 24),
+    label: Icon(icon, size: 18),
     style: ElevatedButton.styleFrom(
       elevation: 0,
       backgroundColor: bgcolor,
@@ -299,7 +299,7 @@ Widget _button(
 Color colors(String text) {
   Color color;
   switch (text.toLowerCase()) {
-    case "pending":
+    case "not attempted":
       color = Colors.amber;
       break;
     case "absent":
