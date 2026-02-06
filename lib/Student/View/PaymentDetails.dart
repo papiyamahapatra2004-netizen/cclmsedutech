@@ -1,13 +1,10 @@
-import 'dart:io';
-import 'dart:math';
-import 'dart:convert';
-
 import 'package:edutech/Student/Controller/feesController.dart';
 import 'package:edutech/Student/Model/feesModel.dart';
 import 'package:edutech/Student/View/qrCodeDisplay.dart';
+import 'package:edutech/core/User_data.dart';
 import 'package:edutech/getController/getxController.dart';
+import 'package:edutech/url.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/intl.dart';
@@ -54,13 +51,25 @@ class _PaymentdetailsState extends State<Paymentdetails> {
     return Scaffold(
       appBar: AppBar(
         elevation: 0,
-
+        actions: [
+          Padding(
+            padding: const EdgeInsets.only(right: 16),
+            child: Container(
+              padding: const EdgeInsets.all(2),
+              decoration: const BoxDecoration(
+                shape: BoxShape.circle,
+                color: Color(0xFF22C55E),
+              ),
+              child: CircleAvatar(
+                radius: 20,
+                backgroundImage: UserData.user!.image == "no image"
+                    ? AssetImage("Assets/images/defaultProfileImg.png")
+                    : NetworkImage("$studentimageurl${UserData.user!.image}"),
+              ),
+            ),
+          ),
+        ],
         surfaceTintColor: Color.fromARGB(255, 241, 248, 244),
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back_ios_new, size: 18),
-
-          onPressed: () => Navigator.pop(context),
-        ),
         title: Text(
           "Payments",
           style: TextStyle(
@@ -68,15 +77,7 @@ class _PaymentdetailsState extends State<Paymentdetails> {
             color: Theme.of(context).colorScheme.onTertiary,
           ),
         ),
-        actions: [
-          Padding(
-            padding: const EdgeInsets.only(right: 16),
-            child: CircleAvatar(
-              // backgroundColor: const Color(0xFFF1F3F6),
-              child: Icon(Icons.notifications_none),
-            ),
-          ),
-        ],
+        centerTitle: true,
       ),
       body: FutureBuilder<StudentFees>(
         future: studentFeesFuture,
@@ -446,7 +447,7 @@ class _PaymentdetailsState extends State<Paymentdetails> {
                     vertical: 12,
                   ),
                   decoration: BoxDecoration(
-                    color: Colors.green,
+                    color: Color(0xFF22C55E),
                     borderRadius: BorderRadius.circular(30),
                   ),
                   child: InkWell(

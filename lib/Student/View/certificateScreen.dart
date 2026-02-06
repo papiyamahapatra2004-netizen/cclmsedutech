@@ -1,8 +1,6 @@
 import 'package:edutech/core/User_data.dart';
 import 'package:edutech/url.dart';
 import 'package:flutter/material.dart';
-import 'package:get/get.dart';
-import 'package:get/instance_manager.dart';
 
 class CertificateScreen extends StatefulWidget {
   const CertificateScreen({super.key});
@@ -17,10 +15,6 @@ class _CertificateScreenState extends State<CertificateScreen> {
     return Scaffold(
       // backgroundColor: const Color(0xFFF5F9FF),
       appBar: AppBar(
-        leading: IconButton(
-          onPressed: () => Get.back(),
-          icon: Icon(Icons.arrow_back_ios_new),
-        ),
         title: Text(
           "Certificate",
           style: TextStyle(

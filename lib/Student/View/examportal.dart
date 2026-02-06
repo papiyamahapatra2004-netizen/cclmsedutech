@@ -5,6 +5,7 @@ import 'package:edutech/Student/widget/examScreenWiget/examKeyDialog.dart';
 import 'package:edutech/core/User_data.dart';
 import 'package:edutech/core/examPortalData.dart';
 import 'package:edutech/getController/getxController.dart';
+import 'package:edutech/url.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get_instance/get_instance.dart';
 import 'package:get/state_manager.dart';
@@ -48,18 +49,26 @@ class _ExamPortalScreenState extends State<ExamPortalScreen> {
           surfaceTintColor: Colors.transparent,
           // backgroundColor: Colors.white,
           elevation: 0,
-          leading: IconButton(
-            icon: Icon(
-              Icons.arrow_back_ios,
-              color: Theme.of(context).colorScheme.onTertiary,
-              size: 20,
+          actions: [
+            Padding(
+              padding: const EdgeInsets.only(right: 16),
+              child: Container(
+                padding: const EdgeInsets.all(2),
+                decoration: const BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: Color(0xFF22C55E),
+                ),
+                child: CircleAvatar(
+                  radius: 20,
+                  backgroundImage: UserData.user!.image == "no image"
+                      ? AssetImage("Assets/images/defaultProfileImg.png")
+                      : NetworkImage("$studentimageurl${UserData.user!.image}"),
+                ),
+              ),
             ),
-            onPressed: () {
-              Navigator.pop(context);
-            },
-          ),
+          ],
           title: Text(
-            "Exams",
+            "Exams Portal",
             style: TextStyle(
               color: Theme.of(context).colorScheme.onTertiary,
               fontWeight: FontWeight.bold,
@@ -74,7 +83,7 @@ class _ExamPortalScreenState extends State<ExamPortalScreen> {
                   children: [
                     Container(
                       // color: Theme.of(context).colorScheme.primaryContainer,
-                      padding: const EdgeInsets.all(10.0),
+                      padding: const EdgeInsets.symmetric(horizontal: 15.0),
                       child: TextFormField(
                         style: TextStyle(
                           color: Theme.of(context).colorScheme.onTertiary,
@@ -90,7 +99,7 @@ class _ExamPortalScreenState extends State<ExamPortalScreen> {
                             Icons.search,
                             color: Theme.of(context).colorScheme.onTertiary,
                           ),
-                          hintText: 'Search by Exam name',
+                          hintText: 'Search by Exam Subjects',
                           hintStyle: TextStyle(
                             color: Theme.of(context).colorScheme.onTertiary,
                           ),
@@ -102,14 +111,17 @@ class _ExamPortalScreenState extends State<ExamPortalScreen> {
                             borderSide: BorderSide(
                               color: Theme.of(context).colorScheme.onTertiary,
                             ),
+                            borderRadius: BorderRadius.circular(15),
                           ),
                           enabledBorder: OutlineInputBorder(
                             borderSide: BorderSide(
                               color: Theme.of(context).colorScheme.onTertiary,
                             ),
+                            borderRadius: BorderRadius.circular(15),
                           ),
                           focusedBorder: OutlineInputBorder(
                             borderSide: BorderSide(color: Colors.blue),
+                            borderRadius: BorderRadius.circular(15),
                           ),
                         ),
                       ),

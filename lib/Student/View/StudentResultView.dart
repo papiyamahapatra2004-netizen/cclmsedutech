@@ -1,5 +1,7 @@
 import 'package:edutech/Student/View/InternalExamResult.dart';
 import 'package:edutech/Student/View/examScreen.dart';
+import 'package:edutech/core/User_data.dart';
+import 'package:edutech/url.dart';
 import 'package:flutter/material.dart';
 
 class Studentresultview extends StatefulWidget {
@@ -18,19 +20,24 @@ class _StudentresultviewState extends State<Studentresultview> {
             ? Color.fromARGB(255, 2, 0, 1)
             : const Color(0xFFF8FAFC),
         elevation: 0,
-        toolbarHeight: 72,
         centerTitle: true,
-
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back_ios_new),
-
-          onPressed: () => Navigator.pop(context),
-        ),
 
         actions: [
           Padding(
-            padding: const EdgeInsets.only(right: 20),
-            child: Icon(Icons.notifications_none_rounded),
+            padding: const EdgeInsets.only(right: 16),
+            child: Container(
+              padding: const EdgeInsets.all(2),
+              decoration: const BoxDecoration(
+                shape: BoxShape.circle,
+                color: Color(0xFF22C55E),
+              ),
+              child: CircleAvatar(
+                radius: 20,
+                backgroundImage: UserData.user!.image == "no image"
+                    ? AssetImage("Assets/images/defaultProfileImg.png")
+                    : NetworkImage("$studentimageurl${UserData.user!.image}"),
+              ),
+            ),
           ),
         ],
 

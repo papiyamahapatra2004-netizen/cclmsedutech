@@ -74,10 +74,6 @@ class _AllBatchesPageState extends State<AllBatchesPage> {
         surfaceTintColor: getx.isdarkMode.value
             ? Color.fromARGB(255, 2, 0, 1)
             : const Color(0xFFF8FAFC),
-        leading: IconButton(
-          onPressed: () => Navigator.pop(context),
-          icon: Icon(Icons.arrow_back_ios_new),
-        ),
         title: Text(
           "All Batches",
           style: TextStyle(
@@ -91,10 +87,10 @@ class _AllBatchesPageState extends State<AllBatchesPage> {
           Padding(
             padding: const EdgeInsets.only(right: 16),
             child: Container(
-              padding: const EdgeInsets.all(3),
+              padding: const EdgeInsets.all(2),
               decoration: const BoxDecoration(
                 shape: BoxShape.circle,
-                color: Color(0xFF8CF400),
+                color: Color(0xFF22C55E),
               ),
               child: CircleAvatar(
                 radius: 20,
