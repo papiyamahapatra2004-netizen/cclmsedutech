@@ -960,11 +960,14 @@ class _StudentDashboardState extends State<StudentDashboard> {
         children: [
           Column(
             children: date.split(" ").map((e) {
-              return Text(
-                e,
-                style: TextStyle(
-                  fontWeight: FontWeight.bold,
-                  color: theme.onTertiary,
+              return SizedBox(
+                width: 75,
+                child: Text(
+                  e,
+                  style: TextStyle(
+                    fontWeight: FontWeight.bold,
+                    color: theme.onTertiary,
+                  ),
                 ),
               );
             }).toList(),

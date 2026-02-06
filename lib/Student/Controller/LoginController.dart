@@ -142,6 +142,7 @@ class LoginController {
         );
         return true;
       } else {
+        log(data.toString());
         _showError(context, data["message"] ?? "Invalid Details");
         return false;
       }
@@ -163,7 +164,12 @@ class LoginController {
   }
 
   void _showError(BuildContext context, String msg) {
-    showCustomSnackbar(title: 'Login error',subtitle:  msg,backgroundColor:  Colors.red,icon: Icons.error);
+    showCustomSnackbar(
+      title: 'Login error',
+      subtitle: msg,
+      backgroundColor: Colors.red,
+      icon: Icons.error,
+    );
     // ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(msg)));
   }
 }

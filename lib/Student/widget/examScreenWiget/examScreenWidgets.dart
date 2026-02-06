@@ -1,5 +1,7 @@
 import 'dart:async';
+import 'dart:developer';
 
+import 'package:edutech/Student/Controller/examController.dart';
 import 'package:edutech/getController/getxController.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get_core/src/get_main.dart';
@@ -9,7 +11,7 @@ import 'package:get/get_state_manager/src/rx_flutter/rx_obx_widget.dart';
 final getx = Get.find<GetController>();
 
 //=========SubmitBox Start===============
-void submitExam(BuildContext context, int totalQuestion) {
+void submitExam(BuildContext context, int totalQuestion, examId) {
   // final ExamController getx = Get.find<ExamController>();
 
   showGeneralDialog(
@@ -22,10 +24,7 @@ void submitExam(BuildContext context, int totalQuestion) {
     },
     transitionBuilder: (context, animation, secondaryAnimation, child) {
       return ScaleTransition(
-        scale: CurvedAnimation(
-          parent: animation,
-          curve: Curves.easeOutBack, 
-        ),
+        scale: CurvedAnimation(parent: animation, curve: Curves.easeOutBack),
         child: FadeTransition(
           opacity: animation,
           child: Dialog(
@@ -100,13 +99,13 @@ void submitExam(BuildContext context, int totalQuestion) {
                         ),
                         Obx(() {
                           int ans = 0;
-                          
+
                           for (
                             var i = 0;
                             i < getx.selectedAnswers.length;
                             i++
                           ) {
-                            if (getx.selectedAnswers[i] != (-1)) {
+                            if (getx.selectedAnswers[i] != 0) {
                               ans++;
                             }
                           }
@@ -122,7 +121,6 @@ void submitExam(BuildContext context, int totalQuestion) {
                           color: Colors.grey.shade300,
                         ),
 
-                       
                         Obx(() {
                           int notans = 0;
                           for (
@@ -130,7 +128,7 @@ void submitExam(BuildContext context, int totalQuestion) {
                             i < getx.selectedAnswers.length;
                             i++
                           ) {
-                            if (getx.selectedAnswers[i] == (-1)) {
+                            if (getx.selectedAnswers[i] == 0) {
                               notans++;
                             }
                           }
@@ -174,7 +172,12 @@ void submitExam(BuildContext context, int totalQuestion) {
                       Expanded(
                         child: ElevatedButton(
                           onPressed: () {
-                            Navigator.pop(context);
+                            ExamController.submitExam(
+                              context,
+                              examId,
+                              getx.selectedAnswers,
+                              getx.questionIds,
+                            );
                           },
                           style: ElevatedButton.styleFrom(
                             padding: const EdgeInsets.symmetric(vertical: 14),
@@ -186,12 +189,25 @@ void submitExam(BuildContext context, int totalQuestion) {
                               borderRadius: BorderRadius.circular(10),
                             ),
                           ),
-                          child: const Text(
-                            'Submit Now',
-                            style: TextStyle(
-                              color: Color(0xff012052), // Brand Blue Text
-                              fontWeight: FontWeight.bold,
-                            ),
+                          child: Obx(
+                            () => getx.loadingFlag.value
+                                ? SizedBox(
+                                    height: 20,
+                                    width: 20,
+                                    child: CircularProgressIndicator(
+                                      color: Colors.white,
+                                      strokeWidth: 2,
+                                    ),
+                                  )
+                                : Text(
+                                    'Submit Now',
+                                    style: TextStyle(
+                                      color: Color(
+                                        0xff012052,
+                                      ), // Brand Blue Text
+                                      fontWeight: FontWeight.bold,
+                                    ),
+                                  ),
                           ),
                         ),
                       ),

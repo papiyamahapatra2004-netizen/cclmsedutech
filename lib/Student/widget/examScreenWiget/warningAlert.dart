@@ -1,10 +1,14 @@
+import 'package:edutech/getController/getxController.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get_core/src/get_main.dart';
+import 'package:get/get_instance/src/extension_instance.dart';
 
 class WarningAlert extends StatelessWidget {
   const WarningAlert({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final getx = Get.find<GetController>();
     return Dialog(
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
       elevation: 0,
@@ -34,11 +38,21 @@ class WarningAlert extends StatelessWidget {
                 fit: BoxFit.contain,
               ),
             ),
-            SizedBox(height: 20),
-
-            // --- Title Text ---
+            SizedBox(height: 5),
+            // --- Count Text ---
+            Text(
+              "Warning: 0${getx.examWarningCount.value}",
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                fontSize: 22,
+                fontWeight: FontWeight.w800,
+                color: Color(0xFFE53935),
+                letterSpacing: 0.5,
+              ),
+            ),
+            SizedBox(height: 5),
             const Text(
-              "Violation Limit Reached!",
+              "Violation Detected!",
               textAlign: TextAlign.center,
               style: TextStyle(
                 fontSize: 22,
@@ -91,7 +105,7 @@ class WarningAlert extends StatelessWidget {
                   shadowColor: const Color(0xFFE53935).withOpacity(0.4),
                 ),
                 child: const Text(
-                  "Return to Dashboard",
+                  "Continue",
                   style: TextStyle(
                     fontSize: 14,
                     fontWeight: FontWeight.bold,
