@@ -13,12 +13,12 @@ class LmsController {
       String token = UserData.token.toString();
       String currentMonth = DateTime.now().month.toString().padLeft(2, '0');
       String currentYear = DateTime.now().year.toString();
-      log(currentMonth + currentYear);
+      // log(currentMonth + currentYear);
 
       final response = await http.post(
         Uri.parse("${studenturl}holidays"),
         headers: {'Authorization': 'Bearer $token'},
-        body: {"month": "01", "year": currentYear},
+        body: {"month": currentMonth, "year": currentYear},
       );
       if (response.statusCode == 200) {
         final data = jsonDecode(response.body);
@@ -29,6 +29,27 @@ class LmsController {
       log(err.toString());
     }
   }
-
   // ============ Holiday Api End =================
+
+  Future<dynamic> getCurrentBatchLearning() async {
+    String token = UserData.token.toString();
+    final response = await http.get(
+      Uri.parse('${studenturl}batch'),
+      headers: {'Authorization': 'Bearer $token'},
+    );
+    return jsonDecode(response.body);
+  }
+
+  Future<dynamic> getHolidays() async {
+    String token = UserData.token.toString();
+    final response = await http.post(
+      Uri.parse("${studenturl}holidays"),
+      headers: {'Authorization': 'Bearer $token'},
+    );
+    return jsonDecode(response.body);
+  }
+
+  Future<List<dynamic>> fetchAllData() async {
+    return await Future.wait([getCurrentBatchLearning(), getHolidays()]);
+  }
 }
