@@ -179,8 +179,7 @@ class SettingsScreenController {
     }
   }
 
-
-///================ other device logout ==================
+  ///================ other device logout ==================
   static Future deviceLogoutOtp() async {
     try {
       final Stu_Id = UserData.user!.stdId;
@@ -246,6 +245,7 @@ class SettingsScreenController {
       throw Exception('$e');
     }
   }
+
   ///================ Logout Function your Device ==================
   // ignore: non_constant_identifier_names
   static Future Logout() async {
@@ -267,6 +267,7 @@ class SettingsScreenController {
       if (response.statusCode == 200) {
         var datared = jsonDecode(response.body);
         // log(datared.toString());
+        getx.logout.value = true;
         showCustomSnackbar(
           title: "LogOut",
           subtitle: "${datared['message']}",

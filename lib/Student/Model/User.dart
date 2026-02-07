@@ -65,12 +65,12 @@ class UserModel {
       id: json['id'] != null ? int.parse(json['id'].toString()) : 0,
       status: json['status'] != null ? int.parse(json['status'].toString()) : 0,
 
-      stdId: json['std_id']?.toString() ?? "",
-      stdName: json['std_name']?.toString() ?? "",
-      gender: json['gender']?.toString() ?? "",
-      guardianName: json['guardian_name']?.toString() ?? "",
-      stdMobile: json['std_mobile']?.toString() ?? "",
-      guardianMob: json['guardian_mob']?.toString() ?? "",
+      stdId: json['std_id'] ?? "",
+      stdName: json['std_name'] ?? "",
+      gender: json['gender'] ?? "",
+      guardianName: json['guardian_name'] ?? "",
+      stdMobile: json['std_mobile'] ?? "",
+      guardianMob: json['guardian_mob'] ?? "",
 
       batchId: json['batch_id'] != null
           ? int.parse(json['batch_id'].toString())
@@ -79,9 +79,9 @@ class UserModel {
           ? int.parse(json['course_id'].toString())
           : 0,
 
-      sem: json['sem']?.toString() ?? "",
-      address: json['address']?.toString() ?? "",
-      caste: json['caste']?.toString() ?? "",
+      sem: json['sem'] ?? "",
+      address: json['address'] ?? "",
+      caste: json['caste'] ?? "",
 
       totalFees: json['total_fees'] != null
           ? int.parse(json['total_fees'].toString())
@@ -93,23 +93,23 @@ class UserModel {
           ? int.parse(json['payble_amount'].toString())
           : 0,
 
-      admissionDate: json['admission_date']?.toString() ?? "",
-      paymentType: json['payment_type']?.toString() ?? "",
-      wilNo: json['wil_no']?.toString() ?? "",
-      image: json['image']?.toString() ?? "",
-      emailId: json['email_id']?.toString() ?? "",
+      admissionDate: json['admission_date'] ?? "",
+      paymentType: json['payment_type'] ?? "",
+      wilNo: json['wil_no'] ?? "",
+      image: json['image'] ?? "",
+      emailId: json['email_id'] ?? "",
 
       approveStatus: json['approve_status'] != null
           ? int.parse(json['approve_status'].toString())
           : 0,
-      approveDate: json['approve_date']?.toString() ?? "",
+      approveDate: json['approve_date'] ?? "",
 
-      courseName: json['course_name']?.toString() ?? "",
-      batchName: json['batch_name']?.toString() ?? "",
+      courseName: json['course_name'] ?? "",
+      batchName: json['batch_name'] ?? "",
       scheduleTime: List.from(json['schedule_time'] ?? []),
-      two_factor_key: json['two_factor_key']?.toString() ?? "",
-      two_factor_expires_at: json['two_factor_expires_at']?.toString() ?? "",
-      device_id: json['device_id']?.toString() ?? "",
+      two_factor_key: json['two_factor_key'] ?? "",
+      two_factor_expires_at: json['two_factor_expires_at'] ?? "",
+      device_id: json['device_id'] ?? "",
     );
   }
 }

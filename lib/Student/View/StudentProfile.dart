@@ -442,6 +442,7 @@ class _StudentprofileState extends State<Studentprofile> {
 }
 
 bool isExpired(String dateTime) {
+   if(dateTime.isEmpty || dateTime == "") return true;
   DateTime expiry = DateTime.parse(dateTime.replaceAll(' ', 'T'));
   DateTime now = DateTime.now();
   return now.isAfter(expiry);

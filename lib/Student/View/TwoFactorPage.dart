@@ -1,6 +1,7 @@
 import 'dart:developer';
 
 import 'package:edutech/Student/Controller/settingsScreenController.dart';
+import 'package:edutech/Student/widget/snakebar.dart';
 import 'package:edutech/core/User_data.dart';
 import 'package:edutech/getController/getxController.dart';
 import 'package:flutter/material.dart';
@@ -263,7 +264,7 @@ class _TwofactorpageState extends State<Twofactorpage> {
           child: Obx(() {
             final expiry = getx.two_factor_expires_at.value;
 
-            if (expiry == null || expiry.isEmpty) {
+            if (expiry == "" || expiry.isEmpty) {
               return ElevatedButton(
                 style: ElevatedButton.styleFrom(
                   backgroundColor: const Color(0xFF1D4ED8),
@@ -296,7 +297,16 @@ class _TwofactorpageState extends State<Twofactorpage> {
                   ),
                 ),
                 onPressed: () {
-                  SettingsScreenController.enabled2FaAuth(context);
+                  if (UserData.user!.emailId == "") {
+                    showCustomSnackbar(
+                      title: "Failed",
+                      subtitle: "Student have no EmailId",
+                      backgroundColor: Colors.red,
+                      icon: Icons.info,
+                    );
+                  } else {
+                    SettingsScreenController.enabled2FaAuth(context);
+                  }
                 },
                 child: getx.loadingFlag.value
                     ? const CircularProgressIndicator(color: Colors.white)
@@ -329,6 +339,7 @@ class _TwofactorpageState extends State<Twofactorpage> {
 }
 
 bool isExpired(String dateTime) {
+  if (dateTime.isEmpty || dateTime == "") return true;
   DateTime expiry = DateTime.parse(dateTime.replaceAll(' ', 'T'));
   DateTime now = DateTime.now();
   return now.isAfter(expiry);

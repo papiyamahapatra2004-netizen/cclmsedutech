@@ -22,13 +22,14 @@ class SplashScreenController {
       final response = await http.post(
         Uri.parse("${studenturl}dashboard"),
         headers: {
-          "Accept":"application/json",
+          "Accept": "application/json",
           "Content-Type": "application/json",
           "Authorization": "Bearer $token",
         },
       );
 
       final data = jsonDecode(response.body);
+      log(data.toString());
       // API failed
       if (response.statusCode != 200 || data['info'] == null) {
         prefs.clear();

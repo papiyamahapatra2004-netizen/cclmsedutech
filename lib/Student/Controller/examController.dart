@@ -208,7 +208,7 @@ class ExamController {
     DateTime start = DateTime.parse(
       '${data['start_date']} ${data['start_time']}',
     );
-    DateTime end = DateTime.parse('${data['end_date']} ${data['end_time']}');
+    DateTime end = DateTime.now();
     return end.difference(start).inMinutes.toString();
   }
 
@@ -216,6 +216,28 @@ class ExamController {
     DateTime dateTime = DateTime.parse(date);
     String dt = DateFormat('dd-MM-yyyy').format(dateTime);
     return dt;
+  }
+
+  static String getStatus(data) {
+    // ======== Check is isupcomming =========
+    DateTime examStart = DateTime.parse(
+      '${data['start_date']} ${data['start_time']}',
+    );
+    bool isUpcoming = examStart.isAfter(DateTime.now());
+    // ======== Check is isaAbcent =========
+    DateTime examEnd = DateTime.parse(
+      '${data['end_date']} ${data['end_time']}',
+    );
+    bool isAbsent = examEnd.isBefore(DateTime.now());
+
+    if (isUpcoming) {
+      return 'upcoming';
+    } else if (isAbsent &&
+        data['exam_status'].toString().toLowerCase() == "not attempted") {
+      return 'absent';
+    } else {
+      return 'complete';
+    }
   }
 
   //================== Exam Protal Controller End ==================

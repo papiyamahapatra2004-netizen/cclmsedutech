@@ -16,6 +16,7 @@ class GetController extends GetxController {
 
   RxInt remainingSeconds = 0.obs;
   RxString forgetstudemtid = ''.obs;
+  RxBool isSubmitted = false.obs;
   //========= Exam Screen getxController End=================
 
   //=========Exam Protal Screen getxController Start====================
@@ -46,6 +47,8 @@ class GetController extends GetxController {
   RxString two_factor_expires_at = "".obs;
   RxBool isloding = true.obs;
   RxString StudentId = ''.obs;
+
+  RxBool logout = false.obs;
 
   RxString device_id = ''.obs;
   RxList devicen = [].obs;
@@ -132,6 +135,7 @@ class GetController extends GetxController {
   //   SharedPreferences preferences = await SharedPreferences.getInstance();
   //   preferences.setBool(themekey.value, isdarkMode.value);
   // }
+  //=======================
 
   RxString appVersion = "".obs;
 }
