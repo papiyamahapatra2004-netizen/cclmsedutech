@@ -11,23 +11,23 @@ void showCustomSnackbar({
     // Title & Message (Passed empty here to use custom Text widgets below for control)
     "",
     "",
-    
+
     // Layout & Position
     snackPosition: SnackPosition.TOP,
     margin: const EdgeInsets.symmetric(horizontal: 20, vertical: 15),
     borderRadius: 15,
     padding: const EdgeInsets.fromLTRB(20, 16, 20, 16),
-    
+
     // Colors & Styling
     backgroundColor: backgroundColor,
     colorText: Colors.white,
-    
+
     // Animation
     forwardAnimationCurve: Curves.easeOutBack,
     reverseAnimationCurve: Curves.easeIn,
     duration: const Duration(seconds: 3),
     isDismissible: true,
-    
+
     // Shadow (Softer, more "floating" look)
     boxShadows: [
       BoxShadow(
@@ -46,11 +46,7 @@ void showCustomSnackbar({
         shape: BoxShape.circle,
         border: Border.all(color: Colors.white.withOpacity(0.1), width: 1),
       ),
-      child: Icon(
-        icon,
-        color: Colors.white,
-        size: 24,
-      ),
+      child: Icon(icon, color: Colors.white, size: 24),
     ),
 
     // Custom Title Text

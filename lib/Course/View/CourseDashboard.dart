@@ -578,9 +578,6 @@ class _CourseDashboardState extends State<CourseDashboard> {
               ),
               borderRadius: BorderRadius.vertical(top: Radius.circular(18)),
             ),
-            child: const Center(
-              child: Text("Course", style: TextStyle(color: Colors.white)),
-            ),
           ),
           Padding(
             padding: const EdgeInsets.all(12),

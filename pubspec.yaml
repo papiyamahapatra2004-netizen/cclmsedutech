@@ -52,6 +52,7 @@ dependencies:
   screen_protector: ^1.5.1
   flutter_staggered_animations:
   connectivity_plus: ^7.0.0
+  package_info_plus: ^9.0.0
   flutter:
     sdk: flutter
 

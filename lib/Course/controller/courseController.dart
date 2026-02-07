@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'package:edutech/Course/model/courseModel.dart';
+import 'package:edutech/core/User_data.dart';
 import 'package:edutech/url.dart';
 import 'package:get/get.dart';
 import 'package:http/http.dart' as http;
@@ -20,8 +21,7 @@ class Coursecontroller extends GetxController {
       final response = await http.get(
         url,
         headers: {
-          'Authorization':
-              'Bearer 82|2mfPpCf3WriYcWE6tMoE7Cp81ufxZ84O3Rb994xf7f32f40d',
+          'Authorization': 'Bearer ${UserData.token.toString()}',
           'Accept': 'application/json',
         },
       );
@@ -43,7 +43,6 @@ class Coursecontroller extends GetxController {
   void _prepareSearchData(List<dynamic> courses) {
     allSearchData.clear();
     for (var course in courses) {
-      // Course add kora holo
       allSearchData.add({
         "type": "Course",
         "title": course['course_code'],
@@ -51,14 +50,13 @@ class Coursecontroller extends GetxController {
         "data": course,
       });
 
-      // Lessons add kora holo
       if (course['lessons'] != null) {
         for (var lesson in course['lessons']) {
           allSearchData.add({
             "type": "Lesson",
             "title": lesson['lesson_title'],
             "subtitle": "From: ${course['course_code']}",
-            "data": course, // Lesson e click korle oi course e jabe
+            "data": course,
           });
         }
       }
@@ -87,12 +85,12 @@ class Coursecontroller extends GetxController {
 
   ///====================== Course Details Data =====================
   Future<CourseData> getCourseDetails({required String courseId}) async {
-    final String token = '82|2mfPpCf3WriYcWE6tMoE7Cp81ufxZ84O3Rb994xf7f32f40d';
+    // final String token = '82|2mfPpCf3WriYcWE6tMoE7Cp81ufxZ84O3Rb994xf7f32f40d';
     try {
       final response = await http.post(
         Uri.parse("${studenturl}course/details"),
         headers: {
-          'Authorization': 'Bearer $token',
+          'Authorization': 'Bearer ${UserData.token.toString()}',
           'Accept': 'application/json',
         },
         body: {'course_id': courseId},

@@ -10,6 +10,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get_instance/get_instance.dart';
 import 'package:get/route_manager.dart';
 import 'package:http/http.dart' as http;
+import 'package:package_info_plus/package_info_plus.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class SettingsScreenController {
@@ -178,6 +179,8 @@ class SettingsScreenController {
     }
   }
 
+
+///================ other device logout ==================
   static Future deviceLogoutOtp() async {
     try {
       final Stu_Id = UserData.user!.stdId;
@@ -222,6 +225,7 @@ class SettingsScreenController {
     }
   }
 
+  ///================ Forget Password Function ==================
   static Future Studentforgetpassword(String id) async {
     try {
       final Stu_Id = id;
@@ -237,20 +241,19 @@ class SettingsScreenController {
         getx.otpStatus.value = datared['status'].toString();
         var studeid = datared['student'];
         getx.StudentId.value = studeid['student_id'];
-
-        log(datared.toString());
       }
     } catch (e) {
-      log(e.toString());
+      throw Exception('$e');
     }
   }
-
+  ///================ Logout Function your Device ==================
+  // ignore: non_constant_identifier_names
   static Future Logout() async {
     try {
       final device_id = UserData.user!.device_id;
-      log(device_id.toString());
+      // log(device_id.toString());
       final token = UserData.token;
-      log(token.toString());
+      // log(token.toString());
 
       final response = await http.post(
         Uri.parse("${studenturl}logout"),
@@ -261,10 +264,9 @@ class SettingsScreenController {
         },
         body: jsonEncode({'device_id': device_id}),
       );
-      log(response.body.toString());
       if (response.statusCode == 200) {
         var datared = jsonDecode(response.body);
-        log(datared.toString());
+        // log(datared.toString());
         showCustomSnackbar(
           title: "LogOut",
           subtitle: "${datared['message']}",
@@ -273,10 +275,22 @@ class SettingsScreenController {
         );
         Get.offAll(() => Studentlogin());
       } else {
-        log("message");
+        throw Exception('${response.statusCode}');
       }
     } catch (e) {
-      log(e.toString());
+      throw Exception('$e');
     }
+  }
+
+  /// ================= get app version ================
+  static Future<void> getVersion() async {
+    final info = await PackageInfo.fromPlatform();
+    getx.appVersion.value = info.version;
+    log(getx.appVersion.value.toString());
+    // setState(() {
+    //   appVersion = info.version;      // e.g. 1.0.0
+    //   // info.buildNumber -> build number
+    //   print("App Version: ${info.version}");
+    // });
   }
 }
