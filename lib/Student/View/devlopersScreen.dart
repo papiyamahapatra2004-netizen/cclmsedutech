@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
 
 class DevelopersTeamScreen extends StatefulWidget {
@@ -17,7 +18,13 @@ class _DevelopersTeamScreenState extends State<DevelopersTeamScreen>
   @override
   void initState() {
     super.initState();
-
+    SystemChrome.setSystemUIOverlayStyle(
+      const SystemUiOverlayStyle(
+        statusBarColor: Colors.transparent,
+        statusBarIconBrightness: Brightness.light,
+        statusBarBrightness: Brightness.dark,
+      ),
+    );
     _headerController = AnimationController(
       vsync: this,
       duration: const Duration(milliseconds: 1200),
@@ -77,8 +84,8 @@ class _DevelopersTeamScreenState extends State<DevelopersTeamScreen>
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context).colorScheme;
     return Scaffold(
-      backgroundColor: const Color(0xFF020617),
       body: CustomScrollView(
         slivers: [
           SliverAppBar(
@@ -86,7 +93,7 @@ class _DevelopersTeamScreenState extends State<DevelopersTeamScreen>
             floating: false,
             pinned: true,
             elevation: 0,
-            backgroundColor: const Color(0xFF020617),
+            backgroundColor: theme.primaryContainer,
             flexibleSpace: FlexibleSpaceBar(
               background: Stack(
                 fit: StackFit.expand,
@@ -106,11 +113,12 @@ class _DevelopersTeamScreenState extends State<DevelopersTeamScreen>
                       position: _headerSlide,
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.center,
-                        children: const [
+                        children: [
                           SizedBox(height: 50),
                           Text(
                             'Our Developers',
                             style: TextStyle(
+                              
                               color: Colors.white,
                               fontSize: 28,
                               fontWeight: FontWeight.bold,

@@ -324,8 +324,7 @@ class _StudentDashboardState extends State<StudentDashboard> {
                           backgroundColor: const Color(0xFF8CF400),
                           child: CircleAvatar(
                             radius: 27,
-                            backgroundImage:
-                                UserData.user!.image == "no image"
+                            backgroundImage: UserData.user!.image == "no image"
                                 ? const AssetImage(
                                     "Assets/images/defaultProfileImg.png",
                                   )
@@ -417,7 +416,7 @@ class _StudentDashboardState extends State<StudentDashboard> {
                   mainAxisSpacing: 10,
                   crossAxisSpacing: 10,
                   childAspectRatio:
-                      MediaQuery.heightOf(context) / 1000, //edited
+                      MediaQuery.heightOf(context) / 1100, //edited
                 ),
                 itemCount: actions.length,
                 itemBuilder: (context, i) {
