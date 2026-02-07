@@ -158,7 +158,7 @@ class QuestionCard extends StatelessWidget {
               ),
               const SizedBox(width: 4),
               Text(
-                data['answer_status'],
+                isAnswered ? data['answer_status'] : "Not Attempted",
                 style: TextStyle(
                   color: isCorrect ? Colors.green : Colors.red,
                   fontWeight: FontWeight.bold,
