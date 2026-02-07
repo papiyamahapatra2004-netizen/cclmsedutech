@@ -148,7 +148,12 @@ class LoginController {
           context,
           MaterialPageRoute(builder: (context) => StudentMainLayout()),
         );
-        wellcomeScreen(context);
+        prefs.setBool("isWealcomeScreenShow", true);
+        final isWealcomeScreenShow =
+            prefs.getBool("isWealcomeScreenShow") ?? false;
+        if (!isWealcomeScreenShow) {
+          wellcomeScreen(context);
+        }
         return true;
       } else {
         _showError(context, data["error_message"] ?? "Invalid Details");

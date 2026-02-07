@@ -2,10 +2,12 @@ import 'dart:ui';
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:lottie/lottie.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
-void wellcomeScreen(BuildContext context) {
+void wellcomeScreen(BuildContext context) async {
   Timer? timer;
-
+  final prefs = await SharedPreferences.getInstance();
+  prefs.setBool("isWealcomeScreenShow", true);
   showGeneralDialog(
     context: context,
     barrierDismissible: false,
