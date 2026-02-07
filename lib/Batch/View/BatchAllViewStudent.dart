@@ -501,7 +501,7 @@ class _AllBatchesPageState extends State<AllBatchesPage> {
                                     batchOther.batch.teacher ??
                                     "Edutech faculty",
                                 lessonNo:
-                                    "Lesson ${batchOther.currentLesson?.lessonNo ?? '-'} : ",
+                                    "Lesson ${batchOther.currentLesson?.lessonNo ?? 'N/A '} : ",
                                 lesson:
                                     batchOther.currentLesson?.lessonTitle ??
                                     "-",
@@ -515,90 +515,160 @@ class _AllBatchesPageState extends State<AllBatchesPage> {
                         ],
 
                         if (selectedTab == 1) ...[
-                          ListView.builder(
-                            itemCount: batchData.otherBatchesLearning.length,
-                            shrinkWrap: true,
-                            physics: NeverScrollableScrollPhysics(),
-                            itemBuilder: (context, index) {
-                              final batchOther =
-                                  batchData.otherBatchesLearning[index];
+                          batchData.otherBatchesLearning.isEmpty
+                              ? SizedBox(
+                                  height: 600,
+                                  child: Center(
+                                    child: Text(
+                                      "No available",
+                                      style: TextStyle(
+                                        fontSize: 18,
+                                        color: Theme.of(
+                                          context,
+                                        ).colorScheme.onTertiary,
+                                      ),
+                                    ),
+                                  ),
+                                )
+                              : ListView.builder(
+                                  itemCount:
+                                      batchData.otherBatchesLearning.length,
+                                  shrinkWrap: true,
+                                  physics: NeverScrollableScrollPhysics(),
+                                  itemBuilder: (context, index) {
+                                    final batchOther =
+                                        batchData.otherBatchesLearning[index];
 
-                              DateTime
-                              currentBatchStartDateTime = DateTime.parse(
-                                "${batchData.currentBatchLearning.batch.startDate} ${batchData.currentBatchLearning.batch.startTime}",
-                              );
-                              DateTime currentBatchEndDateTime = DateTime.parse(
-                                "${batchData.currentBatchLearning.batch.startDate} ${batchData.currentBatchLearning.batch.endTime}",
-                              );
+                                    DateTime
+                                    otherBatchStartDateTime = DateTime.parse(
+                                      "${batchOther.batch.startDate} ${batchOther.batch.startTime}",
+                                    );
+                                    DateTime
+                                    otherBatchEndDateTime = DateTime.parse(
+                                      "${batchOther.batch.endDate} ${batchOther.batch.endTime}",
+                                    );
 
-                              DateTime otherBatchStartDateTime = DateTime.parse(
-                                "${batchOther.batch.startDate} ${batchOther.batch.startTime}",
-                              );
-                              DateTime otherBatchEndDateTime = DateTime.parse(
-                                "${batchOther.batch.endDate} ${batchOther.batch.endTime}",
-                              );
+                                    DateTime today = DateTime.now();
 
-                              print(
-                                "Current Batch Start: $currentBatchStartDateTime, End: $currentBatchEndDateTime",
-                              );
-                              print(
-                                "Other Batch Start: $otherBatchStartDateTime, End: $otherBatchEndDateTime",
-                              );
+                                    bool conditionMet =
+                                        (otherBatchStartDateTime.isBefore(
+                                              today,
+                                            ) ||
+                                            otherBatchStartDateTime
+                                                .isAtSameMomentAs(today)) &&
+                                        (otherBatchEndDateTime.isAfter(today) ||
+                                            otherBatchEndDateTime
+                                                .isAtSameMomentAs(today));
 
-                              bool conditionMet =
-                                  (otherBatchStartDateTime.isBefore(
-                                        currentBatchEndDateTime,
-                                      ) ||
-                                      otherBatchStartDateTime.isAtSameMomentAs(
-                                        currentBatchEndDateTime,
-                                      )) &&
-                                  (otherBatchEndDateTime.isAfter(
-                                        currentBatchStartDateTime,
-                                      ) ||
-                                      otherBatchEndDateTime.isAtSameMomentAs(
-                                        currentBatchStartDateTime,
-                                      ));
+                                    return conditionMet
+                                        ? _otherBatch(
+                                            title:
+                                                batchOther.course.title ??
+                                                "No title",
+                                            teacher:
+                                                batchOther.batch.teacher ??
+                                                "Edutech faculty",
+                                            lessonNo:
+                                                "Lesson ${batchOther.currentLesson?.lessonNo ?? '-'} : ",
+                                            lesson:
+                                                batchOther
+                                                    .currentLesson
+                                                    ?.lessonTitle ??
+                                                "-",
+                                            weekDay: batchOther.batch.weekday,
+                                            time:
+                                                "${formatTime(batchOther.batch.startTime)} - ${formatTime(batchOther.batch.endTime)} ",
+                                            thumbnail:
+                                                batchOther.course.thumbnail ??
+                                                "",
+                                          )
+                                        : SizedBox.shrink();
+                                  },
+                                ),
+                        ],
 
-                              print(
-                                "Condition met for batch ${batchOther.batch.id}: $conditionMet",
-                              );
+                        if (selectedTab == 2) ...[
+                          batchData.otherBatchesLearning.isEmpty
+                              ? SizedBox(
+                                  height: 600,
+                                  child: Center(
+                                    child: Text(
+                                      "No available",
+                                      style: TextStyle(
+                                        fontSize: 18,
+                                        color: Theme.of(
+                                          context,
+                                        ).colorScheme.onTertiary,
+                                      ),
+                                    ),
+                                  ),
+                                )
+                              : Builder(
+                                  builder: (context) {
+                                    // Filter out future batches only
+                                    final futureBatches = batchData
+                                        .otherBatchesLearning
+                                        .where((batchOther) {
+                                          DateTime
+                                          otherBatchStartDateTime = DateTime.parse(
+                                            "${batchOther.batch.startDate} ${batchOther.batch.startTime}",
+                                          );
+                                          DateTime today = DateTime.now();
+                                          return otherBatchStartDateTime
+                                              .isAfter(today);
+                                        })
+                                        .toList();
 
-                              return conditionMet
-                                  ? _otherBatch(
-                                      title:
-                                          batchOther.course.title ?? "No title",
-                                      teacher:
-                                          batchOther.batch.teacher ??
-                                          "Edutech faculty",
-                                      lessonNo:
-                                          "Lesson ${batchOther.currentLesson?.lessonNo ?? '-'} : ",
-                                      lesson:
-                                          batchOther
-                                              .currentLesson
-                                              ?.lessonTitle ??
-                                          "-",
-                                      weekDay: batchOther.batch.weekday,
-                                      time:
-                                          "${formatTime(batchOther.batch.startTime)} - ${formatTime(batchOther.batch.endTime)} ",
-                                      thumbnail:
-                                          batchOther.course.thumbnail ?? "",
-                                    )
-                                  : SizedBox(
-                                      height: 600,
-                                      child: Center(
-                                        child: Text(
-                                          "No available",
-                                          style: TextStyle(
-                                            fontSize: 18,
-                                            color: Theme.of(
-                                              context,
-                                            ).colorScheme.onTertiary,
+                                    // If no future batches found
+                                    if (futureBatches.isEmpty) {
+                                      return SizedBox(
+                                        height: 600,
+                                        child: Center(
+                                          child: Text(
+                                            "No available",
+                                            style: TextStyle(
+                                              fontSize: 18,
+                                              color: Theme.of(
+                                                context,
+                                              ).colorScheme.onTertiary,
+                                            ),
                                           ),
                                         ),
-                                      ),
+                                      );
+                                    }
+
+                                    // If there are future batches, display them
+                                    return ListView.builder(
+                                      itemCount: futureBatches.length,
+                                      shrinkWrap: true,
+                                      physics: NeverScrollableScrollPhysics(),
+                                      itemBuilder: (context, index) {
+                                        final batchOther = futureBatches[index];
+
+                                        return _otherBatch(
+                                          title:
+                                              batchOther.course.title ??
+                                              "No title",
+                                          teacher:
+                                              batchOther.batch.teacher ??
+                                              "Edutech faculty",
+                                          lessonNo:
+                                              "Lesson ${batchOther.currentLesson?.lessonNo ?? '-'} : ",
+                                          lesson:
+                                              batchOther
+                                                  .currentLesson
+                                                  ?.lessonTitle ??
+                                              "-",
+                                          weekDay: batchOther.batch.weekday,
+                                          time:
+                                              "${formatTime(batchOther.batch.startTime)} - ${formatTime(batchOther.batch.endTime)} ",
+                                          thumbnail:
+                                              batchOther.course.thumbnail ?? "",
+                                        );
+                                      },
                                     );
-                            },
-                          ),
+                                  },
+                                ),
                         ],
                       ],
                     ),

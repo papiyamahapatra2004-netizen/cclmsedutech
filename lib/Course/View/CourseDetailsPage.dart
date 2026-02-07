@@ -3,7 +3,7 @@ import 'dart:io';
 import 'package:dio/dio.dart';
 import 'package:edutech/Course/controller/courseController.dart';
 import 'package:edutech/Course/model/courseModel.dart';
-import 'package:edutech/Student/widget/snakebar.dart';
+
 import 'package:edutech/core/User_data.dart';
 import 'package:edutech/getController/getxController.dart';
 import 'package:edutech/url.dart';
@@ -688,6 +688,7 @@ class _SectionTitle extends StatelessWidget {
   }
 }
 
+// ignore: unused_element
 class _SyllabusCollapsed extends StatelessWidget {
   final String index;
   final String title;

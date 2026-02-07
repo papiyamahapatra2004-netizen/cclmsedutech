@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get/state_manager.dart';
 
@@ -133,7 +132,6 @@ class GetController extends GetxController {
   //   SharedPreferences preferences = await SharedPreferences.getInstance();
   //   preferences.setBool(themekey.value, isdarkMode.value);
   // }
-  //=======================
-  RxString appVersion = "".obs;
 
+  RxString appVersion = "".obs;
 }
