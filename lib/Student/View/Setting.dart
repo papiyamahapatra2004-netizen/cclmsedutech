@@ -7,6 +7,7 @@ import 'package:edutech/getController/getxController.dart';
 import 'package:edutech/url.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class Setting extends StatefulWidget {
@@ -17,10 +18,19 @@ class Setting extends StatefulWidget {
 }
 
 class _SettingState extends State<Setting> {
+  // String appVersion = "";
+  @override
+  void initState() {
+    super.initState();
+    SettingsScreenController.getVersion();
+  }
+
+  /// ================= store theme status ================
   Future<void> saveThemeStatus(bool isDark) async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setBool('isDarkMode', isDark);
   }
+
   // Future forgetpassword(BuildContext context) async {
   //   try {
   //     final device_id = UserData.user!.device_id;
@@ -51,6 +61,8 @@ class _SettingState extends State<Setting> {
   // }
 
   final controller = Get.find<GetController>();
+
+  /// ================= logout ================
   void showLogoutDialog(BuildContext parentContext) {
     showDialog(
       context: parentContext,
@@ -104,9 +116,7 @@ class _SettingState extends State<Setting> {
         behavior: SnackBarBehavior.floating,
       ),
     );
-
     await Future.delayed(const Duration(milliseconds: 200));
-
     if (!context.mounted) return;
     SettingsScreenController.Logout();
 
@@ -327,7 +337,7 @@ class _SettingState extends State<Setting> {
                   SettingsTile(
                     icon: Icons.info_outline,
                     title: "Platform Version",
-                    subtitle: "v4.1.2 Academic",
+                    subtitle: "V${controller.appVersion.value.toString()}",
                   ),
                   InkWell(
                     onTap: () {

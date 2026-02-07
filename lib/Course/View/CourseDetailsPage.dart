@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:dio/dio.dart';
 import 'package:edutech/Course/controller/courseController.dart';
 import 'package:edutech/Course/model/courseModel.dart';
+import 'package:edutech/Student/widget/snakebar.dart';
 import 'package:edutech/core/User_data.dart';
 import 'package:edutech/getController/getxController.dart';
 import 'package:edutech/url.dart';
@@ -10,6 +11,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import 'package:open_file/open_file.dart';
+import 'package:path_provider/path_provider.dart';
 
 class CourseDetailsPage extends StatefulWidget {
   final dynamic reciveData;
@@ -43,15 +45,20 @@ class _CourseDetailsPageState extends State<CourseDetailsPage> {
 
     try {
       Directory? dir;
-      if (Platform.isAndroid) {
-        dir = Directory('/storage/emulated/0/Download');
-      }
-      String savePath = "${dir!.path}/Edutech.pdf";
 
-      String fileId = "1xcMYOT6lyiKX7QGvsgF29zTR6Pe3-x37";
-      String url = "https://drive.google.com/uc?export=download&id=$fileId";
+      if (Platform.isAndroid) {
+        dir = await getExternalStorageDirectory();
+        // Example path:
+        // /storage/emulated/0/Android/data/com.your.app/files
+      }
+
+      final savePath = "${dir!.path}/Edutech.pdf";
+
+      final fileId = "1xcMYOT6lyiKX7QGvsgF29zTR6Pe3-x37";
+      final url = "https://drive.google.com/uc?export=download&id=$fileId";
 
       Dio dio = Dio();
+
       await dio.download(
         url,
         savePath,
@@ -62,6 +69,7 @@ class _CourseDetailsPageState extends State<CourseDetailsPage> {
           }
         },
       );
+
       Get.defaultDialog(
         title: "Success",
         titleStyle: TextStyle(
@@ -89,7 +97,7 @@ class _CourseDetailsPageState extends State<CourseDetailsPage> {
         cancelTextColor: Theme.of(context).colorScheme.onTertiary,
       );
     } catch (e) {
-      throw e;
+      debugPrint("Download error: $e");
     } finally {
       corseController.isDownloading.value = false;
     }

@@ -133,4 +133,7 @@ class GetController extends GetxController {
   //   SharedPreferences preferences = await SharedPreferences.getInstance();
   //   preferences.setBool(themekey.value, isdarkMode.value);
   // }
+  //=======================
+  RxString appVersion = "".obs;
+
 }

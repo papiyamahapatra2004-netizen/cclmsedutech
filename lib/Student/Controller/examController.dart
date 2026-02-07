@@ -3,9 +3,6 @@ import 'dart:developer';
 
 import 'package:edutech/Student/Model/examPortal.dart';
 import 'package:edutech/Student/Model/examQuestionModel.dart';
-import 'package:edutech/Student/View/StudentDashboard.dart';
-import 'package:edutech/Student/View/Student_main_layout.dart';
-import 'package:edutech/Student/View/examportal.dart';
 import 'package:edutech/Student/widget/snakebar.dart';
 import 'package:edutech/core/ExamQuestion_data.dart';
 import 'package:edutech/core/User_data.dart';
@@ -15,6 +12,7 @@ import 'package:edutech/url.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:http/http.dart' as http;
+import 'package:intl/intl.dart';
 
 class ExamController {
   static final getx = Get.find<GetController>();
@@ -149,7 +147,7 @@ class ExamController {
 
   //================== Exam Protal Controller Start ==================
 
-  static Future getExamData(studentId, token) async {
+  static Future<List> getExamData(studentId, token) async {
     try {
       final respons = await http.post(
         Uri.parse("${studenturl}exams"),
@@ -165,6 +163,7 @@ class ExamController {
     } catch (e) {
       log(name: 'ExamPortal', e.toString());
     }
+    return upComming();
   }
 
   static void search(String text) {
@@ -183,12 +182,40 @@ class ExamController {
       }
     }
     getx.getxExamList.value = newList;
-
-    // log(name: 'Examlist', getx.getxExamList.toString());
   }
 
-  static void upComming(Map data) {
-    getx.upCommingExam.add(data);
+  static List upComming() {
+    List upCommingExam = [];
+    for (var exam in Examportaldata.expamportaldatas!.exams) {
+      DateTime examDate = DateTime.parse(
+        '${exam['start_date']} ${exam['start_time']}',
+      );
+      bool isUpcoming = examDate.isAfter(DateTime.now());
+      if (isUpcoming) {
+        upCommingExam.add(exam);
+      }
+    }
+    return upCommingExam;
+  }
+
+  static String timeFormator(String time24) {
+    DateTime dateTime = DateFormat("HH:mm:ss").parse(time24);
+    String time12 = DateFormat("hh:mm a").format(dateTime);
+    return time12;
+  }
+
+  static String durationformater(data) {
+    DateTime start = DateTime.parse(
+      '${data['start_date']} ${data['start_time']}',
+    );
+    DateTime end = DateTime.parse('${data['end_date']} ${data['end_time']}');
+    return end.difference(start).inMinutes.toString();
+  }
+
+  static String dateFormator(String date) {
+    DateTime dateTime = DateTime.parse(date);
+    String dt = DateFormat('dd-MM-yyyy').format(dateTime);
+    return dt;
   }
 
   //================== Exam Protal Controller End ==================

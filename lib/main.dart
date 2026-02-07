@@ -10,11 +10,20 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-void main() {
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await initPrefs();
   DependencyInjection.init();
   Get.put(GetController());
   Get.put(Coursecontroller());
-  runApp(MyApp());
+
+  runApp(const MyApp());
+}
+
+late SharedPreferences prefsMain;
+
+Future<void> initPrefs() async {
+  prefsMain = await SharedPreferences.getInstance();
 }
 
 class MyApp extends StatefulWidget {

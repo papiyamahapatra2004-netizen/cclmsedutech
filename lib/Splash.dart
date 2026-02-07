@@ -1,12 +1,8 @@
 import 'dart:async';
-import 'dart:convert';
-import 'package:edutech/Student/Model/Attendance.dart';
-import 'package:edutech/Student/Model/User.dart';
+import 'package:edutech/Student/Controller/splashScreenController.dart';
 import 'package:edutech/Student/View/StudentLogin.dart';
-import 'package:edutech/Student/View/Student_main_layout.dart';
-import 'package:edutech/core/Attendance_data.dart';
-import 'package:edutech/core/User_data.dart';
 import 'package:edutech/getController/getxController.dart';
+import 'package:edutech/main.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get_instance/src/extension_instance.dart';
 import 'package:get/route_manager.dart';
@@ -28,6 +24,7 @@ class _SplashState extends State<Splash> {
   @override
   void initState() {
     super.initState();
+    callSplachScreenApi();
     _clear2FADialogFlag();
     _dotTimer = Timer.periodic(const Duration(milliseconds: 200), (timer) {
       if (!mounted) return;
@@ -35,8 +32,6 @@ class _SplashState extends State<Splash> {
         _activeIndex = (_activeIndex + 1) % 3;
       });
     });
-
-    _checkLoginAndNavigate();
   }
 
   Future<void> _clear2FADialogFlag() async {
@@ -44,48 +39,23 @@ class _SplashState extends State<Splash> {
     await prefs.remove('2fa_dialog_dismissed');
   }
 
-  Future<void> _checkLoginAndNavigate() async {
-    await Future.delayed(const Duration(seconds: 2));
-
-    if (!mounted) return;
-
-    final prefs = await SharedPreferences.getInstance();
-    final token = prefs.getString("token");
-    final userJson = prefs.getString("user_info");
-    final userAttendenceJson = prefs.getString("attendence_info");
-    final two_factor_expires_at = prefs
-        .getString("two_factor_expires_at")
-        .toString();
-
-    if (token != null && userJson != null) {
-      // RESTORE GLOBAL USER
-      UserData.token = token;
-      UserData.user = UserModel.fromJson(jsonDecode(userJson));
-      getx.two_factor_expires_at.value = two_factor_expires_at;
-      // RESTOR ATTENDENCE DATA
-      if (userAttendenceJson != null) {
-        AttendanceData.userAttendance = AttendanceModel.fromJson(
-          jsonDecode(userAttendenceJson),
-        );
-      }
-
-      //GO TO DASHBOARD
-      if (mounted) {
-        Get.off(() => const StudentMainLayout());
-      }
-    } else {
-      // GO TO LOGIN
-      if (mounted) {
-        Get.off(() => const Studentlogin());
-      }
-    }
-  }
-
   @override
   void dispose() {
     _dotTimer?.cancel();
     _navigateTimer?.cancel();
     super.dispose();
+  }
+
+  void callSplachScreenApi() async {
+    final token = prefsMain.getString("token") ?? "";
+    if (token == "") {
+      prefsMain.clear();
+      // Splash delay
+      await Future.delayed(const Duration(seconds: 2));
+      Get.offAll(() => Studentlogin());
+    } else {
+      await SplashScreenController.dashBoardApiFunction(token);
+    }
   }
 
   Widget build(BuildContext context) {

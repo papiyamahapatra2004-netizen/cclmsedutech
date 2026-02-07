@@ -342,10 +342,19 @@ class _Studentlogin extends State<Studentlogin> {
                             ),
                             onPressed: () async {
                               if (controller.isLoading) return;
-                              setState(() {});
+
+                              setState(() {
+                                controller.isLoading = true;
+                              });
+
                               await controller.login(context);
-                              setState(() {});
+
+                              if (!mounted) return;
+                              setState(() {
+                                controller.isLoading = false;
+                              });
                             },
+
                             child: controller.isLoading
                                 ? const CircularProgressIndicator(
                                     color: Colors.white,

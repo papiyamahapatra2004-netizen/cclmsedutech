@@ -446,10 +446,13 @@ class _LmsviewState extends State<Lmsview> {
             height: 110,
             decoration: const BoxDecoration(
               color: Colors.black,
+              image: DecorationImage(
+                image: NetworkImage(
+                  'https://img.freepik.com/free-photo/learning-education-ideas-insight-intelligence-study-concept_53876-120116.jpg?semt=ais_hybrid&w=740&q=80',
+                ),
+                fit: BoxFit.cover,
+              ),
               borderRadius: BorderRadius.vertical(top: Radius.circular(18)),
-            ),
-            child: const Center(
-              child: Text("Course", style: TextStyle(color: Colors.white)),
             ),
           ),
           Padding(
