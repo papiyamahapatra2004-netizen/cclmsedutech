@@ -486,9 +486,9 @@ class _StudentDashboardState extends State<StudentDashboard> {
               ListView.builder(
                 shrinkWrap: true,
                 physics: NeverScrollableScrollPhysics(),
-                itemCount: theoryData.length,
+                itemCount: labData.length,
                 itemBuilder: (context, index) {
-                  return _buildDeadlineItem(context, theoryData[index]);
+                  return _buildDeadlineItem(context, labData[index]);
                 },
               ),
 
@@ -614,7 +614,7 @@ class _StudentDashboardState extends State<StudentDashboard> {
       6: "Saturday",
       7: "Sunday",
     };
-
+    int weekday = int.tryParse(data["weekday"].toString()) ?? 1;
     return Container(
       margin: const EdgeInsets.only(bottom: 10),
       padding: const EdgeInsets.all(14),
@@ -628,7 +628,7 @@ class _StudentDashboardState extends State<StudentDashboard> {
           SizedBox(
             width: 80,
             child: Text(
-              weekDays[data["weekday"] as int].toString(),
+              weekDays[weekday].toString(),
               style: TextStyle(
                 fontWeight: FontWeight.bold,
                 color: theme.onTertiary,
