@@ -31,6 +31,7 @@ class _StudentresultviewState extends State<Studentresultview> {
 
   getData() async {
     await ExamController.getExamData(UserData.user!.id, UserData.token);
+    log(name: 'jhfjhf', Examportaldata.expamportaldatas!.exams.toString());
     setState(() {
       isLoad = false;
     });
@@ -263,14 +264,24 @@ class _StudentresultviewState extends State<Studentresultview> {
                     ),
 
                     const SizedBox(height: 16),
-                    ...List.generate(
-                      Examportaldata.expamportaldatas!.exams.length,
-                      (index) => results(
-                        Examportaldata.expamportaldatas!.exams,
-                        index,
+                    if (Examportaldata.expamportaldatas!.exams.isEmpty)
+                      Center(
+                        child: Text(
+                          'Exam data not found!',
+                          style: TextStyle(
+                            color: Theme.of(context).colorScheme.onTertiary,
+                            fontSize: 20,
+                          ),
+                        ),
+                      )
+                    else
+                      ...List.generate(
+                        Examportaldata.expamportaldatas!.exams.length,
+                        (index) => results(
+                          Examportaldata.expamportaldatas!.exams,
+                          index,
+                        ),
                       ),
-                    ),
-
                     const SizedBox(height: 30),
                   ],
                 ),
@@ -326,10 +337,6 @@ class _StudentresultviewState extends State<Studentresultview> {
   }
 
   Widget results(List data, index) {
-    //  List<dynamic> publishedExams= await isPublished(data[index]);
-    //  await isPublished(data[index]['exam_id']);
-    // log(ExamResult.resultdata!.all.containsKey('result').toString());
-
     if (data[index]['exam_status'].toString().toLowerCase() == "completed") {
       return InkWell(
         onTap: () {
@@ -354,45 +361,121 @@ class _StudentresultviewState extends State<Studentresultview> {
 
   /// Result tile
   Widget resultTile(String title, String sub) {
-    return Container(
-      margin: const EdgeInsets.only(bottom: 12),
-      padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(
-        color: Theme.of(context).colorScheme.primaryContainer,
-        borderRadius: BorderRadius.circular(16),
-      ),
-      child: Row(
-        children: [
-          const Icon(Icons.school),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  title,
-                  style: TextStyle(
-                    fontWeight: FontWeight.w600,
-                    color: Theme.of(context).colorScheme.onTertiary,
+    // return Container(
+    //   margin: const EdgeInsets.only(bottom: 12),
+    //   padding: const EdgeInsets.all(14),
+    //   decoration: BoxDecoration(
+    //     color: Theme.of(context).colorScheme.primaryContainer,
+    //     borderRadius: BorderRadius.circular(16),
+    //   ),
+    //   child: Row(
+    //     children: [
+    //       const Icon(Icons.school),
+    //       const SizedBox(width: 12),
+    //       Expanded(
+    //         child: Column(
+    //           crossAxisAlignment: CrossAxisAlignment.start,
+    //           children: [
+    //             Text(
+    //               title,
+    //               style: TextStyle(
+    //                 fontWeight: FontWeight.w600,
+    //                 color: Theme.of(context).colorScheme.onTertiary,
+    //               ),
+    //             ),
+    //             const SizedBox(height: 4),
+    //             Text(
+    //               sub,
+    //               style: TextStyle(fontSize: 12, color: Colors.grey.shade500),
+    //             ),
+    //             _infoRow(Icons.calendar_month, 'text', context),
+    //           ],
+    //         ),
+    //       ),
+    //       Container(
+    //         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
+    //         decoration: BoxDecoration(
+    //           // color: const Color(0xFF22C55E),
+    //           borderRadius: BorderRadius.circular(12),
+    //         ),
+    //         child: Icon(Icons.arrow_forward_ios, size: 18),
+    //       ),
+    //     ],
+    //   ),
+    // );
+
+    return Center(
+      child: Padding(
+        padding: const EdgeInsets.all(16.0),
+        child: Container(
+          constraints: const BoxConstraints(
+            maxWidth: 450,
+          ), // Limits width on tablets/web
+          padding: const EdgeInsets.all(20),
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(24),
+            border: Border.all(color: Colors.grey.withOpacity(0.2)),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withOpacity(0.05),
+                blurRadius: 10,
+                offset: const Offset(0, 4),
+              ),
+            ],
+          ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              // Header Row: Icon, Title, and Percentage Badge
+              Row(
+                children: [
+                  _buildIcon(),
+                  const SizedBox(width: 16),
+                  const Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          "EXCEL",
+                          style: TextStyle(
+                            fontWeight: FontWeight.bold,
+                            fontSize: 18,
+                            color: Colors.black,
+                          ),
+                        ),
+                        Text(
+                          "Exam Date: 2026-02-05",
+                          style: TextStyle(color: Colors.grey, fontSize: 13),
+                        ),
+                      ],
+                    ),
                   ),
-                ),
-                const SizedBox(height: 4),
-                Text(
-                  sub,
-                  style: TextStyle(fontSize: 12, color: Colors.grey.shade500),
-                ),
-              ],
-            ),
+                  // _buildPercentageBadge("83.75%"),
+                ],
+              ),
+              const SizedBox(height: 24),
+              _infoRow(Icons.menu_book, 'Theory marks: ', context),
+              _infoRow(Icons.circle, 'Practical Marks: ', context),
+              _infoRow(Icons.edit, 'Assignment Marks: ', context),
+              // Footer Section
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text(
+                    "Status",
+                    style: TextStyle(
+                      color: Colors.blueGrey,
+                      fontWeight: FontWeight.w500,
+                    ),
+                  ),
+                  _button(true, Colors.blue, Colors.white, "text", Icons.abc),
+                ],
+              ),
+            ],
           ),
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
-            decoration: BoxDecoration(
-              // color: const Color(0xFF22C55E),
-              borderRadius: BorderRadius.circular(12),
-            ),
-            child: Icon(Icons.arrow_forward_ios, size: 18),
-          ),
-        ],
+        ),
       ),
     );
   }
@@ -439,4 +522,80 @@ class BarColumn extends StatelessWidget {
       ),
     );
   }
+}
+
+Widget _buildIcon() {
+  return Container(
+    padding: const EdgeInsets.all(10),
+    decoration: BoxDecoration(
+      color: const Color(0xFFE3F2FD),
+      borderRadius: BorderRadius.circular(12),
+    ),
+    child: const Icon(Icons.school, color: Color(0xFF1976D2), size: 28),
+  );
+}
+
+// Percentage Badge Widget
+Widget _buildPercentageBadge(String text) {
+  return Container(
+    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+    decoration: BoxDecoration(
+      color: const Color(0xFF1976D2),
+      borderRadius: BorderRadius.circular(20),
+    ),
+    child: Text(
+      text,
+      style: const TextStyle(
+        color: Colors.white,
+        fontWeight: FontWeight.bold,
+        fontSize: 13,
+      ),
+    ),
+  );
+}
+
+//=============rows========
+Widget _infoRow(IconData icon, String text, BuildContext context) {
+  return Padding(
+    padding: const EdgeInsets.only(bottom: 8),
+    child: Row(
+      children: [
+        Icon(icon, size: 18, color: Theme.of(context).colorScheme.onTertiary),
+        const SizedBox(width: 10),
+        Text(
+          text,
+          style: TextStyle(
+            color: Theme.of(context).colorScheme.onTertiary,
+            fontSize: 14,
+          ),
+        ),
+      ],
+    ),
+  );
+}
+
+Widget _button(
+  bool isClick,
+  Color bgcolor,
+  Color forColor,
+  String text,
+  IconData icon,
+) {
+  return ElevatedButton.icon(
+    onPressed: () {},
+    icon: Text(
+      text, //need to be update
+      style: TextStyle(fontWeight: FontWeight.bold),
+    ),
+    label: Icon(icon, size: 18),
+    style: ElevatedButton.styleFrom(
+      elevation: 0,
+      backgroundColor: bgcolor,
+      foregroundColor: forColor,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(10),
+        // side: BorderSide(color: Colors.black),
+      ),
+    ),
+  );
 }

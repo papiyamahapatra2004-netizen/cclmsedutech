@@ -2,6 +2,7 @@ import 'package:edutech/Student/Controller/settingsScreenController.dart';
 import 'package:edutech/Student/View/SecurityPage.dart';
 import 'package:edutech/Student/View/StudentLogin.dart';
 import 'package:edutech/Student/View/devlopersScreen.dart';
+import 'package:edutech/Student/widget/otpDialog.dart';
 import 'package:edutech/core/User_data.dart';
 import 'package:edutech/getController/getxController.dart';
 import 'package:edutech/url.dart';
@@ -94,9 +95,14 @@ class _SettingState extends State<Setting> {
             ElevatedButton(
               style: ElevatedButton.styleFrom(backgroundColor: Colors.red),
               onPressed: () async {
-                performLogout(context);
+                getx.logout.value = false;
+                SettingsScreenController.Logout();
               },
-              child: const Text("OK"),
+              child: Obx(
+                () => getx.logout.value
+                    ? CircularProgressIndicator()
+                    : Text("OK"),
+              ),
             ),
           ],
         );
@@ -118,7 +124,6 @@ class _SettingState extends State<Setting> {
     );
     await Future.delayed(const Duration(milliseconds: 200));
     if (!context.mounted) return;
-    SettingsScreenController.Logout();
 
     // Navigator.pushAndRemoveUntil(
     //   context,
@@ -334,10 +339,12 @@ class _SettingState extends State<Setting> {
                   //     color: colorScheme.onTertiary,
                   //   ),
                   // ),
-                  SettingsTile(
-                    icon: Icons.info_outline,
-                    title: "Platform Version",
-                    subtitle: "V${controller.appVersion.value.toString()}",
+                  Obx(()=>
+                   SettingsTile(
+                      icon: Icons.info_outline,
+                      title: "Platform Version",
+                      subtitle: "V${controller.appVersion.value.toString()}",
+                    ),
                   ),
                   InkWell(
                     onTap: () {

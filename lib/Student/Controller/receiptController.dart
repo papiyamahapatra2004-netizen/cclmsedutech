@@ -19,6 +19,15 @@ class ReceiptController {
     try {
       final url = Uri.parse('${studenturl}fees/reciept');
 
+      Get.dialog(
+        Center(
+          child: CircularProgressIndicator(
+            color: Theme.of(Get.context!).colorScheme.onTertiary,
+          ),
+        ),
+        barrierDismissible: false,
+      );
+
       final response = await http.post(
         url,
         body: {'fees_id': id},

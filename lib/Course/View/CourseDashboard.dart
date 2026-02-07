@@ -1,4 +1,5 @@
 import 'dart:developer';
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:edutech/Course/View/CourseDetailsPage.dart';
 import 'package:edutech/Course/View/curosorescreen.dart';
 import 'package:edutech/Course/controller/courseController.dart';
@@ -600,15 +601,17 @@ class _CourseDashboardState extends State<CourseDashboard> {
         children: [
           Container(
             height: 110,
-            decoration: const BoxDecoration(
+            decoration: BoxDecoration(
               color: Colors.black,
               image: DecorationImage(
-                image: NetworkImage(
+                image: CachedNetworkImageProvider(
                   'https://img.freepik.com/free-photo/learning-education-ideas-insight-intelligence-study-concept_53876-120116.jpg?semt=ais_hybrid&w=740&q=80',
                 ),
                 fit: BoxFit.cover,
               ),
-              borderRadius: BorderRadius.vertical(top: Radius.circular(18)),
+              borderRadius: const BorderRadius.vertical(
+                top: Radius.circular(18),
+              ),
             ),
           ),
           Padding(

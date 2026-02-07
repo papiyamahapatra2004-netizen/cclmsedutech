@@ -1,7 +1,4 @@
-import 'dart:developer';
-
 import 'package:edutech/Student/Controller/examController.dart';
-import 'package:edutech/Student/Controller/exam_ResultController.dart';
 import 'package:edutech/Student/widget/examScreenWiget/examKeyDialog.dart';
 import 'package:edutech/core/User_data.dart';
 import 'package:edutech/core/examPortalData.dart';
@@ -10,7 +7,6 @@ import 'package:edutech/url.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get_instance/get_instance.dart';
 import 'package:get/state_manager.dart';
-import 'package:intl/intl.dart';
 
 class ExamPortalScreen extends StatefulWidget {
   const ExamPortalScreen({super.key});
@@ -173,11 +169,13 @@ Widget _infoRow(IconData icon, String text, BuildContext context) {
 Widget ExamCard(Map data, context) {
   String title = data['subject_name'] ?? "";
   String marks = data['full_marks'] ?? "";
-  String startTime =ExamController. timeFormator(data['start_time'] ?? "00:00:00");
-  String endTime =ExamController. timeFormator(data['end_time'] ?? "00:00:00");
+  String startTime = ExamController.timeFormator(
+    data['start_time'] ?? "00:00:00",
+  );
+  String endTime = ExamController.timeFormator(data['end_time'] ?? "00:00:00");
   String status = data['exam_status'] ?? "";
-  String startDate =ExamController. dateFormator(data['start_date']);
-  String duration =ExamController. durationformater(data);
+  String startDate = ExamController.dateFormator(data['start_date']);
+  String duration = ExamController.durationformater(data);
   return Container(
     margin: const EdgeInsets.only(bottom: 16),
     padding: const EdgeInsets.all(20),
@@ -204,15 +202,16 @@ Widget ExamCard(Map data, context) {
                   width: 8,
                   height: 8,
                   decoration: BoxDecoration(
-                    color: colors(status, data),
+                    color: colors(data),
                     shape: BoxShape.circle,
                   ),
                 ),
                 const SizedBox(width: 6),
+                //===========card status===========
                 Text(
-                  status,
+                  ExamController.getStatus(data).toUpperCase(),
                   style: TextStyle(
-                    color: colors(status, data),
+                    color: colors(data),
                     fontWeight: FontWeight.bold,
                     fontSize: 12,
                     letterSpacing: 1.1,
@@ -246,11 +245,11 @@ Widget ExamCard(Map data, context) {
         const SizedBox(height: 16),
         _infoRow(Icons.calendar_month, "Date: $startDate", context),
         _infoRow(
-          Icons.calendar_today_outlined,
+          Icons.access_time,
           "Time: $startTime",
           context,
         ), //need to be update
-        _infoRow(Icons.access_time, "Duration: ${duration}m", context),
+        _infoRow(Icons.timer_outlined, "Duration: ${duration}m", context),
         _infoRow(Icons.stars_outlined, "Full Marks: $marks", context),
         const SizedBox(height: 20),
         SizedBox(
@@ -264,13 +263,9 @@ Widget ExamCard(Map data, context) {
 }
 
 Widget button(String text, context, data) {
+  String examStatus = ExamController.getStatus(data);
   Widget btn;
-  // ======== Check is isupcomming =========
-  DateTime examStart = DateTime.parse(
-    '${data['start_date']} ${data['start_time']}',
-  );
-  bool isUpcoming = examStart.isAfter(DateTime.now());
-  if (isUpcoming) {
+  if (examStatus == 'upcoming') {
     return _button(
       context,
       data,
@@ -280,52 +275,26 @@ Widget button(String text, context, data) {
       "Upcomming",
       Icons.access_time,
     );
-  }
-  // ======== Check is other status =========
-  switch (text.toLowerCase()) {
-    case "not attempted":
-      btn = _button(
-        context,
-        data,
-        true,
-        Colors.blue,
-        Colors.white,
-        "Start exam",
-        Icons.arrow_forward_ios_rounded,
-      );
-      break;
-    case "absent":
-      btn = _button(
-        context,
-        data,
-        false,
-        Colors.transparent,
-        colors(text, data),
-        "Absent",
-        Icons.block,
-      );
-      break;
-    case "completed":
-      btn = _button(
-        context,
-        data,
-        false,
-        Colors.transparent,
-        colors(text, data),
-        "Completed",
-        Icons.check,
-      );
-      break;
-    default:
-      btn = _button(
-        context,
-        data,
-        false,
-        Colors.transparent,
-        colors(text, data),
-        "in progress",
-        Icons.check,
-      );
+  } else if (examStatus == 'absent' && text.toLowerCase() == "not attempted") {
+    return _button(
+      context,
+      data,
+      false,
+      Colors.transparent,
+      Colors.red,
+      "Absent",
+      Icons.block,
+    );
+  } else {
+    btn = _button(
+      context,
+      data,
+      false,
+      Colors.transparent,
+      Colors.green,
+      "Complete",
+      Icons.check,
+    );
   }
   return btn;
 }
@@ -341,7 +310,7 @@ Widget _button(
 ) {
   return ElevatedButton.icon(
     onPressed: () {
-      isClick ? showAnimatedKeyInput(context, data,) : null;
+      isClick ? showAnimatedKeyInput(context, data) : null;
     },
     icon: Text(
       text, //need to be update
@@ -360,31 +329,18 @@ Widget _button(
   );
 }
 
-Color colors(String text, data) {
-  // ======== Check is isupcomming =========
-  DateTime examStart = DateTime.parse(
-    '${data['start_date']} ${data['start_time']}',
-  );
-  bool isUpcoming = examStart.isAfter(DateTime.now());
+Color colors(data) {
+  String examStatus = ExamController.getStatus(data);
   Color color;
-  if (isUpcoming) {
-    return Colors.amber;
-  }
-  // ======== Check is other status =========
-  switch (text.toLowerCase()) {
-    case "not attempted":
-      color = Colors.amber;
+  switch (examStatus) {
+    case "upcoming":
+      color = Colors.orange;
       break;
     case "absent":
       color = Colors.red;
       break;
-    // case "completed":
-    //   color = Colors.green;
-    //   break;
     default:
       color = Colors.green;
   }
   return color;
 }
-
-

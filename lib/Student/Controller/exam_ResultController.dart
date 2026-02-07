@@ -7,7 +7,6 @@ import 'package:http/http.dart' as http;
 
 class ExamResultController {
   static Future getResultDate(examId, token, studentId) async {
-    // log("Id$studentId");
     try {
       final response = await http.post(
         Uri.parse("${studenturl}exam/result"),

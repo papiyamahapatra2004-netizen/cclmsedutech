@@ -19,7 +19,6 @@ import 'package:edutech/url.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
-import 'package:get/get_connect/http/src/utils/utils.dart';
 import 'package:intl/intl.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -442,6 +441,7 @@ class _StudentDashboardState extends State<StudentDashboard> {
                           style: TextStyle(
                             fontWeight: FontWeight.bold,
                             color: theme.onTertiary,
+                            overflow: TextOverflow.ellipsis,
                           ),
                           textAlign: TextAlign.center,
                         ),

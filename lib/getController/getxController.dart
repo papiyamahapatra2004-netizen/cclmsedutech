@@ -48,6 +48,8 @@ class GetController extends GetxController {
   RxBool isloding = true.obs;
   RxString StudentId = ''.obs;
 
+  RxBool logout = false.obs;
+
   RxString device_id = ''.obs;
   RxList devicen = [].obs;
   RxInt index = 0.obs;

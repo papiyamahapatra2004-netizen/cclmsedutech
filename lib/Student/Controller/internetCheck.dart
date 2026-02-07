@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:lottie/lottie.dart';
 
 class NetworkLostScreen extends StatefulWidget {
   const NetworkLostScreen({super.key});
@@ -19,24 +20,35 @@ class _NetworkLostScreenState extends State<NetworkLostScreen> {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               // Illustration Placeholder
-              Container(
-                height: 250,
-                width: double.infinity,
-                decoration: BoxDecoration(
-                  border: Border.all(
-                    color: const Color.fromARGB(85, 96, 125, 139),
-                  ),
-                  color: const Color.fromARGB(255, 15, 53, 72).withOpacity(0.5),
-                  borderRadius: BorderRadius.circular(30),
-                ),
-                child: const Center(
-                  child: Icon(
-                    Icons.wifi_off_rounded,
-                    size: 100,
-                    color: Colors.blueAccent,
-                  ),
+              // Container(
+              //   height: 250,
+              //   width: double.infinity,
+              //   decoration: BoxDecoration(
+              //     border: Border.all(
+              //       color: const Color.fromARGB(85, 96, 125, 139),
+              //     ),
+              //     // color: const Color.fromARGB(255, 15, 53, 72).withOpacity(0.5),
+              //     borderRadius: BorderRadius.circular(30),
+              //     // image: DecorationImage(
+              //     //   image: AssetImage('assets/images/hd-warninImg.png'),
+              //     //   fit: BoxFit.cover,
+              //     // ),
+              //   ),
+              Center(
+                child: Lottie.asset(
+                  'Assets/images/NoInternet.json',
+                  width: 300,
+                  height: 300,
+                  fit: BoxFit.contain,
+                  repeat: true,
                 ),
               ),
+
+              // child: Image.asset('assets/images/hd-warninImg.png'),
+              // child: Image(
+              //   image: AssetImage("Assets/images/defaultProfileImg.png"),
+              // ),
+              // ),
               const SizedBox(height: 50),
 
               // Text Content
