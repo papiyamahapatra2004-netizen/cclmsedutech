@@ -147,7 +147,7 @@ class ExamController {
 
   //================== Exam Protal Controller Start ==================
 
-  static Future getExamData(studentId, token) async {
+  static Future<List> getExamData(studentId, token) async {
     try {
       final respons = await http.post(
         Uri.parse("${studenturl}exams"),
@@ -163,6 +163,7 @@ class ExamController {
     } catch (e) {
       log(name: 'ExamPortal', e.toString());
     }
+    return upComming();
   }
 
   static void search(String text) {
