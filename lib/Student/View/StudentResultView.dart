@@ -108,103 +108,103 @@ class _StudentresultviewState extends State<Studentresultview> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             /// Semester Overview
-            Text(
-              "Semester Overview",
-              style: TextStyle(
-                fontSize: 20,
-                fontWeight: FontWeight.w700,
-                color: Theme.of(context).colorScheme.onTertiary,
-              ),
-            ),
-            const SizedBox(height: 6),
-            Text(
-              "Fall Semester 2024 • Computer Science",
-              style: TextStyle(color: Theme.of(context).colorScheme.onTertiary),
-            ),
+            // Text(
+            //   "Semester Overview",
+            //   style: TextStyle(
+            //     fontSize: 20,
+            //     fontWeight: FontWeight.w700,
+            //     color: Theme.of(context).colorScheme.onTertiary,
+            //   ),
+            // ),
+            // const SizedBox(height: 6),
+            // Text(
+            //   "Fall Semester 2024 • Computer Science",
+            //   style: TextStyle(color: Theme.of(context).colorScheme.onTertiary),
+            // ),
 
-            const SizedBox(height: 20),
+            // const SizedBox(height: 20),
 
-            /// Stat Cards
-            Row(
-              children: [
-                statCard("TOTAL POINTS", "845", "/900"),
-                const SizedBox(width: 12),
-                statCard("RANKING", "12th", "/ 450"),
-                const SizedBox(width: 12),
-                statCard("PERCENTAGE", "98", "%"),
-              ],
-            ),
+            // /// Stat Cards
+            // Row(
+            //   children: [
+            //     statCard("TOTAL POINTS", "845", "/900"),
+            //     const SizedBox(width: 12),
+            //     statCard("RANKING", "12th", "/ 450"),
+            //     const SizedBox(width: 12),
+            //     statCard("PERCENTAGE", "98", "%"),
+            //   ],
+            // ),
 
-            const SizedBox(height: 24),
+            // const SizedBox(height: 24),
 
-            /// Performance Analysis
-            Container(
-              padding: const EdgeInsets.all(16),
-              decoration: BoxDecoration(
-                color: Theme.of(context).colorScheme.primaryContainer,
-                borderRadius: BorderRadius.circular(18),
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
-                    children: [
-                      Text(
-                        "Performance Analysis",
-                        style: TextStyle(
-                          fontWeight: FontWeight.w600,
-                          fontSize: 16,
-                          color: Theme.of(context).colorScheme.onTertiary,
-                        ),
-                      ),
-                      const Spacer(),
-                      Container(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 10,
-                          vertical: 4,
-                        ),
-                        decoration: BoxDecoration(
-                          color: const Color(0xFFE8FFCC),
-                          borderRadius: BorderRadius.circular(12),
-                        ),
-                        child: const Text(
-                          "+2.4%",
-                          style: TextStyle(
-                            color: Color(0xFF5DBB00),
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 12),
-                  Row(
-                    crossAxisAlignment: CrossAxisAlignment.end,
-                    children: const [
-                      BarColumn("92%", 120, "INTERNAL"),
-                      BarColumn("78%", 95, "PRACTICAL"),
-                      BarColumn("85%", 110, "THEORY"),
-                    ],
-                  ),
-                ],
-              ),
-            ),
+            // /// Performance Analysis
+            // Container(
+            //   padding: const EdgeInsets.all(16),
+            //   decoration: BoxDecoration(
+            //     color: Theme.of(context).colorScheme.primaryContainer,
+            //     borderRadius: BorderRadius.circular(18),
+            //   ),
+            //   child: Column(
+            //     crossAxisAlignment: CrossAxisAlignment.start,
+            //     children: [
+            //       Row(
+            //         children: [
+            //           Text(
+            //             "Performance Analysis",
+            //             style: TextStyle(
+            //               fontWeight: FontWeight.w600,
+            //               fontSize: 16,
+            //               color: Theme.of(context).colorScheme.onTertiary,
+            //             ),
+            //           ),
+            //           const Spacer(),
+            //           Container(
+            //             padding: const EdgeInsets.symmetric(
+            //               horizontal: 10,
+            //               vertical: 4,
+            //             ),
+            //             decoration: BoxDecoration(
+            //               color: const Color(0xFFE8FFCC),
+            //               borderRadius: BorderRadius.circular(12),
+            //             ),
+            //             child: const Text(
+            //               "+2.4%",
+            //               style: TextStyle(
+            //                 color: Color(0xFF5DBB00),
+            //                 fontWeight: FontWeight.w600,
+            //               ),
+            //             ),
+            //           ),
+            //         ],
+            //       ),
+            //       const SizedBox(height: 12),
+            //       Row(
+            //         crossAxisAlignment: CrossAxisAlignment.end,
+            //         children: const [
+            //           BarColumn("92%", 120, "INTERNAL"),
+            //           BarColumn("78%", 95, "PRACTICAL"),
+            //           BarColumn("85%", 110, "THEORY"),
+            //         ],
+            //       ),
+            //     ],
+            //   ),
+            // ),
 
-            const SizedBox(height: 28),
+            // const SizedBox(height: 28),
 
-            /// Recent Results
+            // /// Recent Results
             isLoad
                 ? Center(child: CircularProgressIndicator())
                 : Row(
                     children: [
-                      Text(
-                        "Recent Results",
-                        style: TextStyle(
-                          fontSize: 18,
-                          fontWeight: FontWeight.w700,
-                          color: Theme.of(context).colorScheme.onTertiary,
-                        ),
-                      ),
+                      // Text(
+                      //   "Recent Results",
+                      //   style: TextStyle(
+                      //     fontSize: 18,
+                      //     fontWeight: FontWeight.w700,
+                      //     color: Theme.of(context).colorScheme.onTertiary,
+                      //   ),
+                      // ),
                       // const Spacer(),
                       // Text(
                       //   "VIEW ALL",
