@@ -1,3 +1,4 @@
+import 'package:edutech/Student/Controller/settingsScreenController.dart';
 import 'package:edutech/Student/View/SecurityPage.dart';
 import 'package:edutech/Student/View/StudentLogin.dart';
 import 'package:edutech/Student/View/devlopersScreen.dart';
@@ -107,7 +108,7 @@ class _SettingState extends State<Setting> {
     await Future.delayed(const Duration(milliseconds: 200));
 
     if (!context.mounted) return;
-    Get.offAll(() => Studentlogin());
+    SettingsScreenController.Logout();
 
     // Navigator.pushAndRemoveUntil(
     //   context,
@@ -303,15 +304,12 @@ class _SettingState extends State<Setting> {
                       subtitle: "Change app theme to dark",
                       value: controller.isdarkMode.value,
                       onchange: (value) async {
-                      
                         controller.isdarkMode.value = value;
 
-                        
                         Get.changeThemeMode(
                           value ? ThemeMode.dark : ThemeMode.light,
                         );
 
-                      
                         await saveThemeStatus(value);
                       },
                     ),
