@@ -1,5 +1,6 @@
 import 'package:edutech/Student/Controller/exam_ResultController.dart';
 import 'package:edutech/core/User_data.dart';
+import 'package:edutech/core/examPortalData.dart';
 import 'package:edutech/core/examResult.dart';
 import 'package:flutter/material.dart';
 
@@ -15,6 +16,7 @@ class _ExamReviewPageState extends State<ExamReviewPage> {
   final String examId;
   _ExamReviewPageState({required this.examId});
   bool isLoad = true;
+  String fullMarks = '';
   @override
   void initState() {
     getData();
@@ -28,6 +30,13 @@ class _ExamReviewPageState extends State<ExamReviewPage> {
       UserData.token,
       UserData.user!.id,
     );
+
+    for (int i = 0; i < Examportaldata.expamportaldatas!.exams.length; i++) {
+      if (Examportaldata.expamportaldatas!.exams[i]["exam_id"] ==
+          examId.toString()) {
+        fullMarks = Examportaldata.expamportaldatas!.exams[i]["full_marks"];
+      }
+    }
     setState(() {
       isLoad = false;
     });
@@ -85,7 +94,7 @@ class _ExamReviewPageState extends State<ExamReviewPage> {
                         ],
                       ),
                       Text(
-                        "${ExamResult.resultdata!.result['theory_marks']}/${ExamResult.resultdata!.result['total_marks']}",
+                        "${ExamResult.resultdata!.result['total_marks']}/${fullMarks}",
                         style: TextStyle(
                           color: Colors.white,
                           fontSize: 24,

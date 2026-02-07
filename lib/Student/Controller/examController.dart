@@ -15,6 +15,7 @@ import 'package:edutech/url.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:http/http.dart' as http;
+import 'package:intl/intl.dart';
 
 class ExamController {
   static final getx = Get.find<GetController>();
@@ -183,12 +184,38 @@ class ExamController {
       }
     }
     getx.getxExamList.value = newList;
-
-    // log(name: 'Examlist', getx.getxExamList.toString());
   }
 
-  static void upComming(Map data) {
-    getx.upCommingExam.add(data);
+  static void upComming() {
+    for (var exam in Examportaldata.expamportaldatas!.exams) {
+      DateTime examDate = DateTime.parse(
+        '${exam['start_date']} ${exam['start_time']}',
+      );
+      bool isUpcoming = examDate.isAfter(DateTime.now());
+      if (isUpcoming) {
+        getx.upCommingExam.add(exam);
+      }
+    }
+  }
+
+  static String timeFormator(String time24) {
+    DateTime dateTime = DateFormat("HH:mm:ss").parse(time24);
+    String time12 = DateFormat("hh:mm a").format(dateTime);
+    return time12;
+  }
+
+  static String durationformater(data) {
+    DateTime start = DateTime.parse(
+      '${data['start_date']} ${data['start_time']}',
+    );
+    DateTime end = DateTime.parse('${data['end_date']} ${data['end_time']}');
+    return end.difference(start).inMinutes.toString();
+  }
+
+  static String dateFormator(String date) {
+    DateTime dateTime = DateTime.parse(date);
+    String dt = DateFormat('dd-MM-yyyy').format(dateTime);
+    return dt;
   }
 
   //================== Exam Protal Controller End ==================

@@ -33,8 +33,8 @@ class _ExamPortalScreenState extends State<ExamPortalScreen> {
   getData() async {
     await ExamController.getExamData(UserData.user!.id, UserData.token);
     getx.getxExamList.value = Examportaldata.expamportaldatas!.exams;
-    // log(getx.getxExamList.toString());
-    // log(UserData.token.toString());
+    // store in upcomming
+    ExamController.upComming();
     setState(() {
       isLoad = false;
     });
@@ -173,14 +173,11 @@ Widget _infoRow(IconData icon, String text, BuildContext context) {
 Widget ExamCard(Map data, context) {
   String title = data['subject_name'] ?? "";
   String marks = data['full_marks'] ?? "";
-  String startTime = timeFormator(data['start_time'] ?? "00:00:00");
-  String endTime = timeFormator(data['end_time'] ?? "00:00:00");
+  String startTime =ExamController. timeFormator(data['start_time'] ?? "00:00:00");
+  String endTime =ExamController. timeFormator(data['end_time'] ?? "00:00:00");
   String status = data['exam_status'] ?? "";
-  String startDate = dateFormator(data['start_date']);
-  if (DateTime.parse(data['start_date']).isAfter(DateTime.now())) {
-    ExamController.upComming(data);
-  }
-  String duration = durationformater(data);
+  String startDate =ExamController. dateFormator(data['start_date']);
+  String duration =ExamController. durationformater(data);
   return Container(
     margin: const EdgeInsets.only(bottom: 16),
     padding: const EdgeInsets.all(20),
@@ -268,7 +265,12 @@ Widget ExamCard(Map data, context) {
 
 Widget button(String text, context, data) {
   Widget btn;
-  if (DateTime.parse(data['start_date']).isAfter(DateTime.now())) {
+  // ======== Check is isupcomming =========
+  DateTime examStart = DateTime.parse(
+    '${data['start_date']} ${data['start_time']}',
+  );
+  bool isUpcoming = examStart.isAfter(DateTime.now());
+  if (isUpcoming) {
     return _button(
       context,
       data,
@@ -279,6 +281,7 @@ Widget button(String text, context, data) {
       Icons.access_time,
     );
   }
+  // ======== Check is other status =========
   switch (text.toLowerCase()) {
     case "not attempted":
       btn = _button(
@@ -302,10 +305,7 @@ Widget button(String text, context, data) {
         Icons.block,
       );
       break;
-    // case "completed":
-    //   btn = _button(context, data, false);
-    //   break;
-    default:
+    case "completed":
       btn = _button(
         context,
         data,
@@ -313,6 +313,17 @@ Widget button(String text, context, data) {
         Colors.transparent,
         colors(text, data),
         "Completed",
+        Icons.check,
+      );
+      break;
+    default:
+      btn = _button(
+        context,
+        data,
+        false,
+        Colors.transparent,
+        colors(text, data),
+        "in progress",
         Icons.check,
       );
   }
@@ -330,7 +341,7 @@ Widget _button(
 ) {
   return ElevatedButton.icon(
     onPressed: () {
-      isClick ? showAnimatedKeyInput(context, data) : null;
+      isClick ? showAnimatedKeyInput(context, data,) : null;
     },
     icon: Text(
       text, //need to be update
@@ -350,10 +361,16 @@ Widget _button(
 }
 
 Color colors(String text, data) {
+  // ======== Check is isupcomming =========
+  DateTime examStart = DateTime.parse(
+    '${data['start_date']} ${data['start_time']}',
+  );
+  bool isUpcoming = examStart.isAfter(DateTime.now());
   Color color;
-  if (DateTime.parse(data['start_date']).isAfter(DateTime.now())) {
+  if (isUpcoming) {
     return Colors.amber;
   }
+  // ======== Check is other status =========
   switch (text.toLowerCase()) {
     case "not attempted":
       color = Colors.amber;
@@ -370,22 +387,4 @@ Color colors(String text, data) {
   return color;
 }
 
-String timeFormator(String time24) {
-  DateTime dateTime = DateFormat("HH:mm:ss").parse(time24);
-  String time12 = DateFormat("hh:mm a").format(dateTime);
-  return time12;
-}
 
-String durationformater(data) {
-  DateTime start = DateTime.parse(
-    '${data['start_date']} ${data['start_time']}',
-  );
-  DateTime end = DateTime.parse('${data['end_date']} ${data['end_time']}');
-  return end.difference(start).inMinutes.toString();
-}
-
-String dateFormator(String date) {
-  DateTime dateTime = DateTime.parse(date);
-  String dt = DateFormat('dd-MM-yyyy').format(dateTime);
-  return dt;
-}
