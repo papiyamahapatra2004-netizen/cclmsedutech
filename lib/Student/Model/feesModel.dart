@@ -2,15 +2,16 @@ class StudentFees {
   final bool status;
   final String studentId;
   final String? studentCode;
+  final String? upiId; // Corrected to camelCase and renamed
   final Summary summary;
   final List<Installment> installments;
   final List<PaidFee> paidFees;
   final UpcomingFee upcomingFees;
-
   StudentFees({
     required this.status,
     required this.studentId,
     this.studentCode,
+    required this.upiId, // Corrected here
     required this.summary,
     required this.installments,
     required this.paidFees,
@@ -23,6 +24,7 @@ class StudentFees {
       studentId: json['student_id'].toString(),
       studentCode: json['student_code']?.toString(),
       summary: Summary.fromJson(json['summary']),
+      upiId: json['upi_id'], // Corrected to match the variable name
       installments: (json['installments'] as List<dynamic>? ?? [])
           .map((i) => Installment.fromJson(i))
           .toList(),

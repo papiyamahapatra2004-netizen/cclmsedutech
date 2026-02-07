@@ -158,7 +158,7 @@ class _QrcodedisplayState extends State<Qrcodedisplay> {
                 const SizedBox(height: 16),
 
                 Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 18),
+                  padding: const EdgeInsets.symmetric(horizontal: 8),
                   child: Container(
                     height: 50,
                     padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -172,7 +172,7 @@ class _QrcodedisplayState extends State<Qrcodedisplay> {
                         Center(
                           child: Text(
                             widget.upiId,
-                            style: GoogleFonts.poppins(
+                            style: TextStyle(
                               fontSize: 16,
                               color: theme.onTertiary,
                               fontWeight: FontWeight.w500,
@@ -189,7 +189,14 @@ class _QrcodedisplayState extends State<Qrcodedisplay> {
                               );
                               ScaffoldMessenger.of(context).showSnackBar(
                                 SnackBar(
-                                  content: Text("UPI ID copied"),
+                                  content: Text(
+                                    "UPI ID copied",
+                                    style: TextStyle(
+                                      color: Theme.of(
+                                        context,
+                                      ).colorScheme.onTertiary,
+                                    ),
+                                  ),
                                   duration: Duration(seconds: 1),
                                 ),
                               );

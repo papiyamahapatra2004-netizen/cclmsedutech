@@ -24,26 +24,25 @@ class _PaymentdetailsState extends State<Paymentdetails> {
   final TextEditingController _searchController = TextEditingController();
 
   late Future<StudentFees> studentFeesFuture;
+
   String formatDate(DateTime date) {
     return DateFormat('dd/MM/yyyy').format(date);
   }
 
-  void formateDate() {}
-
   @override
   void initState() {
-    feachData();
-
     super.initState();
+    fetchData();
   }
 
-  Future<void> feachData() async {
+  Future<void> fetchData() async {
     studentFeesFuture = Feescontroller().fetchStudentFees(widget.token)
       ..then((value) {
         print("API success");
         print(value);
       }).catchError((error) {
         print("API error: $error");
+        Get.snackbar("Error", "Failed to fetch data: $error");
       });
   }
 
@@ -125,13 +124,12 @@ class _PaymentdetailsState extends State<Paymentdetails> {
                                   ),
                                 ),
                               ),
-
                               SizedBox(height: 12),
-
-                              _upcomingPaymentCard(fees.upcomingFees),
-
+                              _upcomingPaymentCard(
+                                fees.upcomingFees,
+                                fees.upiId,
+                              ),
                               SizedBox(height: 28),
-
                               fees.paidFees.isNotEmpty
                                   ? Row(
                                       mainAxisAlignment:
@@ -164,7 +162,6 @@ class _PaymentdetailsState extends State<Paymentdetails> {
                                       ],
                                     )
                                   : SizedBox.shrink(),
-
                               SizedBox(height: 12),
                             ],
                           ),
@@ -202,7 +199,6 @@ class _PaymentdetailsState extends State<Paymentdetails> {
                               title: paid.feesType,
                               date:
                                   "Paid on ${formatDate(DateTime.parse(paid.feesDate))}",
-
                               amount:
                                   "₹${paid.payable_amount.toStringAsFixed(2)}",
                               method: paid.paidBy,
@@ -236,32 +232,26 @@ class _PaymentdetailsState extends State<Paymentdetails> {
         children: [
           Icon(Icons.search, color: Colors.grey.shade600),
           const SizedBox(width: 10),
-
           Expanded(
             child: TextField(
               style: TextStyle(color: Theme.of(context).colorScheme.onTertiary),
               cursorColor: Theme.of(context).colorScheme.onTertiary,
               controller: _searchController,
-
               onTapOutside: (event) =>
                   FocusManager.instance.primaryFocus?.unfocus(),
-
               onChanged: (value) {
                 Feescontroller().searchFeesHistory(value);
                 getx.checkSearch.value = value.isNotEmpty;
               },
-
               decoration: InputDecoration(
                 hintText: "Search by date or fees ...",
                 hintStyle: TextStyle(color: Colors.grey.shade600),
                 border: InputBorder.none,
-
                 isDense: true,
                 contentPadding: EdgeInsets.zero,
               ),
             ),
           ),
-
           Obx(
             () => getx.checkSearch.value
                 ? GestureDetector(
@@ -281,15 +271,13 @@ class _PaymentdetailsState extends State<Paymentdetails> {
   }
 
   // 💳 Upcoming Payment Card
-  Widget _upcomingPaymentCard(UpcomingFee upcomingFee) {
+  Widget _upcomingPaymentCard(UpcomingFee upcomingFee, upiId) {
     getx.startCountdown(upcomingFee.instDate);
-    print(getx.isdarkMode.value.toString());
     return Obx(
       () => Container(
         padding: EdgeInsets.all(20),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(22),
-
           gradient: getx.isdarkMode.value
               ? LinearGradient(
                   begin: Alignment.topLeft,
@@ -360,7 +348,6 @@ class _PaymentdetailsState extends State<Paymentdetails> {
                         child: Text(
                           "Upcoming",
                           style: TextStyle(
-                            // color: Theme.of(context).colorScheme.onTertiary,
                             fontWeight: FontWeight.bold,
                             fontSize: 12,
                             color: Colors.white,
@@ -369,22 +356,18 @@ class _PaymentdetailsState extends State<Paymentdetails> {
                       ),
               ],
             ),
-
             const SizedBox(height: 20),
-
             Text("Amount Due", style: TextStyle(color: Colors.white70)),
             SizedBox(height: 6),
             Text(
-              "\₹${upcomingFee.amount.toStringAsFixed(2)}",
+              "₹${upcomingFee.amount.toStringAsFixed(2)}",
               style: TextStyle(
                 color: Colors.white,
                 fontSize: 36,
                 fontWeight: FontWeight.bold,
               ),
             ),
-
             const SizedBox(height: 20),
-
             Obx(() {
               if (getx.days.value <= 0 &&
                   getx.hours.value <= 0 &&
@@ -426,13 +409,11 @@ class _PaymentdetailsState extends State<Paymentdetails> {
                 children: [
                   _timeBox(getx.days.value.toString(), "DAYS"),
                   _timeBox(getx.hours.value.toString(), "HOURS"),
-                  _timeBox(getx.mins.toString(), "MINS"),
+                  _timeBox(getx.mins.value.toString(), "MINS"),
                 ],
               );
             }),
-
             const SizedBox(height: 20),
-
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
@@ -440,7 +421,6 @@ class _PaymentdetailsState extends State<Paymentdetails> {
                   upcomingFee.instDate != null
                       ? "Due: ${formatDate(DateTime.parse(upcomingFee.instDate!))}"
                       : "",
-
                   style: TextStyle(color: Colors.white70),
                 ),
                 Container(
@@ -456,7 +436,7 @@ class _PaymentdetailsState extends State<Paymentdetails> {
                     onTap: () {
                       Get.to(
                         Qrcodedisplay(
-                          upiId: "dask20314@oksbi",
+                          upiId: upiId ?? "",
                           instType: upcomingFee.instType,
                           payAmount: upcomingFee.amount.toString(),
                         ),
@@ -467,7 +447,6 @@ class _PaymentdetailsState extends State<Paymentdetails> {
                       "Pay Now",
                       style: TextStyle(
                         fontWeight: FontWeight.bold,
-
                         color: Theme.of(context).colorScheme.onTertiary,
                       ),
                     ),
@@ -583,12 +562,10 @@ class _PaymentdetailsState extends State<Paymentdetails> {
                 icon: Icon(
                   Icons.remove_red_eye_sharp,
                   size: 18,
-                  // color: Colors.white,
                   color: Theme.of(context).colorScheme.onTertiary,
                 ),
-
                 onPressed: () async {
-                  Get.to(Loader());
+                 
                   await ReceiptController().fetchReceiptAndSave(id);
                 },
               ),
@@ -600,17 +577,3 @@ class _PaymentdetailsState extends State<Paymentdetails> {
   }
 }
 
-class Loader extends StatelessWidget {
-  const Loader({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      body: Center(
-        child: CircularProgressIndicator(
-          color: Theme.of(context).colorScheme.onTertiary,
-        ),
-      ),
-    );
-  }
-}
