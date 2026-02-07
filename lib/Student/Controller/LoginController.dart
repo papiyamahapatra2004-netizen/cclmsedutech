@@ -5,11 +5,14 @@ import 'package:device_info_plus/device_info_plus.dart';
 import 'package:edutech/Student/Controller/AttendanceController.dart';
 import 'package:edutech/Student/View/Student_main_layout.dart';
 import 'package:edutech/Student/widget/snakebar.dart';
+import 'package:edutech/getController/getxController.dart';
 import 'package:edutech/url.dart';
 import 'package:edutech/Student/Model/User.dart';
 import 'package:edutech/core/User_data.dart';
 import 'package:flutter/material.dart';
 import 'package:geolocator/geolocator.dart';
+import 'package:get/get_core/src/get_main.dart';
+import 'package:get/get_instance/src/extension_instance.dart';
 import 'package:get/get_rx/get_rx.dart';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
@@ -18,6 +21,7 @@ class LoginController {
   final formKey = GlobalKey<FormState>();
   final TextEditingController usernameCtrl = TextEditingController();
   final TextEditingController passwordCtrl = TextEditingController();
+  static final getx = Get.find<GetController>();
 
   bool isLoading = false;
   bool obscurePassword = true;
@@ -130,6 +134,7 @@ class LoginController {
           "two_factor_expires_at",
           data['info']['two_factor_expires_at'].toString(),
         );
+        getx.two_factor_expires_at.value =data['info']['two_factor_expires_at'];
         UserData.token = data['token']?.toString();
         log("Token: ${data['token']?.toString()}");
         await saveUserSession(

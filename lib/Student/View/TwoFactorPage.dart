@@ -40,10 +40,6 @@ class _TwofactorpageState extends State<Twofactorpage> {
       resizeToAvoidBottomInset: true,
       appBar: AppBar(
         elevation: 0,
-        leading: IconButton(
-          onPressed: () => Navigator.pop(context),
-          icon: Icon(Icons.arrow_back_ios_new),
-        ),
         centerTitle: true,
         title: Text(
           "Security Settings",
@@ -251,10 +247,19 @@ class _TwofactorpageState extends State<Twofactorpage> {
           ),
         ),
       ),
-      bottomNavigationBar: Padding(
-        padding: const EdgeInsets.all(18),
+      bottomNavigationBar: Container(
+        padding: const EdgeInsets.all(10),
+        decoration: BoxDecoration(
+          color: Theme.of(context).colorScheme.primaryContainer,
+          border: Border(
+            top: BorderSide(
+              color: const Color.fromARGB(111, 96, 125, 139),
+              width: 0.6,
+            ),
+          ),
+        ),
         child: SizedBox(
-          height: 56,
+          height: 50,
           child: Obx(() {
             final expiry = getx.two_factor_expires_at.value;
 
@@ -306,13 +311,13 @@ class _TwofactorpageState extends State<Twofactorpage> {
               );
             }
 
-            return const Center(
+            return Center(
               child: Text(
                 "Two-Factor Authentication is ON",
                 style: TextStyle(
                   fontSize: 18,
                   fontWeight: FontWeight.w600,
-                  color: Colors.white,
+                  color: Theme.of(context).colorScheme.onTertiary,
                 ),
               ),
             );
