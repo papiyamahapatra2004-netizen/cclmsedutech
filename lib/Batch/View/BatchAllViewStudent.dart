@@ -55,6 +55,7 @@ class _AllBatchesPageState extends State<AllBatchesPage> {
       BatchLearning batchDetailsFetch = await Batchcontroller()
           .fetchBatchDetails(widget.token);
 
+      // print(UserData.token);
       print("API success");
       print(batchDetailsFetch);
     } catch (e) {
@@ -513,92 +514,92 @@ class _AllBatchesPageState extends State<AllBatchesPage> {
                           ),
                         ],
 
-                        // if (selectedTab == 1) ...[
-                        //   ListView.builder(
-                        //     itemCount: batchData.otherBatchesLearning.length,
-                        //     shrinkWrap: true,
-                        //     physics: NeverScrollableScrollPhysics(),
-                        //     itemBuilder: (context, index) {
-                        //       final batchOther =
-                        //           batchData.otherBatchesLearning[index];
+                        if (selectedTab == 1) ...[
+                          ListView.builder(
+                            itemCount: batchData.otherBatchesLearning.length,
+                            shrinkWrap: true,
+                            physics: NeverScrollableScrollPhysics(),
+                            itemBuilder: (context, index) {
+                              final batchOther =
+                                  batchData.otherBatchesLearning[index];
 
-                        //       DateTime
-                        //       currentBatchStartDateTime = DateTime.parse(
-                        //         "${batchData.currentBatchLearning.batch.startDate} ${batchData.currentBatchLearning.batch.startTime}",
-                        //       );
-                        //       DateTime currentBatchEndDateTime = DateTime.parse(
-                        //         "${batchData.currentBatchLearning.batch.startDate} ${batchData.currentBatchLearning.batch.endTime}",
-                        //       );
+                              DateTime
+                              currentBatchStartDateTime = DateTime.parse(
+                                "${batchData.currentBatchLearning.batch.startDate} ${batchData.currentBatchLearning.batch.startTime}",
+                              );
+                              DateTime currentBatchEndDateTime = DateTime.parse(
+                                "${batchData.currentBatchLearning.batch.startDate} ${batchData.currentBatchLearning.batch.endTime}",
+                              );
 
-                        //       DateTime otherBatchStartDateTime = DateTime.parse(
-                        //         "${batchOther.batch.startDate} ${batchOther.batch.startTime}",
-                        //       );
-                        //       DateTime otherBatchEndDateTime = DateTime.parse(
-                        //         "${batchOther.batch.endDate} ${batchOther.batch.endTime}",
-                        //       );
+                              DateTime otherBatchStartDateTime = DateTime.parse(
+                                "${batchOther.batch.startDate} ${batchOther.batch.startTime}",
+                              );
+                              DateTime otherBatchEndDateTime = DateTime.parse(
+                                "${batchOther.batch.endDate} ${batchOther.batch.endTime}",
+                              );
 
-                        //       print(
-                        //         "Current Batch Start: $currentBatchStartDateTime, End: $currentBatchEndDateTime",
-                        //       );
-                        //       print(
-                        //         "Other Batch Start: $otherBatchStartDateTime, End: $otherBatchEndDateTime",
-                        //       );
+                              print(
+                                "Current Batch Start: $currentBatchStartDateTime, End: $currentBatchEndDateTime",
+                              );
+                              print(
+                                "Other Batch Start: $otherBatchStartDateTime, End: $otherBatchEndDateTime",
+                              );
 
-                        //       bool conditionMet =
-                        //           (otherBatchStartDateTime.isBefore(
-                        //                 currentBatchEndDateTime,
-                        //               ) ||
-                        //               otherBatchStartDateTime.isAtSameMomentAs(
-                        //                 currentBatchEndDateTime,
-                        //               )) &&
-                        //           (otherBatchEndDateTime.isAfter(
-                        //                 currentBatchStartDateTime,
-                        //               ) ||
-                        //               otherBatchEndDateTime.isAtSameMomentAs(
-                        //                 currentBatchStartDateTime,
-                        //               ));
+                              bool conditionMet =
+                                  (otherBatchStartDateTime.isBefore(
+                                        currentBatchEndDateTime,
+                                      ) ||
+                                      otherBatchStartDateTime.isAtSameMomentAs(
+                                        currentBatchEndDateTime,
+                                      )) &&
+                                  (otherBatchEndDateTime.isAfter(
+                                        currentBatchStartDateTime,
+                                      ) ||
+                                      otherBatchEndDateTime.isAtSameMomentAs(
+                                        currentBatchStartDateTime,
+                                      ));
 
-                        //       print(
-                        //         "Condition met for batch ${batchOther.batch.id}: $conditionMet",
-                        //       );
+                              print(
+                                "Condition met for batch ${batchOther.batch.id}: $conditionMet",
+                              );
 
-                        //       return conditionMet
-                        //           ? _otherBatch(
-                        //               title:
-                        //                   batchOther.course.title ?? "No title",
-                        //               teacher:
-                        //                   batchOther.batch.teacher ??
-                        //                   "Edutech faculty",
-                        //               lessonNo:
-                        //                   "Lesson ${batchOther.currentLesson?.lessonNo ?? '-'} : ",
-                        //               lesson:
-                        //                   batchOther
-                        //                       .currentLesson
-                        //                       ?.lessonTitle ??
-                        //                   "-",
-                        //               weekDay: batchOther.batch.weekday,
-                        //               time:
-                        //                   "${formatTime(batchOther.batch.startTime)} - ${formatTime(batchOther.batch.endTime)} ",
-                        //               thumbnail:
-                        //                   batchOther.course.thumbnail ?? "",
-                        //             )
-                        //           : SizedBox(
-                        //               height: 600,
-                        //               child: Center(
-                        //                 child: Text(
-                        //                   "No available",
-                        //                   style: TextStyle(
-                        //                     fontSize: 18,
-                        //                     color: Theme.of(
-                        //                       context,
-                        //                     ).colorScheme.onTertiary,
-                        //                   ),
-                        //                 ),
-                        //               ),
-                        //             );
-                        //     },
-                        //   ),
-                        // ],
+                              return conditionMet
+                                  ? _otherBatch(
+                                      title:
+                                          batchOther.course.title ?? "No title",
+                                      teacher:
+                                          batchOther.batch.teacher ??
+                                          "Edutech faculty",
+                                      lessonNo:
+                                          "Lesson ${batchOther.currentLesson?.lessonNo ?? '-'} : ",
+                                      lesson:
+                                          batchOther
+                                              .currentLesson
+                                              ?.lessonTitle ??
+                                          "-",
+                                      weekDay: batchOther.batch.weekday,
+                                      time:
+                                          "${formatTime(batchOther.batch.startTime)} - ${formatTime(batchOther.batch.endTime)} ",
+                                      thumbnail:
+                                          batchOther.course.thumbnail ?? "",
+                                    )
+                                  : SizedBox(
+                                      height: 600,
+                                      child: Center(
+                                        child: Text(
+                                          "No available",
+                                          style: TextStyle(
+                                            fontSize: 18,
+                                            color: Theme.of(
+                                              context,
+                                            ).colorScheme.onTertiary,
+                                          ),
+                                        ),
+                                      ),
+                                    );
+                            },
+                          ),
+                        ],
                       ],
                     ),
                   );
