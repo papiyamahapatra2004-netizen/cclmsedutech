@@ -183,16 +183,18 @@ class ExamController {
     getx.getxExamList.value = newList;
   }
 
-  static void upComming() {
+  static List upComming() {
+    List upCommingExam = [];
     for (var exam in Examportaldata.expamportaldatas!.exams) {
       DateTime examDate = DateTime.parse(
         '${exam['start_date']} ${exam['start_time']}',
       );
       bool isUpcoming = examDate.isAfter(DateTime.now());
       if (isUpcoming) {
-        getx.upCommingExam.add(exam);
+        upCommingExam.add(exam);
       }
     }
+    return upCommingExam;
   }
 
   static String timeFormator(String time24) {
