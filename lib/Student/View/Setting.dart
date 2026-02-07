@@ -339,10 +339,12 @@ class _SettingState extends State<Setting> {
                   //     color: colorScheme.onTertiary,
                   //   ),
                   // ),
-                  SettingsTile(
-                    icon: Icons.info_outline,
-                    title: "Platform Version",
-                    subtitle: "V${controller.appVersion.value.toString()}",
+                  Obx(()=>
+                   SettingsTile(
+                      icon: Icons.info_outline,
+                      title: "Platform Version",
+                      subtitle: "V${controller.appVersion.value.toString()}",
+                    ),
                   ),
                   InkWell(
                     onTap: () {
