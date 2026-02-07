@@ -24,11 +24,7 @@ class UserModel {
   final String approveDate;
   final String courseName;
   final String batchName;
-  final String theoryWeekday;
-  final String theoryStartTime;
-  final String theoryEndTime;
-  final String practicalDay;
-  final String practicalTime;
+  final List scheduleTime;
   final String two_factor_key;
   final String two_factor_expires_at;
   final String device_id;
@@ -58,11 +54,7 @@ class UserModel {
     required this.approveDate,
     required this.courseName,
     required this.batchName,
-    required this.theoryWeekday,
-    required this.theoryStartTime,
-    required this.theoryEndTime,
-    required this.practicalDay,
-    required this.practicalTime,
+    required this.scheduleTime,
     required this.two_factor_key,
     required this.two_factor_expires_at,
     required this.device_id,
@@ -114,12 +106,7 @@ class UserModel {
 
       courseName: json['course_name']?.toString() ?? "",
       batchName: json['batch_name']?.toString() ?? "",
-
-      theoryWeekday: json['theory_weekday']?.toString() ?? "",
-      theoryStartTime: json['theory_start_time']?.toString() ?? "",
-      theoryEndTime: json['theory_end_time']?.toString() ?? "",
-      practicalDay: json['practical_day']?.toString() ?? "",
-      practicalTime: json['practicalTime']?.toString() ?? "",
+      scheduleTime: List.from(json['schedule_time'] ?? []),
       two_factor_key: json['two_factor_key']?.toString() ?? "",
       two_factor_expires_at: json['two_factor_expires_at']?.toString() ?? "",
       device_id: json['device_id']?.toString() ?? "",

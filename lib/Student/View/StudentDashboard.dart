@@ -199,6 +199,8 @@ class _StudentDashboardState extends State<StudentDashboard> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context).colorScheme;
+    final theoryData = filterTheory(UserData.user!.scheduleTime);
+    final labData = filterLab(UserData.user!.scheduleTime);
 
     // Quick Action Items Data
     final actions = [
@@ -468,16 +470,18 @@ class _StudentDashboardState extends State<StudentDashboard> {
                   ),
                 ],
               ),
+
               const SizedBox(height: 14),
+
               // Theory Days List
-              if (UserData.user != null) ...[
-                for (
-                  int i = 0;
-                  i < UserData.user!.theoryWeekday.split(",").length;
-                  i++
-                )
-                  _buildDeadlineItem(context, i),
-              ],
+              ListView.builder(
+                shrinkWrap: true,
+                physics: NeverScrollableScrollPhysics(),
+                itemCount: theoryData.length,
+                itemBuilder: (context, index) {
+                  return _buildDeadlineItem(context, theoryData[index]);
+                },
+              ),
 
               const SizedBox(height: 5),
               Text(
@@ -587,38 +591,20 @@ class _StudentDashboardState extends State<StudentDashboard> {
     );
   }
 
-  Widget _buildDeadlineItem(BuildContext context, int index) {
+  Widget _buildDeadlineItem(BuildContext context, data) {
     final theme = Theme.of(context).colorScheme;
-    final theoryDays = UserData.user!.theoryWeekday.split(",");
-    final theoryStartTime = UserData.user!.theoryStartTime.split(",");
-    final theoryEndTime = UserData.user!.theoryEndTime.split(",");
+    DateTime startingTime = DateFormat("HH:mm:ss").parse(data["start_time"]);
+    DateTime endingTime = DateFormat("HH:mm:ss").parse(data["end_time"]);
 
-    final day = theoryDays[index];
-    DateTime startingTime = DateFormat(
-      "HH:mm:ss",
-    ).parse(theoryStartTime[index]);
-    DateTime endingTime = DateFormat("HH:mm:ss").parse(theoryEndTime[index]);
-
-    DateTime today = DateTime.now();
-    String dayName = DateFormat('EEEE').format(today);
-    bool isToday = dayName.toLowerCase() == day.toLowerCase();
-
-    // Logic for Status Tag
-    String statusText = "PENDING";
-    Color statusColor = Colors.orange;
-
-    if (isToday) {
-      statusText = "Today";
-      statusColor = Colors.green;
-    } else if (isMondayAlreadyPassed()) {
-      if (currentWeekIsMondayAttended()) {
-        statusText = "Attend";
-        statusColor = Colors.blue;
-      } else {
-        statusText = "Not Attend";
-        statusColor = Colors.red;
-      }
-    }
+    Map<int, String> weekDays = {
+      1: "Monday",
+      2: "Tuesday",
+      3: "Wednesday",
+      4: "Thursday",
+      5: "Friday",
+      6: "Saturday",
+      7: "Sunday",
+    };
 
     return Container(
       margin: const EdgeInsets.only(bottom: 10),
@@ -633,7 +619,7 @@ class _StudentDashboardState extends State<StudentDashboard> {
           SizedBox(
             width: 80,
             child: Text(
-              day,
+              weekDays[data["weekday"] as int].toString(),
               style: TextStyle(
                 fontWeight: FontWeight.bold,
                 color: theme.onTertiary,
@@ -661,17 +647,17 @@ class _StudentDashboardState extends State<StudentDashboard> {
             ),
           ),
           // Status Tag
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-            decoration: BoxDecoration(
-              color: statusColor.withOpacity(0.15),
-              borderRadius: BorderRadius.circular(8),
-            ),
-            child: Text(
-              statusText,
-              style: TextStyle(color: statusColor, fontSize: 10),
-            ),
-          ),
+          // Container(
+          //   padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+          //   decoration: BoxDecoration(
+          //     color: statusColor.withOpacity(0.15),
+          //     borderRadius: BorderRadius.circular(8),
+          //   ),
+          //   child: Text(
+          //     statusText,
+          //     style: TextStyle(color: statusColor, fontSize: 10),
+          //   ),
+          // ),
         ],
       ),
     );
@@ -733,4 +719,18 @@ bool isExpired(String dateTime) {
   if (dateTime.isEmpty) return true;
   DateTime expiry = DateTime.parse(dateTime.replaceAll(' ', 'T'));
   return DateTime.now().isAfter(expiry);
+}
+
+List<Map<String, dynamic>> filterTheory(List scheduleTime) {
+  return scheduleTime
+      .where((item) => item['type'] == 'theory')
+      .map<Map<String, dynamic>>((item) => Map<String, dynamic>.from(item))
+      .toList();
+}
+
+List<Map<String, dynamic>> filterLab(List scheduleTime) {
+  return scheduleTime
+      .where((item) => item['type'] == 'lab')
+      .map<Map<String, dynamic>>((item) => Map<String, dynamic>.from(item))
+      .toList();
 }
