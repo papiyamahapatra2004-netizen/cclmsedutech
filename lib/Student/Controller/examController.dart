@@ -3,9 +3,6 @@ import 'dart:developer';
 
 import 'package:edutech/Student/Model/examPortal.dart';
 import 'package:edutech/Student/Model/examQuestionModel.dart';
-import 'package:edutech/Student/View/StudentDashboard.dart';
-import 'package:edutech/Student/View/Student_main_layout.dart';
-import 'package:edutech/Student/View/examportal.dart';
 import 'package:edutech/Student/widget/snakebar.dart';
 import 'package:edutech/core/ExamQuestion_data.dart';
 import 'package:edutech/core/User_data.dart';

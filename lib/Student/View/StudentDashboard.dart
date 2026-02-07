@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:edutech/Batch/View/BatchAllViewStudent.dart';
 import 'package:edutech/Course/View/CourseDashboard.dart';
 import 'package:edutech/Student/Controller/examController.dart';
@@ -6,6 +8,7 @@ import 'package:edutech/Student/View/PaymentDetails.dart';
 import 'package:edutech/Student/View/Setting.dart';
 import 'package:edutech/Student/View/StudentProfile.dart';
 import 'package:edutech/Student/View/StudentResultView.dart';
+import 'package:edutech/Student/View/TwoFactorPage.dart';
 import 'package:edutech/Student/View/certificateScreen.dart';
 import 'package:edutech/Student/View/examportal.dart';
 import 'package:edutech/core/Attendance_data.dart';
@@ -41,6 +44,7 @@ class _StudentDashboardState extends State<StudentDashboard> {
     WidgetsBinding.instance.addPostFrameCallback((_) async {
       if (await _canShow2FADialog() &&
           isExpired(getx.two_factor_expires_at.value)) {
+            log(getx.two_factor_expires_at.value.toString());
         _showEnable2FADialog(context);
       }
     });
@@ -104,7 +108,7 @@ class _StudentDashboardState extends State<StudentDashboard> {
                   ),
                   onPressed: () async {
                     await _dismiss2FADialog();
-                    Get.back();
+                    Get.to(() => Twofactorpage());
                   },
                   child: const Text(
                     "Enable Now",
@@ -457,7 +461,7 @@ class _StudentDashboardState extends State<StudentDashboard> {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Text(
-                    "Deadlines",
+                    "Class Schedules",
                     style: TextStyle(
                       fontSize: 18,
                       fontWeight: FontWeight.bold,
