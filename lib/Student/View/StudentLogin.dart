@@ -234,12 +234,11 @@ class _Studentlogin extends State<Studentlogin> {
                               ),
                               prefixIcon: Icon(
                                 Icons.person,
-                                color: Theme.of(context).colorScheme.onTertiary,
+                                color: Colors.grey,
                               ),
                               hintText: "Enter your ID",
-                              hintStyle: TextStyle(
-                                color: Theme.of(context).colorScheme.onTertiary,
-                              ),
+
+                              hintStyle: TextStyle(color: Colors.grey),
                             ),
                           ),
                           SizedBox(height: 10),
@@ -290,14 +289,9 @@ class _Studentlogin extends State<Studentlogin> {
                                 borderSide: BorderSide(color: Colors.black38),
                               ),
 
-                              prefixIcon: Icon(
-                                Icons.lock,
-                                color: Theme.of(context).colorScheme.onTertiary,
-                              ),
+                              prefixIcon: Icon(Icons.lock, color: Colors.grey),
                               hintText: "* * * * * *",
-                              hintStyle: TextStyle(
-                                color: Theme.of(context).colorScheme.onTertiary,
-                              ),
+                              hintStyle: TextStyle(color: Colors.grey),
                               suffixIcon: InkWell(
                                 onTap: () {
                                   setState(() {
@@ -308,9 +302,7 @@ class _Studentlogin extends State<Studentlogin> {
                                   controller.obscurePassword
                                       ? Icons.visibility_off
                                       : Icons.visibility,
-                                  color: Theme.of(
-                                    context,
-                                  ).colorScheme.onTertiary,
+                                  color: Colors.grey,
                                 ),
                               ),
                             ),

@@ -38,7 +38,8 @@ class Appcolor {
     onSurface: Color(0xFF2A2E34), //this is also use for container and button
     scrim: Colors.grey, //Used for: modal background dim, drawer shadow
     onTertiary: Colors.white,
-    primaryContainer: Color(0xFF2A2E34), //for container or card
+    primaryContainer: Color(0xFF111827), //for container or card
+    // primaryContainer: Color(0xFF2A2E34), //for container or card
     tertiary: Color(0xFF8DFF1A), //Used for: extra highlights, special UI parts
     surfaceBright: Color.fromARGB(255, 50, 55, 61),
   );
@@ -60,7 +61,8 @@ class Appcolor {
 
     useMaterial3: true,
     colorScheme: dark,
-    scaffoldBackgroundColor: dark.surface,
+    scaffoldBackgroundColor: Color(0xFF020617),
+    // scaffoldBackgroundColor: dark.surface,
     appBarTheme: AppBarThemeData(
       iconTheme: IconThemeData(color: dark.onTertiary, size: 25),
     ),

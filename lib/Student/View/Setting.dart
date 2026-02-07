@@ -1,5 +1,6 @@
 import 'package:edutech/Student/View/SecurityPage.dart';
 import 'package:edutech/Student/View/StudentLogin.dart';
+import 'package:edutech/Student/View/devlopersScreen.dart';
 import 'package:edutech/core/User_data.dart';
 import 'package:edutech/getController/getxController.dart';
 import 'package:edutech/url.dart';
@@ -320,6 +321,16 @@ class _SettingState extends State<Setting> {
                     icon: Icons.info_outline,
                     title: "Platform Version",
                     subtitle: "v4.1.2 Academic",
+                  ),
+                  InkWell(
+                    onTap: () {
+                      Get.to(() => DevelopersTeamScreen());
+                    },
+                    child: SettingsTile(
+                      icon: Icons.group,
+                      title: "Devlopers",
+                      subtitle: "BCA 24 Boys",
+                    ),
                   ),
 
                   const SizedBox(height: 2),
