@@ -23,7 +23,7 @@ class Appcolor {
     onTertiary: Colors.black,
     scrim: Colors.grey, //Used for: modal background dim, drawer shadow
     tertiary: Colors.blue, //Used for: extra highlights, special UI parts
-    surfaceBright: Color.fromARGB(255, 212, 214, 218),
+    surfaceBright: Color.fromARGB(84, 212, 214, 218),
   );
 
   static const ColorScheme dark = ColorScheme(

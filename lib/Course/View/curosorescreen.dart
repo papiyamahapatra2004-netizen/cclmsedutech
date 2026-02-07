@@ -1,3 +1,4 @@
+import 'package:edutech/Batch/View/BatchAllViewStudent.dart';
 import 'package:edutech/Course/controller/courseController.dart';
 import 'package:edutech/Course/model/courseModel.dart';
 import 'package:edutech/core/User_data.dart';
@@ -26,7 +27,7 @@ class _SyllabusViewState extends State<SyllabusView> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFF0B1019),
+      // backgroundColor: const Color(0xFF0B1019),
       appBar: AppBar(
         actions: [
           Padding(
@@ -47,7 +48,7 @@ class _SyllabusViewState extends State<SyllabusView> {
           ),
         ],
         // toolbarHeight: 80,
-        backgroundColor: Colors.transparent,
+        // backgroundColor: Colors.transparent,
         elevation: 0,
         title: Text(
           "Current syllabus",
@@ -123,8 +124,8 @@ class _SyllabusViewState extends State<SyllabusView> {
         children: [
           Text(
             title,
-            style: const TextStyle(
-              color: Colors.white60,
+            style: TextStyle(
+              color: Theme.of(context).colorScheme.onTertiary,
               fontSize: 16,
               fontWeight: FontWeight.bold,
               letterSpacing: 1.2,
@@ -132,7 +133,10 @@ class _SyllabusViewState extends State<SyllabusView> {
           ),
           Text(
             count,
-            style: const TextStyle(color: Colors.white38, fontSize: 12),
+            style: TextStyle(
+              color: Theme.of(context).colorScheme.onTertiary,
+              fontSize: 12,
+            ),
           ),
         ],
       ),
@@ -156,7 +160,9 @@ class _SyllabusViewState extends State<SyllabusView> {
       margin: const EdgeInsets.only(bottom: 12),
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: cardColor,
+        color: getx.isdarkMode.value
+            ? cardColor
+            : Theme.of(context).colorScheme.primaryContainer,
         borderRadius: BorderRadius.circular(16),
         border: Border.all(color: Colors.greenAccent.withOpacity(0.3)),
       ),
@@ -171,7 +177,10 @@ class _SyllabusViewState extends State<SyllabusView> {
                 Text(
                   title,
                   style: TextStyle(
-                    color: textColor,
+                    // color: textColor,
+                    color: getx.isdarkMode.value
+                        ? textColor
+                        : Theme.of(context).colorScheme.onTertiary,
                     fontWeight: FontWeight.bold,
                     fontSize: 15,
                   ),

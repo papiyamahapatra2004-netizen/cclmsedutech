@@ -54,77 +54,99 @@ class _CourseDashboardState extends State<CourseDashboard> {
     log(all_courses.length.toString());
   }
 
-  void openCourseSearchDialog() {
-    Get.dialog(
-      Dialog(
-        insetPadding: const EdgeInsets.all(16),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-        child: Container(
-          padding: const EdgeInsets.symmetric(vertical: 10),
-          height: 500,
-          child: Column(
-            children: [
-              Padding(
-                padding: const EdgeInsets.all(12),
-                child: TextField(
-                  autofocus: true,
-                  onChanged: (value) => courseController.searchItems(value),
-                  decoration: InputDecoration(
-                    hintText: "Search course or lesson...",
-                    prefixIcon: const Icon(Icons.search),
-                    border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                  ),
-                ),
-              ),
-              const Divider(),
-              Expanded(
-                child: Obx(() {
-                  if (courseController.filteredSearchList.isEmpty) {
-                    return const Center(child: Text("No results found"));
-                  }
-                  return ListView.builder(
-                    itemCount: courseController.filteredSearchList.length,
-                    itemBuilder: (context, index) {
-                      final item = courseController.filteredSearchList[index];
-                      bool isCourse = item['type'] == "Course";
-                      return Card(
-                        margin: const EdgeInsets.symmetric(
-                          horizontal: 12,
-                          vertical: 6,
-                        ),
-                        child: ListTile(
-                          leading: Icon(
-                            isCourse ? Icons.book : Icons.play_lesson_outlined,
-                            color: isCourse ? Colors.amber : Colors.green,
-                          ),
-                          title: Text(
-                            item['title'],
-                            style: const TextStyle(fontWeight: FontWeight.bold),
-                          ),
-                          subtitle: Text(item['subtitle']),
-                          onTap: () {
-                            Get.back(); // close dialog
-                            Get.to(
-                              () => CourseDetailsPage(
-                                reciveData: item['data'],
-                                id: item['data']['id'],
-                              ),
-                            );
-                          },
-                        ),
-                      );
-                    },
-                  );
-                }),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
+  // void openCourseSearchDialog() {
+  //   Get.dialog(
+  //     Dialog(
+  //       insetPadding: const EdgeInsets.all(16),
+  //       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+  //       child: Container(
+  //         padding: const EdgeInsets.symmetric(vertical: 10),
+  //         height: 500,
+  //         child: Column(
+  //           children: [
+  //             Padding(
+  //               padding: const EdgeInsets.all(12),
+  //               child: TextField(
+  //                 style: TextStyle(
+  //                   color: Theme.of(context).colorScheme.onTertiary,
+  //                 ),
+  //                 cursorColor: Theme.of(context).colorScheme.onTertiary,
+  //                 autofocus: true,
+  //                 onChanged: (value) => courseController.searchItems(value),
+  //                 decoration: InputDecoration(
+  //                   hintText: "Search course or lesson...",
+  //                   prefixIcon: Icon(
+  //                     Icons.search,
+  //                     color: Theme.of(context).colorScheme.onTertiary,
+  //                   ),
+  //                   fillColor: Theme.of(context).colorScheme.primaryContainer,
+  //                   filled: true,
+  //                   border: OutlineInputBorder(
+  //                     borderSide: BorderSide(
+  //                       color: Theme.of(context).colorScheme.onTertiary,
+  //                     ),
+  //                     borderRadius: BorderRadius.circular(15),
+  //                   ),
+  //                   enabledBorder: OutlineInputBorder(
+  //                     borderSide: BorderSide(
+  //                       color: Theme.of(context).colorScheme.onTertiary,
+  //                     ),
+  //                     borderRadius: BorderRadius.circular(15),
+  //                   ),
+  //                   focusedBorder: OutlineInputBorder(
+  //                     borderSide: BorderSide(color: Colors.blue),
+  //                     borderRadius: BorderRadius.circular(15),
+  //                   ),
+  //                 ),
+  //               ),
+  //             ),
+  //             const Divider(),
+  //             Expanded(
+  //               child: Obx(() {
+  //                 if (courseController.filteredSearchList.isEmpty) {
+  //                   return const Center(child: Text("No results found"));
+  //                 }
+  //                 return ListView.builder(
+  //                   itemCount: courseController.filteredSearchList.length,
+  //                   itemBuilder: (context, index) {
+  //                     final item = courseController.filteredSearchList[index];
+  //                     bool isCourse = item['type'] == "Course";
+  //                     return Card(
+  //                       margin: const EdgeInsets.symmetric(
+  //                         horizontal: 12,
+  //                         vertical: 6,
+  //                       ),
+  //                       child: ListTile(
+  //                         leading: Icon(
+  //                           isCourse ? Icons.book : Icons.play_lesson_outlined,
+  //                           color: isCourse ? Colors.amber : Colors.green,
+  //                         ),
+  //                         title: Text(
+  //                           item['title'],
+  //                           style: const TextStyle(fontWeight: FontWeight.bold),
+  //                         ),
+  //                         subtitle: Text(item['subtitle']),
+  //                         onTap: () {
+  //                           Get.back(); // close dialog
+  //                           Get.to(
+  //                             () => CourseDetailsPage(
+  //                               reciveData: item['data'],
+  //                               id: item['data']['id'],
+  //                             ),
+  //                           );
+  //                         },
+  //                       ),
+  //                     );
+  //                   },
+  //                 );
+  //               }),
+  //             ),
+  //           ],
+  //         ),
+  //       ),
+  //     ),
+  //   );
+  // }
 
   @override
   Widget build(BuildContext context) {
@@ -317,37 +339,47 @@ class _CourseDashboardState extends State<CourseDashboard> {
   }
 
   Widget searchBar() {
-    return Container(
-      height: 52,
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
-      decoration: BoxDecoration(
-        color: Theme.of(context).colorScheme.surfaceBright,
-        borderRadius: BorderRadius.circular(14),
-      ),
-      child: TextField(
-        controller: _searchController,
-        cursorColor: Theme.of(context).colorScheme.onTertiary,
-        style: TextStyle(color: Theme.of(context).colorScheme.onTertiary),
-        onChanged: (value) => courseController.searchItems(value),
-        decoration: InputDecoration(
-          icon: Icon(
-            Icons.search,
+    return TextField(
+      controller: _searchController,
+      cursorColor: Theme.of(context).colorScheme.onTertiary,
+      style: TextStyle(color: Theme.of(context).colorScheme.onTertiary),
+      onChanged: (value) => courseController.searchItems(value),
+
+      decoration: InputDecoration(
+        fillColor: Theme.of(context).colorScheme.primaryContainer,
+        filled: true,
+        prefixIcon: Icon(
+          Icons.search,
+          color: Theme.of(context).colorScheme.onTertiary,
+        ),
+        hintText: "Search courses, lessons...",
+        hintStyle: TextStyle(color: Colors.grey.shade600),
+        border: OutlineInputBorder(
+          borderSide: BorderSide(
             color: Theme.of(context).colorScheme.onTertiary,
           ),
-          hintText: "Search courses, lessons...",
-          hintStyle: TextStyle(color: Colors.grey.shade600),
-          border: InputBorder.none,
-          suffixIcon: Obx(
-            () => courseController.isSearching.value
-                ? IconButton(
-                    icon: Icon(Icons.cancel, color: Colors.grey),
-                    onPressed: () {
-                      _searchController.clear();
-                      courseController.searchItems(""); // Reset search
-                    },
-                  )
-                : SizedBox.shrink(),
+          borderRadius: BorderRadius.circular(15),
+        ),
+        enabledBorder: OutlineInputBorder(
+          borderSide: BorderSide(
+            color: Theme.of(context).colorScheme.onTertiary,
           ),
+          borderRadius: BorderRadius.circular(15),
+        ),
+        focusedBorder: OutlineInputBorder(
+          borderSide: BorderSide(color: Colors.blue),
+          borderRadius: BorderRadius.circular(15),
+        ),
+        suffixIcon: Obx(
+          () => courseController.isSearching.value
+              ? IconButton(
+                  icon: Icon(Icons.cancel, color: Colors.grey),
+                  onPressed: () {
+                    _searchController.clear();
+                    courseController.searchItems(""); // Reset search
+                  },
+                )
+              : SizedBox.shrink(),
         ),
       ),
     );
