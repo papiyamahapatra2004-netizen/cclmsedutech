@@ -96,16 +96,19 @@ class _SecuritypageState extends State<Securitypage> {
     });
     devicelogin();
     if (isExpired(getx.two_factor_expires_at.value)) {
-      getx.privacyPercentage.value -= 50;
-      showCustomSnackbar(
-        title: "Two-Factor Expired",
-        subtitle:
-            "Please re-enable two-factor authentication for enhanced security",
-        backgroundColor: Colors.orangeAccent,
-        icon: Icons.warning,
-      );
-    } else {
-      getx.privacyPercentage.value += 50;
+      if (getx.privacyPercentage.value != 0) {
+        getx.privacyPercentage.value -= 50;
+      }
+
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        showCustomSnackbar(
+          title: "Two-Factor Expired",
+          subtitle:
+              "Please re-enable two-factor authentication for enhanced security",
+          backgroundColor: Colors.orangeAccent,
+          icon: Icons.warning,
+        );
+      });
     }
   }
 
@@ -165,7 +168,11 @@ class _SecuritypageState extends State<Securitypage> {
                       // percent: (getx.privacyPercentage.value * 100)
                       //     .round()
                       //     .toDouble(),
-                      percent: getx.privacyPercentage.value / 100,
+                      percent: getx.privacyPercentage.value < 0
+                          ? 0.0
+                          : (getx.privacyPercentage.value / 100).toDouble() < 0
+                          ? 0.0
+                          : (getx.privacyPercentage.value / 100).toDouble(),
 
                       animation: true,
                       circularStrokeCap: CircularStrokeCap.round,
@@ -192,6 +199,7 @@ class _SecuritypageState extends State<Securitypage> {
                       ),
                     ),
                   ),
+
                   const SizedBox(height: 12),
                   Text(
                     "Account Safety: High",
@@ -498,7 +506,7 @@ class _SecuritypageState extends State<Securitypage> {
       trailing: trailingGreen
           ? Obx(
               () => isExpired(getx.two_factor_expires_at.value)
-                  ? Text("Enabled", style: TextStyle(color: Colors.green))
+                  ? Text("Not Enabled", style: TextStyle(color: Colors.red))
                   : Text(
                       "Authentication is ON",
                       style: TextStyle(color: Colors.green),
@@ -724,6 +732,7 @@ class _SecuritypageState extends State<Securitypage> {
   }
 
   bool isExpired(String dateTime) {
+    if (dateTime.isEmpty || dateTime == "") return true;
     if (dateTime == "") {
       return false;
     }

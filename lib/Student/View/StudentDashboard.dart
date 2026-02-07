@@ -11,6 +11,7 @@ import 'package:edutech/Student/View/StudentResultView.dart';
 import 'package:edutech/Student/View/TwoFactorPage.dart';
 import 'package:edutech/Student/View/certificateScreen.dart';
 import 'package:edutech/Student/View/examportal.dart';
+import 'package:edutech/Student/View/wellcomeScreen.dart';
 import 'package:edutech/core/Attendance_data.dart';
 import 'package:edutech/core/User_data.dart';
 import 'package:edutech/getController/getxController.dart';
@@ -44,7 +45,7 @@ class _StudentDashboardState extends State<StudentDashboard> {
     WidgetsBinding.instance.addPostFrameCallback((_) async {
       if (await _canShow2FADialog() &&
           isExpired(getx.two_factor_expires_at.value)) {
-            log(getx.two_factor_expires_at.value.toString());
+        log(getx.two_factor_expires_at.value.toString());
         _showEnable2FADialog(context);
       }
     });
@@ -301,10 +302,6 @@ class _StudentDashboardState extends State<StudentDashboard> {
                 onPressed: () => Get.to(() => const Studentprofile()),
                 icon: Icon(Icons.person_outline, color: theme.onTertiary),
               ),
-              IconButton(
-                onPressed: () => Get.to(() => const Studentprofile()),
-                icon: Icon(Icons.notifications_none, color: theme.onTertiary),
-              ),
             ],
           ),
         ),
@@ -327,7 +324,8 @@ class _StudentDashboardState extends State<StudentDashboard> {
                           backgroundColor: const Color(0xFF8CF400),
                           child: CircleAvatar(
                             radius: 27,
-                            backgroundImage: UserData.user!.image == "no image"
+                            backgroundImage:
+                                UserData.user!.image == "no image"
                                 ? const AssetImage(
                                     "Assets/images/defaultProfileImg.png",
                                   )
@@ -503,60 +501,111 @@ class _StudentDashboardState extends State<StudentDashboard> {
               ),
               const SizedBox(height: 15),
               // 5. Upcoming Class
-              Container(
-                padding: const EdgeInsets.all(16),
-                decoration: BoxDecoration(
-                  color: theme.primaryContainer,
-                  borderRadius: BorderRadius.circular(16),
+              FutureBuilder(
+                future: ExamController.getExamData(
+                  UserData.user!.id,
+                  UserData.token,
                 ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Text(
-                          "UPCOMING NEXT",
-                          style: TextStyle(color: theme.tertiary),
+                builder: (context, snapshot) {
+                  if (snapshot.connectionState == ConnectionState.waiting) {
+                    return Padding(
+                      padding: EdgeInsets.all(20),
+                      child: Center(
+                        child: CircularProgressIndicator(
+                          color: Theme.of(context).colorScheme.onTertiary,
                         ),
-                        Text(
-                          "Starts From 15th Feb",
-                          style: TextStyle(color: theme.tertiary),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 8),
-                    Text(
-                      "Excel Test",
-                      style: TextStyle(
-                        fontSize: 18,
-                        fontWeight: FontWeight.bold,
-                        color: theme.onTertiary,
                       ),
-                    ),
-                    const SizedBox(height: 5),
-                    Row(
-                      children: [
-                        Icon(
-                          Icons.location_on_outlined,
-                          size: 16,
-                          color: theme.onTertiary,
+                    );
+                  }
+                  if (!snapshot.hasData || snapshot == null) {
+                    return Padding(
+                      padding: EdgeInsets.all(20),
+                      child: Center(
+                        child: Text(
+                          "No Upcoming Text Found",
+                          style: TextStyle(color: Colors.grey),
                         ),
-                        Text(" Lab", style: TextStyle(color: theme.onTertiary)),
-                        const SizedBox(width: 15),
-                        Icon(
-                          Icons.person_outline,
-                          size: 16,
-                          color: theme.onTertiary,
+                      ),
+                    );
+                  }
+                  final upcomintExams = snapshot.data;
+                  return ListView.builder(
+                    shrinkWrap: true,
+                    physics: NeverScrollableScrollPhysics(),
+                    itemCount: upcomintExams!.length,
+                    itemBuilder: (context, index) {
+                      final data = upcomintExams[index];
+                      DateTime date = DateTime.parse(
+                        upcomintExams[index]["start_date"],
+                      );
+                      return InkWell(
+                        onTap: () {
+                          Get.to(() => ExamPortalScreen());
+                        },
+                        child: Container(
+                          padding: const EdgeInsets.all(16),
+                          decoration: BoxDecoration(
+                            color: theme.primaryContainer,
+                            borderRadius: BorderRadius.circular(16),
+                          ),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Row(
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
+                                children: [
+                                  Text(
+                                    "UPCOMING NEXT",
+                                    style: TextStyle(color: theme.tertiary),
+                                  ),
+                                  Text(
+                                    "Starts On ${DateFormat('dd-MMM-yyyy').format(date)}",
+                                    style: TextStyle(color: theme.tertiary),
+                                  ),
+                                ],
+                              ),
+                              const SizedBox(height: 8),
+                              Text(
+                                data["subject_name"],
+                                style: TextStyle(
+                                  fontSize: 18,
+                                  fontWeight: FontWeight.bold,
+                                  color: theme.onTertiary,
+                                ),
+                              ),
+                              const SizedBox(height: 5),
+                              Row(
+                                spacing: 3,
+                                children: [
+                                  Icon(
+                                    Icons.assessment,
+                                    size: 16,
+                                    color: Colors.blueGrey,
+                                  ),
+                                  Text(
+                                    "Marks: ${data["full_marks"]}",
+                                    style: TextStyle(color: Colors.blueGrey),
+                                  ),
+                                  const SizedBox(width: 15),
+                                  Icon(
+                                    Icons.timer_sharp,
+                                    size: 16,
+                                    color: Colors.blueGrey,
+                                  ),
+                                  Text(
+                                    "Time Duration: ${data["time_duration"]}",
+                                    style: TextStyle(color: Colors.blueGrey),
+                                  ),
+                                ],
+                              ),
+                            ],
+                          ),
                         ),
-                        Text(
-                          " Dr. Sarah Miller",
-                          style: TextStyle(color: theme.onTertiary),
-                        ),
-                      ],
-                    ),
-                  ],
-                ),
+                      );
+                    },
+                  );
+                },
               ),
             ],
           ),
@@ -626,12 +675,13 @@ class _StudentDashboardState extends State<StudentDashboard> {
         children: [
           // Day Text
           SizedBox(
-            width: 80,
+            width: 85,
             child: Text(
               weekDays[weekday].toString(),
               style: TextStyle(
                 fontWeight: FontWeight.bold,
                 color: theme.onTertiary,
+                fontSize: 16,
               ),
             ),
           ),
@@ -650,7 +700,7 @@ class _StudentDashboardState extends State<StudentDashboard> {
                 ),
                 Text(
                   "${DateFormat('hh:mm a').format(startingTime)} - ${DateFormat('hh:mm a').format(endingTime)}",
-                  style: const TextStyle(color: Colors.grey, fontSize: 11),
+                  style: TextStyle(color: Colors.blueGrey),
                 ),
               ],
             ),
@@ -676,7 +726,7 @@ class _StudentDashboardState extends State<StudentDashboard> {
 // --- Logic Helpers ---
 
 bool isExpired(String dateTime) {
-  if (dateTime.isEmpty) return true;
+  if (dateTime.isEmpty || dateTime == "") return true;
   DateTime expiry = DateTime.parse(dateTime.replaceAll(' ', 'T'));
   return DateTime.now().isAfter(expiry);
 }

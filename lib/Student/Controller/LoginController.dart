@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:device_info_plus/device_info_plus.dart';
 import 'package:edutech/Student/Controller/AttendanceController.dart';
 import 'package:edutech/Student/View/Student_main_layout.dart';
+import 'package:edutech/Student/View/wellcomeScreen.dart';
 import 'package:edutech/Student/widget/snakebar.dart';
 import 'package:edutech/getController/getxController.dart';
 import 'package:edutech/url.dart';
@@ -134,7 +135,8 @@ class LoginController {
           "two_factor_expires_at",
           data['info']['two_factor_expires_at'].toString(),
         );
-        getx.two_factor_expires_at.value =data['info']['two_factor_expires_at'];
+        getx.two_factor_expires_at.value =
+            data['info']['two_factor_expires_at'];
         UserData.token = data['token']?.toString();
         log("Token: ${data['token']?.toString()}");
         await saveUserSession(
@@ -146,6 +148,7 @@ class LoginController {
           context,
           MaterialPageRoute(builder: (context) => StudentMainLayout()),
         );
+        wellcomeScreen(context);
         return true;
       } else {
         _showError(context, data["error_message"] ?? "Invalid Details");

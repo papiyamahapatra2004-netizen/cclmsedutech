@@ -32,7 +32,12 @@ class _ExamScreenState extends State<ExamScreen> with WidgetsBindingObserver {
     ExamController.allQuestionId(
       ExamquestionData.examQuestionData!.questions.toList(),
     );
-    startTimer("${widget.examData["time_duration"]} minute 20 second");
+    startTimer(
+      "${ExamController.durationformater(widget.examData)} minute 00 second",
+      context,
+      ExamquestionData.examQuestionData!.questions.length,
+      ExamquestionData.examQuestionData!.exam_id,
+    );
     // Desable Screen Shot
     ScreenProtector.preventScreenshotOn();
     // lifecycle observer start
@@ -163,9 +168,10 @@ class _ExamScreenState extends State<ExamScreen> with WidgetsBindingObserver {
                   Obx(() {
                     return Text(
                       timeTextFun,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 15,
                         fontWeight: FontWeight.bold,
+                        color: Theme.of(context).colorScheme.onTertiary,
                       ),
                     );
                   }),
@@ -373,7 +379,7 @@ class _ExamScreenState extends State<ExamScreen> with WidgetsBindingObserver {
                                         getx.reViewQuestion[getx
                                             .changeQuestion
                                             .value]
-                                        ? kPrimaryGreen
+                                        ? Colors.deepOrangeAccent
                                         : Theme.of(
                                             context,
                                           ).colorScheme.onTertiary,
@@ -599,11 +605,12 @@ class _ExamScreenState extends State<ExamScreen> with WidgetsBindingObserver {
                 child: Text(
                   letter,
                   style: TextStyle(
-                    color:
-                        (index + 1) ==
-                            getx.selectedAnswers[getx.changeQuestion.value]
-                        ? Theme.of(context).colorScheme.onTertiary
-                        : Theme.of(context).colorScheme.onTertiary,
+                    color: Colors.white,
+                    // color:
+                    //     (index + 1) ==
+                    //         getx.selectedAnswers[getx.changeQuestion.value]
+                    //     ? Theme.of(context).colorScheme.onTertiary
+                    //     : Theme.of(context).colorScheme.onTertiary,
                     fontWeight: FontWeight.bold,
                   ),
                 ),
