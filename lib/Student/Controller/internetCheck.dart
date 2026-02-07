@@ -10,9 +10,10 @@ class NetworkLostScreen extends StatefulWidget {
 class _NetworkLostScreenState extends State<NetworkLostScreen> {
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: SafeArea(
-        child: Padding(
+    return WillPopScope(
+      onWillPop: () async => false,
+      child: Scaffold(
+        body: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 30.0),
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
@@ -39,9 +40,13 @@ class _NetworkLostScreenState extends State<NetworkLostScreen> {
               const SizedBox(height: 50),
 
               // Text Content
-              const Text(
+              Text(
                 "Whoops!",
-                style: TextStyle(fontSize: 28, fontWeight: FontWeight.bold),
+                style: TextStyle(
+                  fontSize: 28,
+                  fontWeight: FontWeight.bold,
+                  color: Theme.of(context).colorScheme.onTertiary,
+                ),
               ),
               const SizedBox(height: 15),
               Text(

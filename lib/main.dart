@@ -12,7 +12,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  await initPrefs(); 
+  await initPrefs();
   DependencyInjection.init();
   Get.put(GetController());
   Get.put(Coursecontroller());
