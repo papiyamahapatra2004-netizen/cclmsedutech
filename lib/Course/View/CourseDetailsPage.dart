@@ -3,7 +3,7 @@ import 'dart:io';
 import 'package:dio/dio.dart';
 import 'package:edutech/Course/controller/courseController.dart';
 import 'package:edutech/Course/model/courseModel.dart';
-import 'package:edutech/Student/widget/snakebar.dart';
+
 import 'package:edutech/core/User_data.dart';
 import 'package:edutech/getController/getxController.dart';
 import 'package:edutech/url.dart';
@@ -39,7 +39,7 @@ class _CourseDetailsPageState extends State<CourseDetailsPage> {
     _futureCourseDetailsData = corseController.getCourseDetails(courseId: "2");
   }
 
-  Future<void> downloadFile() async {
+  Future<void> downloadFile(String path) async {
     corseController.isDownloading.value = true;
     corseController.progressString.value = "0%";
 
@@ -48,14 +48,10 @@ class _CourseDetailsPageState extends State<CourseDetailsPage> {
 
       if (Platform.isAndroid) {
         dir = await getExternalStorageDirectory();
-        // Example path:
-        // /storage/emulated/0/Android/data/com.your.app/files
       }
 
       final savePath = "${dir!.path}/Edutech.pdf";
-
-      final fileId = "1xcMYOT6lyiKX7QGvsgF29zTR6Pe3-x37";
-      final url = "https://drive.google.com/uc?export=download&id=$fileId";
+      final url = "${studentimageurl}${path}";
 
       Dio dio = Dio();
 
@@ -164,8 +160,8 @@ class _CourseDetailsPageState extends State<CourseDetailsPage> {
           final data = snapshot.data!;
           final courseInfo = data.course;
           final syllabusList = data.syllabus;
-          //log(syllabusList[0]['theories'].length.toString());
-          log(syllabusList[0]['theories'][0]['lesson_count'].toString());
+          final path = courseInfo['syllabus'];
+
           return SingleChildScrollView(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -599,7 +595,7 @@ class _CourseDetailsPageState extends State<CourseDetailsPage> {
                                 ),
                               ),
                               onPressed: () {
-                                downloadFile();
+                                downloadFile(path);
                               },
                               icon: const Icon(Icons.download),
                               label: const Text("SYLLABUS"),
@@ -692,6 +688,7 @@ class _SectionTitle extends StatelessWidget {
   }
 }
 
+// ignore: unused_element
 class _SyllabusCollapsed extends StatelessWidget {
   final String index;
   final String title;

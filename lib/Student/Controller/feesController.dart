@@ -4,21 +4,15 @@ import 'dart:io';
 import 'package:edutech/Batch/View/BatchAllViewStudent.dart';
 import 'package:edutech/Student/Model/feesModel.dart';
 import 'package:edutech/url.dart';
+import 'package:http/http.dart' as http;
 
-import 'package:http/io_client.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class Feescontroller {
   Future<StudentFees> fetchStudentFees(String token) async {
-    final client = IOClient(
-      HttpClient()
-        ..badCertificateCallback =
-            (X509Certificate cert, String host, int port) => true,
-    );
-
     final url = Uri.parse("${studenturl}fees");
 
-    final response = await client.get(
+    final response = await http.get(
       url,
       headers: {'Authorization': 'Bearer $token'},
     );

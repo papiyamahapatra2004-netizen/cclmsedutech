@@ -1,4 +1,5 @@
 import 'package:edutech/Student/Controller/feesController.dart';
+import 'package:edutech/Student/Controller/receiptController.dart';
 import 'package:edutech/Student/Model/feesModel.dart';
 import 'package:edutech/Student/View/qrCodeDisplay.dart';
 import 'package:edutech/core/User_data.dart';
@@ -197,6 +198,7 @@ class _PaymentdetailsState extends State<Paymentdetails> {
                       children: displayedPaid
                           .map(
                             (paid) => _historyItem(
+                              id: paid.id,
                               title: paid.feesType,
                               date:
                                   "Paid on ${formatDate(DateTime.parse(paid.feesDate))}",
@@ -514,6 +516,7 @@ class _PaymentdetailsState extends State<Paymentdetails> {
     required String date,
     required String amount,
     required String method,
+    required String id,
   }) {
     return Container(
       margin: const EdgeInsets.only(bottom: 14),
@@ -584,15 +587,29 @@ class _PaymentdetailsState extends State<Paymentdetails> {
                   color: Theme.of(context).colorScheme.onTertiary,
                 ),
 
-                onPressed: () {
-                  Feescontroller().openPdfInDrive(
-                    "https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf",
-                  );
+                onPressed: () async {
+                  Get.to(Loader());
+                  await ReceiptController().fetchReceiptAndSave(id);
                 },
               ),
             ],
           ),
         ],
+      ),
+    );
+  }
+}
+
+class Loader extends StatelessWidget {
+  const Loader({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: Center(
+        child: CircularProgressIndicator(
+          color: Theme.of(context).colorScheme.onTertiary,
+        ),
       ),
     );
   }
