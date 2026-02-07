@@ -388,7 +388,7 @@ class _StudentDashboardState extends State<StudentDashboard> {
                     child: _buildStatCard(
                       context,
                       "ATTENDANCE",
-                      "${getTotalAttendancePercentageInt()}%",
+                      "0%",
                       Colors.green,
                       Icons.calendar_month,
                     ),
@@ -473,6 +473,15 @@ class _StudentDashboardState extends State<StudentDashboard> {
 
               const SizedBox(height: 14),
 
+              // Theory Days List
+              ListView.builder(
+                shrinkWrap: true,
+                physics: NeverScrollableScrollPhysics(),
+                itemCount: theoryData.length,
+                itemBuilder: (context, index) {
+                  return _buildDeadlineItem(context, theoryData[index]);
+                },
+              ),
               // Theory Days List
               ListView.builder(
                 shrinkWrap: true,
@@ -666,54 +675,6 @@ class _StudentDashboardState extends State<StudentDashboard> {
 
 // --- Logic Helpers ---
 
-bool isMondayAlreadyPassed() {
-  DateTime today = DateTime.now();
-  DateTime monday = today.subtract(Duration(days: today.weekday - 1));
-  return today.isAfter(monday);
-}
-
-bool currentWeekIsMondayAttended() {
-  DateTime today = DateTime.now();
-  if (today.weekday == DateTime.monday) return false;
-
-  String currentMonth = DateFormat('MMMM yyyy').format(today);
-  DateTime weekMonday = today.subtract(Duration(days: today.weekday - 1));
-
-  Map<String, dynamic>? monthData;
-  try {
-    monthData = AttendanceData.userAttendance!.data.firstWhere(
-      (m) => m['month'] == currentMonth,
-    );
-  } catch (e) {
-    monthData = null;
-  }
-
-  if (monthData == null || monthData['dates'] == null) return false;
-
-  return monthData['dates'].any((d) {
-    DateTime dt = DateTime.parse(d['date']);
-    return dt.year == weekMonday.year &&
-        dt.month == weekMonday.month &&
-        dt.day == weekMonday.day &&
-        d['status'] == "Present";
-  });
-}
-
-int getTotalAttendancePercentageInt() {
-  final attendance = AttendanceData.userAttendance;
-  if (attendance == null || attendance.data.isEmpty) return 0;
-
-  int totalPresent = 0;
-  int totalClasses = 0;
-
-  for (var month in attendance.data) {
-    totalPresent += (month['total_present'] as num?)?.toInt() ?? 0;
-    totalClasses += (month['total_classes'] as num?)?.toInt() ?? 0;
-  }
-
-  if (totalClasses == 0) return 0;
-  return ((totalPresent * 100) / totalClasses).round();
-}
 
 bool isExpired(String dateTime) {
   if (dateTime.isEmpty) return true;
