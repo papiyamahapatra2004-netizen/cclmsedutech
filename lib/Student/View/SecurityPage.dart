@@ -481,7 +481,7 @@ class _SecuritypageState extends State<Securitypage> {
     final circulercolor = Theme.of(context).colorScheme.surfaceDim;
     return ListTile(
       leading: CircleAvatar(
-        // backgroundColor: circulercolor,
+        backgroundColor: circulercolor,
         child: Icon(icon, color: Theme.of(context).colorScheme.onTertiary),
       ),
       title: Text(
@@ -570,7 +570,7 @@ class _SecuritypageState extends State<Securitypage> {
                 width: 50,
                 height: 50,
                 decoration: BoxDecoration(
-                  color: const Color(0xFF252936),
+                  color: Theme.of(context).colorScheme.surfaceDim,
                   borderRadius: BorderRadius.circular(10),
                 ),
                 child: icondata(devicetype),
@@ -734,13 +734,27 @@ class _SecuritypageState extends State<Securitypage> {
 
   icondata(String devisetype) {
     if (devisetype == 'android') {
-      return Icon(Icons.android_rounded, color: Colors.white70, size: 28);
+      return Icon(
+        Icons.android_rounded,
+        color: Theme.of(context).colorScheme.onTertiary,
+        size: 28,
+      );
     } else if (devisetype == 'desktop') {
-      return Icon(Icons.desktop_mac_outlined, color: Colors.white70, size: 28);
+      return Icon(
+        Icons.desktop_mac_outlined,
+        color: Theme.of(context).colorScheme.onTertiary,
+        size: 28,
+      );
     } else if (devisetype == 'ios') {
-      return Icon(Icons.phone_iphone);
+      return Icon(
+        Icons.phone_iphone,
+        color: Theme.of(context).colorScheme.onTertiary,
+      );
     } else {
-      return Icon(Icons.help_outline);
+      return Icon(
+        Icons.help_outline,
+        color: Theme.of(context).colorScheme.onTertiary,
+      );
     }
   }
 }
