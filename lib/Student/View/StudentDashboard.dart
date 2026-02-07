@@ -464,10 +464,6 @@ class _StudentDashboardState extends State<StudentDashboard> {
                       color: theme.onTertiary,
                     ),
                   ),
-                  Text(
-                    "View Schedule",
-                    style: TextStyle(color: theme.tertiary),
-                  ),
                 ],
               ),
 
@@ -614,7 +610,7 @@ class _StudentDashboardState extends State<StudentDashboard> {
       6: "Saturday",
       7: "Sunday",
     };
-    int weekday = int.tryParse(data["weekday"].toString()) ?? 1;
+    int weekday = int.tryParse(data["weekday"].toString()) ?? 7;
     return Container(
       margin: const EdgeInsets.only(bottom: 10),
       padding: const EdgeInsets.all(14),
@@ -642,7 +638,7 @@ class _StudentDashboardState extends State<StudentDashboard> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  "Theory",
+                  data["type"].toString().toUpperCase(),
                   style: TextStyle(
                     fontWeight: FontWeight.w600,
                     color: theme.tertiary,
@@ -674,7 +670,6 @@ class _StudentDashboardState extends State<StudentDashboard> {
 }
 
 // --- Logic Helpers ---
-
 
 bool isExpired(String dateTime) {
   if (dateTime.isEmpty) return true;
