@@ -316,7 +316,9 @@ class _LmsviewState extends State<Lmsview> {
                 builder: (context, snapshot) {
                   if (snapshot.connectionState == ConnectionState.waiting) {
                     return Center(
-                      child: CircularProgressIndicator(color: Colors.amber),
+                      child: CircularProgressIndicator(
+                        color: Theme.of(context).colorScheme.onTertiary,
+                      ),
                     );
                   } else if (snapshot.hasError) {
                     return Center(child: Text("Something went wrong"));

@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:developer';
+import 'package:edutech/Student/View/StudentLogin.dart';
 import 'package:edutech/Student/widget/otpDialog.dart';
 import 'package:edutech/Student/widget/snakebar.dart';
 import 'package:edutech/core/User_data.dart';
@@ -238,6 +239,41 @@ class SettingsScreenController {
         getx.StudentId.value = studeid['student_id'];
 
         log(datared.toString());
+      }
+    } catch (e) {
+      log(e.toString());
+    }
+  }
+
+  static Future Logout() async {
+    try {
+      final device_id = UserData.user!.device_id;
+      log(device_id.toString());
+      final token = UserData.token;
+      log(token.toString());
+
+      final response = await http.post(
+        Uri.parse("${studenturl}logout"),
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': 'Bearer $token',
+          'Accept': 'application/json',
+        },
+        body: jsonEncode({'device_id': device_id}),
+      );
+      log(response.body.toString());
+      if (response.statusCode == 200) {
+        var datared = jsonDecode(response.body);
+        log(datared.toString());
+        showCustomSnackbar(
+          title: "LogOut",
+          subtitle: "${datared['message']}",
+          backgroundColor: Colors.green,
+          icon: Icons.logout,
+        );
+        Get.offAll(() => Studentlogin());
+      } else {
+        log("message");
       }
     } catch (e) {
       log(e.toString());

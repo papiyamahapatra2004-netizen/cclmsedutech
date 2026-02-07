@@ -23,7 +23,7 @@ class Appcolor {
     onTertiary: Colors.black,
     scrim: Colors.grey, //Used for: modal background dim, drawer shadow
     tertiary: Colors.blue, //Used for: extra highlights, special UI parts
-    surfaceBright: Color.fromARGB(255, 130, 133, 137),
+    surfaceBright: Color.fromARGB(255, 212, 214, 218),
   );
 
   static const ColorScheme dark = ColorScheme(
@@ -44,7 +44,6 @@ class Appcolor {
     surfaceBright: Color.fromARGB(255, 50, 55, 61),
   );
   static final ThemeData lightthem = ThemeData(
-    
     bottomAppBarTheme: BottomAppBarThemeData(color: Colors.white),
 
     useMaterial3: true,
@@ -56,7 +55,6 @@ class Appcolor {
     // iconTheme: IconThemeData(color: dark.onTertiary, size: 25),
   );
   static final ThemeData darkthem = ThemeData(
-    
     bottomAppBarTheme: BottomAppBarThemeData(color: dark.primaryContainer),
 
     useMaterial3: true,
