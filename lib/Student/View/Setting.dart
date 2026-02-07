@@ -16,6 +16,10 @@ class Setting extends StatefulWidget {
 }
 
 class _SettingState extends State<Setting> {
+  Future<void> saveThemeStatus(bool isDark) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setBool('isDarkMode', isDark);
+  }
   // Future forgetpassword(BuildContext context) async {
   //   try {
   //     final device_id = UserData.user!.device_id;
@@ -250,10 +254,7 @@ class _SettingState extends State<Setting> {
 
                   InkWell(
                     onTap: () {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(builder: (context) => Securitypage()),
-                      );
+                      Get.to(() => Securitypage());
                     },
                     child: SettingsTile(
                       icon: Icons.lock_outline,
@@ -301,9 +302,17 @@ class _SettingState extends State<Setting> {
                       title: "Dark Mode",
                       subtitle: "Change app theme to dark",
                       value: controller.isdarkMode.value,
-                      onchange: (value) {
-                        // controller.changetheme();
+                      onchange: (value) async {
+                      
                         controller.isdarkMode.value = value;
+
+                        
+                        Get.changeThemeMode(
+                          value ? ThemeMode.dark : ThemeMode.light,
+                        );
+
+                      
+                        await saveThemeStatus(value);
                       },
                     ),
                   ),

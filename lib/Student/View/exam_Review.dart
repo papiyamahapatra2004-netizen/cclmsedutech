@@ -1,125 +1,140 @@
+import 'package:edutech/Student/Controller/exam_ResultController.dart';
+import 'package:edutech/core/User_data.dart';
+import 'package:edutech/core/examResult.dart';
 import 'package:flutter/material.dart';
 
-class ExamReviewPage extends StatelessWidget {
-  const ExamReviewPage({super.key});
+class ExamReviewPage extends StatefulWidget {
+  final String examId;
+  const ExamReviewPage({super.key, required this.examId});
+
+  @override
+  State<ExamReviewPage> createState() => _ExamReviewPageState(examId: examId);
+}
+
+class _ExamReviewPageState extends State<ExamReviewPage> {
+  final String examId;
+  _ExamReviewPageState({required this.examId});
+  bool isLoad = true;
+  @override
+  void initState() {
+    getData();
+    // TODO: implement initState
+    super.initState();
+  }
+
+  getData() async {
+    await ExamResultController.getResultDate(
+      examId,
+      UserData.token,
+      UserData.user!.id,
+    );
+    setState(() {
+      isLoad = false;
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
-    // Mock Data
-    final List<Map<String, dynamic>> questions = [
-      {
-        "id": 1,
-        "status": "Correct",
-        "question":
-            "Which of the following is used to handle side effects in a React functional component?",
-        "options": ["useState", "useEffect", "useContext", "useReducer"],
-        "selectedIndex": 1,
-        "correctIndex": 1,
-        "explanation":
-            "SQL is the standard language for relational database management systems.",
-      },
-      {
-        "id": 2,
-        "status": "Incorrect",
-        "question": "What does SQL stand for?",
-        "options": [
-          "Structured Query Language",
-          "Stylish Question Language",
-          "Statement Query Language",
-          "Standard Query List",
-        ],
-        "selectedIndex": 2,
-        "correctIndex": 0,
-        "explanation":
-            "SQL is the standard language for relational database management systems.",
-      },
-    ];
-
     return Scaffold(
-      backgroundColor: Colors.grey[100],
       appBar: AppBar(
-        leading: const Icon(Icons.arrow_back_ios, color: Colors.blue),
-        title: const Text(
+        title: Text(
           "Exam Review",
-          style: TextStyle(color: Colors.black, fontWeight: FontWeight.bold),
+          style: TextStyle(
+            color: Theme.of(context).colorScheme.onTertiary,
+            fontWeight: FontWeight.bold,
+          ),
         ),
         centerTitle: true,
-        backgroundColor: Colors.white,
         elevation: 0,
       ),
-      body: Column(
-        children: [
-          // Header Score Section
-          Container(
-            width: double.infinity,
-            margin: const EdgeInsets.all(16),
-            padding: const EdgeInsets.all(20),
-            decoration: BoxDecoration(
-              color: Colors.blue,
-              borderRadius: BorderRadius.circular(15),
-            ),
-            child: const Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      body: isLoad
+          ? Center(
+              child: CircularProgressIndicator(
+                color: Theme.of(context).colorScheme.onTertiary,
+              ),
+            )
+          : Column(
               children: [
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      "Full Stack Development",
-                      style: TextStyle(color: Colors.white70),
-                    ),
-                    Text(
-                      "Mid-Term Assessment",
-                      style: TextStyle(
-                        color: Colors.white,
-                        fontSize: 18,
-                        fontWeight: FontWeight.bold,
+                // Header Score Section
+                Container(
+                  width: double.infinity,
+                  margin: const EdgeInsets.all(16),
+                  padding: const EdgeInsets.all(20),
+                  decoration: BoxDecoration(
+                    color: Colors.blue,
+                    borderRadius: BorderRadius.circular(15),
+                  ),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            'Exam Name',
+                            style: TextStyle(color: Colors.white70),
+                          ),
+                          Text(
+                            ExamResult.resultdata!.exam['subject_name'],
+                            style: TextStyle(
+                              color: Colors.white,
+                              fontSize: 18,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                        ],
                       ),
-                    ),
-                  ],
+                      Text(
+                        "${ExamResult.resultdata!.result['theory_marks']}/${ExamResult.resultdata!.result['total_marks']}",
+                        style: TextStyle(
+                          color: Colors.white,
+                          fontSize: 24,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
-                Text(
-                  "85/100",
-                  style: TextStyle(
-                    color: Colors.white,
-                    fontSize: 24,
-                    fontWeight: FontWeight.bold,
+
+                // Scrollable Question List
+                Expanded(
+                  // List view builder
+                  child: ListView.builder(
+                    padding: const EdgeInsets.symmetric(horizontal: 16),
+                    itemCount:
+                        ExamResult.resultdata!.answers.length, //Question length
+                    itemBuilder: (context, index) {
+                      return QuestionCard(
+                        data: ExamResult.resultdata!.answers[index],
+                        index: index,
+                      );
+                    },
                   ),
                 ),
               ],
             ),
-          ),
-
-          // Scrollable Question List
-          Expanded(
-            // List view builder
-            child: ListView.builder(
-              padding: const EdgeInsets.symmetric(horizontal: 16),
-              itemCount: questions.length, //Question length
-              itemBuilder: (context, index) {
-                return QuestionCard(data: questions[index]);
-              },
-            ),
-          ),
-        ],
-      ),
     );
   }
 }
 
 class QuestionCard extends StatelessWidget {
   final Map<String, dynamic> data;
-  const QuestionCard({super.key, required this.data});
+  final int index;
+  const QuestionCard({super.key, required this.data, required this.index});
 
   @override
   Widget build(BuildContext context) {
-    bool isCorrect = data['status'] == "Correct";
+    bool isAnswered =
+        (data['given_answer'] == null || data['given_answer'] == '0')
+        ? false
+        : true;
+    bool isCorrect = data['answer_status'] == "Correct";
 
     return Container(
       margin: const EdgeInsets.only(bottom: 20),
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: Theme.of(context).colorScheme.primaryContainer,
         borderRadius: BorderRadius.circular(12),
       ),
       child: Column(
@@ -128,11 +143,11 @@ class QuestionCard extends StatelessWidget {
           Row(
             children: [
               CircleAvatar(
-                radius: 12,
+                radius: 15,
                 backgroundColor: Colors.grey[200],
                 child: Text(
-                  "${data['id']}",
-                  style: TextStyle(fontSize: 12, color: Colors.black),
+                  "${index + 1}",
+                  style: TextStyle(color: Colors.black),
                 ),
               ),
               const SizedBox(width: 8),
@@ -143,7 +158,7 @@ class QuestionCard extends StatelessWidget {
               ),
               const SizedBox(width: 4),
               Text(
-                data['status'],
+                data['answer_status'],
                 style: TextStyle(
                   color: isCorrect ? Colors.green : Colors.red,
                   fontWeight: FontWeight.bold,
@@ -153,14 +168,22 @@ class QuestionCard extends StatelessWidget {
           ),
           const SizedBox(height: 12),
           Text(
-            data['question'],
-            style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+            data['questions'],
+            style: TextStyle(
+              fontSize: 16,
+              fontWeight: FontWeight.bold,
+              color: Theme.of(context).colorScheme.onTertiary,
+            ),
           ),
           const SizedBox(height: 16),
+          // ============= Questions card ============
           ...List.generate(
-            data['options'].length,
-            (index) => _buildOption(index),
+            4,
+            (index) => _buildOption(index, isAnswered, context),
           ),
+
+          // ================explanation============
+          // _buildOption(4)
           // if (data['explanation'] != null) ...[
           //   const SizedBox(height: 16),
           //   Container(
@@ -183,9 +206,11 @@ class QuestionCard extends StatelessWidget {
     );
   }
 
-  Widget _buildOption(int index) {
-    bool isUserSelected = index == data['selectedIndex'];
-    bool isCorrectOption = index == data['correctIndex'];
+  Widget _buildOption(int index, isAnswered, context) {
+    bool isUserSelected =
+        index ==
+        (isAnswered ? int.parse(data['given_answer']) - 1 : isAnswered);
+    bool isCorrectOption = index == int.parse(data['correct_answer']) - 1;
 
     Color borderColor = Colors.grey[200]!;
     Color bgColor = Colors.transparent;
@@ -212,7 +237,12 @@ class QuestionCard extends StatelessWidget {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Expanded(child: Text(data['options'][index])),
+          Expanded(
+            child: Text(
+              data['option${index + 1}'],
+              style: TextStyle(color: Theme.of(context).colorScheme.onTertiary),
+            ),
+          ),
           if (trailing != null) trailing,
         ],
       ),

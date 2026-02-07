@@ -7,8 +7,8 @@
 
 <!-- (Optional but recommended) Internet -->
 <uses-permission android:name="android.permission.INTERNET" />
-
-
+<!-- add network -->
+<uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <application
         android:label="edutech"
         android:name="${applicationName}"

@@ -228,6 +228,10 @@ class _SecuritypageState extends State<Securitypage> {
                   context: context,
                 ),
               ),
+              Divider(
+                color: Theme.of(context).colorScheme.primary,
+                thickness: 2,
+              ),
               _switchTile(
                 Icons.fingerprint,
                 "Biometric Unlock",
@@ -294,6 +298,10 @@ class _SecuritypageState extends State<Securitypage> {
               //     },
               //   ),
               // ),
+              Divider(
+                color: Theme.of(context).colorScheme.primary,
+                thickness: 2,
+              ),
               InkWell(
                 onTap: () {
                   Navigator.push(
