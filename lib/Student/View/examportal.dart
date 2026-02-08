@@ -175,7 +175,7 @@ Widget ExamCard(Map data, context) {
   String endTime = ExamController.timeFormator(data['end_time'] ?? "00:00:00");
   String status = data['exam_status'] ?? "";
   String startDate = ExamController.dateFormator(data['start_date']);
-  String duration = ExamController.durationformater(data);
+  String duration = data['time_duration'].toString();
   return Container(
     margin: const EdgeInsets.only(bottom: 16),
     padding: const EdgeInsets.all(20),
@@ -249,7 +249,7 @@ Widget ExamCard(Map data, context) {
           "Time: $startTime",
           context,
         ), //need to be update
-        _infoRow(Icons.timer_outlined, "Duration: ${duration}m", context),
+        _infoRow(Icons.timer_outlined, "Duration: ${duration} m", context),
         _infoRow(Icons.stars_outlined, "Full Marks: $marks", context),
         const SizedBox(height: 20),
         SizedBox(
