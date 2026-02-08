@@ -2,14 +2,18 @@ import 'dart:developer';
 
 import 'package:edutech/Student/Controller/examController.dart';
 import 'package:edutech/Student/Controller/exam_ResultController.dart';
+import 'package:edutech/Student/Controller/studentResultController.dart';
 import 'package:edutech/Student/View/InternalExamResult.dart';
 import 'package:edutech/Student/View/examScreen.dart';
 import 'package:edutech/Student/View/exam_Review.dart';
 import 'package:edutech/core/User_data.dart';
 import 'package:edutech/core/examPortalData.dart';
 import 'package:edutech/core/examResult.dart';
+import 'package:edutech/core/studentResultdata.dart';
 import 'package:edutech/url.dart';
 import 'package:flutter/material.dart';
+import 'package:get/route_manager.dart';
+import 'package:get/state_manager.dart';
 import 'package:intl/intl.dart';
 
 class Studentresultview extends StatefulWidget {
@@ -30,8 +34,8 @@ class _StudentresultviewState extends State<Studentresultview> {
   }
 
   getData() async {
-    await ExamController.getExamData(UserData.user!.id, UserData.token);
-    log(name: 'jhfjhf', Examportaldata.expamportaldatas!.exams.toString());
+    await Studentresultcontroller.getStudentResult();
+    log(Studentresultdata.studentResult.toString());
     setState(() {
       isLoad = false;
     });
@@ -174,11 +178,23 @@ class _StudentresultviewState extends State<Studentresultview> {
                     /// Stat Cards
                     Row(
                       children: [
-                        statCard("TOTAL POINTS", "845", "/900"),
+                        statCard(
+                          "TOTAL POINTS",
+                          "${Studentresultdata.studentResult!.overall["total_marks_obtained"]}/",
+                          "${Studentresultdata.studentResult!.overall["total_full_marks"]}",
+                        ),
                         const SizedBox(width: 12),
-                        statCard("RANKING", "12th", "/ 450"),
+                        statCard(
+                          "RANKING",
+                          "${Studentresultdata.studentResult!.overall["overall_rank"]}",
+                          "",
+                        ),
                         const SizedBox(width: 12),
-                        statCard("PERCENTAGE", "98", "%"),
+                        statCard(
+                          "PERCENTAGE",
+                          "${Studentresultdata.studentResult!.overall["overall_percentage"]}",
+                          "%",
+                        ),
                       ],
                     ),
 
@@ -206,33 +222,77 @@ class _StudentresultviewState extends State<Studentresultview> {
                                   ).colorScheme.onTertiary,
                                 ),
                               ),
-                              const Spacer(),
-                              Container(
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 10,
-                                  vertical: 4,
-                                ),
-                                decoration: BoxDecoration(
-                                  color: const Color(0xFFE8FFCC),
-                                  borderRadius: BorderRadius.circular(12),
-                                ),
-                                child: const Text(
-                                  "+2.4%",
-                                  style: TextStyle(
-                                    color: Color(0xFF5DBB00),
-                                    fontWeight: FontWeight.w600,
-                                  ),
-                                ),
-                              ),
+                              // const Spacer(),
+                              // Container(
+                              //   padding: const EdgeInsets.symmetric(
+                              //     horizontal: 10,
+                              //     vertical: 4,
+                              //   ),
+                              //   decoration: BoxDecoration(
+                              //     color: const Color(0xFFE8FFCC),
+                              //     borderRadius: BorderRadius.circular(12),
+                              //   ),
+                              //   child: const Text(
+                              //     "+2.4%",
+                              //     style: TextStyle(
+                              //       color: Color(0xFF5DBB00),
+                              //       fontWeight: FontWeight.w600,
+                              //     ),
+                              //   ),
+                              // ),
                             ],
                           ),
                           const SizedBox(height: 12),
+                          // =======================bars================
                           Row(
                             crossAxisAlignment: CrossAxisAlignment.end,
-                            children: const [
-                              BarColumn("92%", 120, "INTERNAL"),
-                              BarColumn("78%", 95, "PRACTICAL"),
-                              BarColumn("85%", 110, "THEORY"),
+                            children: [
+                              BarColumn(
+                                //======for percentage==============
+                                "${Studentresultcontroller.percentageCalculate(Studentresultdata.studentResult!.overall['total_theory_marks_obtained'], Studentresultdata.studentResult!.overall['theory_full_marks'])}%",
+                                //======for bar height==============
+                                double.parse(
+                                  Studentresultcontroller.percentageCalculate(
+                                    Studentresultdata
+                                        .studentResult!
+                                        .overall['total_theory_marks_obtained'],
+                                    Studentresultdata
+                                        .studentResult!
+                                        .overall['theory_full_marks'],
+                                  ),
+                                ),
+                                "THEORY",
+                              ),
+                              BarColumn(
+                                "${Studentresultcontroller.percentageCalculate(Studentresultdata.studentResult!.overall['total_practical_marks_obtained'], Studentresultdata.studentResult!.overall['practical_full_marks'])}%",
+                                //======for bar height==============
+                                double.parse(
+                                  Studentresultcontroller.percentageCalculate(
+                                    Studentresultdata
+                                        .studentResult!
+                                        .overall['total_practical_marks_obtained'],
+                                    Studentresultdata
+                                        .studentResult!
+                                        .overall['practical_full_marks'],
+                                  ),
+                                ),
+                                "PRACTICAL",
+                              ),
+                              BarColumn(
+                                "${Studentresultcontroller.percentageCalculate(Studentresultdata.studentResult!.overall['total_assignment_marks_obtained'], Studentresultdata.studentResult!.overall['assignment_full_marks'])}%",
+                                //======for bar height==============
+                                double.parse(
+                                  Studentresultcontroller.percentageCalculate(
+                                    Studentresultdata
+                                        .studentResult!
+                                        .overall['total_assignment_marks_obtained'],
+                                    Studentresultdata
+                                        .studentResult!
+                                        .overall['assignment_full_marks'],
+                                  ),
+                                ),
+                                "ASSIGNMENT",
+                              ),
                             ],
                           ),
                         ],
@@ -276,10 +336,9 @@ class _StudentresultviewState extends State<Studentresultview> {
                       )
                     else
                       ...List.generate(
-                        Examportaldata.expamportaldatas!.exams.length,
-                        (index) => results(
-                          Examportaldata.expamportaldatas!.exams,
-                          index,
+                        Studentresultdata.studentResult!.exams.length,
+                        (index) => resultTile(
+                          Studentresultdata.studentResult!.exams[index],
                         ),
                       ),
                     const SizedBox(height: 30),
@@ -336,84 +395,18 @@ class _StudentresultviewState extends State<Studentresultview> {
     );
   }
 
-  Widget results(List data, index) {
-    if (data[index]['exam_status'].toString().toLowerCase() == "completed") {
-      return InkWell(
-        onTap: () {
-          Navigator.push(
-            context,
-            MaterialPageRoute(
-              builder: (context) =>
-                  ExamReviewPage(examId: data[index]['exam_id']),
-            ),
-          );
-        },
-        child: resultTile(
-          data[index]['subject_name'],
-          DateFormat(
-            'dd-MM-yyyy',
-          ).format(DateTime.parse(data[index]['start_date'])),
-        ),
-      );
-    }
-    return SizedBox();
-  }
-
   /// Result tile
-  Widget resultTile(String title, String sub) {
-    // return Container(
-    //   margin: const EdgeInsets.only(bottom: 12),
-    //   padding: const EdgeInsets.all(14),
-    //   decoration: BoxDecoration(
-    //     color: Theme.of(context).colorScheme.primaryContainer,
-    //     borderRadius: BorderRadius.circular(16),
-    //   ),
-    //   child: Row(
-    //     children: [
-    //       const Icon(Icons.school),
-    //       const SizedBox(width: 12),
-    //       Expanded(
-    //         child: Column(
-    //           crossAxisAlignment: CrossAxisAlignment.start,
-    //           children: [
-    //             Text(
-    //               title,
-    //               style: TextStyle(
-    //                 fontWeight: FontWeight.w600,
-    //                 color: Theme.of(context).colorScheme.onTertiary,
-    //               ),
-    //             ),
-    //             const SizedBox(height: 4),
-    //             Text(
-    //               sub,
-    //               style: TextStyle(fontSize: 12, color: Colors.grey.shade500),
-    //             ),
-    //             _infoRow(Icons.calendar_month, 'text', context),
-    //           ],
-    //         ),
-    //       ),
-    //       Container(
-    //         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
-    //         decoration: BoxDecoration(
-    //           // color: const Color(0xFF22C55E),
-    //           borderRadius: BorderRadius.circular(12),
-    //         ),
-    //         child: Icon(Icons.arrow_forward_ios, size: 18),
-    //       ),
-    //     ],
-    //   ),
-    // );
-
+  Widget resultTile(data) {
     return Center(
       child: Padding(
-        padding: const EdgeInsets.all(16.0),
+        padding: const EdgeInsets.all(5),
         child: Container(
           constraints: const BoxConstraints(
             maxWidth: 450,
           ), // Limits width on tablets/web
           padding: const EdgeInsets.all(20),
           decoration: BoxDecoration(
-            color: Colors.white,
+            color: Theme.of(context).colorScheme.primaryContainer,
             borderRadius: BorderRadius.circular(24),
             border: Border.all(color: Colors.grey.withOpacity(0.2)),
             boxShadow: [
@@ -433,44 +426,81 @@ class _StudentresultviewState extends State<Studentresultview> {
                 children: [
                   _buildIcon(),
                   const SizedBox(width: 16),
-                  const Expanded(
+                  Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          "EXCEL",
+                          "${data['subject_name']}",
+                          maxLines: 2,
                           style: TextStyle(
                             fontWeight: FontWeight.bold,
                             fontSize: 18,
-                            color: Colors.black,
+                            color: Theme.of(context).colorScheme.onTertiary,
+                            overflow: TextOverflow.ellipsis,
                           ),
                         ),
                         Text(
-                          "Exam Date: 2026-02-05",
+                          "Exam Date: ${ExamController.dateFormator(data['exam_date'])}",
                           style: TextStyle(color: Colors.grey, fontSize: 13),
                         ),
                       ],
                     ),
                   ),
-                  // _buildPercentageBadge("83.75%"),
+                  Text(
+                    '${data['obtained_marks']}/${data['full_marks']}',
+                    style: TextStyle(
+                      color: Theme.of(context).colorScheme.onTertiary,
+                      fontWeight: FontWeight.bold,
+                      fontSize: 18,
+                    ),
+                  ),
                 ],
               ),
               const SizedBox(height: 24),
-              _infoRow(Icons.menu_book, 'Theory marks: ', context),
-              _infoRow(Icons.circle, 'Practical Marks: ', context),
-              _infoRow(Icons.edit, 'Assignment Marks: ', context),
+              _infoRow(
+                Icons.menu_book,
+                'Theory marks: ${data['theory_marks']}',
+                context,
+              ),
+              _infoRow(
+                Icons.bar_chart_rounded,
+                'Practical Marks: ${data['practical_marks']}',
+                context,
+              ),
+              _infoRow(
+                Icons.edit,
+                'Assignment Marks: ${data['assignment_marks']}',
+                context,
+              ),
               // Footer Section
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Text(
-                    "Status",
+                    "${data['exam_status']}",
                     style: TextStyle(
-                      color: Colors.blueGrey,
+                      color: Color.fromARGB(255, 0, 131, 197),
                       fontWeight: FontWeight.w500,
                     ),
                   ),
-                  _button(true, Colors.blue, Colors.white, "text", Icons.abc),
+                  data['exam_status'].toString().toLowerCase() == "completed"
+                      ? _button(
+                          true,
+                          Colors.blue,
+                          Colors.white,
+                          "View answers",
+                          Icons.arrow_forward_ios_rounded,
+                          data['exam_id'],
+                        )
+                      : _button(
+                          false,
+                          Colors.transparent,
+                          Colors.red,
+                          'Absent',
+                          Icons.close,
+                          null,
+                        ),
                 ],
               ),
             ],
@@ -502,7 +532,7 @@ class BarColumn extends StatelessWidget {
           ),
           const SizedBox(height: 6),
           Container(
-            height: height,
+            height: height + 2,
             width: 48,
             decoration: BoxDecoration(
               color: const Color(0xFF8FFF2F),
@@ -516,6 +546,7 @@ class BarColumn extends StatelessWidget {
               fontSize: 11,
               letterSpacing: 1,
               color: Theme.of(context).colorScheme.onTertiary,
+              fontWeight: FontWeight.bold,
             ),
           ),
         ],
@@ -536,23 +567,23 @@ Widget _buildIcon() {
 }
 
 // Percentage Badge Widget
-Widget _buildPercentageBadge(String text) {
-  return Container(
-    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-    decoration: BoxDecoration(
-      color: const Color(0xFF1976D2),
-      borderRadius: BorderRadius.circular(20),
-    ),
-    child: Text(
-      text,
-      style: const TextStyle(
-        color: Colors.white,
-        fontWeight: FontWeight.bold,
-        fontSize: 13,
-      ),
-    ),
-  );
-}
+// Widget _buildPercentageBadge(String text) {
+//   return Container(
+//     padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+//     decoration: BoxDecoration(
+//       color: const Color(0xFF1976D2),
+//       borderRadius: BorderRadius.circular(20),
+//     ),
+//     child: Text(
+//       text,
+//       style: const TextStyle(
+//         color: Colors.white,
+//         fontWeight: FontWeight.bold,
+//         fontSize: 13,
+//       ),
+//     ),
+//   );
+// }
 
 //=============rows========
 Widget _infoRow(IconData icon, String text, BuildContext context) {
@@ -580,9 +611,12 @@ Widget _button(
   Color forColor,
   String text,
   IconData icon,
+  examId,
 ) {
   return ElevatedButton.icon(
-    onPressed: () {},
+    onPressed: () {
+      isClick ? Get.to(() => ExamReviewPage(examId: examId.toString())) : null;
+    },
     icon: Text(
       text, //need to be update
       style: TextStyle(fontWeight: FontWeight.bold),
