@@ -719,6 +719,7 @@ class _AttendanceviewState extends State<Attendanceview> {
       scheduledWeekdays,
       month: month,
     );
+    // log(extra.toString());
   }
 
   void _prevMonth() {
@@ -873,16 +874,17 @@ class _AttendanceviewState extends State<Attendanceview> {
             value: present,
 
             percent: "",
-            bg: const Color(0xffEAF7E6),
+            bg: Theme.of(context).colorScheme.primaryFixedDim,
             icon: Icons.check_circle,
-            iconColor: const Color(0xff7ED957),
+            iconColor: Color(0xff7ED957),
           ),
           const SizedBox(width: 12),
           _summaryCard(
             title: "Absent",
             value: absent,
             percent: "",
-            bg: const Color(0xffFFF0F0),
+
+            bg: Theme.of(context).colorScheme.tertiaryFixedDim,
             icon: Icons.cancel,
             iconColor: const Color(0xffFF4D4F),
           ),
@@ -891,7 +893,7 @@ class _AttendanceviewState extends State<Attendanceview> {
             title: "Extra",
             value: extra,
             percent: "",
-            bg: const Color(0xffEAF0FF),
+            bg: Theme.of(context).colorScheme.secondaryFixedDim,
             icon: Icons.keyboard_double_arrow_up_outlined,
             iconColor: const Color(0xff3B6DFF),
           ),
@@ -923,9 +925,10 @@ class _AttendanceviewState extends State<Attendanceview> {
               children: [
                 Text(
                   title,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 14,
                     fontWeight: FontWeight.w600,
+                    color: Colors.black,
                   ),
                 ),
                 Icon(icon, color: iconColor, size: 18),
@@ -934,7 +937,11 @@ class _AttendanceviewState extends State<Attendanceview> {
             const SizedBox(height: 14),
             Text(
               value.toString(),
-              style: const TextStyle(fontSize: 28, fontWeight: FontWeight.w800),
+              style: const TextStyle(
+                fontSize: 28,
+                fontWeight: FontWeight.w800,
+                color: Colors.black,
+              ),
             ),
             if (percent.isNotEmpty)
               Text(
@@ -1121,7 +1128,7 @@ class _AttendanceviewState extends State<Attendanceview> {
   }) {
     Color bgColor;
     Color textColor = Colors.white;
-
+    log(extra.toString());
     switch (status) {
       case AttendanceStatus.present:
         bgColor = const Color(0xff7ED957); // green
@@ -1131,7 +1138,7 @@ class _AttendanceviewState extends State<Attendanceview> {
         break;
       case AttendanceStatus.extra:
         bgColor = Colors.amber; // amber
-        textColor = Colors.black;
+        // textColor = Colors.black;
         break;
       case AttendanceStatus.late:
         bgColor = const Color(0xff3B6DFF); // blue for scheduled no record
@@ -1193,7 +1200,11 @@ class _AttendanceviewState extends State<Attendanceview> {
         const SizedBox(width: 4),
         Text(
           text,
-          style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600),
+          style: TextStyle(
+            fontSize: 12,
+            color: Theme.of(context).colorScheme.onTertiary,
+            fontWeight: FontWeight.w600,
+          ),
         ),
       ],
     );

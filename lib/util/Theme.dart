@@ -48,6 +48,8 @@ class Appcolor {
     primaryFixedDim: Color(0xffEAF7E6),
     secondaryFixedDim: Color(0xffEAF0FF),
     tertiaryFixedDim: Color(0xffFFF0F0),
+
+    
   );
   static final ThemeData lightthem = ThemeData(
     bottomAppBarTheme: BottomAppBarThemeData(color: Colors.white),
