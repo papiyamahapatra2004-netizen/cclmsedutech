@@ -24,6 +24,9 @@ class Appcolor {
     scrim: Colors.grey, //Used for: modal background dim, drawer shadow
     tertiary: Colors.blue, //Used for: extra highlights, special UI parts
     surfaceBright: Color.fromARGB(84, 212, 214, 218),
+    primaryFixedDim: Color.fromARGB(255, 192, 219, 183),
+    secondaryFixedDim: Color.fromARGB(255, 161, 173, 201),
+    tertiaryFixedDim: Color.fromARGB(255, 204, 151, 151),
   );
 
   static const ColorScheme dark = ColorScheme(
@@ -42,6 +45,9 @@ class Appcolor {
     // primaryContainer: Color(0xFF2A2E34), //for container or card
     tertiary: Color(0xFF8DFF1A), //Used for: extra highlights, special UI parts
     surfaceBright: Color.fromARGB(255, 50, 55, 61),
+    primaryFixedDim: Color(0xffEAF7E6),
+    secondaryFixedDim: Color(0xffEAF0FF),
+    tertiaryFixedDim: Color(0xffFFF0F0),
   );
   static final ThemeData lightthem = ThemeData(
     bottomAppBarTheme: BottomAppBarThemeData(color: Colors.white),

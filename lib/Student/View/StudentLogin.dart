@@ -31,6 +31,7 @@ class _Studentlogin extends State<Studentlogin> {
     return Scaffold(
       // backgroundColor: const Color(0xFFF8FBFF),
       body: SingleChildScrollView(
+        physics: AlwaysScrollableScrollPhysics(),
         child: Stack(
           children: [
             // TOP RIGHT CURVE
@@ -67,7 +68,8 @@ class _Studentlogin extends State<Studentlogin> {
 
             // MAIN CONTENT
             Container(
-              height: screenheight,
+              constraints: BoxConstraints(minHeight: screenheight),
+
               padding: const EdgeInsets.symmetric(vertical: 10),
               child: Column(
                 // spacing: 50,

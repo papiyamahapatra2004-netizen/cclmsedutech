@@ -124,13 +124,13 @@ class LoginController {
       if (response.statusCode == 200 && data['status']) {
         final prefs = await SharedPreferences.getInstance();
 
-        if (data['info'] != null) {
-          UserData.user = UserModel.fromJson(data['info']);
-          await AttendanceController.fetchStudentAttendance(
-            data['info']["id"]!,
-            data['token'],
-          );
-        }
+        // if (data['info'] != null) {
+        //   UserData.user = UserModel.fromJson(data['info']);
+        //   await AttendanceController.fetchStudentAttendance(
+        //     data['info']["id"]!,
+        //     data['token'],
+        //   );
+        // }
         await prefs.setString(
           "two_factor_expires_at",
           data['info']['two_factor_expires_at'].toString(),
