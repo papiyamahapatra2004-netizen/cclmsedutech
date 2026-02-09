@@ -31,7 +31,11 @@ class NetworkController extends GetxController {
 
       if (!_dialogOpen) {
         _dialogOpen = true;
-        Get.dialog(const NetworkLostScreen(), barrierDismissible: false);
+        Get.dialog(
+          const NetworkLostScreen(),
+          barrierDismissible: false,
+          useSafeArea: false,
+        );
       }
     } else {
       isConnected.value = true;
