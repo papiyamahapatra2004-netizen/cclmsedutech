@@ -666,7 +666,6 @@
 import 'dart:developer';
 
 import 'package:edutech/Student/Model/Attendance.dart';
-import 'package:edutech/Student/Controller/studentResultController.dart';
 import 'package:edutech/core/Attendance_data.dart';
 import 'package:edutech/core/User_data.dart';
 import 'package:edutech/url.dart';
@@ -756,12 +755,6 @@ class _AttendanceviewState extends State<Attendanceview> {
 
   DateTime _focusedDay = DateTime.now();
   DateTime? _selectedDay;
-  @override
-  void initState() {
-    // TODO: implement initState
-    Studentresultcontroller.getStudentResult();
-    super.initState();
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -773,7 +766,6 @@ class _AttendanceviewState extends State<Attendanceview> {
             children: [
               _topBar(),
               _summaryCards(),
-              SizedBox(height: 20),
               _calendarCard(),
               // _reasonSubmissionAndHistory(),
               // _historyHeader(),
