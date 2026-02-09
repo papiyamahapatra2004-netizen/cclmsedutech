@@ -2,6 +2,7 @@ import 'dart:developer';
 
 import 'package:edutech/Batch/View/BatchAllViewStudent.dart';
 import 'package:edutech/Course/View/CourseDashboard.dart';
+import 'package:edutech/Student/Controller/AttendanceController.dart';
 import 'package:edutech/Student/Controller/examController.dart';
 import 'package:edutech/Student/View/AttendanceView.dart';
 import 'package:edutech/Student/View/PaymentDetails.dart';
@@ -31,6 +32,8 @@ class StudentDashboard extends StatefulWidget {
 
 class _StudentDashboardState extends State<StudentDashboard> {
   final getx = Get.find<GetController>();
+  bool isLoading = true;
+  dynamic attendanceData;
 
   @override
   void initState() {
@@ -38,6 +41,7 @@ class _StudentDashboardState extends State<StudentDashboard> {
     // Fetch Exam Data
     if (UserData.user != null) {
       ExamController.getExamData(UserData.user!.id, UserData.token);
+      loadAttendance();
     }
 
     // 2FA Check Logic
@@ -48,6 +52,23 @@ class _StudentDashboardState extends State<StudentDashboard> {
         _showEnable2FADialog(context);
       }
     });
+  }
+
+  Future<void> loadAttendance() async {
+    try {
+      attendanceData = await AttendanceController.fetchStudentAttendance(
+        UserData.user!.id.toInt(),
+        UserData.token.toString(),
+      );
+    } catch (e) {
+      debugPrint('Attendance error: $e');
+    } finally {
+      if (mounted) {
+        setState(() {
+          isLoading = false;
+        });
+      }
+    }
   }
 
   // --- 2FA Logic ---
@@ -202,6 +223,15 @@ class _StudentDashboardState extends State<StudentDashboard> {
 
   @override
   Widget build(BuildContext context) {
+    if (isLoading || AttendanceData.userAttendance == null) {
+      return const Scaffold(
+        body: Center(
+          child: CircularProgressIndicator(
+            color: Color.fromARGB(255, 164, 250, 167),
+          ),
+        ),
+      );
+    }
     final theme = Theme.of(context).colorScheme;
     final theoryData = filterTheory(UserData.user!.scheduleTime);
     final labData = filterLab(UserData.user!.scheduleTime);
@@ -323,8 +353,7 @@ class _StudentDashboardState extends State<StudentDashboard> {
                           backgroundColor: const Color(0xFF8CF400),
                           child: CircleAvatar(
                             radius: 27,
-                            backgroundImage:
-                                UserData.user!.image == "no image"
+                            backgroundImage: UserData.user!.image == "no image"
                                 ? const AssetImage(
                                     "Assets/images/defaultProfileImg.png",
                                   )
@@ -389,7 +418,9 @@ class _StudentDashboardState extends State<StudentDashboard> {
                     child: _buildStatCard(
                       context,
                       "ATTENDANCE",
-                      "0%",
+                      AttendanceData.userAttendance == null
+                          ? "0%"
+                          : "${AttendanceData.userAttendance!.batchAttendancePercentage}%",
                       Colors.green,
                       Icons.calendar_month,
                     ),

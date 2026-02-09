@@ -71,16 +71,16 @@ class SplashScreenController {
       /// =============================
       /// ATTENDANCE SAVE
       /// =============================
-      if (data['attendance'] != null) {
-        AttendanceData.userAttendance = AttendanceModel.fromJson(
-          data['attendance'],
-        );
+      // if (data['attendance'] != null) {
+      //   AttendanceData.userAttendance = AttendanceModel.fromJson(
+      //     data['attendance'],
+      //   );
 
-        await prefs.setString(
-          "attendence_info",
-          jsonEncode(data['attendance']),
-        );
-      }
+      //   await prefs.setString(
+      //     "attendence_info",
+      //     jsonEncode(data['attendance']),
+      //   );
+      // }
 
       /// =============================
       /// NAVIGATE DASHBOARD
