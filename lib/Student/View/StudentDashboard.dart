@@ -4,6 +4,7 @@ import 'package:edutech/Batch/View/BatchAllViewStudent.dart';
 import 'package:edutech/Course/View/CourseDashboard.dart';
 import 'package:edutech/Student/Controller/AttendanceController.dart';
 import 'package:edutech/Student/Controller/examController.dart';
+import 'package:edutech/Student/Controller/studentResultController.dart';
 import 'package:edutech/Student/View/AttendanceView.dart';
 import 'package:edutech/Student/View/PaymentDetails.dart';
 import 'package:edutech/Student/View/StudentProfile.dart';
@@ -37,6 +38,7 @@ class _StudentDashboardState extends State<StudentDashboard> {
 
   @override
   void initState() {
+    Studentresultcontroller.getStudentResult();
     super.initState();
     // Fetch Exam Data
     if (UserData.user != null) {
@@ -189,7 +191,7 @@ class _StudentDashboardState extends State<StudentDashboard> {
                 fontSize: 16,
               ),
             ),
-            actionsPadding: EdgeInsets.symmetric(horizontal: 20, vertical: 15),
+            // actionsPadding: EdgeInsets.symmetric(horizontal: 20, vertical: 15),
             actions: [
               TextButton(
                 onPressed: () => Navigator.of(context).pop(false),
@@ -202,7 +204,7 @@ class _StudentDashboardState extends State<StudentDashboard> {
                   ),
                 ),
               ),
-              SizedBox(width: 60),
+              SizedBox(width: 10),
               ElevatedButton(
                 onPressed: () => Navigator.of(context).pop(true),
                 style: ElevatedButton.styleFrom(
@@ -427,7 +429,8 @@ class _StudentDashboardState extends State<StudentDashboard> {
                   const SizedBox(width: 14),
                   Expanded(
                     child:
-                        Studentresultdata
+                        Studentresultdata.studentResult == null ||
+                            Studentresultdata
                                     .studentResult!
                                     .overall["overall_percentage"] ==
                                 null ||
@@ -446,7 +449,7 @@ class _StudentDashboardState extends State<StudentDashboard> {
                         : _buildStatCard(
                             context,
                             "INTERNAL MARKS",
-                            "${Studentresultdata.studentResult!.overall["overall_percentage"].toString()}%",
+                            "${Studentresultdata.studentResult!.overall["overall_percentage"]}%",
                             Colors.orange,
                             Icons.bar_chart,
                             false,
