@@ -278,21 +278,7 @@ class _AllBatchesPageState extends State<AllBatchesPage> {
                                         CrossAxisAlignment.start,
                                     children: [
                                       Text(
-                                        batchData
-                                                        .currentBatchLearning
-                                                        .course
-                                                        .title !=
-                                                    null &&
-                                                batchData
-                                                    .currentBatchLearning
-                                                    .course
-                                                    .title!
-                                                    .isNotEmpty
-                                            ? batchData
-                                                  .currentBatchLearning
-                                                  .course
-                                                  .title
-                                            : UserData.user!.courseName,
+                                        UserData.user!.courseName,
                                         style: TextStyle(
                                           fontSize: 18,
                                           fontWeight: FontWeight.w700,
