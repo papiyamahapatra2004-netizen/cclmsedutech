@@ -5,6 +5,7 @@ import 'package:edutech/Course/View/CourseDetailsPage.dart';
 import 'package:edutech/Course/controller/courseController.dart';
 import 'package:edutech/Course/model/courseModel.dart';
 import 'package:edutech/Student/Controller/lmsController.dart';
+import 'package:edutech/util/Theme.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -438,6 +439,7 @@ class _LmsviewState extends State<Lmsview> {
       decoration: BoxDecoration(
         color: Theme.of(context).colorScheme.primaryContainer,
         borderRadius: BorderRadius.circular(18),
+        boxShadow: Appcolor.boxShadow,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -496,8 +498,9 @@ class _LmsviewState extends State<Lmsview> {
       child: Container(
         padding: const EdgeInsets.all(18),
         decoration: BoxDecoration(
-          color: const Color(0xFF0A1D3A),
+          color: colorScheme.primaryContainer,
           borderRadius: BorderRadius.circular(18),
+          boxShadow: Appcolor.boxShadow,
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -507,7 +510,7 @@ class _LmsviewState extends State<Lmsview> {
               style: GoogleFonts.inter(
                 fontSize: 12,
                 letterSpacing: 0.6,
-                color: Colors.white,
+                color: colorScheme.onTertiary,
               ),
             ),
             const SizedBox(height: 12),
@@ -519,17 +522,13 @@ class _LmsviewState extends State<Lmsview> {
                   style: GoogleFonts.inter(
                     fontSize: 28,
                     fontWeight: FontWeight.w700,
-                    color: const Color(0xFFD6FF4B),
+                    color: Colors.blue,
                   ),
                 ),
-                Icon(icon, color: const Color(0xFFD6FF4B)),
+                Icon(icon, color: Colors.blue),
               ],
             ),
             const SizedBox(height: 6),
-            Text(
-              subtitle,
-              style: GoogleFonts.inter(fontSize: 12, color: colorScheme.scrim),
-            ),
           ],
         ),
       ),

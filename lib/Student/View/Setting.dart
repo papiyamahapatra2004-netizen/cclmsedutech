@@ -6,6 +6,7 @@ import 'package:edutech/Student/widget/otpDialog.dart';
 import 'package:edutech/core/User_data.dart';
 import 'package:edutech/getController/getxController.dart';
 import 'package:edutech/url.dart';
+import 'package:edutech/util/Theme.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:package_info_plus/package_info_plus.dart';
@@ -173,6 +174,7 @@ class _SettingState extends State<Setting> {
                     decoration: BoxDecoration(
                       color: colorScheme.primaryContainer,
                       borderRadius: BorderRadius.circular(20),
+                      boxShadow: Appcolor.boxShadow,
                     ),
                     child: Column(
                       children: [
@@ -339,8 +341,8 @@ class _SettingState extends State<Setting> {
                   //     color: colorScheme.onTertiary,
                   //   ),
                   // ),
-                  Obx(()=>
-                   SettingsTile(
+                  Obx(
+                    () => SettingsTile(
                       icon: Icons.info_outline,
                       title: "Platform Version",
                       subtitle: "V${controller.appVersion.value.toString()}",
@@ -352,7 +354,7 @@ class _SettingState extends State<Setting> {
                     },
                     child: SettingsTile(
                       icon: Icons.group,
-                      title: "Devlopers",
+                      title: "Team",
                       subtitle: "BCA 24 Boys",
                     ),
                   ),
@@ -472,6 +474,7 @@ class SettingsTile extends StatelessWidget {
       decoration: BoxDecoration(
         color: colorScheme.primaryContainer,
         borderRadius: BorderRadius.circular(14),
+        boxShadow: Appcolor.boxShadow,
       ),
       child: Row(
         children: [

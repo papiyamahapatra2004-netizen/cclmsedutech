@@ -7,6 +7,7 @@ import 'package:edutech/Course/model/courseModel.dart';
 import 'package:edutech/core/User_data.dart';
 import 'package:edutech/getController/getxController.dart';
 import 'package:edutech/url.dart';
+import 'package:edutech/util/Theme.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -51,9 +52,7 @@ class _CourseDashboardState extends State<CourseDashboard> {
     });
   }
 
-  void showdata() {
-    log(all_courses.length.toString());
-  }
+ 
 
   // void openCourseSearchDialog() {
   //   Get.dialog(
@@ -309,8 +308,11 @@ class _CourseDashboardState extends State<CourseDashboard> {
       itemCount: courseController.filteredSearchList.length,
       itemBuilder: (context, index) {
         final item = courseController.filteredSearchList[index];
-        return Card(
-          color: Theme.of(context).colorScheme.primaryContainer,
+        return Container(
+          decoration: BoxDecoration(
+            color: Theme.of(context).colorScheme.primaryContainer,
+            boxShadow: Appcolor.boxShadow,
+          ),
           margin: const EdgeInsets.symmetric(vertical: 8),
           child: ListTile(
             leading: Icon(Icons.play_lesson_outlined, color: Colors.green),
@@ -595,6 +597,7 @@ class _CourseDashboardState extends State<CourseDashboard> {
       decoration: BoxDecoration(
         color: Theme.of(context).colorScheme.primaryContainer,
         borderRadius: BorderRadius.circular(18),
+        boxShadow: Appcolor.boxShadow,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,

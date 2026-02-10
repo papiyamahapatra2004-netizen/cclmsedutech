@@ -17,6 +17,7 @@ import 'package:edutech/core/Attendance_data.dart';
 import 'package:edutech/core/User_data.dart';
 import 'package:edutech/getController/getxController.dart';
 import 'package:edutech/url.dart';
+import 'package:edutech/util/Theme.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
@@ -348,19 +349,27 @@ class _StudentDashboardState extends State<StudentDashboard> {
                     Stack(
                       alignment: Alignment.bottomRight,
                       children: [
-                        CircleAvatar(
-                          radius: 30,
-                          backgroundColor: const Color(0xFF8CF400),
+                        Container(
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(300),
+                            boxShadow: Appcolor.boxShadow,
+                          ),
                           child: CircleAvatar(
-                            radius: 27,
-                            backgroundImage: UserData.user!.image == "no image"
-                                ? const AssetImage(
-                                    "Assets/images/defaultProfileImg.png",
-                                  )
-                                : NetworkImage(
-                                        "$studentimageurl${UserData.user!.image}",
-                                      )
-                                      as ImageProvider,
+                            radius: 30,
+
+                            backgroundColor: const Color(0xFF8CF400),
+                            child: CircleAvatar(
+                              radius: 27,
+                              backgroundImage:
+                                  UserData.user!.image == "no image"
+                                  ? const AssetImage(
+                                      "Assets/images/defaultProfileImg.png",
+                                    )
+                                  : NetworkImage(
+                                          "$studentimageurl${UserData.user!.image}",
+                                        )
+                                        as ImageProvider,
+                            ),
                           ),
                         ),
                         const CircleAvatar(
@@ -458,13 +467,19 @@ class _StudentDashboardState extends State<StudentDashboard> {
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        CircleAvatar(
-                          radius: 30,
-                          backgroundColor: theme.primaryContainer,
-                          child: Icon(
-                            item['icon'] as IconData,
-                            color: item['color'] as Color,
-                            size: 27,
+                        Container(
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(300),
+                            boxShadow: Appcolor.boxShadow,
+                          ),
+                          child: CircleAvatar(
+                            radius: 30,
+                            backgroundColor: theme.primaryContainer,
+                            child: Icon(
+                              item['icon'] as IconData,
+                              color: item['color'] as Color,
+                              size: 27,
+                            ),
                           ),
                         ),
                         const SizedBox(height: 6),
@@ -578,6 +593,7 @@ class _StudentDashboardState extends State<StudentDashboard> {
                           decoration: BoxDecoration(
                             color: theme.primaryContainer,
                             borderRadius: BorderRadius.circular(16),
+                            boxShadow: Appcolor.boxShadow,
                           ),
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
@@ -660,6 +676,7 @@ class _StudentDashboardState extends State<StudentDashboard> {
       decoration: BoxDecoration(
         color: theme.primaryContainer,
         borderRadius: BorderRadius.circular(16),
+        boxShadow: Appcolor.boxShadow,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -701,6 +718,7 @@ class _StudentDashboardState extends State<StudentDashboard> {
       decoration: BoxDecoration(
         color: theme.primaryContainer,
         borderRadius: BorderRadius.circular(14),
+        boxShadow: Appcolor.boxShadow,
       ),
       child: Row(
         children: [

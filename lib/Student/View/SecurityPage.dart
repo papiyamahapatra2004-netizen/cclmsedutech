@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:developer';
 
 import 'package:edutech/Student/Controller/settingsScreenController.dart';
@@ -9,6 +10,7 @@ import 'package:edutech/Student/widget/snakebar.dart';
 import 'package:edutech/biometric_service.dart';
 import 'package:edutech/core/User_data.dart';
 import 'package:edutech/getController/getxController.dart';
+import 'package:edutech/util/Theme.dart';
 import 'package:flutter/material.dart';
 import 'package:geocoding/geocoding.dart';
 import 'package:get/get.dart';
@@ -81,8 +83,9 @@ class _SecuritypageState extends State<Securitypage> {
             icon: Icons.check,
           );
         } else {
-          setState(() => biometricEnabled = false);
-          _saveBiometricState(false);
+          // setState(() => biometricEnabled = false);
+          Get.back();
+          // _saveBiometricState(false);
           getx.privacyPercentage.value -= 50;
           showCustomSnackbar(
             title: "Authentication Failed",
@@ -90,6 +93,7 @@ class _SecuritypageState extends State<Securitypage> {
             backgroundColor: Colors.redAccent,
             icon: Icons.error,
           );
+          await Future.delayed(Duration(milliseconds: 700));
           Get.back();
         }
       }
@@ -141,9 +145,15 @@ class _SecuritypageState extends State<Securitypage> {
         actions: [
           Padding(
             padding: EdgeInsets.only(right: 16),
-            child: CircleAvatar(
-              backgroundColor: colorScheme.primaryContainer,
-              child: Icon(Icons.verified_user, color: colorScheme.onTertiary),
+            child: Container(
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(300),
+                boxShadow: Appcolor.boxShadow,
+              ),
+              child: CircleAvatar(
+                backgroundColor: colorScheme.primaryContainer,
+                child: Icon(Icons.verified_user, color: colorScheme.onTertiary),
+              ),
             ),
           ),
         ],
@@ -445,13 +455,7 @@ class _SecuritypageState extends State<Securitypage> {
       color: colorScheme.primaryContainer,
       // color: Colors.white,
       borderRadius: BorderRadius.circular(20),
-      boxShadow: [
-        BoxShadow(
-          color: Colors.black.withOpacity(0.05),
-          blurRadius: 10,
-          offset: const Offset(0, 6),
-        ),
-      ],
+      boxShadow: Appcolor.boxShadow,
     );
   }
 
@@ -568,6 +572,7 @@ class _SecuritypageState extends State<Securitypage> {
       decoration: BoxDecoration(
         color: Theme.of(context).colorScheme.primaryContainer,
         borderRadius: BorderRadius.circular(15),
+        boxShadow: Appcolor.boxShadow,
       ),
       child: Row(
         children: [

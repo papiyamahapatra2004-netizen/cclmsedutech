@@ -3,6 +3,7 @@ import 'package:edutech/Course/controller/courseController.dart';
 import 'package:edutech/Course/model/courseModel.dart';
 import 'package:edutech/core/User_data.dart';
 import 'package:edutech/url.dart';
+import 'package:edutech/util/Theme.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -164,7 +165,7 @@ class _SyllabusViewState extends State<SyllabusView> {
             ? cardColor
             : Theme.of(context).colorScheme.primaryContainer,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: Colors.greenAccent.withOpacity(0.3)),
+        boxShadow: Appcolor.boxShadow,
       ),
       child: Row(
         children: [

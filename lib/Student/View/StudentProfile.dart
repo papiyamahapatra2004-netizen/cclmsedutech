@@ -1,6 +1,7 @@
 import 'package:edutech/Student/widget/examScreenWiget/examScreenWidgets.dart';
 import 'package:edutech/core/User_data.dart';
 import 'package:edutech/url.dart';
+import 'package:edutech/util/Theme.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get_state_manager/src/rx_flutter/rx_obx_widget.dart';
@@ -44,6 +45,7 @@ class _StudentprofileState extends State<Studentprofile> {
               decoration: BoxDecoration(
                 color: colorScheme.primaryContainer,
                 borderRadius: BorderRadius.circular(20),
+                boxShadow: Appcolor.boxShadow,
               ),
               child: Column(
                 children: [
@@ -53,9 +55,10 @@ class _StudentprofileState extends State<Studentprofile> {
                     children: [
                       Container(
                         padding: const EdgeInsets.all(4),
-                        decoration: const BoxDecoration(
+                        decoration: BoxDecoration(
                           shape: BoxShape.circle,
                           color: Color(0xFF22C55E),
+                          boxShadow: Appcolor.boxShadow,
                         ),
                         child: CircleAvatar(
                           radius: 52,
@@ -143,12 +146,12 @@ class _StudentprofileState extends State<Studentprofile> {
                     width: 42,
                     height: 42,
                     decoration: BoxDecoration(
-                      color: const Color(0xFFE9FFD4),
+                      color: const Color.fromARGB(204, 179, 213, 147),
                       borderRadius: BorderRadius.circular(12),
                     ),
                     child: const Icon(
                       Icons.verified_user,
-                      color: Color(0xFF6AD100),
+                      color: Color(0xFF22C55E),
                     ),
                   ),
                   const SizedBox(width: 14),
@@ -349,6 +352,7 @@ class _StudentprofileState extends State<Studentprofile> {
             ? Theme.of(context).colorScheme.primaryContainer
             : const Color(0xFFF5FFE8),
         borderRadius: BorderRadius.circular(20),
+        boxShadow: Appcolor.boxShadow,
       ),
       child: child,
     );
@@ -370,9 +374,7 @@ class _StudentprofileState extends State<Studentprofile> {
       decoration: BoxDecoration(
         color: colorScheme.primaryContainer,
         borderRadius: BorderRadius.circular(20),
-        boxShadow: [
-          BoxShadow(color: Colors.black.withOpacity(0.04), blurRadius: 10),
-        ],
+        boxShadow: Appcolor.boxShadow,
       ),
       child: Row(
         children: [
@@ -442,7 +444,7 @@ class _StudentprofileState extends State<Studentprofile> {
 }
 
 bool isExpired(String dateTime) {
-   if(dateTime.isEmpty || dateTime == "") return true;
+  if (dateTime.isEmpty || dateTime == "") return true;
   DateTime expiry = DateTime.parse(dateTime.replaceAll(' ', 'T'));
   DateTime now = DateTime.now();
   return now.isAfter(expiry);

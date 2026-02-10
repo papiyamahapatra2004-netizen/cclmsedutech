@@ -1,6 +1,16 @@
 import 'package:flutter/material.dart';
 
 class Appcolor {
+  static List<BoxShadow> boxShadow = [
+    BoxShadow(
+      color: const Color.fromARGB(186, 0, 0, 0).withOpacity(0.1),
+      blurRadius: 3,
+      offset: const Offset(
+        0,
+        0,
+      ), 
+    ),
+  ];
   static const ColorScheme light = ColorScheme(
     brightness: Brightness.light,
     primary: Color.fromARGB(

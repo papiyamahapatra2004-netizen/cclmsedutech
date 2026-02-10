@@ -5,6 +5,7 @@ import 'package:edutech/Student/View/qrCodeDisplay.dart';
 import 'package:edutech/core/User_data.dart';
 import 'package:edutech/getController/getxController.dart';
 import 'package:edutech/url.dart';
+import 'package:edutech/util/Theme.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -226,7 +227,8 @@ class _PaymentdetailsState extends State<Paymentdetails> {
       height: 50,
       decoration: BoxDecoration(
         color: Theme.of(context).colorScheme.primaryContainer,
-        borderRadius: BorderRadius.circular(30),
+        borderRadius: BorderRadius.circular(10),
+        boxShadow: Appcolor.boxShadow,
       ),
       child: Row(
         children: [
@@ -289,6 +291,7 @@ class _PaymentdetailsState extends State<Paymentdetails> {
                   ],
                 )
               : LinearGradient(colors: [Color(0xFF0B1F44), Color(0xFF102B5E)]),
+          boxShadow: Appcolor.boxShadow,
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -503,6 +506,7 @@ class _PaymentdetailsState extends State<Paymentdetails> {
       decoration: BoxDecoration(
         color: Theme.of(context).colorScheme.primaryContainer,
         borderRadius: BorderRadius.circular(18),
+        boxShadow: Appcolor.boxShadow,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -565,7 +569,6 @@ class _PaymentdetailsState extends State<Paymentdetails> {
                   color: Theme.of(context).colorScheme.onTertiary,
                 ),
                 onPressed: () async {
-                 
                   await ReceiptController().fetchReceiptAndSave(id);
                 },
               ),
@@ -576,4 +579,3 @@ class _PaymentdetailsState extends State<Paymentdetails> {
     );
   }
 }
-

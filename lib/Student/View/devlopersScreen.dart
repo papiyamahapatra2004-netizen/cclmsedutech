@@ -22,7 +22,6 @@ class _DevelopersTeamScreenState extends State<DevelopersTeamScreen>
       const SystemUiOverlayStyle(
         statusBarColor: Colors.transparent,
         statusBarIconBrightness: Brightness.light,
-        statusBarBrightness: Brightness.dark,
       ),
     );
     _headerController = AnimationController(
@@ -51,34 +50,67 @@ class _DevelopersTeamScreenState extends State<DevelopersTeamScreen>
 
   final List<Map<String, String>> developers = [
     {
+      'name': 'Abhranil Mandal',
+      'role': 'Project Co-ordinator',
+      'image': 'Assets/images/hodSir.png',
+      'bio':
+          'A Project Co-ordinator ensures smooth project execution by managing tasks, timelines, and team communication. They support developers and stakeholders to deliver the project efficiently and on time.',
+    },
+    {
+      'name': 'Sanjay Jana',
+      'role': 'API Programmer',
+      'image': 'Assets/images/sanjaySir.png',
+      'bio':
+          'An API Programmer designs, develops, and maintains APIs to enable seamless communication between applications and services. They ensure secure data exchange, performance optimization, and smooth backend integration.',
+    },
+    {
+      'name': 'Papiya Mahapatra',
+      'role': 'Team Leader & Programmer',
+      'image': 'Assets/images/papiyaMaam.png',
+      'bio':
+          'A Team Leader & Programmer guides the development team, assigns tasks, and ensures project goals are met on time. They also write and maintain code, solve technical challenges, and support the team in delivering high-quality software.',
+    },
+    {
       'name': 'Pritam Mandal',
-      'role': 'Senior Flutter Developer',
-      'image': 'https://i.pravatar.cc/300?img=1',
-      'bio': 'Expert in Flutter, Firebase & scalable UI architecture.',
+      'role': 'Flutter Developer',
+      'image': 'Assets/images/pritam.png',
+      'bio':
+          'A Flutter Developer builds and maintains cross-platform mobile applications using Flutter and Dart. They focus on creating responsive UI, integrating APIs, and ensuring smooth performance across Android and iOS devices.',
     },
     {
-      'name': 'Rahul Sharma',
-      'role': 'Node.js Backend Engineer',
-      'image': 'https://i.pravatar.cc/300?img=2',
-      'bio': 'Builds APIs & microservices using Node & MongoDB.',
+      'name': 'Gourab Giri',
+      'role': 'Flutter Developer',
+      'image': 'Assets/images/gourab.png',
+      'bio':
+          'A Flutter Developer builds and maintains cross-platform mobile applications using Flutter and Dart. They focus on creating responsive UI, integrating APIs, and ensuring smooth performance across Android and iOS devices.',
     },
     {
-      'name': 'Ankit Verma',
-      'role': 'UI/UX Designer',
-      'image': 'https://i.pravatar.cc/300?img=3',
-      'bio': 'Creates modern mobile-first experiences & motion UI.',
+      'name': 'Chandan Das',
+      'role': 'Flutter Developer',
+      'image': 'Assets/images/chandan.png',
+      'bio':
+          'A Flutter Developer builds and maintains cross-platform mobile applications using Flutter and Dart. They focus on creating responsive UI, integrating APIs, and ensuring smooth performance across Android and iOS devices.',
     },
     {
-      'name': 'Sneha Roy',
-      'role': 'Frontend Engineer',
-      'image': 'https://i.pravatar.cc/300?img=4',
-      'bio': 'React, animations, performance optimization specialist.',
+      'name': 'Abhinandan Gayen',
+      'role': 'Flutter Developer',
+      'image': 'Assets/images/abhinandan.png',
+      'bio':
+          'A Flutter Developer builds and maintains cross-platform mobile applications using Flutter and Dart. They focus on creating responsive UI, integrating APIs, and ensuring smooth performance across Android and iOS devices.',
     },
     {
-      'name': 'Aman Gupta',
-      'role': 'DevOps Engineer',
-      'image': 'https://i.pravatar.cc/300?img=5',
-      'bio': 'CI/CD pipelines, AWS infrastructure, deployment expert.',
+      'name': 'Madhab Shit',
+      'role': 'Flutter Developer',
+      'image': 'Assets/images/madhab.png',
+      'bio':
+          'A Flutter Developer builds and maintains cross-platform mobile applications using Flutter and Dart. They focus on creating responsive UI, integrating APIs, and ensuring smooth performance across Android and iOS devices.',
+    },
+    {
+      'name': 'Sudip Shit',
+      'role': 'Flutter Developer',
+      'image': 'Assets/images/sudip.png',
+      'bio':
+          'A Flutter Developer builds and maintains cross-platform mobile applications using Flutter and Dart. They focus on creating responsive UI, integrating APIs, and ensuring smooth performance across Android and iOS devices.',
     },
   ];
 
@@ -90,44 +122,32 @@ class _DevelopersTeamScreenState extends State<DevelopersTeamScreen>
         slivers: [
           SliverAppBar(
             expandedHeight: 220,
-            floating: false,
             pinned: true,
-            elevation: 0,
-            backgroundColor: theme.primaryContainer,
+            backgroundColor: const Color(0xFF0F172A),
             flexibleSpace: FlexibleSpaceBar(
               background: Stack(
                 fit: StackFit.expand,
                 children: [
-                  Container(
-                    decoration: const BoxDecoration(
-                      gradient: LinearGradient(
-                        colors: [Color(0xFF0F172A), Color(0xFF020617)],
-                        begin: Alignment.topLeft,
-                        end: Alignment.bottomRight,
-                      ),
-                    ),
-                  ),
+                  Image.asset("Assets/images/teamImg.jpeg", fit: BoxFit.cover),
+                  Container(color: Colors.black.withOpacity(0.6)),
                   FadeTransition(
                     opacity: _headerFade,
                     child: SlideTransition(
                       position: _headerSlide,
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          SizedBox(height: 50),
+                        children: const [
+                          SizedBox(height: 40),
                           Text(
-                            'Our Developers',
+                            'Team Members',
                             style: TextStyle(
-                              
                               color: Colors.white,
                               fontSize: 28,
                               fontWeight: FontWeight.bold,
-                              letterSpacing: 1.2,
                             ),
                           ),
-                          SizedBox(height: 10),
                           Text(
-                            'Meet the people building this product',
+                            'Meet the Team members',
                             style: TextStyle(
                               color: Colors.white60,
                               fontSize: 14,
@@ -141,19 +161,18 @@ class _DevelopersTeamScreenState extends State<DevelopersTeamScreen>
               ),
             ),
           ),
-
           SliverPadding(
             padding: const EdgeInsets.all(16),
             sliver: SliverList(
               delegate: SliverChildBuilderDelegate((context, index) {
-                final dev = developers[index];
-
                 return AnimationConfiguration.staggeredList(
                   position: index,
                   duration: const Duration(milliseconds: 600),
                   child: SlideAnimation(
-                    verticalOffset: 80,
-                    child: FadeInAnimation(child: _modernDeveloperCard(dev)),
+                    verticalOffset: 50.0,
+                    child: FadeInAnimation(
+                      child: _modernDeveloperCard(developers[index]),
+                    ),
                   ),
                 );
               }, childCount: developers.length),
@@ -165,51 +184,47 @@ class _DevelopersTeamScreenState extends State<DevelopersTeamScreen>
   }
 
   Widget _modernDeveloperCard(Map<String, String> dev) {
+    // Generate a unique tag per developer to fix the Hero error
+    final String uniqueHeroTag = "${dev['image']}_${dev['name']}";
+    final theme = Theme.of(context).colorScheme;
+
     return GestureDetector(
       onTap: () {
         Navigator.push(
           context,
           PageRouteBuilder(
-            transitionDuration: const Duration(milliseconds: 700),
-            pageBuilder: (_, __, ___) => DeveloperDetailsPage(dev: dev),
+            transitionDuration: const Duration(milliseconds: 600),
+            pageBuilder: (_, __, ___) =>
+                DeveloperDetailsPage(dev: dev, heroTag: uniqueHeroTag),
           ),
         );
       },
       child: Container(
-        margin: const EdgeInsets.only(bottom: 20),
+        margin: const EdgeInsets.only(bottom: 15),
         padding: const EdgeInsets.all(18),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(24),
-          gradient: const LinearGradient(
-            colors: [Color(0xFF0F172A), Color(0xFF111827)],
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-          ),
+          color: theme.primaryContainer,
           boxShadow: [
             BoxShadow(
-              blurRadius: 20,
-              offset: const Offset(0, 10),
-              color: Colors.black.withOpacity(0.4),
+              color: Colors.black.withOpacity(0.2),
+              blurRadius: 3,
+              offset: const Offset(0, 0),
             ),
           ],
         ),
         child: Row(
           children: [
             Hero(
-              tag: dev['image']!,
+              tag: uniqueHeroTag,
               child: Container(
                 decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  boxShadow: [
-                    BoxShadow(
-                      blurRadius: 20,
-                      color: Colors.blue.withOpacity(0.3),
-                    ),
-                  ],
+                  border: Border.all(color: Colors.blue),
+                  borderRadius: BorderRadius.circular(300),
                 ),
                 child: CircleAvatar(
                   radius: 34,
-                  backgroundImage: NetworkImage(dev['image']!),
+                  backgroundImage: AssetImage(dev['image']!),
                 ),
               ),
             ),
@@ -220,31 +235,26 @@ class _DevelopersTeamScreenState extends State<DevelopersTeamScreen>
                 children: [
                   Text(
                     dev['name']!,
-                    style: const TextStyle(
-                      color: Colors.white,
+                    style: TextStyle(
+                      color: theme.onTertiary,
                       fontWeight: FontWeight.bold,
                       fontSize: 18,
                     ),
                   ),
-                  const SizedBox(height: 6),
                   Text(
                     dev['role']!,
-                    style: const TextStyle(color: Colors.white60, fontSize: 14),
-                  ),
-                  const SizedBox(height: 10),
-                  Text(
-                    dev['bio']!,
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(color: Colors.white38, fontSize: 12),
+                    style: const TextStyle(
+                      color: Colors.blueAccent,
+                      fontSize: 14,
+                    ),
                   ),
                 ],
               ),
             ),
             const Icon(
-              Icons.arrow_forward_ios_rounded,
-              color: Colors.white54,
-              size: 18,
+              Icons.arrow_forward_ios,
+              color: Colors.white24,
+              size: 16,
             ),
           ],
         ),
@@ -255,68 +265,80 @@ class _DevelopersTeamScreenState extends State<DevelopersTeamScreen>
 
 class DeveloperDetailsPage extends StatelessWidget {
   final Map<String, String> dev;
-  const DeveloperDetailsPage({super.key, required this.dev});
+  final String heroTag;
+
+  const DeveloperDetailsPage({
+    super.key,
+    required this.dev,
+    required this.heroTag,
+  });
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context).colorScheme;
     return Scaffold(
-      backgroundColor: const Color(0xFF020617),
-      body: Stack(
-        children: [
-          Container(
-            decoration: const BoxDecoration(
-              gradient: LinearGradient(
-                colors: [Color(0xFF020617), Color(0xFF0F172A)],
-                begin: Alignment.topCenter,
-                end: Alignment.bottomCenter,
+      appBar: AppBar(
+        backgroundColor: Colors.transparent,
+        elevation: 0,
+        leading: IconButton(
+          icon: Icon(Icons.arrow_back, color: theme.onTertiary),
+          onPressed: () => Navigator.pop(context),
+        ),
+      ),
+      body: Center(
+        child: Column(
+          children: [
+            // const SizedBox(height: 20),
+            Hero(
+              tag: heroTag,
+              child: Padding(
+                padding: const EdgeInsets.all(50.0),
+                child: Container(
+                  decoration: BoxDecoration(
+                    border: Border.all(color: Colors.blue),
+                    borderRadius: BorderRadius.circular(300),
+                  ),
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(300),
+                    child: AspectRatio(
+                      aspectRatio: 900 / 900,
+                      child: Image.asset(
+                        dev['image']!,
+                        fit: BoxFit.cover,
+                        alignment: Alignment.topCenter,
+                      ),
+                    ),
+                  ),
+                ),
               ),
             ),
-          ),
-          SafeArea(
-            child: Column(
-              children: [
-                Align(
-                  alignment: Alignment.topLeft,
-                  child: IconButton(
-                    icon: const Icon(Icons.arrow_back, color: Colors.white),
-                    onPressed: () => Navigator.pop(context),
-                  ),
-                ),
-                const SizedBox(height: 20),
-                Hero(
-                  tag: dev['image']!,
-                  child: CircleAvatar(
-                    radius: 60,
-                    backgroundImage: NetworkImage(dev['image']!),
-                  ),
-                ),
-                const SizedBox(height: 20),
-                Text(
-                  dev['name']!,
-                  style: const TextStyle(
-                    color: Colors.white,
-                    fontSize: 24,
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
-                const SizedBox(height: 8),
-                Text(
-                  dev['role']!,
-                  style: const TextStyle(color: Colors.white60, fontSize: 16),
-                ),
-                const SizedBox(height: 20),
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 24),
-                  child: Text(
-                    dev['bio']!,
-                    textAlign: TextAlign.center,
-                    style: const TextStyle(color: Colors.white38, fontSize: 14),
-                  ),
-                ),
-              ],
+
+            const SizedBox(height: 24),
+            Text(
+              dev['name']!,
+              style: TextStyle(
+                color: theme.onTertiary,
+                fontSize: 26,
+                fontWeight: FontWeight.bold,
+              ),
             ),
-          ),
-        ],
+            Text(
+              dev['role']!,
+              style: const TextStyle(color: Colors.blueAccent, fontSize: 18),
+            ),
+            const SizedBox(height: 20),
+            SingleChildScrollView(
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 40),
+                child: Text(
+                  dev['bio']!,
+                  textAlign: TextAlign.center,
+                  style: TextStyle(color: theme.onTertiary, fontSize: 16),
+                ),
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
