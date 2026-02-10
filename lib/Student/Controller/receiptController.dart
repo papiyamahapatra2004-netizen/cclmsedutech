@@ -3,36 +3,36 @@ import 'dart:io';
 import 'package:edutech/core/User_data.dart';
 import 'package:edutech/getController/getxController.dart';
 import 'package:edutech/url.dart';
-import 'package:get/instance_manager.dart';
-import 'package:get/route_manager.dart';
+import 'package:get/get.dart';
 import 'package:http/http.dart' as http;
+import 'package:open_file/open_file.dart';
 import 'package:path_provider/path_provider.dart';
-
 import 'package:flutter/material.dart';
-import 'package:flutter_pdfview/flutter_pdfview.dart';
-import 'package:share_plus/share_plus.dart';
 
 class ReceiptController {
   final GetController getx = Get.find<GetController>();
 
   Future<void> fetchReceiptAndSave(String id) async {
+    Get.dialog(
+      Center(
+        child: CircularProgressIndicator(
+          color: Theme.of(Get.context!).colorScheme.onTertiary,
+        ),
+      ),
+      barrierDismissible: false,
+    );
+
     try {
       final url = Uri.parse('${studenturl}fees/reciept');
-
-      Get.dialog(
-        Center(
-          child: CircularProgressIndicator(
-            color: Theme.of(Get.context!).colorScheme.onTertiary,
-          ),
-        ),
-        barrierDismissible: false,
-      );
 
       final response = await http.post(
         url,
         body: {'fees_id': id},
         headers: {'Authorization': 'Bearer ${UserData.token}'},
       );
+
+      // Always hide loading after response
+      Get.back();
 
       if (response.statusCode == 200) {
         final Map<String, dynamic> responseData = json.decode(response.body);
@@ -41,82 +41,67 @@ class ReceiptController {
         bool statusCheck = responseData['status'] ?? false;
 
         if (statusCheck && base64String.isNotEmpty) {
-          await openPdf(base64String, fileName);
+          await openPdfDio(base64String, fileName);
+        } else {
+          Get.snackbar(
+            "Error",
+            "Receipt not available.",
+            backgroundColor: Colors.red,
+            colorText: Colors.white,
+          );
         }
+      } else {
+        Get.snackbar(
+          "Error",
+          "Failed to fetch receipt.",
+          backgroundColor: Colors.red,
+          colorText: Colors.white,
+        );
       }
     } catch (e) {
-      print('Error: $e');
-      Get.snackbar("Error", "Could not fetch receipt");
+      Get.back(); // Close loading if error occurs
+      debugPrint('Error: $e');
+      Get.snackbar(
+        "Error",
+        "Could not fetch receipt.",
+        backgroundColor: Colors.red,
+        colorText: Colors.white,
+      );
     }
   }
 
-  Future<void> openPdf(String base64String, String fileName) async {
+  Future<void> openPdfDio(String base64String, String fileName) async {
+    if (base64String.isEmpty) {
+      Get.snackbar(
+        "Error",
+        "No receipt available to download.",
+        backgroundColor: Colors.red,
+        colorText: Colors.white,
+      );
+      return;
+    }
+
     try {
-      final decodedBytes = base64Decode(base64String);
-      final directory = await getApplicationDocumentsDirectory();
-      final filePath = '${directory.path}/$fileName';
-      final file = File(filePath);
+      final bytes = base64Decode(base64String);
 
-      if (!await file.parent.exists()) {
-        await file.parent.create(recursive: true);
-      }
+      Directory dir = Platform.isAndroid
+          ? (await getExternalStorageDirectory())!
+          : await getApplicationDocumentsDirectory();
 
-      await file.writeAsBytes(decodedBytes);
-      await _openPdfViewer(filePath);
+      final savePath = "${dir.path}/$fileName.pdf";
+
+      final file = File(savePath);
+      await file.writeAsBytes(bytes);
+
+      await OpenFile.open(savePath);
     } catch (e) {
-      print('Save Error: $e');
+      debugPrint("Error opening receipt: $e");
+      Get.snackbar(
+        "Error",
+        "Failed to open receipt.",
+        backgroundColor: Colors.red,
+        colorText: Colors.white,
+      );
     }
-  }
-
-  Future<void> _openPdfViewer(String filePath) async {
-    if (await File(filePath).exists()) {
-      Get.off(() => PdfViewerScreen(filePath: filePath));
-    }
-  }
-}
-
-// getx.isLoadingReceipt.value
-class PdfViewerScreen extends StatelessWidget {
-  final String filePath;
-  PdfViewerScreen({required this.filePath});
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(
-          'Receipt',
-          style: TextStyle(color: Theme.of(context).colorScheme.onTertiary),
-        ),
-        actions: [
-          IconButton(
-            icon: const Icon(Icons.share),
-            onPressed: () async {
-              final result = await Share.shareXFiles([
-                XFile(filePath),
-              ], text: 'Here is my fee receipt.');
-
-              if (result.status == ShareResultStatus.success) {
-                print('Thank you for sharing!');
-              }
-            },
-          ),
-        ],
-      ),
-      body: PDFView(
-        backgroundColor: Theme.of(context).colorScheme.primary,
-        filePath: filePath,
-        enableSwipe: true,
-        swipeHorizontal: false,
-        autoSpacing: false,
-        pageFling: false,
-        onError: (error) {
-          print(error.toString());
-        },
-        onPageError: (page, error) {
-          print('$page: ${error.toString()}');
-        },
-      ),
-    );
   }
 }

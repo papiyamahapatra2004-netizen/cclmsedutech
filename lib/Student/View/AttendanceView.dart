@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:edutech/Student/Model/Attendance.dart';
 import 'package:edutech/core/Attendance_data.dart';
 import 'package:edutech/core/User_data.dart';
@@ -86,9 +88,6 @@ class _AttendanceviewState extends State<Attendanceview> {
     ];
     return months[month - 1];
   }
-
-  DateTime _focusedDay = DateTime.now();
-  DateTime? _selectedDay;
 
   @override
   Widget build(BuildContext context) {
@@ -390,39 +389,44 @@ class _AttendanceviewState extends State<Attendanceview> {
                   day,
                 );
 
-                // Default grey for non-scheduled days
                 AttendanceStatus status = AttendanceStatus.pending;
 
-                // Check scheduled weekdays
-                if (scheduledWeekdays.contains(date.weekday)) {
-                  // Check if attendance exists for this day
-                  bool found = false;
-                  for (var record in monthData) {
-                    DateTime recordDate = DateTime.parse(record.date);
-                    if (recordDate.day == day &&
-                        recordDate.month == currentMonth.month &&
-                        recordDate.year == currentMonth.year) {
-                      switch (record.status) {
-                        case 'Present':
-                          status = AttendanceStatus.present; // Green
-                          break;
-                        case 'Absent':
-                          status = AttendanceStatus.absent; // Red
-                          break;
-                        case 'Extra':
-                          status = AttendanceStatus.extra; // Amber
-                          break;
-                      }
-                      found = true;
-                      break;
+                // Check if there's a record for this day
+                AttendanceDate? recordForDay;
+                for (var record in monthData) {
+                  DateTime recordDate = DateTime.parse(record.date);
+                  if (recordDate.year == date.year &&
+                      recordDate.month == date.month &&
+                      recordDate.day == date.day) {
+                    recordForDay = record;
+                    break;
+                  }
+                }
+
+                if (recordForDay != null) {
+                  if (recordForDay.status.toLowerCase() == 'present' &&
+                      !scheduledWeekdays.contains(date.weekday)) {
+                    status = AttendanceStatus.extra;
+                  } else {
+                    switch (recordForDay.status.toLowerCase()) {
+                      case 'present':
+                        status = AttendanceStatus.present;
+                        break;
+                      case 'absent':
+                        status = AttendanceStatus.absent;
+                        break;
+                      default:
+                        status = AttendanceStatus.late;
                     }
                   }
-                  if (!found) {
+                } else {
+                  // No record for this day
+                  if (scheduledWeekdays.contains(date.weekday)) {
                     status = AttendanceStatus
                         .late; // Blue for scheduled but not attended
+                  } else {
+                    status = AttendanceStatus.pending; // Grey for non-scheduled
                   }
-                } else {
-                  status = AttendanceStatus.pending; // Grey for non-scheduled
                 }
 
                 return _dateItem(day, status: status);
@@ -463,6 +467,7 @@ class _AttendanceviewState extends State<Attendanceview> {
   }) {
     Color bgColor;
     Color textColor = Colors.white;
+
     switch (status) {
       case AttendanceStatus.present:
         bgColor = const Color(0xff7ED957); // green

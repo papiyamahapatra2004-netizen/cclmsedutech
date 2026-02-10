@@ -1,3 +1,8 @@
+import 'dart:developer';
+
+import 'package:edutech/Batch/model/batchModel.dart';
+import 'package:edutech/Student/Controller/certificateController.dart';
+import 'package:edutech/Student/Model/User.dart';
 import 'package:edutech/core/User_data.dart';
 import 'package:edutech/url.dart';
 import 'package:edutech/util/Theme.dart';
@@ -11,6 +16,12 @@ class CertificateScreen extends StatefulWidget {
 }
 
 class _CertificateScreenState extends State<CertificateScreen> {
+  @override
+  void initState() {
+    // TODO: implement initState
+    super.initState();
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -27,226 +38,288 @@ class _CertificateScreenState extends State<CertificateScreen> {
         backgroundColor: Colors.transparent,
         elevation: 0,
       ),
-      body: SingleChildScrollView(
-        // physics: const BouncingScrollPhysics(), // Better feel on mobile
-        child: Center(
-          child: Container(
-            constraints: const BoxConstraints(maxWidth: 500),
-            padding: const EdgeInsets.symmetric(horizontal: 15.0),
-            child: Column(
-              children: [
-                const SizedBox(height: 20),
+      body: FutureBuilder<Map<String, dynamic>>(
+        future: CertificateController().certificateDataFetch(
+          UserData.user!.id.toString(),
+        ),
+        builder: (context, snapshot) {
+          if (snapshot.connectionState == ConnectionState.waiting) {
+            return Center(
+              child: CircularProgressIndicator(
+                color: Theme.of(context).colorScheme.onTertiary,
+              ),
+            );
+          }
 
-                // --- Profile Section ---
-                // Stack(
-                //   alignment: Alignment.bottomRight,
-                //   children: [
-                //     const CircleAvatar(
-                //       radius: 60,
-                //       backgroundColor:
-                //           Colors.grey, // Background color while loading
-                //       backgroundImage: NetworkImage(
-                //         'https://picsum.photos/200',
-                //       ),
-                //     ),
-                //     Container(
-                //       decoration: const BoxDecoration(
-                //         color: Colors.blue,
-                //         shape: BoxShape.circle,
-                //       ),
-                //       padding: const EdgeInsets.all(4),
-                //       child: const Icon(
-                //         Icons.verified,
-                //         color: Colors.white,
-                //         size: 20,
-                //       ),
-                //     ),
-                //   ],
-                // ),
-                Stack(
-                  alignment: Alignment.bottomRight,
+          if (snapshot.hasError) {
+            return Center(child: Text('Error: ${snapshot.error}'));
+          }
+
+          if (!snapshot.hasData || snapshot.data == null) {
+            return Center(
+              child: Text(
+                'No certificate data found',
+                style: TextStyle(
+                  color: Theme.of(context).colorScheme.onTertiary,
+                ),
+              ),
+            );
+          }
+
+          final data = snapshot.data!;
+          final courseThumbnail = data['courseThumbnail'] as String;
+          final courseTitle = data['courseTitle'] as String;
+          final gradeFinal = data['grade'] as String;
+          final passfail = data['passfail'] as String;
+
+          return SingleChildScrollView(
+            child: Center(
+              child: Container(
+                constraints: const BoxConstraints(maxWidth: 500),
+                padding: const EdgeInsets.symmetric(horizontal: 15.0),
+                child: Column(
                   children: [
-                    Container(
-                      padding: const EdgeInsets.all(3),
-                      decoration: const BoxDecoration(
-                        shape: BoxShape.circle,
-                        color: Color(0xFF8CF400),
-                      ),
-                      child: CircleAvatar(
-                        radius: 50,
-                        backgroundImage: UserData.user!.image == "no image"
-                            ? AssetImage("Assets/images/defaultProfileImg.png")
-                            : NetworkImage(
-                                "$studentimageurl${UserData.user!.image}",
-                              ),
+                    const SizedBox(height: 20),
+
+                    Stack(
+                      alignment: Alignment.bottomRight,
+                      children: [
+                        Container(
+                          padding: const EdgeInsets.all(3),
+                          decoration: const BoxDecoration(
+                            shape: BoxShape.circle,
+                            color: Color(0xFF8CF400),
+                          ),
+                          child: CircleAvatar(
+                            radius: 50,
+                            backgroundImage: UserData.user!.image == "no image"
+                                ? AssetImage(
+                                    "Assets/images/defaultProfileImg.png",
+                                  )
+                                : NetworkImage(
+                                    "$studentimageurl${UserData.user!.image}",
+                                  ),
+                          ),
+                        ),
+                        Container(
+                          height: 15,
+                          width: 15,
+                          margin: EdgeInsets.only(bottom: 6),
+                          decoration: const BoxDecoration(
+                            color: Color(0xFF22C55E),
+                            shape: BoxShape.circle,
+                          ),
+                          child: const Icon(
+                            Icons.check,
+                            size: 14,
+                            color: Colors.white,
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 16),
+                    Text(
+                      UserData.user!.stdName,
+                      style: TextStyle(
+                        fontSize: 24,
+                        fontWeight: FontWeight.bold,
+                        color: Theme.of(context).colorScheme.onTertiary,
                       ),
                     ),
-                    Container(
-                      height: 15,
-                      width: 15,
-                      margin: EdgeInsets.only(bottom: 6),
-                      decoration: const BoxDecoration(
-                        color: Color(0xFF22C55E),
-                        shape: BoxShape.circle,
-                      ),
-                      child: const Icon(
-                        Icons.check,
-                        size: 14,
-                        color: Colors.white,
+                    Text(
+                      "Batch :${UserData.user!.batchName}",
+                      style: TextStyle(
+                        color: Colors.blue,
+                        fontSize: 16,
+                        fontWeight: FontWeight.w500,
                       ),
                     ),
-                  ],
-                ),
-                const SizedBox(height: 16),
-                Text(
-                  UserData.user!.stdName,
-                  style: TextStyle(
-                    fontSize: 24,
-                    fontWeight: FontWeight.bold,
-                    color: Theme.of(context).colorScheme.onTertiary,
-                  ),
-                ),
-                Text(
-                  "Batch ${UserData.user!.batchName}",
-                  style: TextStyle(
-                    color: Colors.blue,
-                    fontSize: 16,
-                    fontWeight: FontWeight.w500,
-                  ),
-                ),
 
-                const SizedBox(height: 30),
+                    const SizedBox(height: 30),
 
-                // --- Certificate Card ---
-                Container(
-                  width: double.infinity,
-                  decoration: BoxDecoration(
-                    color: Theme.of(context).colorScheme.primaryContainer,
-                    borderRadius: BorderRadius.circular(20),
-                    boxShadow: Appcolor.boxShadow,
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      ClipRRect(
-                        borderRadius: const BorderRadius.vertical(
-                          top: Radius.circular(20),
-                        ),
-                        child: Image.network(
-                          'https://picsum.photos/400/250',
-                          fit: BoxFit.cover,
-                          height: 200,
-                          width: double.infinity,
-                          // CRITICAL: Prevent crash if image fails to load
-                          errorBuilder: (context, error, stackTrace) {
-                            return Container(
-                              height: 200,
-                              color: Colors.grey[200],
-                              child: const Icon(
-                                Icons.broken_image,
-                                size: 50,
-                                color: Colors.grey,
-                              ),
-                            );
-                          },
-                        ),
+                    // --- Certificate Card ---
+                    Container(
+                      width: double.infinity,
+                      decoration: BoxDecoration(
+                        color: Theme.of(context).colorScheme.primaryContainer,
+                        borderRadius: BorderRadius.circular(20),
+                        boxShadow: const [
+                          BoxShadow(
+                            color: Colors.black12,
+                            blurRadius: 10,
+                            offset: Offset(0, 5),
+                          ),
+                        ],
                       ),
-                      Padding(
-                        padding: const EdgeInsets.all(20.0),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            const Text(
-                              "ACADEMIC RECORD",
-                              style: TextStyle(
-                                color: Colors.blue,
-                                fontWeight: FontWeight.bold,
-                                fontSize: 12,
-                              ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          ClipRRect(
+                            borderRadius: const BorderRadius.vertical(
+                              top: Radius.circular(20),
                             ),
-                            const SizedBox(height: 8),
-                            Text(
-                              "Advanced Web Design",
-                              style: TextStyle(
-                                fontSize: 20,
-                                fontWeight: FontWeight.bold,
-                                color: Theme.of(context).colorScheme.onTertiary,
-                              ),
-                            ),
-                            const Divider(height: 30),
-                            Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              children: [
-                                const Expanded(
-                                  // Prevents text overflow
-                                  child: Column(
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.start,
-                                    children: [
-                                      Text(
-                                        "Final Assessment",
-                                        style: TextStyle(color: Colors.grey),
-                                      ),
-                                      SizedBox(height: 4),
-                                      Text(
-                                        "Grade: A+",
-                                        style: TextStyle(
-                                          fontSize: 18,
-                                          fontWeight: FontWeight.bold,
-                                          color: Colors.blue,
+                            child:
+                                (courseThumbnail != null &&
+                                    courseThumbnail.isNotEmpty)
+                                ? Image.network(
+                                    courseThumbnail,
+                                    fit: BoxFit.cover,
+                                    height: 200,
+                                    width: double.infinity,
+                                    errorBuilder: (context, error, stackTrace) {
+                                      return Container(
+                                        height: 200,
+                                        color: Colors.grey[200],
+                                        child: const Icon(
+                                          Icons.broken_image,
+                                          size: 50,
+                                          color: Colors.grey,
                                         ),
-                                      ),
-                                    ],
+                                      );
+                                    },
+                                  )
+                                : Image.asset(
+                                    'Assets/images/courseImage.avif',
+                                    fit: BoxFit.cover,
+                                    height: 200,
+                                    width: double.infinity,
+                                  ),
+                          ),
+
+                          Padding(
+                            padding: const EdgeInsets.all(20.0),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                const Text(
+                                  "ACADEMIC RECORD",
+                                  style: TextStyle(
+                                    color: Colors.blue,
+                                    fontWeight: FontWeight.bold,
+                                    fontSize: 12,
                                   ),
                                 ),
-                                Container(
-                                  padding: const EdgeInsets.symmetric(
-                                    horizontal: 12,
-                                    vertical: 6,
+                                const SizedBox(height: 8),
+                                Text(
+                                  courseTitle,
+                                  style: TextStyle(
+                                    fontSize: 20,
+                                    fontWeight: FontWeight.bold,
+                                    color: Theme.of(
+                                      context,
+                                    ).colorScheme.onTertiary,
                                   ),
-                                  decoration: BoxDecoration(
-                                    color: Colors.green.shade100,
-                                    borderRadius: BorderRadius.circular(20),
-                                  ),
-                                  child: const Text(
-                                    "PASSED",
-                                    style: TextStyle(
-                                      color: Colors.green,
-                                      fontWeight: FontWeight.bold,
+                                ),
+                                Divider(height: 30),
+                                Row(
+                                  mainAxisAlignment:
+                                      MainAxisAlignment.spaceBetween,
+                                  children: [
+                                    Expanded(
+                                      child: Column(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
+                                        children: [
+                                          Text(
+                                            "Final Assessment",
+                                            style: TextStyle(
+                                              color: Colors.grey,
+                                            ),
+                                          ),
+                                          SizedBox(height: 4),
+                                          Text(
+                                            "Grade : ${gradeFinal}",
+                                            style: TextStyle(
+                                              fontSize: 18,
+                                              fontWeight: FontWeight.bold,
+                                              color: Colors.blue,
+                                            ),
+                                          ),
+                                        ],
+                                      ),
                                     ),
-                                  ),
+                                    data['status'] != 'true'
+                                        ? Container(
+                                            padding: const EdgeInsets.symmetric(
+                                              horizontal: 12,
+                                              vertical: 6,
+                                            ),
+                                            decoration: BoxDecoration(
+                                              color: passfail != 'pass'
+                                                  ? Colors.green.shade100
+                                                  : Colors.red.shade100,
+                                              borderRadius:
+                                                  BorderRadius.circular(20),
+                                            ),
+                                            child: Text(
+                                              passfail != 'pass'
+                                                  ? "PASSED"
+                                                  : "FAILED",
+                                              style: TextStyle(
+                                                color: passfail != 'pass'
+                                                    ? Colors.green
+                                                    : Colors.red,
+                                                fontWeight: FontWeight.bold,
+                                              ),
+                                            ),
+                                          )
+                                        : SizedBox(),
+                                  ],
                                 ),
                               ],
                             ),
-                          ],
-                        ),
+                          ),
+                        ],
                       ),
-                    ],
-                  ),
-                ),
+                    ),
 
-                const SizedBox(height: 40),
+                    const SizedBox(height: 40),
 
-                // --- Buttons ---
-                _buildButton(
-                  Icons.download,
-                  "DOWNLOAD CERTIFICATE",
-                  Colors.blue,
-                  Colors.white,
+                    // --- Buttons ---
+                    data['status'] != 'true'
+                        ? _buildButton(
+                            Icons.download,
+                            "DOWNLOAD CERTIFICATE",
+                            Colors.blue,
+                            Colors.white,
+                            onPressed: () {
+                              final base64Data = data['base64'] as String;
+                              final fileName =
+                                  data['fileName'] as String? ?? 'certificate';
+                              CertificateController().downloadCertificateDio(
+                                context,
+                                base64Data,
+                                fileName,
+                              );
+                            },
+                          )
+                        : SizedBox.shrink(),
+                    const SizedBox(height: 15),
+                    data['status'] != 'true'
+                        ? _buildButton(
+                            Icons.share_outlined,
+                            "SHARE CERTIFICATE",
+                            Colors.white,
+                            Colors.blue,
+                            isOutlined: true,
+                            onPressed: () {
+                              final base64Data = data['base64'] as String;
+                              final fileName =
+                                  data['fileName'] as String? ?? 'certificate';
+                              CertificateController().shareCertificate(
+                                base64Data,
+                                fileName,
+                              );
+                            },
+                          )
+                        : SizedBox.shrink(),
+                    const SizedBox(height: 30),
+                  ],
                 ),
-                const SizedBox(height: 15),
-                _buildButton(
-                  Icons.share_outlined,
-                  "SHARE CERTIFICATE",
-                  Colors.white,
-                  Colors.blue,
-                  isOutlined: true,
-                ),
-                const SizedBox(height: 30),
-              ],
+              ),
             ),
-          ),
-        ),
+          );
+        },
       ),
     );
   }
@@ -258,13 +331,14 @@ class _CertificateScreenState extends State<CertificateScreen> {
     Color bg,
     Color text, {
     bool isOutlined = false,
+    VoidCallback? onPressed,
   }) {
     return SizedBox(
       width: double.infinity,
       height: 55,
       child: isOutlined
           ? OutlinedButton.icon(
-              onPressed: () {},
+              onPressed: onPressed,
               icon: Icon(icon, color: text),
               label: Text(label, style: TextStyle(color: text)),
               style: OutlinedButton.styleFrom(
@@ -275,7 +349,7 @@ class _CertificateScreenState extends State<CertificateScreen> {
               ),
             )
           : ElevatedButton.icon(
-              onPressed: () {},
+              onPressed: onPressed, // ✅ Fixed here
               icon: Icon(icon, color: text),
               label: Text(label, style: TextStyle(color: text)),
               style: ElevatedButton.styleFrom(

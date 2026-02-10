@@ -5,6 +5,7 @@ import 'package:edutech/Course/controller/courseController.dart';
 import 'package:edutech/Course/model/courseModel.dart';
 import 'package:edutech/Student/Controller/lmsController.dart';
 import 'package:edutech/util/Theme.dart';
+import 'package:edutech/Student/View/StudentProfile.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -76,13 +77,46 @@ class _LmsviewState extends State<Lmsview> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final colorScheme = theme.colorScheme;
+    final theme = Theme.of(context).colorScheme;
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: colorScheme.surface,
-        surfaceTintColor: colorScheme.surface,
-        title: _topBar(),
+        backgroundColor: theme.surface,
+        automaticallyImplyLeading: false,
+        title: Row(
+          children: [
+            const CircleAvatar(
+              radius: 20,
+              backgroundColor: Color(0xFF1E3A8A),
+              child: Text(
+                "C",
+                style: TextStyle(color: Colors.white, fontSize: 18),
+              ),
+            ),
+            const SizedBox(width: 12),
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  "CCLMS EduTech",
+                  style: TextStyle(fontSize: 12, color: theme.onTertiary),
+                ),
+                Text(
+                  "Student Portal",
+                  style: TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.bold,
+                    color: theme.onTertiary,
+                  ),
+                ),
+              ],
+            ),
+            const Spacer(),
+            IconButton(
+              onPressed: () => Get.to(() => const Studentprofile()),
+              icon: Icon(Icons.person_outline, color: theme.onTertiary),
+            ),
+          ],
+        ),
       ),
 
       body: SingleChildScrollView(
@@ -184,7 +218,7 @@ class _LmsviewState extends State<Lmsview> {
               style: TextStyle(
                 fontSize: 20,
                 fontWeight: FontWeight.bold,
-                color: colorScheme.onTertiary,
+                color: theme.onTertiary,
               ),
             ),
 
@@ -247,7 +281,7 @@ class _LmsviewState extends State<Lmsview> {
               style: TextStyle(
                 fontSize: 20,
                 fontWeight: FontWeight.bold,
-                color: colorScheme.onTertiary,
+                color: theme.onTertiary,
               ),
             ),
 

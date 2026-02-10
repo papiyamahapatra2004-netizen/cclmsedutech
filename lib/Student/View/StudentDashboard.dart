@@ -4,6 +4,7 @@ import 'package:edutech/Batch/View/BatchAllViewStudent.dart';
 import 'package:edutech/Course/View/CourseDashboard.dart';
 import 'package:edutech/Student/Controller/AttendanceController.dart';
 import 'package:edutech/Student/Controller/examController.dart';
+import 'package:edutech/Student/Controller/studentResultController.dart';
 import 'package:edutech/Student/View/AttendanceView.dart';
 import 'package:edutech/Student/View/PaymentDetails.dart';
 import 'package:edutech/Student/View/StudentProfile.dart';
@@ -13,6 +14,7 @@ import 'package:edutech/Student/View/certificateScreen.dart';
 import 'package:edutech/Student/View/examportal.dart';
 import 'package:edutech/core/Attendance_data.dart';
 import 'package:edutech/core/User_data.dart';
+import 'package:edutech/core/studentResultdata.dart';
 import 'package:edutech/getController/getxController.dart';
 import 'package:edutech/url.dart';
 import 'package:edutech/util/Theme.dart';
@@ -37,6 +39,7 @@ class _StudentDashboardState extends State<StudentDashboard> {
 
   @override
   void initState() {
+    Studentresultcontroller.getStudentResult();
     super.initState();
     // Fetch Exam Data
     if (UserData.user != null) {
@@ -188,7 +191,7 @@ class _StudentDashboardState extends State<StudentDashboard> {
                 fontSize: 16,
               ),
             ),
-            actionsPadding: EdgeInsets.symmetric(horizontal: 20, vertical: 15),
+            // actionsPadding: EdgeInsets.symmetric(horizontal: 20, vertical: 15),
             actions: [
               TextButton(
                 onPressed: () => Navigator.of(context).pop(false),
@@ -201,7 +204,7 @@ class _StudentDashboardState extends State<StudentDashboard> {
                   ),
                 ),
               ),
-              SizedBox(width: 60),
+              SizedBox(width: 10),
               ElevatedButton(
                 onPressed: () => Navigator.of(context).pop(true),
                 style: ElevatedButton.styleFrom(
@@ -428,17 +431,37 @@ class _StudentDashboardState extends State<StudentDashboard> {
                           : "${AttendanceData.userAttendance!.batchAttendancePercentage}%",
                       Colors.green,
                       Icons.calendar_month,
+                      false,
                     ),
                   ),
                   const SizedBox(width: 14),
                   Expanded(
-                    child: _buildStatCard(
-                      context,
-                      "INTERNAL MARKS",
-                      "88%",
-                      Colors.orange,
-                      Icons.bar_chart,
-                    ),
+                    child:
+                        Studentresultdata.studentResult == null ||
+                            Studentresultdata
+                                    .studentResult!
+                                    .overall["overall_percentage"] ==
+                                null ||
+                            Studentresultdata
+                                    .studentResult!
+                                    .overall["overall_percentage"] ==
+                                ""
+                        ? _buildStatCard(
+                            context,
+                            "INTERNAL MARKS",
+                            "No Result Published",
+                            Colors.orange,
+                            Icons.bar_chart,
+                            true,
+                          )
+                        : _buildStatCard(
+                            context,
+                            "INTERNAL MARKS",
+                            "${Studentresultdata.studentResult!.overall["overall_percentage"]}%",
+                            Colors.orange,
+                            Icons.bar_chart,
+                            false,
+                          ),
                   ),
                 ],
               ),
@@ -657,6 +680,7 @@ class _StudentDashboardState extends State<StudentDashboard> {
     String value,
     Color color,
     IconData icon,
+    bool isresult,
   ) {
     final theme = Theme.of(context).colorScheme;
     return Container(
@@ -672,14 +696,23 @@ class _StudentDashboardState extends State<StudentDashboard> {
           Icon(icon, color: color),
           const SizedBox(height: 10),
           Text(title, style: const TextStyle(fontSize: 11, color: Colors.grey)),
-          Text(
-            value,
-            style: TextStyle(
-              fontSize: 22,
-              fontWeight: FontWeight.bold,
-              color: color,
-            ),
-          ),
+          isresult
+              ? Text(
+                  value,
+                  style: TextStyle(
+                    fontSize: 15,
+                    fontWeight: FontWeight.bold,
+                    color: Colors.grey,
+                  ),
+                )
+              : Text(
+                  value,
+                  style: TextStyle(
+                    fontSize: 22,
+                    fontWeight: FontWeight.bold,
+                    color: color,
+                  ),
+                ),
         ],
       ),
     );

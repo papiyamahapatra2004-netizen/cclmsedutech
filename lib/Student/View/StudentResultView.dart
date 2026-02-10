@@ -1,9 +1,6 @@
-import 'dart:developer';
-
 import 'package:edutech/Student/Controller/examController.dart';
 import 'package:edutech/Student/Controller/exam_ResultController.dart';
 import 'package:edutech/Student/Controller/studentResultController.dart';
-import 'package:edutech/Student/View/InternalExamResult.dart';
 import 'package:edutech/Student/View/examScreen.dart';
 import 'package:edutech/Student/View/exam_Review.dart';
 import 'package:edutech/core/User_data.dart';
@@ -15,7 +12,6 @@ import 'package:edutech/util/Theme.dart';
 import 'package:flutter/material.dart';
 import 'package:get/route_manager.dart';
 import 'package:get/state_manager.dart';
-import 'package:intl/intl.dart';
 
 class Studentresultview extends StatefulWidget {
   const Studentresultview({super.key});

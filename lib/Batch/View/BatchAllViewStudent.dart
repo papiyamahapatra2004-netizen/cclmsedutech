@@ -226,7 +226,7 @@ class _AllBatchesPageState extends State<AllBatchesPage> {
                                                   .thumbnail!,
                                             )
                                           : AssetImage(
-                                                  "Assets/images/defaultProfileImg.png",
+                                                  "Assets/images/courseImage.avif",
                                                 )
                                                 as ImageProvider,
                                       fit: BoxFit.cover,
@@ -741,9 +741,7 @@ class _AllBatchesPageState extends State<AllBatchesPage> {
                           fit: BoxFit.cover,
                         )
                       : DecorationImage(
-                          image: AssetImage(
-                            "Assets/images/defaultProfileImg.png",
-                          ),
+                          image: AssetImage("Assets/images/courseImage.avif"),
                           fit: BoxFit.cover,
                         ),
                   borderRadius: BorderRadius.circular(14),
