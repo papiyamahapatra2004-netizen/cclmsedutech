@@ -433,7 +433,7 @@ class _AllBatchesPageState extends State<AllBatchesPage> {
                                   ),
                                 ),
 
-                                const SizedBox(height: 18),
+                                const SizedBox(height: 30),
 
                                 /// CTA
                                 // Padding(
