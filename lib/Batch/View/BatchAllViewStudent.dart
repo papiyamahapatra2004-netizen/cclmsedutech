@@ -246,24 +246,24 @@ class _AllBatchesPageState extends State<AllBatchesPage> {
                                   ),
                                   padding: const EdgeInsets.all(14),
                                   alignment: Alignment.bottomLeft,
-                                  child: Container(
-                                    padding: const EdgeInsets.symmetric(
-                                      horizontal: 14,
-                                      vertical: 6,
-                                    ),
-                                    decoration: BoxDecoration(
-                                      color: accentGreen,
-                                      borderRadius: BorderRadius.circular(20),
-                                    ),
-                                    child: const Text(
-                                      "CURRENT BATCH",
-                                      style: TextStyle(
-                                        fontSize: 12,
-                                        fontWeight: FontWeight.w700,
-                                        color: Colors.black,
-                                      ),
-                                    ),
-                                  ),
+                                  // child: Container(
+                                  //   padding: const EdgeInsets.symmetric(
+                                  //     horizontal: 14,
+                                  //     vertical: 6,
+                                  //   ),
+                                  //   decoration: BoxDecoration(
+                                  //     color: accentGreen,
+                                  //     borderRadius: BorderRadius.circular(20),
+                                  //   ),
+                                  //   child:  Text(
+                                  //     "CURRENT BATCH",
+                                  //     style: TextStyle(
+                                  //       fontSize: 12,
+                                  //       fontWeight: FontWeight.w700,
+                                  //       color: Colors.black,
+                                  //     ),
+                                  //   ),
+                                  // ),
                                 ),
 
                                 const SizedBox(height: 16),
@@ -277,17 +277,47 @@ class _AllBatchesPageState extends State<AllBatchesPage> {
                                     crossAxisAlignment:
                                         CrossAxisAlignment.start,
                                     children: [
-                                      Text(
-                                        UserData.user!.courseName,
-                                        style: TextStyle(
-                                          fontSize: 18,
-                                          fontWeight: FontWeight.w700,
-                                          color: Theme.of(
-                                            context,
-                                          ).colorScheme.onTertiary,
-                                        ),
+                                      Row(
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.spaceBetween,
+                                        children: [
+                                          Expanded(
+                                            child: Text(
+                                              UserData.user!.courseName,
+                                              softWrap: true,
+                                              style: TextStyle(
+                                                fontSize: 18,
+                                                fontWeight: FontWeight.w700,
+                                                color: Theme.of(
+                                                  context,
+                                                ).colorScheme.onTertiary,
+                                              ),
+                                            ),
+                                          ),
+
+                                          Container(
+                                            padding: const EdgeInsets.symmetric(
+                                              horizontal: 14,
+                                              vertical: 6,
+                                            ),
+                                            decoration: BoxDecoration(
+                                              color: accentGreen,
+                                              borderRadius:
+                                                  BorderRadius.circular(20),
+                                            ),
+                                            child: Text(
+                                              "CURRENT BATCH",
+                                              style: TextStyle(
+                                                fontSize: 12,
+                                                fontWeight: FontWeight.w700,
+                                                color: Colors.black,
+                                              ),
+                                            ),
+                                          ),
+                                        ],
                                       ),
-                                      const SizedBox(height: 6),
+
+                                      SizedBox(height: 6),
                                       Text(
                                         "👤 ${batchData.currentBatchLearning.batch.teacher}",
                                         style: TextStyle(
@@ -406,43 +436,43 @@ class _AllBatchesPageState extends State<AllBatchesPage> {
                                 const SizedBox(height: 18),
 
                                 /// CTA
-                                Padding(
-                                  padding: const EdgeInsets.all(18.0),
-                                  child: Container(
-                                    decoration: BoxDecoration(
-                                      color: const Color.fromARGB(
-                                        38,
-                                        76,
-                                        175,
-                                        79,
-                                      ),
-                                      borderRadius: BorderRadius.circular(10),
-                                      border: Border.all(
-                                        color: Colors.green,
-                                        width: 1,
-                                      ),
-                                    ),
-                                    child: Center(
-                                      child: Padding(
-                                        padding: const EdgeInsets.all(10.0),
-                                        child: Row(
-                                          mainAxisSize: MainAxisSize.min,
-                                          children: [
-                                            Text(
-                                              "Contiune Learning",
-                                              style: GoogleFonts.poppins(
-                                                color: Theme.of(
-                                                  context,
-                                                ).colorScheme.onTertiary,
-                                                fontWeight: FontWeight.w500,
-                                              ),
-                                            ),
-                                          ],
-                                        ),
-                                      ),
-                                    ),
-                                  ),
-                                ),
+                                // Padding(
+                                //   padding: const EdgeInsets.all(18.0),
+                                //   child: Container(
+                                //     decoration: BoxDecoration(
+                                //       color: const Color.fromARGB(
+                                //         38,
+                                //         76,
+                                //         175,
+                                //         79,
+                                //       ),
+                                //       borderRadius: BorderRadius.circular(10),
+                                //       border: Border.all(
+                                //         color: Colors.green,
+                                //         width: 1,
+                                //       ),
+                                //     ),
+                                //     child: Center(
+                                //       child: Padding(
+                                //         padding: const EdgeInsets.all(10.0),
+                                //         child: Row(
+                                //           mainAxisSize: MainAxisSize.min,
+                                //           children: [
+                                //             Text(
+                                //               "Contiune Learning",
+                                //               style: GoogleFonts.poppins(
+                                //                 color: Theme.of(
+                                //                   context,
+                                //                 ).colorScheme.onTertiary,
+                                //                 fontWeight: FontWeight.w500,
+                                //               ),
+                                //             ),
+                                //           ],
+                                //         ),
+                                //       ),
+                                //     ),
+                                //   ),
+                                // ),
                               ],
                             ),
                           ),
@@ -484,8 +514,7 @@ class _AllBatchesPageState extends State<AllBatchesPage> {
                                 lessonNo:
                                     "Lesson ${batchOther.currentLesson?.lessonNo ?? 'N/A '} : ",
                                 lesson:
-                                    batchOther.currentLesson?.lessonTitle ??
-                                    "-",
+                                    batchOther.currentLesson?.lessonTitle ?? "",
                                 weekDay: batchOther.batch.weekday,
                                 time:
                                     "${formatTime(batchOther.batch.startTime)} - ${formatTime(batchOther.batch.endTime)} ",
@@ -773,10 +802,12 @@ class _AllBatchesPageState extends State<AllBatchesPage> {
                             color: Theme.of(context).colorScheme.onTertiary,
                           ),
                         ),
-                        Text(
-                          lesson,
-                          style: TextStyle(
-                            color: Theme.of(context).colorScheme.onTertiary,
+                        Expanded(
+                          child: Text(
+                            lesson,
+                            style: TextStyle(
+                              color: Theme.of(context).colorScheme.onTertiary,
+                            ),
                           ),
                         ),
                       ],

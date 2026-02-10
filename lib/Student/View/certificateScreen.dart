@@ -27,6 +27,7 @@ class _CertificateScreenState extends State<CertificateScreen> {
     return Scaffold(
       // backgroundColor: const Color(0xFFF5F9FF),
       appBar: AppBar(
+        surfaceTintColor: Colors.transparent,
         title: Text(
           "Certificate",
           style: TextStyle(
@@ -34,6 +35,7 @@ class _CertificateScreenState extends State<CertificateScreen> {
             fontWeight: FontWeight.bold,
           ),
         ),
+
         centerTitle: true,
         backgroundColor: Colors.transparent,
         elevation: 0,
@@ -127,7 +129,7 @@ class _CertificateScreenState extends State<CertificateScreen> {
                       ),
                     ),
                     Text(
-                      "Batch :${UserData.user!.batchName}",
+                      "Batch: ${UserData.user!.batchName}",
                       style: TextStyle(
                         color: Colors.blue,
                         fontSize: 16,
@@ -192,7 +194,7 @@ class _CertificateScreenState extends State<CertificateScreen> {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 const Text(
-                                  "ACADEMIC RECORD",
+                                  "COURSE NAME ",
                                   style: TextStyle(
                                     color: Colors.blue,
                                     fontWeight: FontWeight.bold,
@@ -201,7 +203,7 @@ class _CertificateScreenState extends State<CertificateScreen> {
                                 ),
                                 const SizedBox(height: 8),
                                 Text(
-                                  courseTitle,
+                                  UserData.user!.courseName,
                                   style: TextStyle(
                                     fontSize: 20,
                                     fontWeight: FontWeight.bold,
