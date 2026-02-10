@@ -1,6 +1,3 @@
-import 'dart:developer';
-
-import 'package:easy_date_timeline/easy_date_timeline.dart';
 import 'package:edutech/Course/View/CourseDetailsPage.dart';
 import 'package:edutech/Course/controller/courseController.dart';
 import 'package:edutech/Course/model/courseModel.dart';
@@ -9,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/intl.dart';
+import 'package:shimmer/shimmer.dart';
 
 class Lmsview extends StatefulWidget {
   const Lmsview({super.key});
@@ -19,30 +17,26 @@ class Lmsview extends StatefulWidget {
 
 class _LmsviewState extends State<Lmsview> {
   late Future<CourseModel> _futureCourseData;
-  // late Map<String, dynamic> current_course;
   late List<dynamic> all_courses;
   final courseController = Get.find<Coursecontroller>();
+
   @override
   void initState() {
-    // TODO: implement initState
     super.initState();
     _futureCourseData = courseController.fetchData();
   }
 
   double calculateWeeklyTheoryHours({
-    required String startDateStr, // Format: "2026-01-27"
-    required String endDateStr, // Format: "2027-01-27"
+    required String startDateStr,
+    required String endDateStr,
     required List<DateTime> holidaysList,
-    // API theke asha [{holiday_date: ...}]
-    required String startTimeStr, // Format: "09:00:00" ba "09:00"
-    required String endTimeStr, // Format: "12:30:00" ba "12:30"
-    required int classDay, // DateTime.sunday = 7
+    required String startTimeStr,
+    required String endTimeStr,
+    required int classDay,
   }) {
-    // ১. Date Parsing
     DateTime startDate = DateTime.parse(startDateStr);
     DateTime endDate = DateTime.parse(endDateStr);
 
-    // ২. Time Parsing (String to Double Hours)
     double timeToDouble(String timeStr) {
       List<String> parts = timeStr.split(':');
       int hour = int.parse(parts[0]);
@@ -54,12 +48,9 @@ class _LmsviewState extends State<Lmsview> {
     double endInDouble = timeToDouble(endTimeStr);
     double hoursPerClass = endInDouble - startInDouble;
 
-    // ৩. Holiday Parsing (List<dynamic> to List<DateTime>)
     List<DateTime> holidays = holidaysList;
-
     int totalClassDays = 0;
 
-    // ৪. Loop for calculation
     for (int i = 0; i <= endDate.difference(startDate).inDays; i++) {
       DateTime currentDay = startDate.add(Duration(days: i));
 
@@ -80,38 +71,6 @@ class _LmsviewState extends State<Lmsview> {
     return totalClassDays * hoursPerClass;
   }
 
-  void getResult() {
-    DateTime start = DateTime(2026, 01, 27);
-    DateTime end = DateTime(2027, 01, 27);
-
-    List<DateTime> publicHolidays = [
-      DateTime(2026, 02, 21),
-      DateTime(2026, 03, 26),
-    ];
-
-    double totalHours = calculateWeeklyTheoryHours(
-      startDateStr: start.toString(),
-      endDateStr: end.toString(),
-      holidaysList: publicHolidays,
-      startTimeStr: "09:00:00",
-      endTimeStr: "12:30:00",
-      classDay: DateTime.sunday,
-      // startDate: start,
-      // endDate: end,
-      // holidays: publicHolidays,
-      // // Ekhane class-er starting ebong ending time set korun
-      // startTime: const TimeOfDay(hour: 9, minute: 0), // 09:00 AM
-      // endTime: const TimeOfDay(
-      //   hour: 12,
-      //   minute: 30,
-      // ), // 12:30 PM (mane 3.5 hours)
-      // classDay: DateTime.sunday,
-    );
-    print(
-      "Total Theory Hours based on time range: ${totalHours.toStringAsFixed(2)} hours",
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
@@ -128,62 +87,7 @@ class _LmsviewState extends State<Lmsview> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            /// HEADER
-            // const SizedBox(height: 16),
-            // Row(
-            //   mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            //   children: [
-            //     Row(
-            //       children: [
-            //         const CircleAvatar(
-            //           radius: 22,
-            //           backgroundImage: NetworkImage(
-            //             'https://i.pravatar.cc/150',
-            //           ),
-            //         ),
-            //         const SizedBox(width: 12),
-            //         Column(
-            //           crossAxisAlignment: CrossAxisAlignment.start,
-            //           children: [
-            //             Text(
-            //               "STUDENT PORTAL",
-            //               style: GoogleFonts.inter(
-            //                 fontSize: 11,
-            //                 fontWeight: FontWeight.w600,
-            //                 color: Colors.blue,
-            //                 letterSpacing: 0.6,
-            //               ),
-            //             ),
-            //             Text(
-            //               "CCLMS EDUTECH",
-            //               style: GoogleFonts.inter(
-            //                 fontSize: 16,
-            //                 fontWeight: FontWeight.w700,
-            //               ),
-            //             ),
-            //           ],
-            //         ),
-            //       ],
-            //     ),
-            //     Container(
-            //       padding: const EdgeInsets.all(10),
-            //       decoration: BoxDecoration(
-            //         color: Colors.white,
-            //         shape: BoxShape.circle,
-            //         boxShadow: [
-            //           BoxShadow(
-            //             color: Colors.black.withOpacity(0.05),
-            //             blurRadius: 10,
-            //           ),
-            //         ],
-            //       ),
-            //       child: const Icon(Icons.notifications_none),
-            //     ),
-            //   ],
-            // ),
-
             /// LEARNING SUMMARY
-            // const SizedBox(height: 30),
             Text(
               "Learning Summary",
               style: TextStyle(
@@ -197,10 +101,12 @@ class _LmsviewState extends State<Lmsview> {
               future: LmsController().fetchAllData(),
               builder: (context, snapshot) {
                 if (snapshot.connectionState == ConnectionState.waiting) {
-                  return Center(
-                    child: CircularProgressIndicator(
-                      color: Theme.of(context).colorScheme.onTertiary,
-                    ),
+                  return Row(
+                    children: [
+                      Expanded(child: _buildSummaryShimmer()),
+                      const SizedBox(width: 14),
+                      Expanded(child: _buildSummaryShimmer()),
+                    ],
                   );
                 } else if (snapshot.hasError) {
                   return const Center(child: Text("Something went wrong"));
@@ -208,10 +114,8 @@ class _LmsviewState extends State<Lmsview> {
                   return const Center(child: Text("No data found"));
                 }
 
-                // API response extraction
                 var Data = snapshot.data![0];
                 var holidayJsonList = snapshot.data![1];
-                log(Data.toString());
                 final startDate =
                     Data['current_batch_learning']['batch']['start_date'];
                 final endDate =
@@ -225,7 +129,7 @@ class _LmsviewState extends State<Lmsview> {
 
                 for (var i = 0; i < holiday.length; i++) {
                   String fullDate = holiday[i]['holiday_date'];
-                  String onlyDate = fullDate.split('T')[0]; // 2025-12-31
+                  String onlyDate = fullDate.split('T')[0];
 
                   DateTime date = DateTime.parse(onlyDate);
                   holidayDates.add(date);
@@ -261,42 +165,6 @@ class _LmsviewState extends State<Lmsview> {
               },
             ),
 
-            /// RECENT ACTIVITY
-            // const SizedBox(height: 32),
-            // Row(
-            //   mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            //   children: [
-            //     Text(
-            //       "Recent Activity",
-            //       style: TextStyle(
-            //         fontSize: 20,
-            //         fontWeight: FontWeight.bold,
-            //         color: Theme.of(context).colorScheme.onTertiary,
-            //       ),
-            //     ),
-            //   ],
-            // ),
-
-            // const SizedBox(height: 18),
-            // _activityTile(
-            //   title: "Strategic Management",
-            //   subtitle: "Class Note • 15 mins ago",
-            //   // resume: true,
-            //   context: context,
-            // ),
-            // SizedBox(height: 5),
-            // _activityTile(
-            //   title: "Advanced Data Analytics",
-            //   subtitle: "Study Material • Yesterday",
-            //   context: context,
-            // ),
-            // SizedBox(height: 5),
-            // _activityTile(
-            //   title: "Business Ethics 101",
-            //   subtitle: "Class Note • 2 days ago",
-            //   context: context,
-            // ),
-
             /// RECOMMENDED
             const SizedBox(height: 32),
             Text(
@@ -315,10 +183,15 @@ class _LmsviewState extends State<Lmsview> {
                 future: _futureCourseData,
                 builder: (context, snapshot) {
                   if (snapshot.connectionState == ConnectionState.waiting) {
-                    return Center(
-                      child: CircularProgressIndicator(
-                        color: Theme.of(context).colorScheme.onTertiary,
-                      ),
+                    return ListView.builder(
+                      scrollDirection: Axis.horizontal,
+                      itemCount: 3,
+                      itemBuilder: (context, index) {
+                        return Padding(
+                          padding: const EdgeInsets.only(right: 14),
+                          child: _buildCourseShimmer(),
+                        );
+                      },
                     );
                   } else if (snapshot.hasError) {
                     return Center(child: Text("Something went wrong"));
@@ -328,7 +201,6 @@ class _LmsviewState extends State<Lmsview> {
                     );
                   }
                   final data = snapshot.data!;
-                  //current_course = data.currentCourse;
                   all_courses = data.allCourses;
                   return ListView.builder(
                     scrollDirection: Axis.horizontal,
@@ -343,7 +215,6 @@ class _LmsviewState extends State<Lmsview> {
                               reciveData: data,
                               id: index + 1,
                             ),
-                            transition: Transition.rightToLeft,
                           );
                         },
                         child: courseCard(
@@ -351,11 +222,6 @@ class _LmsviewState extends State<Lmsview> {
                           "Course ${data['total_lessons']}",
                         ),
                       );
-                      // return Container(
-                      //   height: 100,
-                      //   width: 100,
-                      //   color: Colors.amber,
-                      // );
                     },
                   );
                 },
@@ -379,7 +245,14 @@ class _LmsviewState extends State<Lmsview> {
               future: LmsController().currentMonthholidayList(),
               builder: (context, snapshot) {
                 if (snapshot.connectionState == ConnectionState.waiting) {
-                  return const Center(child: CircularProgressIndicator());
+                  return ListView.builder(
+                    itemCount: 3,
+                    shrinkWrap: true,
+                    physics: NeverScrollableScrollPhysics(),
+                    itemBuilder: (context, index) {
+                      return _buildHolidayShimmer();
+                    },
+                  );
                 }
                 if (snapshot.hasError) {
                   return Center(
@@ -430,6 +303,98 @@ class _LmsviewState extends State<Lmsview> {
       ),
     );
   }
+
+  // --- SHIMMER WIDGETS ---
+
+  Widget _buildSummaryShimmer() {
+    return Shimmer.fromColors(
+      baseColor: Colors.grey.shade300,
+      highlightColor: Colors.grey.shade100,
+      child: Container(
+        height: 120,
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(18),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildCourseShimmer() {
+    return Shimmer.fromColors(
+      baseColor: Colors.grey.shade300,
+      highlightColor: Colors.grey.shade100,
+      child: Container(
+        width: 200,
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(18),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Container(
+              height: 110,
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.vertical(top: Radius.circular(18)),
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.all(12),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Container(height: 14, width: 120, color: Colors.white),
+                  const SizedBox(height: 6),
+                  Container(height: 12, width: 80, color: Colors.white),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildHolidayShimmer() {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 14),
+      child: Shimmer.fromColors(
+        baseColor: Colors.grey.shade300,
+        highlightColor: Colors.grey.shade100,
+        child: Row(
+          children: [
+            Container(
+              width: 56,
+              height: 60,
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(14),
+              ),
+            ),
+            const SizedBox(width: 14),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Container(
+                    height: 14,
+                    width: double.infinity,
+                    color: Colors.white,
+                  ),
+                  const SizedBox(height: 8),
+                  Container(height: 12, width: 150, color: Colors.white),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  // --- ORIGINAL WIDGETS ---
 
   Widget courseCard(String title, String subtitle) {
     return Container(
@@ -482,7 +447,6 @@ class _LmsviewState extends State<Lmsview> {
     );
   }
 
-  /// SUMMARY CARD
   Widget _summaryCard({
     required String title,
     required String value,
@@ -536,173 +500,6 @@ class _LmsviewState extends State<Lmsview> {
     );
   }
 
-  /// ACTIVITY TILE
-  Widget _activityTile({
-    required String title,
-    required String subtitle,
-    required BuildContext context,
-    bool resume = false,
-  }) {
-    final theme = Theme.of(context);
-    final colorScheme = theme.colorScheme;
-    return Container(
-      padding: EdgeInsets.symmetric(vertical: 10, horizontal: 6),
-      decoration: BoxDecoration(
-        color: Theme.of(context).colorScheme.primaryContainer,
-        borderRadius: BorderRadius.circular(8),
-      ),
-      margin: EdgeInsets.only(bottom: 3),
-      child: Padding(
-        padding: const EdgeInsets.all(5),
-        child: Row(
-          children: [
-            CircleAvatar(
-              radius: 22,
-              // backgroundColor: const Color(0xFFEFF3FF),
-              backgroundColor: Theme.of(context).colorScheme.primary,
-              child: Icon(Icons.description, color: Colors.blue),
-            ),
-            const SizedBox(width: 14),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  SizedBox(
-                    width: 210,
-                    child: Text(
-                      title,
-                      overflow: TextOverflow.ellipsis,
-                      style: GoogleFonts.inter(
-                        fontSize: 15,
-
-                        fontWeight: FontWeight.w600,
-                        color: colorScheme.onTertiary,
-                      ),
-                    ),
-                  ),
-                  const SizedBox(height: 4),
-                  Text(
-                    subtitle,
-                    style: GoogleFonts.inter(fontSize: 12, color: Colors.grey),
-                  ),
-                ],
-              ),
-            ),
-            // if (resume)
-            //   Container(
-            //     padding: const EdgeInsets.symmetric(
-            //       horizontal: 14,
-            //       vertical: 8,
-            //     ),
-            //     decoration: BoxDecoration(
-            //       color: const Color(0xFFD6FF4B),
-            //       borderRadius: BorderRadius.circular(20),
-            //     ),
-            //     child: Text(
-            //       "RESUME →",
-            //       style: GoogleFonts.inter(
-            //         fontSize: 12,
-            //         fontWeight: FontWeight.w600,
-            //         color: Colors.black,
-            //       ),
-            //     ),
-            //   ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  /// COURSE CARD
-  Widget _courseCard({
-    required String title,
-    required String category,
-    required String rating,
-    required String lessons,
-    required BuildContext context,
-  }) {
-    final theme = Theme.of(context);
-    final colorScheme = theme.colorScheme;
-    return Container(
-      width: 220,
-      decoration: BoxDecoration(
-        color: colorScheme.primaryContainer,
-        borderRadius: BorderRadius.circular(18),
-        boxShadow: [
-          BoxShadow(color: Colors.black.withOpacity(0.05), blurRadius: 12),
-        ],
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Container(
-            height: 120,
-            decoration: BoxDecoration(
-              borderRadius: const BorderRadius.vertical(
-                top: Radius.circular(18),
-              ),
-              image: const DecorationImage(
-                image: NetworkImage(
-                  'https://images.unsplash.com/photo-1521737604893-d14cc237f11d',
-                ),
-                fit: BoxFit.cover,
-              ),
-            ),
-          ),
-          Padding(
-            padding: const EdgeInsets.all(14),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  category,
-                  style: GoogleFonts.inter(
-                    fontSize: 11,
-                    color: Colors.blue,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
-                const SizedBox(height: 6),
-                Text(
-                  title,
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                  style: GoogleFonts.inter(
-                    fontSize: 14,
-                    fontWeight: FontWeight.w600,
-                    color: colorScheme.onTertiary,
-                  ),
-                ),
-                const SizedBox(height: 10),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Text(
-                      "⭐ $rating",
-                      style: GoogleFonts.inter(
-                        fontSize: 12,
-                        fontWeight: FontWeight.bold,
-                        color: Theme.of(context).colorScheme.onTertiary,
-                      ),
-                    ),
-                    Text(
-                      lessons,
-                      style: GoogleFonts.inter(
-                        fontSize: 12,
-                        color: Colors.grey,
-                      ),
-                    ),
-                  ],
-                ),
-              ],
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  /// EVENT TILE
   Widget _eventTile(
     String month,
     String date,
@@ -720,7 +517,6 @@ class _LmsviewState extends State<Lmsview> {
             width: 56,
             padding: const EdgeInsets.symmetric(vertical: 10),
             decoration: BoxDecoration(
-              // color: const Color(0xFFF1F5FF),
               color: Theme.of(context).colorScheme.primaryContainer,
               borderRadius: BorderRadius.circular(14),
             ),

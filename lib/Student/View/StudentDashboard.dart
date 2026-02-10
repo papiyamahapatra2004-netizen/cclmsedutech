@@ -6,13 +6,11 @@ import 'package:edutech/Student/Controller/AttendanceController.dart';
 import 'package:edutech/Student/Controller/examController.dart';
 import 'package:edutech/Student/View/AttendanceView.dart';
 import 'package:edutech/Student/View/PaymentDetails.dart';
-import 'package:edutech/Student/View/Setting.dart';
 import 'package:edutech/Student/View/StudentProfile.dart';
 import 'package:edutech/Student/View/StudentResultView.dart';
 import 'package:edutech/Student/View/TwoFactorPage.dart';
 import 'package:edutech/Student/View/certificateScreen.dart';
 import 'package:edutech/Student/View/examportal.dart';
-import 'package:edutech/Student/View/wellcomeScreen.dart';
 import 'package:edutech/core/Attendance_data.dart';
 import 'package:edutech/core/User_data.dart';
 import 'package:edutech/getController/getxController.dart';
@@ -22,6 +20,7 @@ import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:shimmer/shimmer.dart';
 
 class StudentDashboard extends StatefulWidget {
   const StudentDashboard({super.key});
@@ -161,7 +160,7 @@ class _StudentDashboardState extends State<StudentDashboard> {
           context: context,
           builder: (context) => AlertDialog(
             shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(20), // গোল কর্নার
+              borderRadius: BorderRadius.circular(20),
             ),
             elevation: 10,
             backgroundColor: Theme.of(context).colorScheme.primaryContainer,
@@ -224,14 +223,12 @@ class _StudentDashboardState extends State<StudentDashboard> {
   @override
   Widget build(BuildContext context) {
     if (isLoading || AttendanceData.userAttendance == null) {
-      return const Scaffold(
-        body: Center(
-          child: CircularProgressIndicator(
-            color: Color.fromARGB(255, 164, 250, 167),
-          ),
-        ),
+      return Scaffold(
+        backgroundColor: Theme.of(context).colorScheme.surface,
+        body: _buildPageShimmer(context),
       );
     }
+
     final theme = Theme.of(context).colorScheme;
     final theoryData = filterTheory(UserData.user!.scheduleTime);
     final labData = filterLab(UserData.user!.scheduleTime);
@@ -446,14 +443,13 @@ class _StudentDashboardState extends State<StudentDashboard> {
                   crossAxisCount: 4,
                   mainAxisSpacing: 10,
                   crossAxisSpacing: 10,
-                  childAspectRatio:
-                      MediaQuery.heightOf(context) / 1100, //edited
+                  childAspectRatio: MediaQuery.heightOf(context) / 1100,
                 ),
                 itemCount: actions.length,
                 itemBuilder: (context, i) {
                   final item = actions[i];
                   return InkWell(
-                    onTap: () => Get.to(item['page']), // GetX Navigation
+                    onTap: () => Get.to(item['page']),
                     borderRadius: BorderRadius.circular(15),
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
@@ -539,14 +535,7 @@ class _StudentDashboardState extends State<StudentDashboard> {
                 ),
                 builder: (context, snapshot) {
                   if (snapshot.connectionState == ConnectionState.waiting) {
-                    return Padding(
-                      padding: EdgeInsets.all(20),
-                      child: Center(
-                        child: CircularProgressIndicator(
-                          color: Theme.of(context).colorScheme.onTertiary,
-                        ),
-                      ),
-                    );
+                    return _buildExamShimmer(context);
                   }
                   if (!snapshot.hasData || snapshot == null) {
                     return Padding(
@@ -704,7 +693,6 @@ class _StudentDashboardState extends State<StudentDashboard> {
       ),
       child: Row(
         children: [
-          // Day Text
           SizedBox(
             width: 85,
             child: Text(
@@ -736,19 +724,111 @@ class _StudentDashboardState extends State<StudentDashboard> {
               ],
             ),
           ),
-          // Status Tag
-          // Container(
-          //   padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-          //   decoration: BoxDecoration(
-          //     color: statusColor.withOpacity(0.15),
-          //     borderRadius: BorderRadius.circular(8),
-          //   ),
-          //   child: Text(
-          //     statusText,
-          //     style: TextStyle(color: statusColor, fontSize: 10),
-          //   ),
-          // ),
         ],
+      ),
+    );
+  }
+
+  Widget _buildPageShimmer(BuildContext context) {
+    return SingleChildScrollView(
+      padding: const EdgeInsets.all(16),
+      child: Shimmer.fromColors(
+        baseColor: Colors.grey[300]!,
+        highlightColor: Colors.grey.shade100,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                CircleAvatar(radius: 30, backgroundColor: Colors.white),
+                SizedBox(width: 14),
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Container(width: 150, height: 20, color: Colors.white),
+                    SizedBox(height: 5),
+                    Container(width: 100, height: 15, color: Colors.white),
+                  ],
+                ),
+              ],
+            ),
+            SizedBox(height: 20),
+            Row(
+              children: [
+                Expanded(
+                  child: Container(
+                    height: 100,
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.circular(16),
+                    ),
+                  ),
+                ),
+                SizedBox(width: 14),
+                Expanded(
+                  child: Container(
+                    height: 100,
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.circular(16),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+            SizedBox(height: 25),
+            GridView.builder(
+              shrinkWrap: true,
+              physics: NeverScrollableScrollPhysics(),
+              gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: 4,
+                mainAxisSpacing: 10,
+                crossAxisSpacing: 10,
+              ),
+              itemCount: 8,
+              itemBuilder: (_, __) => Column(
+                children: [
+                  CircleAvatar(radius: 20, backgroundColor: Colors.white),
+                  SizedBox(height: 5),
+                  Container(width: 40, height: 10, color: Colors.white),
+                ],
+              ),
+            ),
+            SizedBox(height: 20),
+            Container(width: 180, height: 20, color: Colors.white),
+            SizedBox(height: 15),
+            Container(
+              height: 60,
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(14),
+              ),
+            ),
+            SizedBox(height: 10),
+            Container(
+              height: 60,
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(14),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildExamShimmer(BuildContext context) {
+    return Shimmer.fromColors(
+      baseColor: Colors.grey[300]!,
+      highlightColor: Colors.grey.shade100,
+      child: Container(
+        height: 120,
+        width: double.infinity,
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(16),
+        ),
       ),
     );
   }
