@@ -1,6 +1,8 @@
+import 'package:edutech/util/Theme.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
+import 'package:google_fonts/google_fonts.dart';
 
 class DevelopersTeamScreen extends StatefulWidget {
   const DevelopersTeamScreen({super.key});
@@ -162,7 +164,7 @@ class _DevelopersTeamScreenState extends State<DevelopersTeamScreen>
             ),
           ),
           SliverPadding(
-            padding: const EdgeInsets.all(16),
+            padding: const EdgeInsets.all(12),
             sliver: SliverList(
               delegate: SliverChildBuilderDelegate((context, index) {
                 return AnimationConfiguration.staggeredList(
@@ -200,18 +202,12 @@ class _DevelopersTeamScreenState extends State<DevelopersTeamScreen>
         );
       },
       child: Container(
-        margin: const EdgeInsets.only(bottom: 15),
-        padding: const EdgeInsets.all(18),
+        margin: const EdgeInsets.only(bottom: 10),
+        padding: const EdgeInsets.all(10),
         decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(24),
+          borderRadius: BorderRadius.circular(17),
           color: theme.primaryContainer,
-          boxShadow: [
-            BoxShadow(
-              color: Colors.black.withOpacity(0.2),
-              blurRadius: 3,
-              offset: const Offset(0, 0),
-            ),
-          ],
+          boxShadow: Appcolor.boxShadow,
         ),
         child: Row(
           children: [
@@ -219,7 +215,6 @@ class _DevelopersTeamScreenState extends State<DevelopersTeamScreen>
               tag: uniqueHeroTag,
               child: Container(
                 decoration: BoxDecoration(
-                  border: Border.all(color: Colors.blue),
                   borderRadius: BorderRadius.circular(300),
                 ),
                 child: CircleAvatar(
@@ -256,6 +251,7 @@ class _DevelopersTeamScreenState extends State<DevelopersTeamScreen>
               color: Colors.white24,
               size: 16,
             ),
+            Icon(Icons.arrow_outward_rounded, color: Colors.grey),
           ],
         ),
       ),
@@ -276,6 +272,7 @@ class DeveloperDetailsPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context).colorScheme;
+
     return Scaffold(
       appBar: AppBar(
         backgroundColor: Colors.transparent,
@@ -285,59 +282,107 @@ class DeveloperDetailsPage extends StatelessWidget {
           onPressed: () => Navigator.pop(context),
         ),
       ),
-      body: Center(
-        child: Column(
-          children: [
-            // const SizedBox(height: 20),
-            Hero(
-              tag: heroTag,
-              child: Padding(
-                padding: const EdgeInsets.all(50.0),
-                child: Container(
-                  decoration: BoxDecoration(
-                    border: Border.all(color: Colors.blue),
-                    borderRadius: BorderRadius.circular(300),
-                  ),
-                  child: ClipRRect(
-                    borderRadius: BorderRadius.circular(300),
-                    child: AspectRatio(
-                      aspectRatio: 900 / 900,
-                      child: Image.asset(
-                        dev['image']!,
-                        fit: BoxFit.cover,
-                        alignment: Alignment.topCenter,
+      body: SingleChildScrollView(
+        // Added for better screen compatibility
+        child: Center(
+          child: Column(
+            children: [
+              const SizedBox(height: 20),
+              Hero(
+                tag: heroTag,
+                child: Padding(
+                  padding: const EdgeInsets.all(40.0),
+                  child: Container(
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+
+                      // Premium Soft Shadow logic
+                    ),
+                    child: Container(
+                      padding: const EdgeInsets.all(4), // Ring thickness
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        border: Border.all(color: Color(0xFF22C55E), width: 4),
+                      ),
+                      child: ClipRRect(
+                        borderRadius: BorderRadius.circular(300),
+                        child: AspectRatio(
+                          aspectRatio: 1 / 1,
+                          child: Image.asset(
+                            dev['image']!,
+                            fit: BoxFit.cover,
+                            alignment: Alignment.topCenter,
+                          ),
+                        ),
                       ),
                     ),
                   ),
                 ),
               ),
-            ),
 
-            const SizedBox(height: 24),
-            Text(
-              dev['name']!,
-              style: TextStyle(
-                color: theme.onTertiary,
-                fontSize: 26,
-                fontWeight: FontWeight.bold,
+              const SizedBox(height: 10),
+
+              // Name
+              Text(
+                dev['name']!,
+                style: GoogleFonts.merriweather(
+                  color: theme.onTertiary,
+                  fontSize: 28,
+                  fontWeight: FontWeight.bold,
+                ),
               ),
-            ),
-            Text(
-              dev['role']!,
-              style: const TextStyle(color: Colors.blueAccent, fontSize: 18),
-            ),
-            const SizedBox(height: 20),
-            SingleChildScrollView(
-              child: Padding(
+
+              // Role
+              Text(
+                dev['role']!,
+                style: const TextStyle(
+                  color: Colors.blueAccent,
+                  fontSize: 18,
+                  fontWeight: FontWeight.w600,
+                  letterSpacing: 1.1,
+                ),
+              ),
+
+              const SizedBox(height: 12),
+
+              // Email Section (Newly Added)
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Icon(
+                    Icons.email_outlined,
+                    color: theme.onTertiary.withOpacity(0.5),
+                    size: 18,
+                  ),
+                  const SizedBox(width: 8),
+                  Text(
+                    dev['email'] ?? "noemail@example.com",
+                    style: TextStyle(
+                      color: theme.onTertiary.withOpacity(0.7),
+                      fontSize: 15,
+                    ),
+                  ),
+                ],
+              ),
+
+              const SizedBox(height: 30),
+
+              // Bio Section
+              Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 40),
                 child: Text(
                   dev['bio']!,
                   textAlign: TextAlign.center,
-                  style: TextStyle(color: theme.onTertiary, fontSize: 16),
+                  style: TextStyle(
+                    color: theme.onTertiary.withOpacity(0.8),
+                    fontSize: 16,
+                    height: 1.5, // Line height for readability
+                  ),
                 ),
               ),
-            ),
-          ],
+              const SizedBox(height: 40),
+            ],
+          ),
         ),
       ),
     );

@@ -11,6 +11,7 @@ import 'package:edutech/core/examPortalData.dart';
 import 'package:edutech/core/examResult.dart';
 import 'package:edutech/core/studentResultdata.dart';
 import 'package:edutech/url.dart';
+import 'package:edutech/util/Theme.dart';
 import 'package:flutter/material.dart';
 import 'package:get/route_manager.dart';
 import 'package:get/state_manager.dart';
@@ -35,7 +36,6 @@ class _StudentresultviewState extends State<Studentresultview> {
 
   getData() async {
     await Studentresultcontroller.getStudentResult();
-    log(Studentresultdata.studentResult.toString());
     setState(() {
       isLoad = false;
     });
@@ -206,6 +206,7 @@ class _StudentresultviewState extends State<Studentresultview> {
                       decoration: BoxDecoration(
                         color: Theme.of(context).colorScheme.primaryContainer,
                         borderRadius: BorderRadius.circular(18),
+                        boxShadow: Appcolor.boxShadow,
                       ),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -357,6 +358,7 @@ class _StudentresultviewState extends State<Studentresultview> {
         decoration: BoxDecoration(
           color: Theme.of(context).colorScheme.primaryContainer,
           borderRadius: BorderRadius.circular(16),
+          boxShadow: Appcolor.boxShadow,
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -408,14 +410,7 @@ class _StudentresultviewState extends State<Studentresultview> {
           decoration: BoxDecoration(
             color: Theme.of(context).colorScheme.primaryContainer,
             borderRadius: BorderRadius.circular(24),
-            border: Border.all(color: Colors.grey.withOpacity(0.2)),
-            boxShadow: [
-              BoxShadow(
-                color: Colors.black.withOpacity(0.05),
-                blurRadius: 10,
-                offset: const Offset(0, 4),
-              ),
-            ],
+            boxShadow: Appcolor.boxShadow,
           ),
           child: Column(
             mainAxisSize: MainAxisSize.min,

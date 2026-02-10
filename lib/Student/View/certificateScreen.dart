@@ -1,5 +1,6 @@
 import 'package:edutech/core/User_data.dart';
 import 'package:edutech/url.dart';
+import 'package:edutech/util/Theme.dart';
 import 'package:flutter/material.dart';
 
 class CertificateScreen extends StatefulWidget {
@@ -122,13 +123,7 @@ class _CertificateScreenState extends State<CertificateScreen> {
                   decoration: BoxDecoration(
                     color: Theme.of(context).colorScheme.primaryContainer,
                     borderRadius: BorderRadius.circular(20),
-                    boxShadow: const [
-                      BoxShadow(
-                        color: Colors.black12,
-                        blurRadius: 10,
-                        offset: Offset(0, 5),
-                      ),
-                    ],
+                    boxShadow: Appcolor.boxShadow,
                   ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,

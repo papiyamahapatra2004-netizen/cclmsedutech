@@ -547,6 +547,7 @@ class _SettingsSwitchTileState extends State<SettingsSwitchTile> {
       decoration: BoxDecoration(
         color: colorScheme.primaryContainer,
         borderRadius: BorderRadius.circular(14),
+        boxShadow: Appcolor.boxShadow,
       ),
       child: Row(
         children: [

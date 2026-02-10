@@ -47,7 +47,6 @@ class ExamController {
       );
       if (response.statusCode == 200) {
         final responseData = jsonDecode(response.body);
-        log(responseData.toString());
         ExamquestionData.examQuestionData = ExamQuestionModel.fromJson(
           responseData,
         );
@@ -65,7 +64,6 @@ class ExamController {
         return false;
       }
     } catch (err) {
-      log(err.toString());
       showCustomSnackbar(
         title: "Faild",
         subtitle: "Server Error",
@@ -73,7 +71,9 @@ class ExamController {
         icon: Icons.info,
       );
       getx.examLoader.value = false;
+      
       return false;
+      
     }
   }
 
@@ -132,16 +132,14 @@ class ExamController {
 
       getx.loadingFlag.value = false;
     } catch (err) {
-      log(err.toString());
-
       showCustomSnackbar(
         title: "Failed",
         subtitle: "Server Error",
         backgroundColor: Colors.red,
         icon: Icons.error,
       );
-
       getx.loadingFlag.value = false;
+      throw Exception(err);
     }
   }
 
@@ -159,9 +157,8 @@ class ExamController {
       );
       final datas = await jsonDecode(respons.body);
       Examportaldata.expamportaldatas = ExamPortalModel.fromJson(datas);
-      log(name: 'ExamPortal', datas.toString());
     } catch (e) {
-      log(name: 'ExamPortal', e.toString());
+      throw Exception(e);
     }
     return upComming();
   }
@@ -170,7 +167,6 @@ class ExamController {
     List newList = [];
     if (text == "") {
       getx.getxExamList.value = Examportaldata.expamportaldatas!.exams;
-      log(name: 'Examlist', getx.getxExamList.toString());
       return;
     }
     for (int i = 0; i < getx.getxExamList.length; i++) {

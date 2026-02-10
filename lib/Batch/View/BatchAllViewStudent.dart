@@ -3,6 +3,7 @@ import 'package:edutech/Batch/model/batchModel.dart';
 import 'package:edutech/core/User_data.dart';
 import 'package:edutech/getController/getxController.dart';
 import 'package:edutech/url.dart';
+import 'package:edutech/util/Theme.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -196,13 +197,7 @@ class _AllBatchesPageState extends State<AllBatchesPage> {
                                 context,
                               ).colorScheme.primaryContainer,
                               borderRadius: BorderRadius.circular(22),
-                              boxShadow: [
-                                BoxShadow(
-                                  color: cardShadow,
-                                  blurRadius: 24,
-                                  offset: const Offset(0, 10),
-                                ),
-                              ],
+                              boxShadow: Appcolor.boxShadow,
                             ),
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
@@ -698,7 +693,7 @@ class _AllBatchesPageState extends State<AllBatchesPage> {
         padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 8),
         decoration: BoxDecoration(
           color: active
-              ? Colors.green.withValues(alpha: 0.4)
+              ? Colors.blue
               : Theme.of(context).colorScheme.primaryContainer,
           borderRadius: BorderRadius.circular(30),
         ),

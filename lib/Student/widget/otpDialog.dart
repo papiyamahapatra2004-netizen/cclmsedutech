@@ -16,7 +16,6 @@ import 'package:http/http.dart' as http;
 // ============ OTP Dialog =============
 GetController getx = Get.find<GetController>();
 Future divicelogout() async {
-  log(getx.device_id.toString());
   try {
     // final Stu_Id = id;
     final token = UserData.token;
@@ -43,7 +42,7 @@ Future divicelogout() async {
       );
     }
   } catch (e) {
-    log(e.toString());
+    throw Exception(e);
   }
 }
 

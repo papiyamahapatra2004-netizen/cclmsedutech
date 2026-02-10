@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:edutech/Batch/View/BatchAllViewStudent.dart';
 import 'package:edutech/Course/controller/courseController.dart';
 import 'package:edutech/Course/model/courseModel.dart';
@@ -76,6 +78,7 @@ class _SyllabusViewState extends State<SyllabusView> {
           }
           final data = snapshot.data!;
           current_course = data.currentCourse;
+
           final theory = current_course['theories'];
           return SingleChildScrollView(
             child: Padding(
@@ -90,7 +93,7 @@ class _SyllabusViewState extends State<SyllabusView> {
                     children: [
                       _buildSectionHeader(
                         "Module ${index + 1}",
-                        "${(index + 1).toString()} Lessons",
+                        "${theory[index]['total_lessons']} Lessons",
                       ),
                       ListView.builder(
                         physics: NeverScrollableScrollPhysics(),

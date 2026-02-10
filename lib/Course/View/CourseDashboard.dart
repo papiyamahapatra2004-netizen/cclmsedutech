@@ -192,6 +192,7 @@ class _CourseDashboardState extends State<CourseDashboard> {
 
           final data = snapshot.data!;
           current_course = data.currentCourse;
+          //log(current_course['syllabus'][0]['description'].toString());
           all_courses = data.allCourses;
 
           return SingleChildScrollView(
@@ -224,8 +225,8 @@ class _CourseDashboardState extends State<CourseDashboard> {
         section("Current Course"),
         const SizedBox(height: 14),
         dailyGoal(),
-        const SizedBox(height: 22),
-        stats(),
+        // const SizedBox(height: 22),
+        // stats(),
         const SizedBox(height: 26),
         section("Recommended for You"),
         const SizedBox(height: 14),
@@ -283,15 +284,15 @@ class _CourseDashboardState extends State<CourseDashboard> {
     );
   }
 
-  Widget stats() {
-    return Row(
-      children: [
-        statCard("04", "ENROLLED COURSES", Icons.menu_book),
-        const SizedBox(width: 14),
-        statCard("02", "CERTIFICATES", Icons.emoji_events),
-      ],
-    );
-  }
+  // Widget stats() {
+  //   return Row(
+  //     children: [
+  //       statCard("04", "ENROLLED COURSES", Icons.menu_book),
+  //       const SizedBox(width: 14),
+  //       statCard("02", "CERTIFICATES", Icons.emoji_events),
+  //     ],
+  //   );
+  // }
 
   Widget searchResultList() {
     if (courseController.filteredSearchList.isEmpty) {
@@ -308,11 +309,9 @@ class _CourseDashboardState extends State<CourseDashboard> {
       itemCount: courseController.filteredSearchList.length,
       itemBuilder: (context, index) {
         final item = courseController.filteredSearchList[index];
-        return Container(
-          decoration: BoxDecoration(
-            color: Theme.of(context).colorScheme.primaryContainer,
-            boxShadow: Appcolor.boxShadow,
-          ),
+        
+        return Card(
+          color: Theme.of(context).colorScheme.primaryContainer,
           margin: const EdgeInsets.symmetric(vertical: 8),
           child: ListTile(
             leading: Icon(Icons.play_lesson_outlined, color: Colors.green),
@@ -460,7 +459,9 @@ class _CourseDashboardState extends State<CourseDashboard> {
               ),
             ),
             Text(
-              "No Description Found",
+              current_course['syllabus'][0]['description'],
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
               style: TextStyle(color: Theme.of(context).colorScheme.scrim),
             ),
             SizedBox(height: 10),

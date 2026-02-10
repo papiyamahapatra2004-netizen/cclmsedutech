@@ -2,6 +2,7 @@ import 'package:edutech/Student/Controller/exam_ResultController.dart';
 import 'package:edutech/core/User_data.dart';
 import 'package:edutech/core/examPortalData.dart';
 import 'package:edutech/core/examResult.dart';
+import 'package:edutech/util/Theme.dart';
 import 'package:flutter/material.dart';
 
 class ExamReviewPage extends StatefulWidget {
@@ -72,6 +73,7 @@ class _ExamReviewPageState extends State<ExamReviewPage> {
                   decoration: BoxDecoration(
                     color: Colors.blue,
                     borderRadius: BorderRadius.circular(15),
+                    boxShadow: Appcolor.boxShadow,
                   ),
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -145,6 +147,7 @@ class QuestionCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: Theme.of(context).colorScheme.primaryContainer,
         borderRadius: BorderRadius.circular(12),
+        boxShadow: Appcolor.boxShadow,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,

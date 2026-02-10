@@ -34,11 +34,9 @@ class SettingsScreenController {
           "new_password_confirmation": confirmPass.toString(),
         },
       );
-      log(response.body.toString());
       getx.loadingFlag.value = false;
       return jsonDecode(response.body);
     } catch (err) {
-      log(err.toString());
       return err;
     }
   }
@@ -79,7 +77,6 @@ class SettingsScreenController {
         return 0;
       }
     } catch (err) {
-      log("message");
       showCustomSnackbar(
         title: "Failed",
         subtitle: "Server Error",
@@ -133,7 +130,7 @@ class SettingsScreenController {
         return false;
       }
     } catch (err) {
-      log(err.toString());
+      
       showCustomSnackbar(
         title: "Failed",
         subtitle: "Server Error",
@@ -172,10 +169,9 @@ class SettingsScreenController {
 
         getx.devicen.value = ligindevise['devices'];
       } else {
-        log(response.body.toString());
       }
     } catch (e) {
-      log("Error connecting to server: ${e.toString()}");
+      throw Exception(e);
     }
   }
 
@@ -183,7 +179,6 @@ class SettingsScreenController {
   static Future deviceLogoutOtp() async {
     try {
       final Stu_Id = UserData.user!.stdId;
-      log(Stu_Id.toString());
       getx.loadingFlag.value = true;
       final response = await http.post(
         Uri.parse("${studenturl}forgot-password"),
@@ -213,7 +208,6 @@ class SettingsScreenController {
         );
       }
     } catch (e) {
-      log(e.toString());
       getx.loadingFlag.value = false;
       showCustomSnackbar(
         title: "Failed",
@@ -221,6 +215,7 @@ class SettingsScreenController {
         backgroundColor: Colors.red,
         icon: Icons.check_circle_outline_outlined,
       );
+      throw Exception(e);
     }
   }
 

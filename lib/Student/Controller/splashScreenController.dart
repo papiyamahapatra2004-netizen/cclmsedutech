@@ -29,7 +29,6 @@ class SplashScreenController {
       );
 
       final data = jsonDecode(response.body);
-      log(data.toString());
       // API failed
       if (response.statusCode != 200 || data['info'] == null) {
         prefs.clear();

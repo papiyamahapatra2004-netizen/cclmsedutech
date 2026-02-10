@@ -17,7 +17,6 @@ class Studentresultcontroller {
       );
       if (response.statusCode == 200) {
         final data = jsonDecode(response.body);
-        log(data.toString());
         Studentresultdata.studentResult = Studentresultmodel.fromJson(data);
       } else {
         throw Exception('Error: ${response.statusCode}');

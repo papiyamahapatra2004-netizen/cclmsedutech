@@ -26,11 +26,10 @@ class ExamResultController {
             result: resultData['result'],
             answers: resultData['answers'],
           );
-          log(resultData.toString());
         }
       }
     } catch (err) {
-      log(err.toString());
+      throw Exception(err);
     }
   }
 }
