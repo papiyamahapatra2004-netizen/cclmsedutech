@@ -79,6 +79,7 @@ class _LmsviewState extends State<Lmsview> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context).colorScheme;
     return Scaffold(
+      backgroundColor: theme.surface,
       appBar: AppBar(
         backgroundColor: theme.surface,
         automaticallyImplyLeading: false,

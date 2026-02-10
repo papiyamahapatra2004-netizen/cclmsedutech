@@ -28,8 +28,6 @@ class _AttendanceviewState extends State<Attendanceview> {
   @override
   void initState() {
     super.initState();
-
-    // Initialize attendance summary for the current month
     check(currentMonth);
   }
 

@@ -65,7 +65,6 @@ class _CourseDetailsPageState extends State<CourseDetailsPage> {
           }
         },
       );
-
       Get.defaultDialog(
         title: "Success",
         titleStyle: TextStyle(
@@ -97,6 +96,33 @@ class _CourseDetailsPageState extends State<CourseDetailsPage> {
     } finally {
       corseController.isDownloading.value = false;
     }
+  }
+
+  void showMyDialogapply(BuildContext context) {
+    showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        return AlertDialog(
+          title: Text('Dialog Title'),
+          content: Text('This is the dialog content.'),
+          actions: [
+            TextButton(
+              onPressed: () {
+                Navigator.of(context).pop();
+              },
+              child: Text('Cancel'),
+            ),
+            ElevatedButton(
+              onPressed: () {
+                // Do something here
+                Navigator.of(context).pop();
+              },
+              child: Text('OK'),
+            ),
+          ],
+        );
+      },
+    );
   }
 
   @override
@@ -331,7 +357,9 @@ class _CourseDetailsPageState extends State<CourseDetailsPage> {
                           borderRadius: BorderRadius.circular(16),
                         ),
                       ),
-                      onPressed: () {},
+                      onPressed: () {
+                        showMyDialogapply(context);
+                      },
                       child: Text(
                         "ENROLL NOW  →",
                         style: TextStyle(
@@ -467,10 +495,15 @@ class _CourseDetailsPageState extends State<CourseDetailsPage> {
                                                 syllabusList[0]['theories'][index]['lesson_count'],
                                             itemBuilder: (context, indexx) {
                                               return Container(
-                                                margin: EdgeInsets.symmetric(
-                                                  vertical: 5,
-                                                  horizontal: 10,
+                                                margin: EdgeInsets.only(
+                                                  left: 10,
+                                                  right: 10,
+                                                  bottom: 5,
                                                 ),
+                                                // margin: EdgeInsets.symmetric(
+                                                //   vertical: 5,
+                                                //   horizontal: 10,
+                                                // ),
                                                 padding: EdgeInsets.symmetric(
                                                   vertical: 10,
                                                   horizontal: 5,

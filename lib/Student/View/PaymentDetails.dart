@@ -49,9 +49,12 @@ class _PaymentdetailsState extends State<Paymentdetails> {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context).colorScheme;
     return Scaffold(
+      backgroundColor: theme.surface,
       appBar: AppBar(
         elevation: 0,
+        surfaceTintColor: Colors.transparent,
         actions: [
           Padding(
             padding: const EdgeInsets.only(right: 16),
@@ -70,7 +73,6 @@ class _PaymentdetailsState extends State<Paymentdetails> {
             ),
           ),
         ],
-        surfaceTintColor: Color.fromARGB(255, 241, 248, 244),
         title: Text(
           "Payments",
           style: TextStyle(

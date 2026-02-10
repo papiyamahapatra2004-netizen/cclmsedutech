@@ -52,8 +52,6 @@ class _CourseDashboardState extends State<CourseDashboard> {
     });
   }
 
- 
-
   // void openCourseSearchDialog() {
   //   Get.dialog(
   //     Dialog(
@@ -150,7 +148,9 @@ class _CourseDashboardState extends State<CourseDashboard> {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context).colorScheme;
     return Scaffold(
+      backgroundColor: theme.surface,
       appBar: AppBar(
         surfaceTintColor: Colors.transparent,
         elevation: 0,
@@ -309,7 +309,7 @@ class _CourseDashboardState extends State<CourseDashboard> {
       itemCount: courseController.filteredSearchList.length,
       itemBuilder: (context, index) {
         final item = courseController.filteredSearchList[index];
-        
+
         return Card(
           color: Theme.of(context).colorScheme.primaryContainer,
           margin: const EdgeInsets.symmetric(vertical: 8),
