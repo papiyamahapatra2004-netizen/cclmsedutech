@@ -491,7 +491,7 @@ class _AllBatchesPageState extends State<AllBatchesPage> {
                               final batchOther =
                                   batchData.otherBatchesLearning[index];
                               return _otherBatch(
-                                title: batchOther.course.title ?? "No title",
+                                coursename: batchOther.batch.batchname ?? "N/A",
                                 teacher:
                                     batchOther.batch.teacher ??
                                     "Edutech faculty",
@@ -557,9 +557,9 @@ class _AllBatchesPageState extends State<AllBatchesPage> {
 
                                     return conditionMet
                                         ? _otherBatch(
-                                            title:
-                                                batchOther.course.title ??
-                                                "No title",
+                                            coursename:
+                                                batchOther.batch.batchname ??
+                                                "N/A",
                                             teacher:
                                                 batchOther.batch.teacher ??
                                                 "Edutech faculty",
@@ -641,9 +641,9 @@ class _AllBatchesPageState extends State<AllBatchesPage> {
                                         final batchOther = futureBatches[index];
 
                                         return _otherBatch(
-                                          title:
-                                              batchOther.course.title ??
-                                              "No title",
+                                          coursename:
+                                              batchOther.batch.batchname ??
+                                              "N/A",
                                           teacher:
                                               batchOther.batch.teacher ??
                                               "Edutech faculty",
@@ -711,7 +711,7 @@ class _AllBatchesPageState extends State<AllBatchesPage> {
   }
 
   Widget _otherBatch({
-    required String title,
+    required String coursename,
     required String teacher,
     required String lesson,
     required String time,
@@ -756,7 +756,7 @@ class _AllBatchesPageState extends State<AllBatchesPage> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      title,
+                      coursename,
                       style: TextStyle(
                         fontWeight: FontWeight.w700,
                         fontSize: 15,

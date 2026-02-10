@@ -108,6 +108,7 @@ class OtherBatchLearning {
 
 class Batch {
   final int id;
+  final String batchname;
   final String startDate;
   final String endDate;
   final String startTime;
@@ -118,6 +119,7 @@ class Batch {
 
   Batch({
     required this.id,
+    required this.batchname,
     required this.startDate,
     required this.endDate,
     required this.startTime,
@@ -130,11 +132,13 @@ class Batch {
   factory Batch.fromJson(Map<String, dynamic> json) {
     return Batch(
       id: json['id'],
+      batchname: json['batch_name'],
       startDate: json['start_date'] ?? "",
       endDate: json['end_date'] ?? "",
       startTime: json['start_time'] ?? "",
       endTime: json['end_time'] ?? "",
       weekday: json['weekday'] ?? "",
+
       intake: json['intake'] ?? "",
       teacher: json['teacher'] ?? "Edutech faculty",
     );
