@@ -13,6 +13,7 @@ import 'package:edutech/Student/View/certificateScreen.dart';
 import 'package:edutech/Student/View/examportal.dart';
 import 'package:edutech/core/Attendance_data.dart';
 import 'package:edutech/core/User_data.dart';
+import 'package:edutech/core/studentResultdata.dart';
 import 'package:edutech/getController/getxController.dart';
 import 'package:edutech/url.dart';
 import 'package:flutter/material.dart';
@@ -420,17 +421,36 @@ class _StudentDashboardState extends State<StudentDashboard> {
                           : "${AttendanceData.userAttendance!.batchAttendancePercentage}%",
                       Colors.green,
                       Icons.calendar_month,
+                      false,
                     ),
                   ),
                   const SizedBox(width: 14),
                   Expanded(
-                    child: _buildStatCard(
-                      context,
-                      "INTERNAL MARKS",
-                      "88%",
-                      Colors.orange,
-                      Icons.bar_chart,
-                    ),
+                    child:
+                        Studentresultdata
+                                    .studentResult!
+                                    .overall["overall_percentage"] ==
+                                null ||
+                            Studentresultdata
+                                    .studentResult!
+                                    .overall["overall_percentage"] ==
+                                ""
+                        ? _buildStatCard(
+                            context,
+                            "INTERNAL MARKS",
+                            "No Result Published",
+                            Colors.orange,
+                            Icons.bar_chart,
+                            true,
+                          )
+                        : _buildStatCard(
+                            context,
+                            "INTERNAL MARKS",
+                            "${Studentresultdata.studentResult!.overall["overall_percentage"].toString()}%",
+                            Colors.orange,
+                            Icons.bar_chart,
+                            false,
+                          ),
                   ),
                 ],
               ),
@@ -642,6 +662,7 @@ class _StudentDashboardState extends State<StudentDashboard> {
     String value,
     Color color,
     IconData icon,
+    bool isresult,
   ) {
     final theme = Theme.of(context).colorScheme;
     return Container(
@@ -656,14 +677,23 @@ class _StudentDashboardState extends State<StudentDashboard> {
           Icon(icon, color: color),
           const SizedBox(height: 10),
           Text(title, style: const TextStyle(fontSize: 11, color: Colors.grey)),
-          Text(
-            value,
-            style: TextStyle(
-              fontSize: 22,
-              fontWeight: FontWeight.bold,
-              color: color,
-            ),
-          ),
+          isresult
+              ? Text(
+                  value,
+                  style: TextStyle(
+                    fontSize: 15,
+                    fontWeight: FontWeight.bold,
+                    color: Colors.grey,
+                  ),
+                )
+              : Text(
+                  value,
+                  style: TextStyle(
+                    fontSize: 22,
+                    fontWeight: FontWeight.bold,
+                    color: color,
+                  ),
+                ),
         ],
       ),
     );

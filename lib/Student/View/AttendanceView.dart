@@ -460,7 +460,6 @@ class _AttendanceviewState extends State<Attendanceview> {
   }) {
     Color bgColor;
     Color textColor = Colors.white;
-    log(extra.toString());
     switch (status) {
       case AttendanceStatus.present:
         bgColor = const Color(0xff7ED957); // green
