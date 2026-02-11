@@ -31,12 +31,14 @@ class _CourseDetailsPageState extends State<CourseDetailsPage> {
   final corseController = Get.find<Coursecontroller>();
   final formatter = NumberFormat("##,##0");
   late Future<CourseData> _futureCourseDetailsData;
-
+  // String id = id.toString();
   @override
   void initState() {
     // TODO: implement initState
     super.initState();
-    _futureCourseDetailsData = corseController.getCourseDetails(courseId: "2");
+    _futureCourseDetailsData = corseController.getCourseDetails(
+      courseId: widget.id.toString(),
+    );
   }
 
   Future<void> downloadFile(String path) async {
@@ -103,21 +105,28 @@ class _CourseDetailsPageState extends State<CourseDetailsPage> {
       context: context,
       builder: (BuildContext context) {
         return AlertDialog(
-          title: Text('Dialog Title'),
-          content: Text('This is the dialog content.'),
-          actions: [
-            TextButton(
-              onPressed: () {
-                Navigator.of(context).pop();
-              },
-              child: Text('Cancel'),
+          content: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 20),
+            child: Text(
+              'Contact with office.',
+              style: TextStyle(
+                fontSize: 20,
+                color: Theme.of(context).colorScheme.onTertiary,
+              ),
             ),
+          ),
+          actions: [
             ElevatedButton(
+              style: ElevatedButton.styleFrom(backgroundColor: Colors.green),
               onPressed: () {
-                // Do something here
-                Navigator.of(context).pop();
+                Get.back();
               },
-              child: Text('OK'),
+              child: Text(
+                "OK",
+                style: TextStyle(
+                  color: Theme.of(context).colorScheme.onTertiary,
+                ),
+              ),
             ),
           ],
         );
@@ -467,7 +476,7 @@ class _CourseDetailsPageState extends State<CourseDetailsPage> {
                                         child: Text(data['lesson_no']),
                                       ),
                                       title: Text(
-                                        "Lesson ${index + 1}",
+                                        "Module ${index + 1}",
                                         style: TextStyle(
                                           color: Theme.of(
                                             context,

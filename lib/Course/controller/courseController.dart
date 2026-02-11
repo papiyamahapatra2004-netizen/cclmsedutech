@@ -85,7 +85,6 @@ class Coursecontroller extends GetxController {
 
   ///====================== Course Details Data =====================
   Future<CourseData> getCourseDetails({required String courseId}) async {
-    // final String token = '82|2mfPpCf3WriYcWE6tMoE7Cp81ufxZ84O3Rb994xf7f32f40d';
     try {
       final response = await http.post(
         Uri.parse("${studenturl}course/details"),

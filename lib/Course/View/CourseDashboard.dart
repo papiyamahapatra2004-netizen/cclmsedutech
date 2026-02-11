@@ -192,7 +192,7 @@ class _CourseDashboardState extends State<CourseDashboard> {
 
           final data = snapshot.data!;
           current_course = data.currentCourse;
-          //log(current_course['syllabus'][0]['description'].toString());
+          //log(current_course['theories'].length.toString());
           all_courses = data.allCourses;
 
           return SingleChildScrollView(
@@ -573,7 +573,6 @@ class _CourseDashboardState extends State<CourseDashboard> {
         itemCount: all_courses.length,
         itemBuilder: (context, index) {
           final data = all_courses[index];
-          //courseController.course_Id.value = index.toString();
           return GestureDetector(
             onTap: () {
               Get.to(
@@ -583,7 +582,7 @@ class _CourseDashboardState extends State<CourseDashboard> {
             },
             child: courseCard(
               data['course_code'],
-              "Course ${data['total_lessons']}",
+              "Total lessons ${all_courses[index]['total_lessons']}",
             ),
           );
         },
@@ -608,9 +607,7 @@ class _CourseDashboardState extends State<CourseDashboard> {
             decoration: BoxDecoration(
               color: Colors.black,
               image: DecorationImage(
-                image: CachedNetworkImageProvider(
-                  'https://img.freepik.com/free-photo/learning-education-ideas-insight-intelligence-study-concept_53876-120116.jpg?semt=ais_hybrid&w=740&q=80',
-                ),
+                image: AssetImage('Assets/images/courseImage.png'),
                 fit: BoxFit.cover,
               ),
               borderRadius: const BorderRadius.vertical(
