@@ -1,8 +1,11 @@
+import 'dart:developer';
+
 import 'package:edutech/Student/Controller/examController.dart';
 import 'package:edutech/Student/widget/examScreenWiget/autoSubmitWaringDialog.dart';
 import 'package:edutech/Student/widget/examScreenWiget/examScreenWidgets.dart';
 import 'package:edutech/Student/widget/examScreenWiget/warningAlert.dart';
 import 'package:edutech/core/ExamQuestion_data.dart';
+import 'package:edutech/getController/examTimerGetx.dart';
 import 'package:edutech/getController/getxController.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -18,29 +21,43 @@ class ExamScreen extends StatefulWidget {
 }
 
 final getx = Get.find<GetController>();
+final timerGetx = Get.find<TimerController>();
 bool isWarningShown = false;
 List formatKey = ["A", "B", "C", "D"];
 final GlobalKey<ScaffoldState> _drawerKey = GlobalKey<ScaffoldState>();
 
 class _ExamScreenState extends State<ExamScreen> with WidgetsBindingObserver {
   @override
+  @override
   void initState() {
     super.initState();
+
     ExamController.initAnswer(
       ExamquestionData.examQuestionData!.questions.length,
     );
+
     ExamController.allQuestionId(
       ExamquestionData.examQuestionData!.questions.toList(),
     );
-    startTimer(
-      "${ExamController.durationformater(widget.examData)} minute 00 second",
-      context,
-      ExamquestionData.examQuestionData!.questions.length,
-      ExamquestionData.examQuestionData!.exam_id,
-    );
-    // Desable Screen Shot
+
     ScreenProtector.preventScreenshotOn();
-    // lifecycle observer start
+
+    final currentTime = DateTime.now();
+
+    String formattedTime =
+        "${currentTime.hour.toString().padLeft(2, '0')}:"
+        "${currentTime.minute.toString().padLeft(2, '0')}:"
+        "${currentTime.second.toString().padLeft(2, '0')}";
+
+    log(widget.examData["end_time"].toString());
+
+    timerGetx.startCountdown(
+      formattedTime,
+      // "13:20:00",
+      widget.examData["end_time"],
+      context,
+    );
+
     WidgetsBinding.instance.addObserver(this);
   }
 
@@ -153,7 +170,7 @@ class _ExamScreenState extends State<ExamScreen> with WidgetsBindingObserver {
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
               decoration: BoxDecoration(
-                color: Colors.white,
+                color: Theme.of(context).colorScheme.primaryContainer,
                 borderRadius: BorderRadius.circular(20),
                 border: Border.all(color: const Color.fromARGB(147, 0, 0, 0)),
               ),
@@ -167,7 +184,7 @@ class _ExamScreenState extends State<ExamScreen> with WidgetsBindingObserver {
                   const SizedBox(width: 6),
                   Obx(() {
                     return Text(
-                      timeTextFun,
+                      timerGetx.formatDuration(timerGetx.remainingTime.value),
                       style: TextStyle(
                         fontSize: 15,
                         fontWeight: FontWeight.bold,
@@ -605,7 +622,11 @@ class _ExamScreenState extends State<ExamScreen> with WidgetsBindingObserver {
                 child: Text(
                   letter,
                   style: TextStyle(
-                    color: Colors.white,
+                    color:
+                        (index + 1) ==
+                            getx.selectedAnswers[getx.changeQuestion.value]
+                        ? Colors.white
+                        : Theme.of(context).colorScheme.onTertiary,
                     // color:
                     //     (index + 1) ==
                     //         getx.selectedAnswers[getx.changeQuestion.value]
@@ -619,7 +640,7 @@ class _ExamScreenState extends State<ExamScreen> with WidgetsBindingObserver {
             const SizedBox(width: 16),
             Expanded(
               child: Text(
-                text,
+                text.trim(),
                 style: TextStyle(
                   color:
                       (index + 1) ==

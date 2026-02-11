@@ -191,18 +191,27 @@ class _LmsviewState extends State<Lmsview> {
                   endTimeStr: endtime.toString(),
                   classDay: DateTime.sunday,
                 );
+                var totalHourInt = totalHours.toString().split(".")[0];
+                var totalDesimal = totalHours.toString().split(".")[1];
+                var completedHourInt = completeTheoryHours.toString().split(
+                  ".",
+                )[0];
+                var completedDesimal = completeTheoryHours.toString().split(
+                  ".",
+                )[1];
+
                 return Row(
                   children: [
                     _summaryCard(
                       title: "TOTAL HOURS",
-                      value: "${totalHours}h",
+                      value: "${totalHourInt}:${totalDesimal}h",
                       icon: Icons.access_time,
                       context: context,
                     ),
                     const SizedBox(width: 14),
                     _summaryCard(
                       title: "COMPLETED",
-                      value: "${completeTheoryHours}h",
+                      value: "${completedHourInt}:${completedDesimal}h",
                       icon: Icons.check_circle_outline,
                       context: context,
                     ),

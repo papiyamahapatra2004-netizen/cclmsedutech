@@ -269,65 +269,6 @@ Widget _buildStatItem(String label, String value, Color color) {
 }
 //=========SubmitBox End===============
 
-//=========Timer Start===============
-int parseTimeToSeconds(String time) {
-  final minuteReg = RegExp(r'(\d+)\s*minute');
-  final secondReg = RegExp(r'(\d+)\s*second');
-
-  int minutes = 0;
-  int seconds = 0;
-
-  final minuteMatch = minuteReg.firstMatch(time);
-  final secondMatch = secondReg.firstMatch(time);
-
-  if (minuteMatch != null) {
-    minutes = int.parse(minuteMatch.group(1)!);
-  }
-
-  if (secondMatch != null) {
-    seconds = int.parse(secondMatch.group(1)!);
-  }
-
-  return (minutes * 60) + seconds;
-}
-
-// Start timer
-void startTimer(String apiTime, BuildContext context, totalQuestion, examId) {
-  getx.remainingSeconds.value = parseTimeToSeconds(apiTime);
-
-  getx.timer?.cancel(); // safety
-
-  getx.timer = Timer.periodic(const Duration(seconds: 1), (timer) {
-    if (getx.remainingSeconds.value <= 0) {
-      getx.timer?.cancel();
-      autoSubmitExamTimesUp(context, totalQuestion, examId);
-    } else {
-      getx.remainingSeconds.value--;
-      if (getx.remainingSeconds.value == 0) {}
-    }
-  });
-}
-
-void autoSubmitExamTimesUp(BuildContext context, totalQuestion, examId) {
-  if (getx.isSubmitted.value) return;
-
-  getx.isSubmitted.value = true;
-  ExamController.submitExam(
-    context,
-    examId,
-    getx.selectedAnswers,
-    getx.questionIds,
-    true,
-  );
-  showAutoSubmitAnimation(
-    context,
-    () {
-      Get.back();
-    },
-    totalQuestion,
-    examId,
-  );
-}
 
 // MM:SS format
 String get timeTextFun {

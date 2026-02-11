@@ -6,6 +6,7 @@ import 'package:edutech/core/User_data.dart';
 import 'package:edutech/url.dart';
 import 'package:edutech/util/Theme.dart';
 import 'package:flutter/material.dart';
+import 'package:qr_flutter/qr_flutter.dart';
 
 enum AttendanceStatus { present, late, absent, extra, pending }
 
@@ -130,6 +131,16 @@ class _AttendanceviewState extends State<Attendanceview> {
             ],
           ),
         ),
+      ),
+      floatingActionButton: FloatingActionButton(
+        onPressed: () {
+          if (UserData.user != null) {
+            showQRDialog(context, UserData.user!.stdId.toString());
+          }
+        },
+        backgroundColor: Theme.of(context).colorScheme.primaryContainer,
+        tooltip: 'Scan QR Code',
+        child: Icon(Icons.qr_code_scanner, size: 30),
       ),
     );
   }
@@ -889,4 +900,40 @@ class _AttendanceviewState extends State<Attendanceview> {
     DateTime date = DateTime.parse(dateString);
     return "${_monthName(date.month)} ${date.day}, ${date.year}";
   }
+}
+
+void showQRDialog(BuildContext context, String studentId) {
+  showDialog(
+    context: context,
+    builder: (context) => AlertDialog(
+      backgroundColor: Theme.of(context).colorScheme.primaryContainer,
+      title: Center(
+        child: Text(
+          "Student QR Code",
+          style: TextStyle(color: Theme.of(context).colorScheme.onTertiary),
+        ),
+      ),
+
+      content: SizedBox(
+        width: 250,
+        height: 260,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            QrImageView(
+              data: studentId,
+              version: QrVersions.auto,
+              size: 200,
+              backgroundColor: Colors.white,
+            ),
+            const SizedBox(height: 10),
+            Text(
+              "Student ID: $studentId",
+              style: TextStyle(color: Theme.of(context).colorScheme.onTertiary),
+            ),
+          ],
+        ),
+      ),
+    ),
+  );
 }

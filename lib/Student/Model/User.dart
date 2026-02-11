@@ -114,7 +114,6 @@
 //   }
 // }
 
-
 class UserModel {
   final int id;
   final int status;
@@ -125,6 +124,9 @@ class UserModel {
   final String stdMobile;
   final String guardianMob;
   final int batchId;
+  final int branchId;
+  final String branchName;
+  final String branchCode;
   final int courseId;
   final String sem;
   final String address;
@@ -155,6 +157,10 @@ class UserModel {
     required this.stdMobile,
     required this.guardianMob,
     required this.batchId,
+    required this.branchId,
+    required this.branchName,
+    required this.branchCode,
+
     required this.courseId,
     required this.sem,
     required this.address,
@@ -192,6 +198,11 @@ class UserModel {
       batchId: json['batch_id'] != null
           ? int.parse(json['batch_id'].toString())
           : 0,
+      branchId: json['branch_id'] != null
+          ? int.parse(json['branch_id'].toString())
+          : 0,
+      branchName: json['branch_name']?.toString() ?? "",
+      branchCode: json['branch_code']?.toString() ?? "",
       courseId: json['course_id'] != null
           ? int.parse(json['course_id'].toString())
           : 0,

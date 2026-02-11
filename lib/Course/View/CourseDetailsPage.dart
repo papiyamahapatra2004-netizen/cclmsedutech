@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:dio/dio.dart';
 import 'package:edutech/Course/controller/courseController.dart';
 import 'package:edutech/Course/model/courseModel.dart';
+import 'package:edutech/Student/widget/contactOfficeDialog.dart';
 
 import 'package:edutech/core/User_data.dart';
 import 'package:edutech/getController/getxController.dart';
@@ -331,7 +332,12 @@ class _CourseDetailsPageState extends State<CourseDetailsPage> {
                           borderRadius: BorderRadius.circular(16),
                         ),
                       ),
-                      onPressed: () {},
+                      onPressed: () {
+                        showMessageDialog(
+                          context: context,
+                          onSubmit: (message) {},
+                        );
+                      },
                       child: Text(
                         "ENROLL NOW  →",
                         style: TextStyle(

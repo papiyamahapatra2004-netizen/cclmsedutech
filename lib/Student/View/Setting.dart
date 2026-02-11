@@ -355,7 +355,7 @@ class _SettingState extends State<Setting> {
                     child: SettingsTile(
                       icon: Icons.group,
                       title: "Team",
-                      subtitle: "BCA 24 Boys",
+                      subtitle: "CCLMS IT Team",
                     ),
                   ),
 

@@ -4,6 +4,7 @@ import 'package:edutech/Batch/View/BatchAllViewStudent.dart';
 import 'package:edutech/Course/View/CourseDashboard.dart';
 import 'package:edutech/Student/Controller/AttendanceController.dart';
 import 'package:edutech/Student/Controller/examController.dart';
+import 'package:edutech/Student/Controller/splashScreenController.dart';
 import 'package:edutech/Student/Controller/studentResultController.dart';
 import 'package:edutech/Student/View/AttendanceView.dart';
 import 'package:edutech/Student/View/PaymentDetails.dart';
@@ -51,7 +52,7 @@ class _StudentDashboardState extends State<StudentDashboard> {
     WidgetsBinding.instance.addPostFrameCallback((_) async {
       if (await _canShow2FADialog() &&
           isExpired(getx.two_factor_expires_at.value)) {
-        _showEnable2FADialog(context);
+        if (mounted) _showEnable2FADialog(context);
       }
     });
   }
@@ -70,6 +71,25 @@ class _StudentDashboardState extends State<StudentDashboard> {
           isLoading = false;
         });
       }
+    }
+  }
+
+  Future<void> _handleRefresh() async {
+    try {
+      await SplashScreenController.dashBoardApiFunction(
+        UserData.token.toString(),
+      );
+
+      await ExamController.getExamData(UserData.user!.id, UserData.token);
+
+      await Studentresultcontroller.getStudentResult();
+      await loadAttendance();
+
+      if (mounted) {
+        setState(() {});
+      }
+    } catch (e) {
+      debugPrint("Refresh Error: $e");
     }
   }
 
@@ -191,7 +211,6 @@ class _StudentDashboardState extends State<StudentDashboard> {
                 fontSize: 16,
               ),
             ),
-            // actionsPadding: EdgeInsets.symmetric(horizontal: 20, vertical: 15),
             actions: [
               TextButton(
                 onPressed: () => Navigator.of(context).pop(false),
@@ -225,16 +244,20 @@ class _StudentDashboardState extends State<StudentDashboard> {
 
   @override
   Widget build(BuildContext context) {
+    // --- Loading State Refresh Indicator ---
     if (isLoading || AttendanceData.userAttendance == null) {
       return Scaffold(
         backgroundColor: Theme.of(context).colorScheme.surface,
-        body: _buildPageShimmer(context),
+        body: RefreshIndicator(
+          onRefresh: _handleRefresh,
+          color: const Color(0xFF1E3A8A), // Spinner Color (Dark Blue)
+          backgroundColor: Colors.white, // Background Color
+          child: _buildPageShimmer(context),
+        ),
       );
     }
 
     final theme = Theme.of(context).colorScheme;
-    final theoryData = filterTheory(UserData.user!.scheduleTime);
-    final labData = filterLab(UserData.user!.scheduleTime);
 
     // Quick Action Items Data
     final actions = [
@@ -288,7 +311,6 @@ class _StudentDashboardState extends State<StudentDashboard> {
         if (didPop) return;
         bool exit = await _onWillPop(context);
         if (exit) {
-          // Get.back();
           SystemNavigator.pop();
         }
       },
@@ -300,12 +322,17 @@ class _StudentDashboardState extends State<StudentDashboard> {
           automaticallyImplyLeading: false,
           title: Row(
             children: [
-              const CircleAvatar(
-                radius: 20,
-                backgroundColor: Color(0xFF1E3A8A),
-                child: Text(
-                  "C",
-                  style: TextStyle(color: Colors.white, fontSize: 18),
+              Container(
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(300),
+                  border: Border.all(color: Color(0xFF1E3A8A), width: 0.5),
+                ),
+                child: CircleAvatar(
+                  radius: 25,
+                  backgroundColor: Color(0xFF1E3A8A),
+                  backgroundImage: AssetImage(
+                    "Assets/images/app_icon_foreground.png",
+                  ),
                 ),
               ),
               const SizedBox(width: 12),
@@ -314,15 +341,15 @@ class _StudentDashboardState extends State<StudentDashboard> {
                 children: [
                   Text(
                     "CCLMS EduTech",
-                    style: TextStyle(fontSize: 12, color: theme.onTertiary),
-                  ),
-                  Text(
-                    "Student Portal",
                     style: TextStyle(
                       fontSize: 16,
                       fontWeight: FontWeight.bold,
                       color: theme.onTertiary,
                     ),
+                  ),
+                  Text(
+                    "${UserData.user!.branchName} (${UserData.user!.branchCode})",
+                    style: TextStyle(fontSize: 14, color: theme.onTertiary),
                   ),
                 ],
               ),
@@ -335,11 +362,17 @@ class _StudentDashboardState extends State<StudentDashboard> {
           ),
         ),
 
-        // --- Body ---
-        body: SingleChildScrollView(
-          padding: const EdgeInsets.all(16),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+        // --- Body (Loaded State) ---
+        body: RefreshIndicator(
+          onRefresh: _handleRefresh,
+          // 👇 কালার পরিবর্তন করুন এখানে 👇
+          color: const Color(0xFF1E3A8A), // ১. স্পিনারের রং (Dark Blue)
+          backgroundColor: Colors.white, // ২. পেছনের গোল বৃত্তের রং (White)
+
+          // ☝️ কালার পরিবর্তন শেষ ☝️
+          child: ListView(
+            physics: const AlwaysScrollableScrollPhysics(),
+            padding: const EdgeInsets.all(16),
             children: [
               // 1. Profile Card
               if (UserData.user != null)
@@ -356,7 +389,7 @@ class _StudentDashboardState extends State<StudentDashboard> {
                           child: CircleAvatar(
                             radius: 30,
 
-                            backgroundColor: const Color(0xFF8CF400),
+                            backgroundColor: Color(0xFF1E3A8A),
                             child: CircleAvatar(
                               radius: 27,
                               backgroundImage:
@@ -427,7 +460,7 @@ class _StudentDashboardState extends State<StudentDashboard> {
                       context,
                       "ATTENDANCE",
                       AttendanceData.userAttendance == null
-                          ? "0%"
+                          ? "Class about to Start"
                           : "${AttendanceData.userAttendance!.batchAttendancePercentage}%",
                       Colors.green,
                       Icons.calendar_month,
@@ -449,7 +482,7 @@ class _StudentDashboardState extends State<StudentDashboard> {
                         ? _buildStatCard(
                             context,
                             "INTERNAL MARKS",
-                            "No Result Published",
+                            "No Exam taken",
                             Colors.orange,
                             Icons.bar_chart,
                             true,
@@ -539,18 +572,12 @@ class _StudentDashboardState extends State<StudentDashboard> {
               ListView.builder(
                 shrinkWrap: true,
                 physics: NeverScrollableScrollPhysics(),
-                itemCount: theoryData.length,
+                itemCount: UserData.user!.scheduleTime.length,
                 itemBuilder: (context, index) {
-                  return _buildDeadlineItem(context, theoryData[index]);
-                },
-              ),
-              // Theory Days List
-              ListView.builder(
-                shrinkWrap: true,
-                physics: NeverScrollableScrollPhysics(),
-                itemCount: labData.length,
-                itemBuilder: (context, index) {
-                  return _buildDeadlineItem(context, labData[index]);
+                  return _buildDeadlineItem(
+                    context,
+                    UserData.user!.scheduleTime[index],
+                  );
                 },
               ),
 
@@ -781,6 +808,7 @@ class _StudentDashboardState extends State<StudentDashboard> {
 
   Widget _buildPageShimmer(BuildContext context) {
     return SingleChildScrollView(
+      physics: const AlwaysScrollableScrollPhysics(),
       padding: const EdgeInsets.all(16),
       child: Shimmer.fromColors(
         baseColor: Colors.grey[300]!,
@@ -895,14 +923,6 @@ class _StudentDashboardState extends State<StudentDashboard> {
                 borderRadius: BorderRadius.circular(14),
               ),
             ),
-            SizedBox(height: 10),
-            Container(
-              height: 60,
-              decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(14),
-              ),
-            ),
           ],
         ),
       ),
@@ -931,18 +951,4 @@ bool isExpired(String dateTime) {
   if (dateTime.isEmpty || dateTime == "") return true;
   DateTime expiry = DateTime.parse(dateTime.replaceAll(' ', 'T'));
   return DateTime.now().isAfter(expiry);
-}
-
-List<Map<String, dynamic>> filterTheory(List scheduleTime) {
-  return scheduleTime
-      .where((item) => item['type'] == 'theory')
-      .map<Map<String, dynamic>>((item) => Map<String, dynamic>.from(item))
-      .toList();
-}
-
-List<Map<String, dynamic>> filterLab(List scheduleTime) {
-  return scheduleTime
-      .where((item) => item['type'] == 'lab')
-      .map<Map<String, dynamic>>((item) => Map<String, dynamic>.from(item))
-      .toList();
 }

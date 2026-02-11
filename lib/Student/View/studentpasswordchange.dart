@@ -470,7 +470,6 @@ class _ConfirempasswordState extends State<Confirempassword> {
                                   return InkWell(
                                     onTap: enabled
                                         ? () {
-                                            // যদি enabled true হয় তবেই ফাংশন কাজ করবে
                                             if (_formKey.currentState!
                                                 .validate()) {
                                               updatepassword(
@@ -504,8 +503,8 @@ class _ConfirempasswordState extends State<Confirempassword> {
                                               )
                                             : const LinearGradient(
                                                 colors: [
-                                                  Color(0xFF0B132B),
-                                                  Color(0xFF1C2541),
+                                                  Color.fromARGB(40, 49, 49, 49),
+                                                  Color.fromARGB(43, 28, 37, 65),
                                                 ],
                                               ),
                                       ),

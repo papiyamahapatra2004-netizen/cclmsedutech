@@ -1,8 +1,13 @@
+import 'dart:developer';
+
 import 'package:edutech/util/Theme.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
+import 'package:get/route_manager.dart';
+import 'package:get/utils.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 class DevelopersTeamScreen extends StatefulWidget {
   const DevelopersTeamScreen({super.key});
@@ -55,6 +60,7 @@ class _DevelopersTeamScreenState extends State<DevelopersTeamScreen>
       'name': 'Abhranil Mandal',
       'role': 'Project Co-ordinator',
       'image': 'Assets/images/hodSir.png',
+      'batch': '',
       'bio':
           'A Project Co-ordinator ensures smooth project execution by managing tasks, timelines, and team communication. They support developers and stakeholders to deliver the project efficiently and on time.',
     },
@@ -62,6 +68,7 @@ class _DevelopersTeamScreenState extends State<DevelopersTeamScreen>
       'name': 'Sanjay Jana',
       'role': 'API Programmer',
       'image': 'Assets/images/sanjaySir.png',
+      'batch': '',
       'bio':
           'An API Programmer designs, develops, and maintains APIs to enable seamless communication between applications and services. They ensure secure data exchange, performance optimization, and smooth backend integration.',
     },
@@ -69,48 +76,55 @@ class _DevelopersTeamScreenState extends State<DevelopersTeamScreen>
       'name': 'Papiya Mahapatra',
       'role': 'Team Leader & Programmer',
       'image': 'Assets/images/papiyaMaam.png',
+      'batch': '',
       'bio':
           'A Team Leader & Programmer guides the development team, assigns tasks, and ensures project goals are met on time. They also write and maintain code, solve technical challenges, and support the team in delivering high-quality software.',
     },
     {
       'name': 'Pritam Mandal',
-      'role': 'Flutter Developer',
+      'role': 'Developer',
       'image': 'Assets/images/pritam.png',
+      'batch': 'BCA-24',
       'bio':
           'A Flutter Developer builds and maintains cross-platform mobile applications using Flutter and Dart. They focus on creating responsive UI, integrating APIs, and ensuring smooth performance across Android and iOS devices.',
     },
     {
       'name': 'Gourab Giri',
-      'role': 'Flutter Developer',
+      'role': 'Developer',
       'image': 'Assets/images/gourab.png',
+      'batch': 'BCA-24',
       'bio':
           'A Flutter Developer builds and maintains cross-platform mobile applications using Flutter and Dart. They focus on creating responsive UI, integrating APIs, and ensuring smooth performance across Android and iOS devices.',
     },
     {
       'name': 'Chandan Das',
-      'role': 'Flutter Developer',
+      'role': 'Developer',
       'image': 'Assets/images/chandan.png',
+      'batch': 'BCA-24',
       'bio':
           'A Flutter Developer builds and maintains cross-platform mobile applications using Flutter and Dart. They focus on creating responsive UI, integrating APIs, and ensuring smooth performance across Android and iOS devices.',
     },
     {
       'name': 'Abhinandan Gayen',
-      'role': 'Flutter Developer',
+      'role': 'Developer',
       'image': 'Assets/images/abhinandan.png',
+      'batch': 'BCA-24',
       'bio':
           'A Flutter Developer builds and maintains cross-platform mobile applications using Flutter and Dart. They focus on creating responsive UI, integrating APIs, and ensuring smooth performance across Android and iOS devices.',
     },
     {
       'name': 'Madhab Shit',
-      'role': 'Flutter Developer',
+      'role': 'Developer',
       'image': 'Assets/images/madhab.png',
+      'batch': 'BCA-24',
       'bio':
           'A Flutter Developer builds and maintains cross-platform mobile applications using Flutter and Dart. They focus on creating responsive UI, integrating APIs, and ensuring smooth performance across Android and iOS devices.',
     },
     {
       'name': 'Sudip Shit',
-      'role': 'Flutter Developer',
+      'role': 'Developer',
       'image': 'Assets/images/sudip.png',
+      'batch': 'BCA-24',
       'bio':
           'A Flutter Developer builds and maintains cross-platform mobile applications using Flutter and Dart. They focus on creating responsive UI, integrating APIs, and ensuring smooth performance across Android and iOS devices.',
     },
@@ -125,7 +139,13 @@ class _DevelopersTeamScreenState extends State<DevelopersTeamScreen>
           SliverAppBar(
             expandedHeight: 220,
             pinned: true,
-            backgroundColor: const Color(0xFF0F172A),
+            backgroundColor: Colors.transparent,
+            leading: InkWell(
+              onTap: () {
+                Get.back();
+              },
+              child: Icon(Icons.arrow_back, color: Colors.white),
+            ),
             flexibleSpace: FlexibleSpaceBar(
               background: Stack(
                 fit: StackFit.expand,
@@ -243,13 +263,17 @@ class _DevelopersTeamScreenState extends State<DevelopersTeamScreen>
                       fontSize: 14,
                     ),
                   ),
+                  dev['batch']! != ""
+                      ? Text(
+                          dev['batch']!,
+                          style: const TextStyle(
+                            color: Colors.grey,
+                            fontSize: 12,
+                          ),
+                        )
+                      : SizedBox(),
                 ],
               ),
-            ),
-            const Icon(
-              Icons.arrow_forward_ios,
-              color: Colors.white24,
-              size: 16,
             ),
             Icon(Icons.arrow_outward_rounded, color: Colors.grey),
           ],
@@ -272,26 +296,35 @@ class DeveloperDetailsPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context).colorScheme;
-
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: Colors.transparent,
+        backgroundColor: theme.surface,
         elevation: 0,
         leading: IconButton(
           icon: Icon(Icons.arrow_back, color: theme.onTertiary),
           onPressed: () => Navigator.pop(context),
         ),
+        title: Text(
+          "Hello, I’m ${dev['name']!.split(" ")[0]}",
+          style: TextStyle(
+            color: theme.onTertiary,
+            fontWeight: FontWeight.bold,
+          ),
+        ),
+        centerTitle: true,
       ),
       body: SingleChildScrollView(
         // Added for better screen compatibility
         child: Center(
           child: Column(
             children: [
-              const SizedBox(height: 20),
               Hero(
                 tag: heroTag,
                 child: Padding(
-                  padding: const EdgeInsets.all(40.0),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 40.0,
+                    vertical: 20,
+                  ),
                   child: Container(
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
@@ -344,28 +377,19 @@ class DeveloperDetailsPage extends StatelessWidget {
               ),
 
               const SizedBox(height: 12),
+              dev['batch']! != ""
+                  ? Text(
+                      dev['batch']!,
+                      style: const TextStyle(
+                        color: Colors.grey,
+                        fontSize: 18,
+                        fontWeight: FontWeight.w600,
+                        letterSpacing: 1.1,
+                      ),
+                    )
+                  : SizedBox(),
 
-              // Email Section (Newly Added)
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Icon(
-                    Icons.email_outlined,
-                    color: theme.onTertiary.withOpacity(0.5),
-                    size: 18,
-                  ),
-                  const SizedBox(width: 8),
-                  Text(
-                    dev['email'] ?? "noemail@example.com",
-                    style: TextStyle(
-                      color: theme.onTertiary.withOpacity(0.7),
-                      fontSize: 15,
-                    ),
-                  ),
-                ],
-              ),
-
-              const SizedBox(height: 30),
+              const SizedBox(height: 12),
 
               // Bio Section
               Padding(

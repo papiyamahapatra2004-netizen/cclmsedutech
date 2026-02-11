@@ -1,16 +1,20 @@
+import 'dart:developer';
+
 import 'package:edutech/Student/Controller/examController.dart';
 import 'package:edutech/Student/widget/examScreenWiget/examKeyDialog.dart';
 import 'package:edutech/core/User_data.dart';
 import 'package:edutech/core/examPortalData.dart';
 import 'package:edutech/getController/getxController.dart';
 import 'package:edutech/url.dart';
-import 'package:edutech/util/Theme.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get_instance/get_instance.dart';
+import 'package:get/route_manager.dart';
 import 'package:get/state_manager.dart';
 
 class ExamPortalScreen extends StatefulWidget {
   const ExamPortalScreen({super.key});
+  static final GlobalKey<_ExamPortalScreenState> globalKey =
+      GlobalKey<_ExamPortalScreenState>();
 
   @override
   State<ExamPortalScreen> createState() => _ExamPortalScreenState();
@@ -27,14 +31,18 @@ class _ExamPortalScreenState extends State<ExamPortalScreen> {
     super.initState();
   }
 
-  getData() async {
+  Future<void> getData() async {
+    log("Pritam");
+    isLoad = true;
     await ExamController.getExamData(UserData.user!.id, UserData.token);
     getx.getxExamList.value = Examportaldata.expamportaldatas!.exams;
-    // store in upcomming
     ExamController.upComming();
-    setState(() {
-      isLoad = false;
-    });
+
+    if (mounted) {
+      setState(() {
+        isLoad = false;
+      });
+    }
   }
 
   @override
@@ -137,29 +145,50 @@ class _ExamPortalScreenState extends State<ExamPortalScreen> {
   }
 
   Widget _buildActiveTab(examLists) {
-    return ListView.builder(
-      itemCount: examLists.length,
-      itemBuilder: (context, index) {
-        Widget exam = ExamCard(examLists[index], context);
-        return exam;
+    // --- ADDED REFRESH INDICATOR HERE ---
+    return RefreshIndicator(
+      onRefresh: () async {
+        await getData();
       },
-      padding: const EdgeInsets.all(16),
+      color: Theme.of(context).colorScheme.primary,
+      backgroundColor: Colors.white,
+      child: ListView.builder(
+        // Added physics to ensure pull-to-refresh works even if list is short
+        physics: const AlwaysScrollableScrollPhysics(),
+        itemCount: examLists.length,
+        itemBuilder: (context, index) {
+          Widget exam = ExamCard(examLists[index], context);
+          return exam;
+        },
+        padding: const EdgeInsets.all(16),
+      ),
     );
   }
 }
 
-Widget _infoRow(IconData icon, String text, BuildContext context) {
+Widget _infoRow(
+  IconData icon,
+  String label,
+  String value,
+  BuildContext context,
+) {
   return Padding(
-    padding: const EdgeInsets.only(bottom: 8),
+    padding: const EdgeInsets.only(bottom: 10),
     child: Row(
       children: [
-        Icon(icon, size: 18, color: Theme.of(context).colorScheme.onTertiary),
+        Icon(icon, size: 18, color: const Color(0xFF64748B)),
         const SizedBox(width: 10),
         Text(
-          text,
+          "$label:",
+          style: const TextStyle(fontSize: 13, color: Color(0xFF64748B)),
+        ),
+        const SizedBox(width: 6),
+        Text(
+          value,
           style: TextStyle(
+            fontSize: 13,
+            fontWeight: FontWeight.w600,
             color: Theme.of(context).colorScheme.onTertiary,
-            fontSize: 14,
           ),
         ),
       ],
@@ -167,91 +196,183 @@ Widget _infoRow(IconData icon, String text, BuildContext context) {
   );
 }
 
-Widget ExamCard(Map data, context) {
-  String title = data['subject_name'] ?? "";
-  String marks = data['full_marks'] ?? "";
-  String startTime = ExamController.timeFormator(
+Widget _actionButton(String status, context, data) {
+  if (status == "start") {
+    return ElevatedButton(
+      onPressed: () => showAnimatedKeyInput(context, data),
+      style: ElevatedButton.styleFrom(
+        backgroundColor: const Color(0xFF9AF04D),
+        foregroundColor: Colors.black,
+        elevation: 0,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+      ),
+      child: const Text(
+        "Start Exam",
+        style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700),
+      ),
+    );
+  }
+
+  if (status == "upcoming") {
+    return OutlinedButton(
+      onPressed: null,
+      style: OutlinedButton.styleFrom(
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+      ),
+      child: const Text("Upcoming"),
+    );
+  }
+
+  if (status == "absent") {
+    return OutlinedButton(
+      onPressed: null,
+      style: OutlinedButton.styleFrom(
+        foregroundColor: Colors.red,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+      ),
+      child: const Text("Absent"),
+    );
+  }
+
+  return const SizedBox.shrink();
+}
+
+Widget _statusChip(String status) {
+  late Color bg;
+  late Color fg;
+  late String text;
+
+  switch (status) {
+    case "start":
+      bg = const Color(0xFFE6F9EE);
+      fg = const Color(0xFF16A34A);
+      text = "LIVE NOW";
+      break;
+    case "upcoming":
+      bg = const Color(0xFFF1F5F9);
+      fg = const Color(0xFFEA580C);
+      text = "UPCOMING";
+      break;
+    case "absent":
+      bg = const Color(0xFFFFE4E6);
+      fg = const Color(0xFFDC2626);
+      text = "MISSED";
+      break;
+    default:
+      bg = const Color(0xFFE6F9EE);
+      fg = const Color(0xFF16A34A);
+      text = "COMPLETED";
+  }
+
+  return Container(
+    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+    decoration: BoxDecoration(
+      color: bg,
+      borderRadius: BorderRadius.circular(50),
+    ),
+    child: Text(
+      text,
+      style: TextStyle(
+        fontSize: 11,
+        fontWeight: FontWeight.w700,
+        letterSpacing: 0.9,
+        color: fg,
+      ),
+    ),
+  );
+}
+
+Widget ExamCard(Map data, BuildContext context) {
+  final String title = data['subject_name'] ?? "";
+  final String marks = data['full_marks']?.toString() ?? "";
+  final String startTime = ExamController.timeFormator(
     data['start_time'] ?? "00:00:00",
   );
-  String endTime = ExamController.timeFormator(data['end_time'] ?? "00:00:00");
-  String status = data['exam_status'] ?? "";
-  String startDate = ExamController.dateFormator(data['start_date']);
-  String duration = data['time_duration'].toString();
+  final String endTime = ExamController.timeFormator(
+    data['end_time'] ?? "00:00:00",
+  );
+  final String status = ExamController.getStatus(data);
+  final String startDate = ExamController.dateFormator(data['start_date']);
+  final String duration = data['time_duration'].toString();
+
+  final bool isLive = status == "start";
+  final bool isUpcoming = status == "upcoming";
+  final bool isAbsent = status == "absent";
+  final bool isCompleted = status == "completed";
+
   return Container(
-    margin: const EdgeInsets.only(bottom: 16),
+    margin: const EdgeInsets.only(bottom: 18),
     padding: const EdgeInsets.all(20),
     decoration: BoxDecoration(
-      color: Theme.of(context).colorScheme.primaryContainer,
-      borderRadius: BorderRadius.circular(16),
-      boxShadow: Appcolor.boxShadow,
+      color: isAbsent
+          ? const Color.fromARGB(93, 187, 114, 119)
+          : Theme.of(context).colorScheme.primaryContainer,
+      borderRadius: BorderRadius.circular(20),
+      boxShadow: [
+        BoxShadow(
+          color: Colors.black.withOpacity(0.06),
+          blurRadius: 18,
+          offset: const Offset(0, 8),
+        ),
+      ],
     ),
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
+        /// STATUS + ICON ROW
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Row(
-              children: [
-                Container(
-                  width: 8,
-                  height: 8,
-                  decoration: BoxDecoration(
-                    color: colors(data),
-                    shape: BoxShape.circle,
-                  ),
-                ),
-                const SizedBox(width: 6),
-                //===========card status===========
-                Text(
-                  ExamController.getStatus(data).toUpperCase(),
-                  style: TextStyle(
-                    color: colors(data),
-                    fontWeight: FontWeight.bold,
-                    fontSize: 12,
-                    letterSpacing: 1.1,
-                  ),
-                ),
-              ],
-            ),
+            _statusChip(status),
             Container(
               padding: const EdgeInsets.all(8),
               decoration: BoxDecoration(
-                color: Colors.blue[50],
-                borderRadius: BorderRadius.circular(8),
+                color: const Color(0xFFEFF6FF),
+                borderRadius: BorderRadius.circular(10),
               ),
-              child: Icon(
+              child: const Icon(
                 Icons.calendar_today_rounded,
-                color: Colors.blue,
-                size: 20,
+                size: 18,
+                color: Color(0xFF2563EB),
               ),
             ),
           ],
         ),
-        const SizedBox(height: 8),
+
+        const SizedBox(height: 14),
+
+        /// SUBJECT TITLE
         Text(
           title,
           style: TextStyle(
             fontSize: 18,
-            fontWeight: FontWeight.bold,
+            fontWeight: FontWeight.w700,
+            height: 1.2,
             color: Theme.of(context).colorScheme.onTertiary,
           ),
         ),
+
         const SizedBox(height: 16),
-        _infoRow(Icons.calendar_month, "Date: $startDate", context),
-        _infoRow(
-          Icons.access_time,
-          "Time: $startTime",
-          context,
-        ), //need to be update
-        _infoRow(Icons.timer_outlined, "Duration: ${duration} m", context),
-        _infoRow(Icons.stars_outlined, "Full Marks: $marks", context),
-        const SizedBox(height: 20),
-        SizedBox(
-          width: double.infinity,
-          height: 50,
-          child: button(status, context, data),
-        ),
+
+        /// META INFO
+        _infoRow(Icons.calendar_month, "Date", startDate, context),
+        _infoRow(Icons.access_time, "Time", "$startTime - $endTime", context),
+
+        if (!isAbsent && !isCompleted) ...[
+          _infoRow(Icons.timer_outlined, "Duration", "$duration mins", context),
+          _infoRow(Icons.star_outline, "Full Marks", marks, context),
+        ],
+
+        const SizedBox(height: 22),
+
+        /// ACTION BUTTON
+        if (!(isCompleted || isUpcoming || isAbsent))
+          SizedBox(
+            width: double.infinity,
+            height: 52,
+            child: _actionButton(status, context, data),
+          ),
+        SizedBox(),
       ],
     ),
   );
@@ -270,7 +391,17 @@ Widget button(String text, context, data) {
       "Upcomming",
       Icons.access_time,
     );
-  } else if (examStatus == 'absent' && text.toLowerCase() == "not attempted") {
+  } else if (examStatus == 'start') {
+    return _button(
+      context,
+      data,
+      true,
+      const Color.fromARGB(195, 150, 193, 150),
+      const Color.fromARGB(255, 50, 144, 3),
+      "start",
+      Icons.start,
+    );
+  } else if (examStatus == 'absent') {
     return _button(
       context,
       data,
@@ -285,7 +416,7 @@ Widget button(String text, context, data) {
       context,
       data,
       false,
-      Colors.transparent,
+      const Color.fromARGB(0, 0, 0, 0),
       Colors.green,
       "Complete",
       Icons.check,

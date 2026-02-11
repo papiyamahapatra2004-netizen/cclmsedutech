@@ -22,7 +22,7 @@ class LmsController {
       );
       if (response.statusCode == 200) {
         final data = jsonDecode(response.body);
-        log(response.body.toString());
+        // log(response.body.toString());
         return data["info"];
       }
     } catch (err) {

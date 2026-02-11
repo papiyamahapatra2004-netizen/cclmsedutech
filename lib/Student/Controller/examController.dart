@@ -3,6 +3,7 @@ import 'dart:developer';
 
 import 'package:edutech/Student/Model/examPortal.dart';
 import 'package:edutech/Student/Model/examQuestionModel.dart';
+import 'package:edutech/Student/View/examportal.dart';
 import 'package:edutech/Student/widget/snakebar.dart';
 import 'package:edutech/core/ExamQuestion_data.dart';
 import 'package:edutech/core/User_data.dart';
@@ -47,6 +48,7 @@ class ExamController {
       );
       if (response.statusCode == 200) {
         final responseData = jsonDecode(response.body);
+        // log(responseData.toString());
         ExamquestionData.examQuestionData = ExamQuestionModel.fromJson(
           responseData,
         );
@@ -64,6 +66,7 @@ class ExamController {
         return false;
       }
     } catch (err) {
+      log(err.toString());
       showCustomSnackbar(
         title: "Faild",
         subtitle: "Server Error",
@@ -71,9 +74,7 @@ class ExamController {
         icon: Icons.info,
       );
       getx.examLoader.value = false;
-      
       return false;
-      
     }
   }
 
@@ -84,6 +85,8 @@ class ExamController {
     RxList questionIds,
     bool isAutoSubmit,
   ) async {
+    log("Question Ids: ${questionIds}");
+    log("selectedAnswers Id: ${selectedAnswers}");
     try {
       String token = UserData.token.toString();
 
@@ -111,16 +114,18 @@ class ExamController {
         getx.examWarningCount.value = 0;
         getx.changeQuestion.value = 0;
         if (!isAutoSubmit) {
-          Navigator.pop(context);
-          Get.back(result: true);
-        }
+          Get.back();
+          Get.back();
 
-        showCustomSnackbar(
-          title: "Success",
-          subtitle: data["message"].toString(),
-          backgroundColor: Colors.blue,
-          icon: Icons.check,
-        );
+          showCustomSnackbar(
+            title: "Success",
+            subtitle: data["message"].toString(),
+            backgroundColor: Colors.blue,
+            icon: Icons.check,
+          );
+          Get.off(() => ExamPortalScreen());
+
+        }
       } else {
         showCustomSnackbar(
           title: "Failed",
@@ -132,14 +137,16 @@ class ExamController {
 
       getx.loadingFlag.value = false;
     } catch (err) {
+      log(err.toString());
+
       showCustomSnackbar(
         title: "Failed",
         subtitle: "Server Error",
         backgroundColor: Colors.red,
         icon: Icons.error,
       );
+
       getx.loadingFlag.value = false;
-      throw Exception(err);
     }
   }
 
@@ -157,8 +164,9 @@ class ExamController {
       );
       final datas = await jsonDecode(respons.body);
       Examportaldata.expamportaldatas = ExamPortalModel.fromJson(datas);
+      // log(name: 'ExamPortal', datas.toString());
     } catch (e) {
-      throw Exception(e);
+      log(name: 'ExamPortal', e.toString());
     }
     return upComming();
   }
@@ -167,6 +175,7 @@ class ExamController {
     List newList = [];
     if (text == "") {
       getx.getxExamList.value = Examportaldata.expamportaldatas!.exams;
+      log(name: 'Examlist', getx.getxExamList.toString());
       return;
     }
     for (int i = 0; i < getx.getxExamList.length; i++) {
@@ -200,12 +209,23 @@ class ExamController {
     return time12;
   }
 
-  static String durationformater(data) {
-    DateTime start = DateTime.parse(
-      '${data['start_date']} ${data['start_time']}',
+  static Duration calculateDuration(String startTime, String endTime) {
+    final startParts = startTime.split(":");
+    final endParts = endTime.split(":");
+
+    final start = Duration(
+      hours: int.parse(startParts[0]),
+      minutes: int.parse(startParts[1]),
+      seconds: int.parse(startParts[2]),
     );
-    DateTime end = DateTime.now();
-    return end.difference(start).inMinutes.toString();
+
+    final end = Duration(
+      hours: int.parse(endParts[0]),
+      minutes: int.parse(endParts[1]),
+      seconds: int.parse(endParts[2]),
+    );
+
+    return end - start;
   }
 
   static String dateFormator(String date) {
@@ -216,21 +236,40 @@ class ExamController {
 
   static String getStatus(data) {
     // ======== Check is isupcomming =========
-    DateTime examStart = DateTime.parse(
-      '${data['start_date']} ${data['start_time']}',
+    // DateTime examStart = DateTime.parse(
+    //   '${data['start_date']} ${data['start_time']}',
+    // );
+    DateTime examStartDate = DateTime.parse(data['start_date']); // yyyy-MM-dd
+
+    // start_time = "06:53:00"
+    List<String> t = data['start_time'].split(':');
+
+    DateTime examStart = DateTime(
+      examStartDate.year,
+      examStartDate.month,
+      examStartDate.day,
+      int.parse(t[0]),
+      int.parse(t[1]),
+      int.parse(t[2]),
     );
-    bool isUpcoming = examStart.isAfter(DateTime.now());
+
+    DateTime now = DateTime.now();
     // ======== Check is isaAbcent =========
     DateTime examEnd = DateTime.parse(
       '${data['end_date']} ${data['end_time']}',
     );
-    bool isAbsent = examEnd.isBefore(DateTime.now());
+    bool isAbsent =
+        examEnd.isBefore(DateTime.now()) && data['exam_status'] != 'Completed';
+    bool isUpcoming = examStart.isAfter(now);
 
     if (isUpcoming) {
       return 'upcoming';
-    } else if (isAbsent &&
-        data['exam_status'].toString().toLowerCase() == "not attempted") {
+    } else if (isAbsent) {
       return 'absent';
+    } else if (data['exam_status'].toString().toLowerCase() ==
+            "not attempted" &&
+        !isUpcoming) {
+      return 'start';
     } else {
       return 'complete';
     }

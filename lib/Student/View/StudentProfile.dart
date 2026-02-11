@@ -146,12 +146,12 @@ class _StudentprofileState extends State<Studentprofile> {
                     width: 42,
                     height: 42,
                     decoration: BoxDecoration(
-                      color: const Color.fromARGB(204, 179, 213, 147),
+                      color: const Color.fromARGB(161, 185, 231, 205),
                       borderRadius: BorderRadius.circular(12),
                     ),
                     child: const Icon(
                       Icons.verified_user,
-                      color: Color(0xFF22C55E),
+                      color: Color(0xFF16A34A),
                     ),
                   ),
                   const SizedBox(width: 14),
@@ -215,7 +215,7 @@ class _StudentprofileState extends State<Studentprofile> {
                           style: TextStyle(
                             fontSize: 18,
                             fontWeight: FontWeight.w600,
-                            color: Colors.white,
+                            color: Color(0xFF16A34A),
                           ),
                         ),
                       );

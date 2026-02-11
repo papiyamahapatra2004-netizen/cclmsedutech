@@ -4,9 +4,11 @@ import 'package:edutech/Batch/View/BatchAllViewStudent.dart';
 import 'package:edutech/Course/controller/courseController.dart';
 import 'package:edutech/Splash.dart';
 import 'package:edutech/Student/Controller/internetCheckController.dart';
+import 'package:edutech/getController/examTimerGetx.dart';
 import 'package:edutech/getController/getxController.dart';
 import 'package:edutech/util/Theme.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -16,7 +18,9 @@ void main() async {
   DependencyInjection.init();
   Get.put(GetController());
   Get.put(Coursecontroller());
-
+  Get.put(TimerController());
+  WidgetsFlutterBinding.ensureInitialized();
+  await SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
   runApp(const MyApp());
 }
 

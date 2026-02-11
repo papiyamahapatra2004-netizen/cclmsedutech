@@ -17,6 +17,7 @@ class ExamResultController {
         body: jsonEncode({"exam_id": examId, "student_id": studentId}),
       );
       final resultData = await jsonDecode(response.body);
+      log(resultData.toString());
       if (response.statusCode == 200 && resultData["status"]) {
         if (resultData != null) {
           ExamResult.resultdata = ExamResultmodel(
