@@ -134,7 +134,7 @@ class LoginController {
         // }
         await prefs.setString(
           "two_factor_expires_at",
-          data['info']['two_factor_expires_at'].toString(),
+          data['info']['two_factor_expires_at']?? "",
         );
         getx.two_factor_expires_at.value =
             data['info']['two_factor_expires_at'];

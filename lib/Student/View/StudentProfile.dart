@@ -1,3 +1,4 @@
+import 'package:edutech/Student/View/TwoFactorPage.dart';
 import 'package:edutech/Student/widget/examScreenWiget/examScreenWidgets.dart';
 import 'package:edutech/core/User_data.dart';
 import 'package:edutech/url.dart';
@@ -5,6 +6,8 @@ import 'package:edutech/util/Theme.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get_state_manager/src/rx_flutter/rx_obx_widget.dart';
+import 'package:get/route_manager.dart';
+import 'package:get/utils.dart';
 import 'package:intl/intl.dart';
 
 class Studentprofile extends StatefulWidget {
@@ -191,7 +194,9 @@ class _StudentprofileState extends State<Studentprofile> {
                             borderRadius: BorderRadius.circular(300),
                           ),
                         ),
-                        onPressed: () {},
+                        onPressed: () {
+                          Get.to(() => Twofactorpage());
+                        },
                         child: Text(
                           "Enable 2FA",
                           style: TextStyle(

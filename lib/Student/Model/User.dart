@@ -235,8 +235,13 @@ class UserModel {
       courseName: json['course_name']?.toString() ?? "",
       batchName: json['batch_name']?.toString() ?? "",
       scheduleTime: List.from(json['schedule_time'] ?? []),
-      two_factor_key: json['two_factor_key']?.toString() ?? "",
-      two_factor_expires_at: json['two_factor_expires_at']?.toString() ?? "",
+      two_factor_key: json['two_factor_key'] == null
+          ? ""
+          : json['two_factor_key'].toString(),
+      two_factor_expires_at: json['two_factor_expires_at'] == null
+          ? ""
+          : json['two_factor_expires_at'].toString(),
+
       device_id: json['device_id']?.toString() ?? "",
     );
   }

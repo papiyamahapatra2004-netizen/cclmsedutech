@@ -1,5 +1,6 @@
 import 'dart:developer';
 
+import 'package:auto_size_text/auto_size_text.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:edutech/Batch/View/BatchAllViewStudent.dart';
 import 'package:edutech/Course/View/CourseDashboard.dart';
@@ -246,7 +247,7 @@ class _StudentDashboardState extends State<StudentDashboard> {
   @override
   Widget build(BuildContext context) {
     // --- Loading State Refresh Indicator ---
-    if (isLoading || AttendanceData.userAttendance == null) {
+    if (isLoading) {
       return Scaffold(
         backgroundColor: Theme.of(context).colorScheme.surface,
         body: RefreshIndicator(
@@ -366,11 +367,9 @@ class _StudentDashboardState extends State<StudentDashboard> {
         // --- Body (Loaded State) ---
         body: RefreshIndicator(
           onRefresh: _handleRefresh,
-          // 👇 কালার পরিবর্তন করুন এখানে 👇
-          color: const Color(0xFF1E3A8A), // ১. স্পিনারের রং (Dark Blue)
-          backgroundColor: Colors.white, // ২. পেছনের গোল বৃত্তের রং (White)
+          color: const Color(0xFF1E3A8A),
+          backgroundColor: Colors.white,
 
-          // ☝️ কালার পরিবর্তন শেষ ☝️
           child: ListView(
             physics: const AlwaysScrollableScrollPhysics(),
             padding: const EdgeInsets.all(16),
@@ -733,8 +732,9 @@ class _StudentDashboardState extends State<StudentDashboard> {
                     color: Colors.grey,
                   ),
                 )
-              : Text(
+              : AutoSizeText(
                   value,
+                  maxLines: 1,
                   style: TextStyle(
                     fontSize: 22,
                     fontWeight: FontWeight.bold,
@@ -949,7 +949,7 @@ class _StudentDashboardState extends State<StudentDashboard> {
 // --- Logic Helpers ---
 
 bool isExpired(String dateTime) {
-  if (dateTime.isEmpty || dateTime == "") return true;
+  if (dateTime.isEmpty || dateTime == "" || dateTime == "null") return true;
   DateTime expiry = DateTime.parse(dateTime.replaceAll(' ', 'T'));
   return DateTime.now().isAfter(expiry);
 }

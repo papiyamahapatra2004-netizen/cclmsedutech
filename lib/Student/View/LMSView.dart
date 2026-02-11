@@ -155,6 +155,7 @@ class _LmsviewState extends State<Lmsview> {
 
                 var Data = snapshot.data![0];
                 var holidayJsonList = snapshot.data![1];
+                // log(message)
                 final startDate =
                     Data['current_batch_learning']['batch']['start_date'];
                 final endDate =
