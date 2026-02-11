@@ -152,56 +152,66 @@ class _LmsviewState extends State<Lmsview> {
                 } else if (!snapshot.hasData || snapshot.data == null) {
                   return const Center(child: Text("No data found"));
                 }
-
                 var Data = snapshot.data![0];
                 var holidayJsonList = snapshot.data![1];
-                // log(message)
-                final startDate =
-                    Data['current_batch_learning']['batch']['start_date'];
-                final endDate =
-                    Data['current_batch_learning']['batch']['end_date'];
-                final starttime =
-                    Data['current_batch_learning']['batch']['start_time'];
-                final endtime =
-                    Data['current_batch_learning']['batch']['end_time'];
-                final holiday = holidayJsonList['info'];
-                List<DateTime> holidayDates = [];
+                var totalHourInt;
+                var totalDesimal;
+                var completedHourInt;
+                var completedDesimal;
+                if (holidayJsonList["status"]) {
+                  final startDate =
+                      Data['current_batch_learning']['batch']['start_date'];
+                  final endDate =
+                      Data['current_batch_learning']['batch']['end_date'];
+                  final starttime =
+                      Data['current_batch_learning']['batch']['start_time'];
+                  final endtime =
+                      Data['current_batch_learning']['batch']['end_time'];
+                  final holiday = holidayJsonList['info'];
+                  List<DateTime> holidayDates = [];
 
-                for (var i = 0; i < holiday.length; i++) {
-                  String fullDate = holiday[i]['holiday_date'];
-                  String onlyDate = fullDate.split('T')[0];
+                  for (var i = 0; i < holiday.length; i++) {
+                    String fullDate = holiday[i]['holiday_date'];
+                    String onlyDate = fullDate.split('T')[0];
 
-                  DateTime date = DateTime.parse(onlyDate);
-                  holidayDates.add(date);
+                    DateTime date = DateTime.parse(onlyDate);
+                    holidayDates.add(date);
+                  }
+                  double totalHours = calculateWeeklyTheoryHours(
+                    startDateStr: startDate.toString(),
+                    endDateStr: endDate.toString(),
+                    holidaysList: holidayDates,
+                    startTimeStr: starttime.toString(),
+                    endTimeStr: endtime.toString(),
+                    classDay: DateTime.sunday,
+                  );
+                  final DateTime today = DateTime.now();
+                  final String date =
+                      "${today.year}-${today.month.toString().padLeft(2, '0')}-${today.day.toString().padLeft(2, '0')}";
+
+                  double completeTheoryHours = calculateWeeklyTheoryHours(
+                    startDateStr: startDate.toString(),
+                    endDateStr: date.toString(),
+                    holidaysList: holidayDates,
+                    startTimeStr: starttime.toString(),
+                    endTimeStr: endtime.toString(),
+                    classDay: DateTime.sunday,
+                  );
+                  totalHourInt = totalHours.toString().split(".")[0];
+                  totalDesimal = totalHours.toString().split(".")[1];
+                  completedHourInt = completeTheoryHours.toString().split(
+                    ".",
+                  )[0];
+                  completedDesimal = completeTheoryHours.toString().split(
+                    ".",
+                  )[1];
+                } else {
+                  totalHourInt = "0";
+                  totalDesimal = "0";
+                  completedHourInt = "0";
+                  completedDesimal = "0";
                 }
-                double totalHours = calculateWeeklyTheoryHours(
-                  startDateStr: startDate.toString(),
-                  endDateStr: endDate.toString(),
-                  holidaysList: holidayDates,
-                  startTimeStr: starttime.toString(),
-                  endTimeStr: endtime.toString(),
-                  classDay: DateTime.sunday,
-                );
-                final DateTime today = DateTime.now();
-                final String date =
-                    "${today.year}-${today.month.toString().padLeft(2, '0')}-${today.day.toString().padLeft(2, '0')}";
-
-                double completeTheoryHours = calculateWeeklyTheoryHours(
-                  startDateStr: startDate.toString(),
-                  endDateStr: date.toString(),
-                  holidaysList: holidayDates,
-                  startTimeStr: starttime.toString(),
-                  endTimeStr: endtime.toString(),
-                  classDay: DateTime.sunday,
-                );
-                var totalHourInt = totalHours.toString().split(".")[0];
-                var totalDesimal = totalHours.toString().split(".")[1];
-                var completedHourInt = completeTheoryHours.toString().split(
-                  ".",
-                )[0];
-                var completedDesimal = completeTheoryHours.toString().split(
-                  ".",
-                )[1];
+                log(holidayJsonList.toString());
 
                 return Row(
                   children: [
