@@ -464,12 +464,17 @@ class _CourseDashboardState extends State<CourseDashboard> {
                 ),
               ),
             ),
+
             Text(
-              current_course['syllabus'][0]['description'],
+              (current_course['syllabus'] != null &&
+                      current_course['syllabus'].isNotEmpty)
+                  ? current_course['syllabus'][0]['description']
+                  : "No syllabus available",
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
               style: TextStyle(color: Theme.of(context).colorScheme.scrim),
             ),
+
             SizedBox(height: 10),
             // Row(
             //   mainAxisAlignment: MainAxisAlignment.spaceBetween,
