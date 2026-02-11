@@ -17,6 +17,8 @@ class CertificateController {
     try {
       final certUrl = Uri.parse('${studenturl}certificate');
       final batchUrl = Uri.parse('${studenturl}batch');
+      log(UserData.token.toString());
+      log(id);
 
       // Fetch certificate data
       final certResponse = await http.post(
@@ -31,8 +33,11 @@ class CertificateController {
         headers: {'Authorization': 'Bearer ${UserData.token}'},
       );
 
-      if (certResponse.statusCode != 200 || batchResponse.statusCode != 200) {
-        throw Exception('Failed to fetch certificate or course data');
+      if (certResponse.statusCode != 200) {
+        throw Exception('Failed to fetch certificate  data');
+      }
+      if (batchResponse.statusCode != 200) {
+        throw Exception('Failed to fetchcourse data');
       }
 
       final certData = json.decode(certResponse.body);
@@ -72,24 +77,18 @@ class CertificateController {
     }
 
     try {
-      // Decode base64 to bytes
       final bytes = base64Decode(base64Data);
 
-      // Get directory
       Directory dir = Platform.isAndroid
           ? (await getExternalStorageDirectory())!
           : await getApplicationDocumentsDirectory();
 
       final savePath = "${dir.path}/$fileName.pdf";
 
-      // Save bytes to file
       final file = File(savePath);
       await file.writeAsBytes(bytes);
 
-      // Open file
       await OpenFile.open(savePath);
-
-      // Show success
     } catch (e) {
       debugPrint("Error downloading certificate: $e");
       Get.snackbar(
@@ -102,23 +101,23 @@ class CertificateController {
   }
 
   Future<void> shareCertificate(String base64Data, String fileName) async {
-  if (base64Data.isEmpty) return;
+    if (base64Data.isEmpty) return;
 
-  try {
-    final bytes = base64Decode(base64Data);
+    try {
+      final bytes = base64Decode(base64Data);
 
-    // Get directory to save temporarily
-    Directory dir = await getTemporaryDirectory();
-    final filePath = "${dir.path}/$fileName.pdf";
+      // Get directory to save temporarily
+      Directory dir = await getTemporaryDirectory();
+      final filePath = "${dir.path}/$fileName.pdf";
 
-    // Write bytes to file
-    final file = File(filePath);
-    await file.writeAsBytes(bytes);
+      // Write bytes to file
+      final file = File(filePath);
+      await file.writeAsBytes(bytes);
 
-    // Share the file
-    await Share.shareXFiles([XFile(filePath)], text: "My Certificate");
-  } catch (e) {
-    print("Error sharing certificate: $e");
+      // Share the file
+      await Share.shareXFiles([XFile(filePath)], text: "My Certificate");
+    } catch (e) {
+      print("Error sharing certificate: $e");
+    }
   }
-}
 }

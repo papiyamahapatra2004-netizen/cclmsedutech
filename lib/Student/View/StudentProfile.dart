@@ -315,6 +315,13 @@ class _StudentprofileState extends State<Studentprofile> {
               context: context,
             ),
             const SizedBox(height: 5),
+            _infoTile(
+              icon: Icons.account_tree_rounded,
+              title: 'BRANCH',
+              value: UserData.user!.address,
+              context: context,
+            ),
+            const SizedBox(height: 5),
 
             Center(
               child: Text(
