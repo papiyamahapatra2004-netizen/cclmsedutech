@@ -14,6 +14,7 @@ import 'package:flutter/material.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_instance/src/extension_instance.dart';
+import 'package:get/get_navigation/src/extension_navigation.dart';
 import 'package:get/get_rx/get_rx.dart';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
@@ -137,17 +138,19 @@ class LoginController {
         );
         getx.two_factor_expires_at.value =
             data['info']['two_factor_expires_at'];
-        UserData.token = data['token']?.toString();
-        log("Token: ${data['token']?.toString()}");
-        await saveUserSession(
-          data['token']?.toString() ?? "",
-          data['info'] ?? {},
-        );
+        UserData.token = data['token'].toString();
+        UserData.user = UserModel.fromJson(data['info']);
 
-        Navigator.pushReplacement(
-          context,
-          MaterialPageRoute(builder: (context) => StudentMainLayout()),
-        );
+        await prefs.setString("token", data['token'].toString());
+        await prefs.setString("user_info", jsonEncode(data['info']));
+
+        log("Token: ${data['token']?.toString()}");
+        // await saveUserSession(
+        //   data['token']?.toString() ?? "",
+        //   data['info'] ?? {},
+        // );
+
+        Get.offAll(() => StudentMainLayout());
         prefs.setBool("isWealcomeScreenShow", true);
         final isWealcomeScreenShow =
             prefs.getBool("isWealcomeScreenShow") ?? false;
@@ -166,7 +169,6 @@ class LoginController {
       isLoading = false;
     }
   }
-
   void togglePassword() {
     obscurePassword = !obscurePassword;
   }

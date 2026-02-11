@@ -96,13 +96,30 @@ class _SettingState extends State<Setting> {
             ElevatedButton(
               style: ElevatedButton.styleFrom(backgroundColor: Colors.red),
               onPressed: () async {
-                getx.logout.value = false;
-                SettingsScreenController.Logout();
+                if (getx.logout.value) return;
+
+                getx.logout.value = true;
+
+                try {
+                  await SettingsScreenController.Logout();
+                } catch (e) {
+                  print(e);
+                } finally {
+                  getx.logout.value = false;
+                }
               },
+
               child: Obx(
                 () => getx.logout.value
-                    ? CircularProgressIndicator()
-                    : Text("OK"),
+                    ? SizedBox(
+                        height: 20,
+                        width: 20,
+                        child: CircularProgressIndicator(
+                          strokeWidth: 2,
+                          color: Colors.white,
+                        ),
+                      )
+                    : Text("OK", style: TextStyle(color: Colors.white)),
               ),
             ),
           ],

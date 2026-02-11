@@ -130,7 +130,6 @@ class SettingsScreenController {
         return false;
       }
     } catch (err) {
-      
       showCustomSnackbar(
         title: "Failed",
         subtitle: "Server Error",
@@ -168,8 +167,7 @@ class SettingsScreenController {
         var ligindevise = devicename['login_devices'];
 
         getx.devicen.value = ligindevise['devices'];
-      } else {
-      }
+      } else {}
     } catch (e) {
       throw Exception(e);
     }
@@ -246,9 +244,7 @@ class SettingsScreenController {
   static Future Logout() async {
     try {
       final device_id = UserData.user!.device_id;
-      // log(device_id.toString());
       final token = UserData.token;
-      // log(token.toString());
 
       final response = await http.post(
         Uri.parse("${studenturl}logout"),
@@ -259,16 +255,26 @@ class SettingsScreenController {
         },
         body: jsonEncode({'device_id': device_id}),
       );
+
       if (response.statusCode == 200) {
         var datared = jsonDecode(response.body);
-        // log(datared.toString());
+
+        final SharedPreferences sp = await SharedPreferences.getInstance();
+
+        await sp.clear();
+
+        UserData.token = null;
+        UserData.user = null;
+
         getx.logout.value = true;
+
         showCustomSnackbar(
           title: "LogOut",
           subtitle: "${datared['message']}",
           backgroundColor: Colors.green,
           icon: Icons.logout,
         );
+
         Get.offAll(() => Studentlogin());
       } else {
         throw Exception('${response.statusCode}');
