@@ -1,5 +1,6 @@
 import 'dart:developer';
 
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:edutech/Batch/View/BatchAllViewStudent.dart';
 import 'package:edutech/Course/View/CourseDashboard.dart';
 import 'package:edutech/Student/Controller/AttendanceController.dart';
@@ -364,7 +365,7 @@ class _StudentDashboardState extends State<StudentDashboard> {
                                   ? const AssetImage(
                                       "Assets/images/defaultProfileImg.png",
                                     )
-                                  : NetworkImage(
+                                  : CachedNetworkImageProvider(
                                           "$studentimageurl${UserData.user!.image}",
                                         )
                                         as ImageProvider,
