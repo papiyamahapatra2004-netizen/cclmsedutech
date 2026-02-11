@@ -368,10 +368,7 @@ class _CourseDetailsPageState extends State<CourseDetailsPage> {
                         ),
                       ),
                       onPressed: () {
-                        showMessageDialog(
-                          context: context,
-                          onSubmit: (message) {},
-                        );
+                        showMyDialogapply(context);
                       },
                       child: Text(
                         "ENROLL NOW  →",
@@ -608,6 +605,7 @@ class _CourseDetailsPageState extends State<CourseDetailsPage> {
                           ),
                         ),
                         Obx(() {
+                          // syllabus
                           if (corseController.isDownloading.value) {
                             return Column(
                               mainAxisAlignment: MainAxisAlignment.center,

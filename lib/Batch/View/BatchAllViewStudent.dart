@@ -1,5 +1,6 @@
 import 'package:edutech/Batch/controller/batchController.dart';
 import 'package:edutech/Batch/model/batchModel.dart';
+import 'package:edutech/Student/View/examportal.dart';
 import 'package:edutech/core/User_data.dart';
 import 'package:edutech/getController/getxController.dart';
 import 'package:edutech/url.dart';
@@ -410,20 +411,34 @@ class _AllBatchesPageState extends State<AllBatchesPage> {
                                       ),
 
                                       const SizedBox(height: 10),
+
                                       ClipRRect(
                                         borderRadius: BorderRadius.circular(10),
                                         child: LinearProgressIndicator(
-                                          value:
-                                              (int.parse(
+                                          value: (() {
+                                            final currentLessonNo =
+                                                int.tryParse(
+                                                  batchData
+                                                          .currentBatchLearning
+                                                          .currentLesson
+                                                          ?.lessonNo
+                                                          ?.toString() ??
+                                                      '0',
+                                                ) ??
+                                                0;
+
+                                            final totalLessons =
                                                 batchData
                                                     .currentBatchLearning
-                                                    .currentLesson!
-                                                    .lessonNo
-                                                    .toString(),
-                                              )) /
-                                              batchData
-                                                  .currentBatchLearning
-                                                  .totalLessons,
+                                                    .totalLessons ??
+                                                0;
+
+                                            if (totalLessons <= 0) return 0.0;
+
+                                            return (currentLessonNo /
+                                                    totalLessons)
+                                                .clamp(0.0, 1.0);
+                                          })(),
                                           minHeight: 8,
                                           backgroundColor: chipLight,
                                           color: accentGreen,
@@ -499,29 +514,52 @@ class _AllBatchesPageState extends State<AllBatchesPage> {
                           //   weekDay:"",
                           //   time: "Sat, Sun • 10:00 AM",
                           // ),
-                          ListView.builder(
-                            itemCount: batchData.otherBatchesLearning.length,
-                            shrinkWrap: true,
-                            physics: NeverScrollableScrollPhysics(),
-                            itemBuilder: (context, index) {
-                              final batchOther =
-                                  batchData.otherBatchesLearning[index];
-                              return _otherBatch(
-                                coursename: batchOther.batch.batchname ?? "N/A",
-                                teacher:
-                                    batchOther.batch.teacher ??
-                                    "Edutech faculty",
-                                lessonNo:
-                                    "Lesson ${batchOther.currentLesson?.lessonNo ?? 'N/A '} : ",
-                                lesson:
-                                    batchOther.currentLesson?.lessonTitle ?? "",
-                                weekDay: batchOther.batch.weekday,
-                                time:
-                                    "${formatTime(batchOther.batch.startTime)} - ${formatTime(batchOther.batch.endTime)} ",
-                                thumbnail: batchOther.course.thumbnail ?? "",
-                              );
-                            },
-                          ),
+                          (batchData.otherBatchesLearning.isEmpty)
+                              ? Center(
+                                  child: Padding(
+                                    padding: EdgeInsets.symmetric(vertical: 20),
+                                    child: Text(
+                                      "No Other Batches Found",
+                                      style: TextStyle(
+                                        fontSize: 16,
+                                        fontWeight: FontWeight.w500,
+                                        color: Theme.of(
+                                          context,
+                                        ).colorScheme.onTertiary,
+                                      ),
+                                    ),
+                                  ),
+                                )
+                              : ListView.builder(
+                                  itemCount:
+                                      batchData.otherBatchesLearning.length,
+                                  shrinkWrap: true,
+                                  physics: NeverScrollableScrollPhysics(),
+                                  itemBuilder: (context, index) {
+                                    final batchOther =
+                                        batchData.otherBatchesLearning[index];
+
+                                    return _otherBatch(
+                                      coursename:
+                                          batchOther.batch.batchname ?? "N/A",
+                                      teacher:
+                                          batchOther.batch.teacher ??
+                                          "Edutech faculty",
+                                      lessonNo:
+                                          "Lesson ${batchOther.currentLesson?.lessonNo ?? 'N/A'} : ",
+                                      lesson:
+                                          batchOther
+                                              .currentLesson
+                                              ?.lessonTitle ??
+                                          "",
+                                      weekDay: batchOther.batch.weekday,
+                                      time:
+                                          "${formatTime(batchOther.batch.startTime)} - ${formatTime(batchOther.batch.endTime)}",
+                                      thumbnail:
+                                          batchOther.course.thumbnail ?? "",
+                                    );
+                                  },
+                                ),
                         ],
 
                         if (selectedTab == 1) ...[

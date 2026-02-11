@@ -464,12 +464,17 @@ class _CourseDashboardState extends State<CourseDashboard> {
                 ),
               ),
             ),
+
             Text(
-              current_course['syllabus'][0]['description'],
+              (current_course['syllabus'] != null &&
+                      current_course['syllabus'].isNotEmpty)
+                  ? current_course['syllabus'][0]['description']
+                  : "No syllabus available",
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
               style: TextStyle(color: Theme.of(context).colorScheme.scrim),
             ),
+
             SizedBox(height: 10),
             // Row(
             //   mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -619,7 +624,7 @@ class _CourseDashboardState extends State<CourseDashboard> {
                         all_courses[index]['thumbnail'].isBlank)
                     ? const AssetImage('Assets/images/courseImage.png')
                     : CachedNetworkImageProvider(
-                        "http://cclmsit.com/CCLMSEdutech_ERP/public/${all_courses[index]['thumbnail']}",
+                        all_courses[index]['thumbnail'],
                       ),
 
                 fit: BoxFit.cover,

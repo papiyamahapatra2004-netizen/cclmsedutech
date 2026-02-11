@@ -369,6 +369,7 @@ class _StudentDashboardState extends State<StudentDashboard> {
         // --- Body (Loaded State) ---
         body: RefreshIndicator(
           onRefresh: _handleRefresh,
+
           color: const Color(0xFF1E3A8A),
           backgroundColor: Colors.white,
 
