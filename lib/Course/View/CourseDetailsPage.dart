@@ -32,12 +32,14 @@ class _CourseDetailsPageState extends State<CourseDetailsPage> {
   final corseController = Get.find<Coursecontroller>();
   final formatter = NumberFormat("##,##0");
   late Future<CourseData> _futureCourseDetailsData;
-
+  // String id = id.toString();
   @override
   void initState() {
     // TODO: implement initState
     super.initState();
-    _futureCourseDetailsData = corseController.getCourseDetails(courseId: "2");
+    _futureCourseDetailsData = corseController.getCourseDetails(
+      courseId: widget.id.toString(),
+    );
   }
 
   Future<void> downloadFile(String path) async {
@@ -66,7 +68,6 @@ class _CourseDetailsPageState extends State<CourseDetailsPage> {
           }
         },
       );
-
       Get.defaultDialog(
         title: "Success",
         titleStyle: TextStyle(
@@ -98,6 +99,40 @@ class _CourseDetailsPageState extends State<CourseDetailsPage> {
     } finally {
       corseController.isDownloading.value = false;
     }
+  }
+
+  void showMyDialogapply(BuildContext context) {
+    showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        return AlertDialog(
+          content: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 20),
+            child: Text(
+              'Contact with office.',
+              style: TextStyle(
+                fontSize: 20,
+                color: Theme.of(context).colorScheme.onTertiary,
+              ),
+            ),
+          ),
+          actions: [
+            ElevatedButton(
+              style: ElevatedButton.styleFrom(backgroundColor: Colors.green),
+              onPressed: () {
+                Get.back();
+              },
+              child: Text(
+                "OK",
+                style: TextStyle(
+                  color: Theme.of(context).colorScheme.onTertiary,
+                ),
+              ),
+            ),
+          ],
+        );
+      },
+    );
   }
 
   @override
@@ -305,7 +340,7 @@ class _CourseDetailsPageState extends State<CourseDetailsPage> {
                               height: 60,
                               child: Center(
                                 child: Text(
-                                  "No Course available",
+                                  "No syllabus available",
                                   style: TextStyle(
                                     color: Theme.of(
                                       context,
@@ -357,7 +392,7 @@ class _CourseDetailsPageState extends State<CourseDetailsPage> {
                   child: widget.reciveData['total_lessons'] == 0
                       ? Center(
                           child: Text(
-                            "No Course available",
+                            "No lesson available",
                             style: TextStyle(
                               color: Theme.of(context).colorScheme.onTertiary,
                             ),
@@ -445,7 +480,7 @@ class _CourseDetailsPageState extends State<CourseDetailsPage> {
                                         child: Text(data['lesson_no']),
                                       ),
                                       title: Text(
-                                        "Lesson ${index + 1}",
+                                        "Module ${index + 1}",
                                         style: TextStyle(
                                           color: Theme.of(
                                             context,
@@ -473,10 +508,15 @@ class _CourseDetailsPageState extends State<CourseDetailsPage> {
                                                 syllabusList[0]['theories'][index]['lesson_count'],
                                             itemBuilder: (context, indexx) {
                                               return Container(
-                                                margin: EdgeInsets.symmetric(
-                                                  vertical: 5,
-                                                  horizontal: 10,
+                                                margin: EdgeInsets.only(
+                                                  left: 10,
+                                                  right: 10,
+                                                  bottom: 5,
                                                 ),
+                                                // margin: EdgeInsets.symmetric(
+                                                //   vertical: 5,
+                                                //   horizontal: 10,
+                                                // ),
                                                 padding: EdgeInsets.symmetric(
                                                   vertical: 10,
                                                   horizontal: 5,

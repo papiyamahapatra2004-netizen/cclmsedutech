@@ -161,7 +161,7 @@ class _SyllabusViewState extends State<SyllabusView> {
         : Colors.white;
 
     return Container(
-      margin: const EdgeInsets.only(bottom: 12),
+      margin: const EdgeInsets.only(bottom: 10),
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: getx.isdarkMode.value

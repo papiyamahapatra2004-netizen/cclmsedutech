@@ -138,6 +138,7 @@ class _SettingState extends State<Setting> {
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
     return Scaffold(
+      backgroundColor: colorScheme.surface,
       appBar: AppBar(
         surfaceTintColor: Colors.transparent,
         centerTitle: true,

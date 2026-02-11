@@ -88,57 +88,72 @@ class _ExamPortalScreenState extends State<ExamPortalScreen> {
                   color: Theme.of(context).colorScheme.onTertiary,
                 ),
               )
-            : Obx(
-                () => Column(
-                  children: [
-                    Container(
-                      // color: Theme.of(context).colorScheme.primaryContainer,
-                      padding: const EdgeInsets.symmetric(horizontal: 15.0),
-                      child: TextFormField(
-                        style: TextStyle(
+            : Column(
+                children: [
+                  Container(
+                    // color: Theme.of(context).colorScheme.primaryContainer,
+                    padding: const EdgeInsets.symmetric(horizontal: 15.0),
+                    child: TextFormField(
+                      style: TextStyle(
+                        color: Theme.of(context).colorScheme.onTertiary,
+                      ),
+                      cursorColor: Theme.of(context).colorScheme.onTertiary,
+                      onChanged: (value) {
+                        ExamController.search(value);
+                      },
+                      onTapOutside: (event) =>
+                          FocusManager.instance.primaryFocus!.unfocus(),
+                      decoration: InputDecoration(
+                        prefixIcon: Icon(
+                          Icons.search,
                           color: Theme.of(context).colorScheme.onTertiary,
                         ),
-                        cursorColor: Theme.of(context).colorScheme.onTertiary,
-                        onChanged: (value) {
-                          ExamController.search(value);
-                        },
-                        onTapOutside: (event) =>
-                            FocusManager.instance.primaryFocus!.unfocus(),
-                        decoration: InputDecoration(
-                          prefixIcon: Icon(
-                            Icons.search,
+                        hintText: 'Search by Exam Subjects',
+                        hintStyle: TextStyle(
+                          color: Theme.of(context).colorScheme.onTertiary,
+                        ),
+                        fillColor: Theme.of(
+                          context,
+                        ).colorScheme.primaryContainer,
+                        filled: true,
+                        border: OutlineInputBorder(
+                          borderSide: BorderSide(
                             color: Theme.of(context).colorScheme.onTertiary,
                           ),
-                          hintText: 'Search by Exam Subjects',
-                          hintStyle: TextStyle(
+                          borderRadius: BorderRadius.circular(15),
+                        ),
+                        enabledBorder: OutlineInputBorder(
+                          borderSide: BorderSide(
                             color: Theme.of(context).colorScheme.onTertiary,
                           ),
-                          fillColor: Theme.of(
-                            context,
-                          ).colorScheme.primaryContainer,
-                          filled: true,
-                          border: OutlineInputBorder(
-                            borderSide: BorderSide(
-                              color: Theme.of(context).colorScheme.onTertiary,
-                            ),
-                            borderRadius: BorderRadius.circular(15),
-                          ),
-                          enabledBorder: OutlineInputBorder(
-                            borderSide: BorderSide(
-                              color: Theme.of(context).colorScheme.onTertiary,
-                            ),
-                            borderRadius: BorderRadius.circular(15),
-                          ),
-                          focusedBorder: OutlineInputBorder(
-                            borderSide: BorderSide(color: Colors.blue),
-                            borderRadius: BorderRadius.circular(15),
-                          ),
+                          borderRadius: BorderRadius.circular(15),
+                        ),
+                        focusedBorder: OutlineInputBorder(
+                          borderSide: BorderSide(color: Colors.blue),
+                          borderRadius: BorderRadius.circular(15),
                         ),
                       ),
                     ),
-                    Expanded(child: _buildActiveTab(getx.getxExamList)),
-                  ],
-                ),
+                  ),
+                  Expanded(
+                    child: Obx(() {
+                      if (getx.getxExamList.isEmpty) {
+                        return Center(
+                          child: Text(
+                            "No exams found",
+                            style: TextStyle(
+                              fontSize: 14,
+                              fontWeight: FontWeight.w600,
+                              color: Theme.of(context).colorScheme.onTertiary,
+                            ),
+                          ),
+                        );
+                      }
+
+                      return _buildActiveTab(getx.getxExamList);
+                    }),
+                  ),
+                ],
               ),
       ),
     );

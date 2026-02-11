@@ -22,6 +22,7 @@ class Lmsview extends StatefulWidget {
 class _LmsviewState extends State<Lmsview> {
   late Future<CourseModel> _futureCourseData;
   late List<dynamic> all_courses;
+  late List<dynamic> all_details;
   final courseController = Get.find<Coursecontroller>();
 
   @override
@@ -79,6 +80,7 @@ class _LmsviewState extends State<Lmsview> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context).colorScheme;
     return Scaffold(
+      backgroundColor: theme.surface,
       appBar: AppBar(
         backgroundColor: theme.surface,
         automaticallyImplyLeading: false,
@@ -274,7 +276,7 @@ class _LmsviewState extends State<Lmsview> {
                         },
                         child: courseCard(
                           data['course_code'],
-                          "Course ${data['total_lessons']}",
+                          "Total lessons ${all_courses[index]['total_lessons']}",
                         ),
                       );
                     },

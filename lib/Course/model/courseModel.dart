@@ -1,5 +1,3 @@
-
-
 class CourseModel {
   bool status;
   String studentId;
@@ -11,7 +9,7 @@ class CourseModel {
     required this.studentId,
     required this.currentCourse,
     required this.allCourses,
-  }); 
+  });
 
   factory CourseModel.fromJson(Map<String, dynamic> json) {
     return CourseModel(

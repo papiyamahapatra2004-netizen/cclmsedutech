@@ -20,9 +20,10 @@ class _StudentprofileState extends State<Studentprofile> {
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
     return Scaffold(
+      backgroundColor: colorScheme.surface,
       appBar: AppBar(
         elevation: 0,
-        foregroundColor: const Color(0xFF0B1C2D),
+        backgroundColor: colorScheme.surface,
         centerTitle: true,
         title: Text(
           'Student Profile',

@@ -52,8 +52,6 @@ class _CourseDashboardState extends State<CourseDashboard> {
     });
   }
 
- 
-
   // void openCourseSearchDialog() {
   //   Get.dialog(
   //     Dialog(
@@ -150,7 +148,9 @@ class _CourseDashboardState extends State<CourseDashboard> {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context).colorScheme;
     return Scaffold(
+      backgroundColor: theme.surface,
       appBar: AppBar(
         surfaceTintColor: Colors.transparent,
         elevation: 0,
@@ -185,16 +185,22 @@ class _CourseDashboardState extends State<CourseDashboard> {
               ),
             );
           } else if (snapshot.hasError) {
-            return const Center(child: Text("Something went wrong"));
+            return Center(
+              child: Text(
+                "Something went wrong",
+                style: TextStyle(
+                  color: Theme.of(context).colorScheme.onTertiary,
+                ),
+              ),
+            );
           } else if (!snapshot.hasData) {
             return const Center(child: Text("No data found"));
           }
 
           final data = snapshot.data!;
           current_course = data.currentCourse;
-          //log(current_course['syllabus'][0]['description'].toString());
+          //log(current_course['theories'].length.toString());
           all_courses = data.allCourses;
-
           return SingleChildScrollView(
             padding: const EdgeInsets.symmetric(horizontal: 16),
             child: Column(
@@ -309,7 +315,7 @@ class _CourseDashboardState extends State<CourseDashboard> {
       itemCount: courseController.filteredSearchList.length,
       itemBuilder: (context, index) {
         final item = courseController.filteredSearchList[index];
-        
+
         return Card(
           color: Theme.of(context).colorScheme.primaryContainer,
           margin: const EdgeInsets.symmetric(vertical: 8),
@@ -573,7 +579,6 @@ class _CourseDashboardState extends State<CourseDashboard> {
         itemCount: all_courses.length,
         itemBuilder: (context, index) {
           final data = all_courses[index];
-          //courseController.course_Id.value = index.toString();
           return GestureDetector(
             onTap: () {
               Get.to(
@@ -583,7 +588,8 @@ class _CourseDashboardState extends State<CourseDashboard> {
             },
             child: courseCard(
               data['course_code'],
-              "Course ${data['total_lessons']}",
+              "Total lessons ${all_courses[index]['total_lessons']}",
+              index,
             ),
           );
         },
@@ -591,7 +597,7 @@ class _CourseDashboardState extends State<CourseDashboard> {
     );
   }
 
-  Widget courseCard(String title, String subtitle) {
+  Widget courseCard(String title, String subtitle, int index) {
     return Container(
       width: 200,
       margin: const EdgeInsets.only(right: 14),
@@ -608,9 +614,14 @@ class _CourseDashboardState extends State<CourseDashboard> {
             decoration: BoxDecoration(
               color: Colors.black,
               image: DecorationImage(
-                image: CachedNetworkImageProvider(
-                  'https://img.freepik.com/free-photo/learning-education-ideas-insight-intelligence-study-concept_53876-120116.jpg?semt=ais_hybrid&w=740&q=80',
-                ),
+                image:
+                    (all_courses[index]['thumbnail'] == null ||
+                        all_courses[index]['thumbnail'].isBlank)
+                    ? const AssetImage('Assets/images/courseImage.png')
+                    : CachedNetworkImageProvider(
+                        all_courses[index]['thumbnail'],
+                      ),
+
                 fit: BoxFit.cover,
               ),
               borderRadius: const BorderRadius.vertical(
