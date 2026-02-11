@@ -273,6 +273,7 @@ class _TwofactorpageState extends State<Twofactorpage> {
                   ),
                 ),
                 onPressed: () {
+                  
                   SettingsScreenController.enabled2FaAuth(context);
                 },
                 child: getx.loadingFlag.value
