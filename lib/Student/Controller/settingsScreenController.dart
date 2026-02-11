@@ -177,7 +177,7 @@ class SettingsScreenController {
   static Future deviceLogoutOtp() async {
     try {
       final Stu_Id = UserData.user!.stdId;
-      getx.loadingFlag.value = true;
+      getx.deviceLoader.value = true;
       final response = await http.post(
         Uri.parse("${studenturl}forgot-password"),
         headers: {'Content-Type': 'application/json'},
@@ -185,7 +185,7 @@ class SettingsScreenController {
       );
       var datared;
       if (response.statusCode == 200) {
-        getx.loadingFlag.value = false;
+        getx.deviceLoader.value = false;
         datared = jsonDecode(response.body);
 
         getx.data.value = datared['otp'].toString();
@@ -197,7 +197,7 @@ class SettingsScreenController {
         );
         log(datared.toString());
       } else {
-        getx.isloding.value = false;
+        getx.deviceLoader.value = false;
         showCustomSnackbar(
           title: "Failed",
           subtitle: datared["message"],
@@ -206,7 +206,7 @@ class SettingsScreenController {
         );
       }
     } catch (e) {
-      getx.loadingFlag.value = false;
+      getx.deviceLoader.value = false;
       showCustomSnackbar(
         title: "Failed",
         subtitle: "Server Error",

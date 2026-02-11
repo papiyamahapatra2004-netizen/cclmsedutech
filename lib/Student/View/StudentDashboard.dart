@@ -45,6 +45,7 @@ class _StudentDashboardState extends State<StudentDashboard> {
     Studentresultcontroller.getStudentResult();
     super.initState();
     // Fetch Exam Data
+    log(Studentresultdata.studentResult.toString());
     if (UserData.user != null) {
       ExamController.getExamData(UserData.user!.id, UserData.token);
       loadAttendance();
@@ -153,10 +154,11 @@ class _StudentDashboardState extends State<StudentDashboard> {
                   ),
                   onPressed: () async {
                     await _dismiss2FADialog();
+                    Get.back();
                     Get.to(() => Twofactorpage());
                   },
                   child: const Text(
-                    "Enable Now",
+                    "View Details",
                     style: TextStyle(color: Colors.black),
                   ),
                 ),
@@ -471,21 +473,14 @@ class _StudentDashboardState extends State<StudentDashboard> {
                   Expanded(
                     child:
                         Studentresultdata.studentResult == null ||
-                            Studentresultdata
-                                    .studentResult!
-                                    .overall["overall_percentage"] ==
-                                null ||
-                            Studentresultdata
-                                    .studentResult!
-                                    .overall["overall_percentage"] ==
-                                ""
+                            Studentresultdata.studentResult!.exams.isEmpty
                         ? _buildStatCard(
                             context,
                             "INTERNAL MARKS",
                             "No Exam taken",
                             Colors.orange,
                             Icons.bar_chart,
-                            true,
+                            false,
                           )
                         : _buildStatCard(
                             context,
@@ -606,13 +601,25 @@ class _StudentDashboardState extends State<StudentDashboard> {
                       padding: EdgeInsets.all(20),
                       child: Center(
                         child: Text(
-                          "No Upcoming Text Found",
+                          "No Upcoming Exam Found",
                           style: TextStyle(color: Colors.grey),
                         ),
                       ),
                     );
                   }
                   final upcomintExams = snapshot.data;
+                  if (upcomintExams!.isEmpty) {
+                    return Padding(
+                      padding: EdgeInsets.all(5),
+                      child: Center(
+                        child: Text(
+                          "No Upcoming Exam Found",
+                          style: TextStyle(color: Colors.grey),
+                        ),
+                      ),
+                    );
+                  }
+                  log(upcomintExams.toString());
                   return ListView.builder(
                     shrinkWrap: true,
                     physics: NeverScrollableScrollPhysics(),
@@ -736,7 +743,7 @@ class _StudentDashboardState extends State<StudentDashboard> {
                   value,
                   maxLines: 1,
                   style: TextStyle(
-                    fontSize: 22,
+                    fontSize: 15,
                     fontWeight: FontWeight.bold,
                     color: color,
                   ),

@@ -248,46 +248,49 @@ class _StudentresultviewState extends State<Studentresultview> {
                                 //======for percentage==============
                                 "${Studentresultcontroller.percentageCalculate(Studentresultdata.studentResult!.overall['total_theory_marks_obtained'], Studentresultdata.studentResult!.overall['theory_full_marks'])}%",
                                 //======for bar height==============
-                                double.parse(
-                                  Studentresultcontroller.percentageCalculate(
-                                    Studentresultdata
-                                        .studentResult!
-                                        .overall['total_theory_marks_obtained'],
-                                    Studentresultdata
-                                        .studentResult!
-                                        .overall['theory_full_marks'],
-                                  ),
-                                ),
+                                double.tryParse(
+                                      Studentresultcontroller.percentageCalculate(
+                                        Studentresultdata
+                                            .studentResult!
+                                            .overall['total_theory_marks_obtained'],
+                                        Studentresultdata
+                                            .studentResult!
+                                            .overall['theory_full_marks'],
+                                      ),
+                                    ) ??
+                                    0,
                                 "THEORY",
                               ),
                               BarColumn(
                                 "${Studentresultcontroller.percentageCalculate(Studentresultdata.studentResult!.overall['total_practical_marks_obtained'], Studentresultdata.studentResult!.overall['practical_full_marks'])}%",
                                 //======for bar height==============
-                                double.parse(
-                                  Studentresultcontroller.percentageCalculate(
-                                    Studentresultdata
-                                        .studentResult!
-                                        .overall['total_practical_marks_obtained'],
-                                    Studentresultdata
-                                        .studentResult!
-                                        .overall['practical_full_marks'],
-                                  ),
-                                ),
+                                double.tryParse(
+                                      Studentresultcontroller.percentageCalculate(
+                                        Studentresultdata
+                                            .studentResult!
+                                            .overall['total_practical_marks_obtained'],
+                                        Studentresultdata
+                                            .studentResult!
+                                            .overall['practical_full_marks'],
+                                      ),
+                                    ) ??
+                                    0,
                                 "PRACTICAL",
                               ),
                               BarColumn(
                                 "${Studentresultcontroller.percentageCalculate(Studentresultdata.studentResult!.overall['total_assignment_marks_obtained'], Studentresultdata.studentResult!.overall['assignment_full_marks'])}%",
                                 //======for bar height==============
-                                double.parse(
-                                  Studentresultcontroller.percentageCalculate(
-                                    Studentresultdata
-                                        .studentResult!
-                                        .overall['total_assignment_marks_obtained'],
-                                    Studentresultdata
-                                        .studentResult!
-                                        .overall['assignment_full_marks'],
-                                  ),
-                                ),
+                                double.tryParse(
+                                      Studentresultcontroller.percentageCalculate(
+                                        Studentresultdata
+                                            .studentResult!
+                                            .overall['total_assignment_marks_obtained'],
+                                        Studentresultdata
+                                            .studentResult!
+                                            .overall['assignment_full_marks'],
+                                      ),
+                                    ) ??
+                                    0,
                                 "ASSIGNMENT",
                               ),
                             ],

@@ -26,9 +26,14 @@ class Studentresultcontroller {
     }
   }
 
-  static String percentageCalculate(number, full) {
-    // number = int.parse(number);
-    // full = int.parse(full);
-    return ((number * 100) / full).toString();
+  static String percentageCalculate(obtained, full) {
+    if (full == 0 || full == null) return "0";
+    if (obtained == null) return "0";
+
+    double percent = (obtained / full) * 100;
+
+    if (percent.isNaN || percent.isInfinite) return "0";
+
+    return percent.toStringAsFixed(0);
   }
 }

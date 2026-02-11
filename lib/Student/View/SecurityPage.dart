@@ -70,8 +70,6 @@ class _SecuritypageState extends State<Securitypage> {
   @override
   void initState() {
     super.initState();
-    getx.loadingFlag.value = false;
-
     _loadBiometricState().then((_) async {
       if (biometricEnabled) {
         getx.privacyPercentage.value += 50;
@@ -689,6 +687,7 @@ class _SecuritypageState extends State<Securitypage> {
                 context,
                 UserData.user!.emailId,
                 () async {
+                  Get.back();
                   await SettingsScreenController.deviceLogoutOtp();
                   getx.device_id.value = getx.devicen[index]['device_id'];
                   getx.index.value = index;

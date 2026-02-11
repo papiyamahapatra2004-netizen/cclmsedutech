@@ -17,6 +17,7 @@ class GetController extends GetxController {
   RxInt remainingSeconds = 0.obs;
   RxString forgetstudemtid = ''.obs;
   RxBool isSubmitted = false.obs;
+  RxBool deviceLoader = false.obs;
   //========= Exam Screen getxController End=================
 
   //=========Exam Protal Screen getxController Start====================
