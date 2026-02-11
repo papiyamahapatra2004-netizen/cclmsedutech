@@ -619,7 +619,7 @@ class _CourseDashboardState extends State<CourseDashboard> {
                         all_courses[index]['thumbnail'].isBlank)
                     ? const AssetImage('Assets/images/courseImage.png')
                     : CachedNetworkImageProvider(
-                        "http://cclmsit.com/CCLMSEdutech_ERP/public/${all_courses[index]['thumbnail']}",
+                        all_courses[index]['thumbnail'],
                       ),
 
                 fit: BoxFit.cover,
