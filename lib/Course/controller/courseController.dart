@@ -1,4 +1,6 @@
 import 'dart:convert';
+import 'dart:developer';
+
 import 'package:edutech/Course/model/courseModel.dart';
 import 'package:edutech/core/User_data.dart';
 import 'package:edutech/url.dart';
@@ -97,7 +99,6 @@ class Coursecontroller extends GetxController {
 
       if (response.statusCode == 200) {
         final data = jsonDecode(response.body);
-        //log(data.toString());
         return CourseData.fromJson(data);
       } else {
         throw Exception('Failed to load data');

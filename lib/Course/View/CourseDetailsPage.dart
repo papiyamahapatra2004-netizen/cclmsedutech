@@ -339,7 +339,7 @@ class _CourseDetailsPageState extends State<CourseDetailsPage> {
                               height: 60,
                               child: Center(
                                 child: Text(
-                                  "No Course available",
+                                  "No syllabus available",
                                   style: TextStyle(
                                     color: Theme.of(
                                       context,
@@ -388,7 +388,7 @@ class _CourseDetailsPageState extends State<CourseDetailsPage> {
                   child: widget.reciveData['total_lessons'] == 0
                       ? Center(
                           child: Text(
-                            "No Course available",
+                            "No lesson available",
                             style: TextStyle(
                               color: Theme.of(context).colorScheme.onTertiary,
                             ),

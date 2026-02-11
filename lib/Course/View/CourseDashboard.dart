@@ -185,7 +185,14 @@ class _CourseDashboardState extends State<CourseDashboard> {
               ),
             );
           } else if (snapshot.hasError) {
-            return const Center(child: Text("Something went wrong"));
+            return Center(
+              child: Text(
+                "Something went wrong",
+                style: TextStyle(
+                  color: Theme.of(context).colorScheme.onTertiary,
+                ),
+              ),
+            );
           } else if (!snapshot.hasData) {
             return const Center(child: Text("No data found"));
           }
@@ -194,7 +201,6 @@ class _CourseDashboardState extends State<CourseDashboard> {
           current_course = data.currentCourse;
           //log(current_course['theories'].length.toString());
           all_courses = data.allCourses;
-
           return SingleChildScrollView(
             padding: const EdgeInsets.symmetric(horizontal: 16),
             child: Column(
@@ -583,6 +589,7 @@ class _CourseDashboardState extends State<CourseDashboard> {
             child: courseCard(
               data['course_code'],
               "Total lessons ${all_courses[index]['total_lessons']}",
+              index,
             ),
           );
         },
@@ -590,7 +597,7 @@ class _CourseDashboardState extends State<CourseDashboard> {
     );
   }
 
-  Widget courseCard(String title, String subtitle) {
+  Widget courseCard(String title, String subtitle, int index) {
     return Container(
       width: 200,
       margin: const EdgeInsets.only(right: 14),
@@ -607,7 +614,14 @@ class _CourseDashboardState extends State<CourseDashboard> {
             decoration: BoxDecoration(
               color: Colors.black,
               image: DecorationImage(
-                image: AssetImage('Assets/images/courseImage.png'),
+                image:
+                    (all_courses[index]['thumbnail'] == null ||
+                        all_courses[index]['thumbnail'].isBlank)
+                    ? const AssetImage('Assets/images/courseImage.png')
+                    : CachedNetworkImageProvider(
+                        all_courses[index]['thumbnail'],
+                      ),
+
                 fit: BoxFit.cover,
               ),
               borderRadius: const BorderRadius.vertical(
