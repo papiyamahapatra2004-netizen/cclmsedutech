@@ -33,6 +33,8 @@ class _AttendanceviewState extends State<Attendanceview> {
   }
 
   void check(DateTime month) {
+    log(AttendanceData.userAttendance.toString());
+
     if (AttendanceData.userAttendance == null || UserData.user == null) return;
 
     // Scheduled weekdays (1 = Monday ... 7 = Sunday)

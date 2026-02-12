@@ -17,7 +17,7 @@ class AttendanceDate {
     return AttendanceDate(
       date: json['date'] ?? "",
       status: json['status'] ?? "Absent",
-      attendanceType: json['attendance_type'],
+      attendanceType: json['attendance_type']??"",
       extraClass: json['extra_class'] ?? false,
     );
   }
@@ -143,9 +143,9 @@ class AttendanceModel {
         .toList();
 
     return AttendanceModel(
-      status: json['status'],
+      status: json['status']??"",
       studentId: json['student_id'],
-      studentName: json['student_name'],
+      studentName: json['student_name']??"",
       batchId: json['batch_id'],
       selectedMonth: json['selected_month'],
       monthTotalClasses: json['month_total_classes'],
