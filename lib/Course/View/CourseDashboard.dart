@@ -1,7 +1,7 @@
 import 'dart:developer';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:edutech/Course/View/CourseDetailsPage.dart';
-import 'package:edutech/Course/View/curosorescreen.dart';
+import 'package:edutech/Course/View/currentCourse.dart';
 import 'package:edutech/Course/controller/courseController.dart';
 import 'package:edutech/Course/model/courseModel.dart';
 import 'package:edutech/core/User_data.dart';

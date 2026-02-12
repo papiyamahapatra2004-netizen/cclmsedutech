@@ -17,7 +17,7 @@ class AttendanceDate {
     return AttendanceDate(
       date: json['date'] ?? "",
       status: json['status'] ?? "Absent",
-      attendanceType: json['attendance_type'],
+      attendanceType: json['attendance_type']??"",
       extraClass: json['extra_class'] ?? false,
     );
   }
