@@ -76,7 +76,7 @@ class AttendanceController extends GetxController {
 
       final data = jsonDecode(attendanceResponse.body);
       if (data != null && data['status']) {
-        log(data.toString());
+        // log(data.toString());
         AttendanceModel model = AttendanceModel.fromJson(data);
         // log(model.dates.toString());
         final prefs = await SharedPreferences.getInstance();

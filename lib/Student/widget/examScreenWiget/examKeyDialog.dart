@@ -126,24 +126,28 @@ class _ExamKeyDialogState extends State<ExamKeyDialog> {
                       () => ElevatedButton(
                         onPressed: () async {
                           if (_formKey.currentState!.validate()) {
-                            if (ExamquestionData.examQuestionData?.questions ==
-                                    null ||
-                                ExamquestionData
-                                    .examQuestionData!
-                                    .questions
-                                    .isEmpty) {
-                              showCustomSnackbar(
-                                title: "Question not Found",
-                                subtitle: "Question Length 0",
-                                backgroundColor: Colors.red,
-                                icon: Icons.info,
-                              );
-                              Navigator.pop(context);
-                              return;
-                            }
                             if (_controller.text == widget.data["exam_key"]) {
                               final bool result =
-                                  await ExamController.examQuestions();
+                                  await ExamController.examQuestions(
+                                    widget.data,
+                                  );
+                              if (ExamquestionData
+                                          .examQuestionData
+                                          ?.questions ==
+                                      null ||
+                                  ExamquestionData
+                                      .examQuestionData!
+                                      .questions
+                                      .isEmpty) {
+                                showCustomSnackbar(
+                                  title: "Question not Found",
+                                  subtitle: "Question Length 0",
+                                  backgroundColor: Colors.red,
+                                  icon: Icons.info,
+                                );
+                                Navigator.pop(context);
+                                return;
+                              }
                               if (result) {
                                 Navigator.pop(context);
                                 Get.to(ExamScreen(examData: widget.data))!.then(

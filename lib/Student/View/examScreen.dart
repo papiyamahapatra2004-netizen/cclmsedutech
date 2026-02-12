@@ -48,9 +48,6 @@ class _ExamScreenState extends State<ExamScreen> with WidgetsBindingObserver {
         "${currentTime.hour.toString().padLeft(2, '0')}:"
         "${currentTime.minute.toString().padLeft(2, '0')}:"
         "${currentTime.second.toString().padLeft(2, '0')}";
-
-    log(widget.examData["end_time"].toString());
-
     timerGetx.startCountdown(
       formattedTime,
       // "13:20:00",
@@ -787,7 +784,7 @@ class _MyWidgetState extends State<Drayar> {
                             decoration: BoxDecoration(
                               borderRadius: BorderRadius.circular(50),
                               color: getx.reViewQuestion[index]
-                                  ? Color(0xff002365)
+                                  ? Colors.deepOrange
                                   : getx.selectedAnswers[index] != 0
                                   ? Color(0xff32CD33)
                                   : getx.isdarkMode.value

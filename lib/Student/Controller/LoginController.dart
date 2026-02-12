@@ -116,7 +116,7 @@ class LoginController {
       );
 
       final data = jsonDecode(response.body);
-      log(data.toString());
+      // log(data.toString());
       if (data == null || data is! Map<String, dynamic>) {
         _showError(context, "Invalid response from server");
         return false;
@@ -144,7 +144,7 @@ class LoginController {
         await prefs.setString("token", data['token'].toString());
         await prefs.setString("user_info", jsonEncode(data['info']));
 
-        log("Token: ${data['token']?.toString()}");
+        // log("Token: ${data['token']?.toString()}");
         // await saveUserSession(
         //   data['token']?.toString() ?? "",
         //   data['info'] ?? {},

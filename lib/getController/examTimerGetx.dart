@@ -39,7 +39,7 @@ class TimerController extends GetxController {
     timer = Timer.periodic(const Duration(seconds: 1), (t) {
       if (remainingTime.value.inSeconds <= 0) {
         t.cancel();
-        log("Hello");
+        // log("Hello");
         autoSubmitExamTimesUp(
           context,
           ExamquestionData.examQuestionData!.total_questions,

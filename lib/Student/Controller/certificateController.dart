@@ -18,7 +18,7 @@ class CertificateController {
       final certUrl = Uri.parse('${studenturl}certificate');
       final batchUrl = Uri.parse('${studenturl}batch');
       log(UserData.token.toString());
-      log(id);
+      // log(id);
 
       // Fetch certificate data
       final certResponse = await http.post(

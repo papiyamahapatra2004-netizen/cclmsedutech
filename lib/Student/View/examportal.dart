@@ -34,7 +34,7 @@ class _ExamPortalScreenState extends State<ExamPortalScreen> {
   }
 
   Future<void> getData() async {
-    log("Pritam");
+    // log("Pritam");
     isLoad = true;
     await ExamController.getExamData(UserData.user!.id, UserData.token);
     getx.getxExamList.value = Examportaldata.expamportaldatas!.exams;

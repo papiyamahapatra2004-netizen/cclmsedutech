@@ -172,7 +172,7 @@ class _LmsviewState extends State<Lmsview> {
                       0,
                   hoursPerClass: 1.5,
                 );
-                log(totalClassHours.toString());
+                // log(totalClassHours.toString());
                 var holidayJsonList = snapshot.data![1];
                 var totalHourInt;
                 var totalDesimal;

@@ -151,7 +151,7 @@ class SettingsScreenController {
     var token = UserData.token;
     var id = UserData.user;
     var Stu_id = id!.id;
-    log(id.toString());
+    // log(id.toString());
     try {
       final response = await http.post(
         Uri.parse("${studenturl}devices/login-info"),
@@ -195,7 +195,7 @@ class SettingsScreenController {
           backgroundColor: Colors.blue,
           icon: Icons.check_circle_outline_outlined,
         );
-        log(datared.toString());
+        // log(datared.toString());
       } else {
         getx.deviceLoader.value = false;
         showCustomSnackbar(
@@ -288,7 +288,7 @@ class SettingsScreenController {
   static Future<void> getVersion() async {
     final info = await PackageInfo.fromPlatform();
     getx.appVersion.value = info.version;
-    log(getx.appVersion.value.toString());
+    // log(getx.appVersion.value.toString());
     // setState(() {
     //   appVersion = info.version;      // e.g. 1.0.0
     //   // info.buildNumber -> build number

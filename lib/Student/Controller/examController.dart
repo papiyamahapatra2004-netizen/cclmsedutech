@@ -3,6 +3,8 @@ import 'dart:developer';
 
 import 'package:edutech/Student/Model/examPortal.dart';
 import 'package:edutech/Student/Model/examQuestionModel.dart';
+import 'package:edutech/Student/View/StudentDashboard.dart';
+import 'package:edutech/Student/View/Student_main_layout.dart';
 import 'package:edutech/Student/View/examportal.dart';
 import 'package:edutech/Student/widget/snakebar.dart';
 import 'package:edutech/core/ExamQuestion_data.dart';
@@ -36,7 +38,7 @@ class ExamController {
     }
   }
 
-  static Future<bool> examQuestions() async {
+  static Future<bool> examQuestions(examid) async {
     getx.examLoader.value = true;
     try {
       String token = UserData.token.toString();
@@ -44,9 +46,10 @@ class ExamController {
       final response = await http.post(
         url,
         headers: {'Authorization': 'Bearer $token'},
-        body: {'exam_id': "2"},
+        body: {'exam_id':  examid["exam_id"].toString()},
       );
-        log(response.body.toString());
+
+      // log(response.body.toString());
       if (response.statusCode == 200) {
         final responseData = jsonDecode(response.body);
         ExamquestionData.examQuestionData = ExamQuestionModel.fromJson(
@@ -85,8 +88,8 @@ class ExamController {
     RxList questionIds,
     bool isAutoSubmit,
   ) async {
-    log("Question Ids: ${questionIds}");
-    log("selectedAnswers Id: ${selectedAnswers}");
+    // log("Question Ids: ${questionIds}");
+    // log("selectedAnswers Id: ${selectedAnswers}");
     try {
       String token = UserData.token.toString();
 
@@ -123,8 +126,7 @@ class ExamController {
             backgroundColor: Colors.blue,
             icon: Icons.check,
           );
-          Get.off(() => ExamPortalScreen());
-
+          Get.off(() => StudentMainLayout());
         }
       } else {
         showCustomSnackbar(
@@ -166,7 +168,7 @@ class ExamController {
       Examportaldata.expamportaldatas = ExamPortalModel.fromJson(datas);
       // log(name: 'ExamPortal', datas.toString());
     } catch (e) {
-      log(name: 'ExamPortal', e.toString());
+      // log(name: 'ExamPortal', e.toString());
     }
     return upComming();
   }
@@ -175,7 +177,7 @@ class ExamController {
     List newList = [];
     if (text == "") {
       getx.getxExamList.value = Examportaldata.expamportaldatas!.exams;
-      log(name: 'Examlist', getx.getxExamList.toString());
+      // log(name: 'Examlist', getx.getxExamList.toString());
       return;
     }
     for (int i = 0; i < getx.getxExamList.length; i++) {
