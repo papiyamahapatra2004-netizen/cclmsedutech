@@ -359,9 +359,18 @@ class _StudentDashboardState extends State<StudentDashboard> {
                 ],
               ),
               const Spacer(),
-              IconButton(
-                onPressed: () => Get.to(() => const Studentprofile()),
-                icon: Icon(Icons.person_outline, color: theme.onTertiary),
+              Container(
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(300),
+                  boxShadow: Appcolor.boxShadow,
+                ),
+                child: InkWell(
+                  onTap: () => Get.to(() => const Studentprofile()),
+                  child: CircleAvatar(
+                    backgroundColor: theme.primaryContainer,
+                    child: Icon(Icons.person_outline, color: theme.onTertiary),
+                  ),
+                ),
               ),
             ],
           ),

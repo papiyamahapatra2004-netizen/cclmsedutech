@@ -46,9 +46,9 @@ class ExamController {
         headers: {'Authorization': 'Bearer $token'},
         body: {'exam_id': "2"},
       );
+        log(response.body.toString());
       if (response.statusCode == 200) {
         final responseData = jsonDecode(response.body);
-        // log(responseData.toString());
         ExamquestionData.examQuestionData = ExamQuestionModel.fromJson(
           responseData,
         );

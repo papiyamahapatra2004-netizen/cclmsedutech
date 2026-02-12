@@ -1,5 +1,6 @@
 import 'dart:developer';
 
+import 'package:edutech/Student/Controller/AttendanceController.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:edutech/Student/Model/Attendance.dart';
 import 'package:edutech/core/Attendance_data.dart';
@@ -23,14 +24,35 @@ class _AttendanceviewState extends State<Attendanceview> {
   List<Map<String, String>> history = [];
   AttendanceDate? _selectedPendingRecord;
   final TextEditingController _reasonController = TextEditingController();
-
+  bool isLoading = true;
+  dynamic attendanceData;
   int present = 0;
   int absent = 0;
   int extra = 0;
   @override
   void initState() {
     super.initState();
+    loadAttendance();
     check(currentMonth);
+  }
+
+  Future<void> loadAttendance() async {
+    isLoading = true;
+    try {
+      attendanceData = await AttendanceController.fetchStudentAttendance(
+        UserData.user!.id.toInt(),
+        UserData.token.toString(),
+      );
+      // log("att:${attendanceData}");
+    } catch (e) {
+      debugPrint('Attendance error: $e');
+    } finally {
+      if (mounted) {
+        setState(() {
+          isLoading = false;
+        });
+      }
+    }
   }
 
   void check(DateTime month) {
@@ -59,19 +81,19 @@ class _AttendanceviewState extends State<Attendanceview> {
     // log(extra.toString());
   }
 
-  void _prevMonth() {
-    setState(() {
-      currentMonth = DateTime(currentMonth.year, currentMonth.month - 1);
-      check(currentMonth);
-    });
-  }
+  // void _prevMonth() {
+  //   setState(() {
+  //     currentMonth = DateTime(currentMonth.year, currentMonth.month - 1);
+  //     check(currentMonth);
+  //   });
+  // }
 
-  void _nextMonth() {
-    setState(() {
-      currentMonth = DateTime(currentMonth.year, currentMonth.month + 1);
-      check(currentMonth);
-    });
-  }
+  // void _nextMonth() {
+  //   setState(() {
+  //     currentMonth = DateTime(currentMonth.year, currentMonth.month + 1);
+  //     check(currentMonth);
+  //   });
+  // }
 
   String _monthName(int month) {
     const months = [
@@ -96,40 +118,26 @@ class _AttendanceviewState extends State<Attendanceview> {
     return Scaffold(
       // backgroundColor: Color.fromARGB(255, 241, 248, 244),
       body: SafeArea(
-        child: SingleChildScrollView(
-          child: Column(
-            children: [
-              _topBar(),
-              _summaryCards(),
-              _calendarCard(),
-              // _reasonSubmissionAndHistory(),
-              // _historyHeader(),
-              // _historyCard(
-              //   title: "Advanced Mathematics 101",
-              //   date: "Oct 24, 2023 • 09:00 AM",
-              //   status: "PRESENT",
-              //   statusBg: const Color(0xffEAF7E6),
-              //   statusText: const Color(0xff4CAF50),
-              //   note: "On time, participated actively in group equations work.",
-              // ),
-              // _historyCard(
-              //   title: "Computer Science II",
-              //   date: "Oct 23, 2023 • 11:30 AM",
-              //   status: "LATE",
-              //   statusBg: const Color(0xffEAF0FF),
-              //   statusText: const Color(0xff3B6DFF),
-              //   note: "10 mins late due to bus delay. Completed the lab work.",
-              // ),
-              // _historyCard(
-              //   title: "Physics & Mechanics",
-              //   date: "Oct 22, 2023 • 02:00 PM",
-              //   status: "ABSENT",
-              //   statusBg: const Color(0xffFFF0F0),
-              //   statusText: const Color(0xffFF4D4F),
-              //   note: "",
-              // ),
-              const SizedBox(height: 24),
-            ],
+        child: RefreshIndicator(
+          backgroundColor: Colors.white,
+          onRefresh: loadAttendance,
+          child: SingleChildScrollView(
+            physics: const AlwaysScrollableScrollPhysics(),
+            child: Column(
+              children: [
+                _topBar(),
+                _summaryCards(),
+                !isLoading
+                    ? _calendarCard()
+                    : Padding(
+                        padding: const EdgeInsets.all(50),
+                        child: Center(
+                          child: CircularProgressIndicator(color: Colors.blue),
+                        ),
+                      ),
+                const SizedBox(height: 24),
+              ],
+            ),
           ),
         ),
       ),
@@ -378,12 +386,12 @@ class _AttendanceviewState extends State<Attendanceview> {
           children: [
             // Month header
             Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                GestureDetector(
-                  onTap: _prevMonth,
-                  child: const Icon(Icons.chevron_left, color: Colors.grey),
-                ),
+                // GestureDetector(
+                //   onTap: _prevMonth,
+                //   child: const Icon(Icons.chevron_left, color: Colors.grey),
+                // ),
                 Text(
                   "${_monthName(currentMonth.month)} ${currentMonth.year}",
                   style: TextStyle(
@@ -392,10 +400,10 @@ class _AttendanceviewState extends State<Attendanceview> {
                     color: Theme.of(context).colorScheme.onTertiary,
                   ),
                 ),
-                GestureDetector(
-                  onTap: _nextMonth,
-                  child: const Icon(Icons.chevron_right, color: Colors.grey),
-                ),
+                // GestureDetector(
+                //   onTap: _nextMonth,
+                //   child: const Icon(Icons.chevron_right, color: Colors.grey),
+                // ),
               ],
             ),
             const SizedBox(height: 10),

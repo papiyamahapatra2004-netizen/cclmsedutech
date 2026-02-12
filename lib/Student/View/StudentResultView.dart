@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:auto_size_text/auto_size_text.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:edutech/Student/Controller/examController.dart';
@@ -28,6 +30,7 @@ class _StudentresultviewState extends State<Studentresultview> {
 
   @override
   void initState() {
+    // log(Examportaldata.expamportaldatas!.exams.toString());
     getData();
     // TODO: implement initState
     super.initState();
@@ -55,6 +58,8 @@ class _StudentresultviewState extends State<Studentresultview> {
     // Examportaldata.expamportaldatas!.exams;
     return exams;
   }
+
+  final exams = Studentresultdata.studentResult?.exams ?? [];
 
   @override
   Widget build(BuildContext context) {
@@ -386,23 +391,23 @@ class _StudentresultviewState extends State<Studentresultview> {
                     ),
 
                     const SizedBox(height: 16),
-                    if (Examportaldata.expamportaldatas!.exams.isEmpty)
-                      Center(
-                        child: Text(
-                          'Exam data not found!',
-                          style: TextStyle(
-                            color: Theme.of(context).colorScheme.onTertiary,
-                            fontSize: 20,
+
+                    exams.isEmpty
+                        ? Center(
+                            child: Text(
+                              'Exam data not found!',
+                              style: TextStyle(
+                                color: Colors.grey,
+                                fontSize: 13,
+                              ),
+                            ),
+                          )
+                        : Column(
+                            children: List.generate(exams.length, (index) {
+                              return resultTile(exams[index]);
+                            }),
                           ),
-                        ),
-                      )
-                    else
-                      ...List.generate(
-                        Studentresultdata.studentResult!.exams.length,
-                        (index) => resultTile(
-                          Studentresultdata.studentResult!.exams[index],
-                        ),
-                      ),
+
                     const SizedBox(height: 30),
                   ],
                 ),
