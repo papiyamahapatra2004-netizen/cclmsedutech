@@ -17,20 +17,26 @@ class Coursecontroller extends GetxController {
   var isSearching = false.obs;
 
   ///====================== Course Dashboard Data =====================
-  Future<CourseModel> fetchData() async {
+  Future<CourseModel> fetchData(String type) async {
     try {
       final url = Uri.parse('${studenturl}courses');
       final response = await http.get(
         url,
         headers: {
-          'Authorization': 'Bearer ${UserData.token.toString()}',
+          'Authorization': 'Bearer ${UserData.token}',
           'Accept': 'application/json',
         },
       );
+
       if (response.statusCode == 200) {
         final data = jsonDecode(response.body);
+
         CourseModel model = CourseModel.fromJson(data);
-        _prepareSearchData(model.allCourses);
+
+        if (type != "lms") {
+          _prepareSearchData(model.allCourses);
+        }
+
         return model;
       } else {
         throw Exception('Failed to load data');

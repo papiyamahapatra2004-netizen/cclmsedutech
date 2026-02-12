@@ -159,22 +159,22 @@ class _PaymentdetailsState extends State<Paymentdetails> {
                                 fees.upiId,
                               ),
                               SizedBox(height: 28),
-                              fees.paidFees.isNotEmpty
-                                  ? Row(
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.spaceBetween,
-                                      children: [
-                                        Text(
-                                          "Payment History",
-                                          style: TextStyle(
-                                            fontSize: 18,
-                                            fontWeight: FontWeight.w600,
-                                            color: Theme.of(
-                                              context,
-                                            ).colorScheme.onTertiary,
-                                          ),
-                                        ),
-                                        GestureDetector(
+                              Row(
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
+                                children: [
+                                  Text(
+                                    "Payment History",
+                                    style: TextStyle(
+                                      fontSize: 18,
+                                      fontWeight: FontWeight.w600,
+                                      color: Theme.of(
+                                        context,
+                                      ).colorScheme.onTertiary,
+                                    ),
+                                  ),
+                                  fees.paidFees.isNotEmpty
+                                      ? GestureDetector(
                                           onTap: () {
                                             getx.showAll.value =
                                                 !getx.showAll.value;
@@ -187,10 +187,11 @@ class _PaymentdetailsState extends State<Paymentdetails> {
                                               color: Colors.blue,
                                             ),
                                           ),
-                                        ),
-                                      ],
-                                    )
-                                  : SizedBox.shrink(),
+                                        )
+                                      : SizedBox.shrink(),
+                                ],
+                              ),
+                              //
                               SizedBox(height: 12),
                             ],
                           ),
@@ -200,7 +201,19 @@ class _PaymentdetailsState extends State<Paymentdetails> {
                     final filteredPaid = Feescontroller().filteredPaidFees(
                       fees.paidFees,
                     );
-
+                    if (fees.paidFees.isEmpty) {
+                      return Container(
+                        height: 150,
+                        alignment: Alignment.center,
+                        child: Text(
+                          "No Payment History Found",
+                          style: TextStyle(
+                            color: Colors.grey.shade600,
+                            fontSize: 16,
+                          ),
+                        ),
+                      );
+                    }
                     if (filteredPaid.isEmpty) {
                       return Container(
                         height: 200,
@@ -236,7 +249,6 @@ class _PaymentdetailsState extends State<Paymentdetails> {
                           .toList(),
                     );
                   }),
-
                   const SizedBox(height: 20),
                 ],
               ),

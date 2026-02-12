@@ -24,20 +24,6 @@ class Feescontroller {
     }
   }
 
-  void openPdfInDrive(String pdfUrl) async {
-    final driveUrl =
-        "https://drive.google.com/viewerng/viewer?embedded=true&url=$pdfUrl";
-    final uri = Uri.parse(driveUrl);
-
-    try {
-      if (!await launchUrl(uri, mode: LaunchMode.externalApplication)) {
-        print("Could not launch PDF in Drive");
-      }
-    } catch (e) {
-      print("Error launching PDF: $e");
-    }
-  }
-
   void searchFeesHistory(String value) {
     getx.searchText.value = value;
     getx.checkSearch.value = value.isNotEmpty;

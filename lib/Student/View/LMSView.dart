@@ -28,7 +28,7 @@ class _LmsviewState extends State<Lmsview> {
   @override
   void initState() {
     super.initState();
-    _futureCourseData = courseController.fetchData();
+    _futureCourseData = courseController.fetchData("");
   }
 
   double calculateWeeklyTheoryHours({
@@ -153,6 +153,17 @@ class _LmsviewState extends State<Lmsview> {
                   return const Center(child: Text("No data found"));
                 }
                 var Data = snapshot.data![0];
+                final CourseModel courseModel =
+                    snapshot.data![2] as CourseModel;
+                var totalClassHours = calculateTotalClassHours(
+                  months:
+                      int.tryParse(
+                        courseModel.allCourses[0]["duration"].toString(),
+                      ) ??
+                      0,
+                  hoursPerClass: 1.5,
+                );
+                log(totalClassHours.toString());
                 var holidayJsonList = snapshot.data![1];
                 var totalHourInt;
                 var totalDesimal;
@@ -177,14 +188,6 @@ class _LmsviewState extends State<Lmsview> {
                     DateTime date = DateTime.parse(onlyDate);
                     holidayDates.add(date);
                   }
-                  double totalHours = calculateWeeklyTheoryHours(
-                    startDateStr: startDate.toString(),
-                    endDateStr: endDate.toString(),
-                    holidaysList: holidayDates,
-                    startTimeStr: starttime.toString(),
-                    endTimeStr: endtime.toString(),
-                    classDay: DateTime.sunday,
-                  );
                   final DateTime today = DateTime.now();
                   final String date =
                       "${today.year}-${today.month.toString().padLeft(2, '0')}-${today.day.toString().padLeft(2, '0')}";
@@ -197,8 +200,7 @@ class _LmsviewState extends State<Lmsview> {
                     endTimeStr: endtime.toString(),
                     classDay: DateTime.sunday,
                   );
-                  totalHourInt = totalHours.toString().split(".")[0];
-                  totalDesimal = totalHours.toString().split(".")[1];
+
                   completedHourInt = completeTheoryHours.toString().split(
                     ".",
                   )[0];
@@ -206,13 +208,11 @@ class _LmsviewState extends State<Lmsview> {
                     ".",
                   )[1];
                 } else {
-                  totalHourInt = "0";
-                  totalDesimal = "0";
                   completedHourInt = "0";
                   completedDesimal = "0";
                 }
-                log(holidayJsonList.toString());
-
+                totalHourInt = totalClassHours.toString().split(".")[0];
+                totalDesimal = totalClassHours.toString().split(".")[1];
                 return Row(
                   children: [
                     _summaryCard(
@@ -711,4 +711,13 @@ class _LmsviewState extends State<Lmsview> {
       ],
     );
   }
+}
+
+double calculateTotalClassHours({
+  required int months,
+  required double hoursPerClass,
+  int classesPerWeek = 1,
+}) {
+  final totalWeeks = months * 4;
+  return totalWeeks * hoursPerClass * classesPerWeek;
 }

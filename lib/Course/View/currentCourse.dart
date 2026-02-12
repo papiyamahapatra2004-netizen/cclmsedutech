@@ -1,5 +1,3 @@
-import 'dart:developer';
-
 import 'package:edutech/Batch/View/BatchAllViewStudent.dart';
 import 'package:edutech/Course/controller/courseController.dart';
 import 'package:edutech/Course/model/courseModel.dart';
@@ -24,13 +22,12 @@ class _SyllabusViewState extends State<SyllabusView> {
   void initState() {
     // TODO: implement initState
     super.initState();
-    _futureCourseData = Controller.fetchData();
+    _futureCourseData = Controller.fetchData("");
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      // backgroundColor: const Color(0xFF0B1019),
       appBar: AppBar(
         actions: [
           Padding(
@@ -50,8 +47,6 @@ class _SyllabusViewState extends State<SyllabusView> {
             ),
           ),
         ],
-        // toolbarHeight: 80,
-        // backgroundColor: Colors.transparent,
         elevation: 0,
         title: Text(
           "Current syllabus",
@@ -72,14 +67,39 @@ class _SyllabusViewState extends State<SyllabusView> {
               ),
             );
           } else if (snapshot.hasError) {
-            return Center(child: Text("Something went wrong"));
+            return Center(
+              child: Text(
+                "Something went wrong",
+                style: TextStyle(
+                  color: Theme.of(context).colorScheme.onTertiary,
+                ),
+              ),
+            );
           } else if (!snapshot.hasData) {
-            return Center(child: Text("No data found"));
+            return Center(
+              child: Text(
+                "No data found",
+                style: TextStyle(
+                  color: Theme.of(context).colorScheme.onTertiary,
+                ),
+              ),
+            );
           }
+
           final data = snapshot.data!;
           current_course = data.currentCourse;
 
           final theory = current_course['theories'];
+          if (theory.isEmpty || theory == null) {
+            return Center(
+              child: Text(
+                "No syllabus available",
+                style: TextStyle(
+                  color: Theme.of(context).colorScheme.onTertiary,
+                ),
+              ),
+            );
+          }
           return SingleChildScrollView(
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 10),

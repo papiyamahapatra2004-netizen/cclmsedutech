@@ -66,6 +66,8 @@ class _StudentDashboardState extends State<StudentDashboard> {
         UserData.user!.id.toInt(),
         UserData.token.toString(),
       );
+      // log("att:${attendanceData}");
+      
     } catch (e) {
       debugPrint('Attendance error: $e');
     } finally {

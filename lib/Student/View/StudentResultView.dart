@@ -1,3 +1,4 @@
+import 'package:auto_size_text/auto_size_text.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:edutech/Student/Controller/examController.dart';
 import 'package:edutech/Student/Controller/exam_ResultController.dart';
@@ -13,6 +14,7 @@ import 'package:edutech/util/Theme.dart';
 import 'package:flutter/material.dart';
 import 'package:get/route_manager.dart';
 import 'package:get/state_manager.dart';
+import 'package:get/utils.dart';
 
 class Studentresultview extends StatefulWidget {
   const Studentresultview({super.key});
@@ -203,23 +205,54 @@ class _StudentresultviewState extends State<Studentresultview> {
                     /// Stat Cards
                     Row(
                       children: [
-                        statCard(
-                          "TOTAL POINTS",
-                          "${Studentresultdata.studentResult!.overall["total_marks_obtained"]}/",
-                          "${Studentresultdata.studentResult!.overall["total_full_marks"]}",
-                        ),
+                        Studentresultdata
+                                        .studentResult!
+                                        .overall["total_marks_obtained"] ==
+                                    null ||
+                                Studentresultdata
+                                        .studentResult!
+                                        .overall["total_marks_obtained"] ==
+                                    0
+                            ? statCard("TOTAL POINTS", "No Points", "", 16.0)
+                            : statCard(
+                                "TOTAL POINTS",
+                                "${Studentresultdata.studentResult!.overall["total_marks_obtained"]}/",
+                                "${Studentresultdata.studentResult!.overall["total_full_marks"]}",
+                                22.0,
+                              ),
+
                         const SizedBox(width: 12),
-                        statCard(
-                          "RANKING",
-                          "${Studentresultdata.studentResult!.overall["overall_rank"]}",
-                          "",
-                        ),
+                        Studentresultdata
+                                        .studentResult!
+                                        .overall["overall_rank"] ==
+                                    null ||
+                                Studentresultdata
+                                    .studentResult!
+                                    .overall["overall_rank"]
+                                    .isBlank
+                            ? statCard("RANKING", "No Rank", "", 16.0)
+                            : statCard(
+                                "RANKING",
+                                "${Studentresultdata.studentResult!.overall["overall_rank"]}",
+                                "",
+                                10.0,
+                              ),
                         const SizedBox(width: 12),
-                        statCard(
-                          "PERCENTAGE",
-                          "${Studentresultdata.studentResult!.overall["overall_percentage"]}",
-                          "%",
-                        ),
+                        Studentresultdata
+                                        .studentResult!
+                                        .overall["overall_percentage"] ==
+                                    null ||
+                                Studentresultdata
+                                        .studentResult!
+                                        .overall["overall_percentage"] ==
+                                    0
+                            ? statCard("PERCENTAGE", "No Percentage", "", 16.0)
+                            : statCard(
+                                "PERCENTAGE",
+                                "${Studentresultdata.studentResult!.overall["overall_percentage"]}",
+                                "%",
+                                22.0,
+                              ),
                       ],
                     ),
 
@@ -379,9 +412,10 @@ class _StudentresultviewState extends State<Studentresultview> {
   }
 
   /// Small stat card
-  Widget statCard(String title, String value, String suffix) {
+  Widget statCard(String title, String value, String suffix, double fontsize) {
     return Expanded(
       child: Container(
+        height: 100,
         padding: const EdgeInsets.all(14),
         decoration: BoxDecoration(
           color: Theme.of(context).colorScheme.primaryContainer,
@@ -391,32 +425,33 @@ class _StudentresultviewState extends State<Studentresultview> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(
+            AutoSizeText(
               title,
+              maxLines: 1,
               style: TextStyle(
                 fontSize: 11,
+
                 fontWeight: FontWeight.w600,
                 color: Theme.of(context).colorScheme.onTertiary,
               ),
             ),
             const SizedBox(height: 10),
-            RichText(
-              text: TextSpan(
-                text: value,
-                style: TextStyle(
-                  fontSize: 22,
-                  fontWeight: FontWeight.w700,
-                  color: Theme.of(context).colorScheme.onTertiary,
-                ),
-                children: [
-                  TextSpan(
-                    text: suffix,
-                    style: TextStyle(
-                      fontSize: 13,
-                      color: Theme.of(context).colorScheme.onTertiary,
-                    ),
-                  ),
-                ],
+            AutoSizeText(
+              value,
+              maxLines: 1,
+              style: TextStyle(
+                overflow: TextOverflow.ellipsis,
+                fontSize: fontsize,
+                fontWeight: FontWeight.w700,
+                color: Theme.of(context).colorScheme.onTertiary,
+              ),
+            ),
+            AutoSizeText(
+              suffix,
+              maxLines: 2,
+              style: TextStyle(
+                fontSize: 13,
+                color: Theme.of(context).colorScheme.onTertiary,
               ),
             ),
           ],
