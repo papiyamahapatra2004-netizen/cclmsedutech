@@ -1,6 +1,5 @@
 import 'dart:io';
 import 'package:device_preview/device_preview.dart';
-import 'package:edutech/Batch/View/BatchAllViewStudent.dart';
 import 'package:edutech/Course/controller/courseController.dart';
 import 'package:edutech/Splash.dart';
 import 'package:edutech/Student/Controller/internetCheckController.dart';
@@ -38,7 +37,7 @@ class MyApp extends StatefulWidget {
 }
 
 class _MyAppState extends State<MyApp> {
-  final getx = Get.find<GetController>(); // এখানে ডিফাইন করুন
+  final getx = Get.find<GetController>();
 
   @override
   void initState() {

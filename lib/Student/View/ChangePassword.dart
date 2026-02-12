@@ -352,11 +352,11 @@ class _ChangepasswordState extends State<Changepassword> {
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(28),
               gradient: enabled
-                  ? const LinearGradient(
+                  ? LinearGradient(
                       colors: [Color(0xFF5BC0BE), Color(0xFF3A86FF)],
                     )
-                  : const LinearGradient(
-                      colors: [Color(0xFF0B132B), Color(0xFF1C2541)],
+                  : LinearGradient(
+                      colors: [Color(0xFFE0E0E0), Color(0xFFBDBDBD)],
                     ),
             ),
             child: Center(
@@ -367,7 +367,7 @@ class _ChangepasswordState extends State<Changepassword> {
                       style: TextStyle(
                         color: enabled
                             ? Colors.white
-                            : const Color.fromARGB(114, 158, 158, 158),
+                            : const Color.fromARGB(255, 158, 158, 158),
                         fontSize: 16,
                         fontWeight: FontWeight.w600,
                       ),

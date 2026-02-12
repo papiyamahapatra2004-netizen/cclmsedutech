@@ -3,6 +3,7 @@ import 'dart:developer';
 import 'package:edutech/Student/Controller/examController.dart';
 import 'package:edutech/Student/View/examScreen.dart';
 import 'package:edutech/Student/widget/snakebar.dart';
+import 'package:edutech/core/ExamQuestion_data.dart';
 import 'package:edutech/core/User_data.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get_core/src/get_main.dart';
@@ -125,6 +126,21 @@ class _ExamKeyDialogState extends State<ExamKeyDialog> {
                       () => ElevatedButton(
                         onPressed: () async {
                           if (_formKey.currentState!.validate()) {
+                            if (ExamquestionData.examQuestionData?.questions ==
+                                    null ||
+                                ExamquestionData
+                                    .examQuestionData!
+                                    .questions
+                                    .isEmpty) {
+                              showCustomSnackbar(
+                                title: "Question not Found",
+                                subtitle: "Question Length 0",
+                                backgroundColor: Colors.red,
+                                icon: Icons.info,
+                              );
+                              Navigator.pop(context);
+                              return;
+                            }
                             if (_controller.text == widget.data["exam_key"]) {
                               final bool result =
                                   await ExamController.examQuestions();
