@@ -150,7 +150,7 @@ class _StudentprofileState extends State<Studentprofile> {
                     width: 42,
                     height: 42,
                     decoration: BoxDecoration(
-                      color: const Color.fromARGB(161, 185, 231, 205),
+                      color: Theme.of(context).colorScheme.primary,
                       borderRadius: BorderRadius.circular(12),
                     ),
                     child: const Icon(
@@ -318,7 +318,8 @@ class _StudentprofileState extends State<Studentprofile> {
             _infoTile(
               icon: Icons.account_tree_rounded,
               title: 'BRANCH',
-              value: UserData.user!.address,
+              value:
+                  "${UserData.user!.branchName} (${UserData.user!.branchCode})",
               context: context,
             ),
             const SizedBox(height: 5),
