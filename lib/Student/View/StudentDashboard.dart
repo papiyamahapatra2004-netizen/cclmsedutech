@@ -394,53 +394,49 @@ class _StudentDashboardState extends State<StudentDashboard> {
                       alignment: Alignment.bottomRight,
                       children: [
                         Container(
+                          padding: const EdgeInsets.all(2),
                           decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(300),
+                            shape: BoxShape.circle,
+                            color: Color(0xFF22C55E),
                             boxShadow: Appcolor.boxShadow,
                           ),
                           child: CircleAvatar(
-                            radius: 30,
-                            backgroundColor: const Color(0xFF1E3A8A),
-                            child: Padding(
-                              padding: const EdgeInsets.all(2.0),
-                              child: ClipOval(
-                                child: UserData.user!.image == "no image"
-                                    ? Image.asset(
-                                        "Assets/images/defaultProfileImg.png",
+                            radius: 28,
+                            // backgroundColor: Colors.transparent,
+                            child: ClipOval(
+                              child: UserData.user!.image == "no image"
+                                  ? Image.asset(
+                                      fit: BoxFit.cover,
+                                      width: double.infinity,
+                                      height: double.infinity,
+                                      "Assets/images/defaultProfileImg.png",
+                                    )
+                                  : Image.network(
+                                      fit: BoxFit.cover,
+                                      width: double.infinity,
+                                      height: double.infinity,
+                                      loadingBuilder:
+                                          (context, child, loadingProgress) {
+                                            if (loadingProgress == null) {
+                                              return child;
+                                            }
 
-                                        fit: BoxFit.cover,
-                                        width: double.infinity,
-                                        height: double.infinity,
-                                      )
-                                    : CachedNetworkImage(
-                                        imageUrl:
-                                            "$studentimageurl${UserData.user!.image}",
-
-                                        fit: BoxFit.cover,
-                                        width: double.infinity,
-                                        height: double.infinity,
-                                        placeholder: (context, url) => Center(
-                                          child: SizedBox(
-                                            height: 20,
-                                            width: 20,
-                                            child: CircularProgressIndicator(
-                                              strokeWidth: 4,
-                                              color: Theme.of(
-                                                context,
-                                              ).colorScheme.onTertiary,
-                                            ),
-                                          ),
-                                        ),
-                                        errorWidget: (context, url, error) =>
-                                            Image.asset(
-                                              "Assets/images/defaultProfileImg.png",
-
-                                              fit: BoxFit.cover,
-                                              width: double.infinity,
-                                              height: double.infinity,
-                                            ),
-                                      ),
-                              ),
+                                            return Center(
+                                              child: SizedBox(
+                                                height: 25,
+                                                width: 25,
+                                                child:
+                                                    CircularProgressIndicator(
+                                                      strokeWidth: 2,
+                                                      color: Theme.of(
+                                                        context,
+                                                      ).colorScheme.onTertiary,
+                                                    ),
+                                              ),
+                                            );
+                                          },
+                                      "$studentimageurl${UserData.user!.image}",
+                                    ),
                             ),
                           ),
                         ),

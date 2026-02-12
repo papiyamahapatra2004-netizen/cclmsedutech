@@ -197,41 +197,45 @@ class _AttendanceviewState extends State<Attendanceview> {
             padding: const EdgeInsets.only(right: 0),
             child: Container(
               padding: const EdgeInsets.all(2),
-              decoration: const BoxDecoration(
+              decoration: BoxDecoration(
                 shape: BoxShape.circle,
                 color: Color(0xFF22C55E),
+                boxShadow: Appcolor.boxShadow,
               ),
               child: CircleAvatar(
                 radius: 20,
+                // backgroundColor: Colors.transparent,
                 child: ClipOval(
                   child: UserData.user!.image == "no image"
                       ? Image.asset(
+                          fit: BoxFit.cover,
+                          width: double.infinity,
+                          height: double.infinity,
                           "Assets/images/defaultProfileImg.png",
-                          width: 60,
-                          height: 60,
-                          fit: BoxFit.cover,
                         )
-                      : CachedNetworkImage(
-                          imageUrl: "$studentimageurl${UserData.user!.image}",
-                          width: 60,
-                          height: 60,
+                      : Image.network(
                           fit: BoxFit.cover,
-                          placeholder: (context, url) => Center(
-                            child: SizedBox(
-                              height: 20,
-                              width: 20,
-                              child: CircularProgressIndicator(
-                                strokeWidth: 2,
-                                color: Theme.of(context).colorScheme.onTertiary,
+                          width: double.infinity,
+                          height: double.infinity,
+                          loadingBuilder: (context, child, loadingProgress) {
+                            if (loadingProgress == null) {
+                              return child;
+                            }
+
+                            return Center(
+                              child: SizedBox(
+                                height: 25,
+                                width: 25,
+                                child: CircularProgressIndicator(
+                                  strokeWidth: 2,
+                                  color: Theme.of(
+                                    context,
+                                  ).colorScheme.onTertiary,
+                                ),
                               ),
-                            ),
-                          ),
-                          errorWidget: (context, url, error) => Image.asset(
-                            "Assets/images/defaultProfileImg.png",
-                            width: 60,
-                            height: 60,
-                            fit: BoxFit.cover,
-                          ),
+                            );
+                          },
+                          "$studentimageurl${UserData.user!.image}",
                         ),
                 ),
               ),
