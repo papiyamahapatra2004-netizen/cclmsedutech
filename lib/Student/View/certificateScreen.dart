@@ -1,5 +1,6 @@
 import 'dart:developer';
 
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:edutech/Batch/model/batchModel.dart';
 import 'package:edutech/Student/Controller/certificateController.dart';
 import 'package:edutech/Student/Model/User.dart';
@@ -94,13 +95,38 @@ class _CertificateScreenState extends State<CertificateScreen> {
                           ),
                           child: CircleAvatar(
                             radius: 50,
-                            backgroundImage: UserData.user!.image == "no image"
-                                ? AssetImage(
-                                    "Assets/images/defaultProfileImg.png",
-                                  )
-                                : NetworkImage(
-                                    "$studentimageurl${UserData.user!.image}",
-                                  ),
+                            child: ClipOval(
+                              child: UserData.user!.image == "no image"
+                                  ? Image.asset(
+                                      "Assets/images/defaultProfileImg.png",
+
+                                      fit: BoxFit.cover,
+                                    )
+                                  : CachedNetworkImage(
+                                      imageUrl:
+                                          "$studentimageurl${UserData.user!.image}",
+
+                                      fit: BoxFit.cover,
+                                      placeholder: (context, url) => Center(
+                                        child: SizedBox(
+                                          height: 20,
+                                          width: 20,
+                                          child: CircularProgressIndicator(
+                                            strokeWidth: 2,
+                                            color: Theme.of(
+                                              context,
+                                            ).colorScheme.onTertiary,
+                                          ),
+                                        ),
+                                      ),
+                                      errorWidget: (context, url, error) =>
+                                          Image.asset(
+                                            "Assets/images/defaultProfileImg.png",
+
+                                            fit: BoxFit.cover,
+                                          ),
+                                    ),
+                            ),
                           ),
                         ),
                         Container(
@@ -168,6 +194,31 @@ class _CertificateScreenState extends State<CertificateScreen> {
                                     fit: BoxFit.cover,
                                     height: 200,
                                     width: double.infinity,
+
+                                    loadingBuilder:
+                                        (context, child, loadingProgress) {
+                                          if (loadingProgress == null) {
+                                            return child;
+                                          }
+
+                                          return Container(
+                                            height: 200,
+                                            child: Center(
+                                              child: SizedBox(
+                                                height: 30,
+                                                width: 30,
+                                                child:
+                                                    CircularProgressIndicator(
+                                                      strokeWidth: 2,
+                                                      color: Theme.of(
+                                                        context,
+                                                      ).colorScheme.onTertiary,
+                                                    ),
+                                              ),
+                                            ),
+                                          );
+                                        },
+
                                     errorBuilder: (context, error, stackTrace) {
                                       return Container(
                                         height: 200,

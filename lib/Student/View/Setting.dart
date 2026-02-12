@@ -202,20 +202,48 @@ class _SettingState extends State<Setting> {
                           children: [
                             Container(
                               padding: const EdgeInsets.all(4),
-                              decoration: const BoxDecoration(
+                              decoration: BoxDecoration(
                                 shape: BoxShape.circle,
                                 color: Color(0xFF22C55E),
+                                boxShadow: Appcolor.boxShadow,
                               ),
                               child: CircleAvatar(
                                 radius: 52,
-                                backgroundImage:
-                                    UserData.user!.image == "no image"
-                                    ? AssetImage(
-                                        "Assets/images/defaultProfileImg.png",
-                                      )
-                                    : NetworkImage(
-                                        "$studentimageurl${UserData.user!.image}",
-                                      ),
+                                // backgroundColor: Colors.transparent,
+                                child: ClipOval(
+                                  child: UserData.user!.image == "no image"
+                                      ? Image.asset(
+                                          "Assets/images/defaultProfileImg.png",
+                                        )
+                                      : Image.network(
+                                          loadingBuilder:
+                                              (
+                                                context,
+                                                child,
+                                                loadingProgress,
+                                              ) {
+                                                if (loadingProgress == null) {
+                                                  return child;
+                                                }
+
+                                                return Center(
+                                                  child: SizedBox(
+                                                    height: 25,
+                                                    width: 25,
+                                                    child:
+                                                        CircularProgressIndicator(
+                                                          strokeWidth: 2,
+                                                          color:
+                                                              Theme.of(context)
+                                                                  .colorScheme
+                                                                  .onTertiary,
+                                                        ),
+                                                  ),
+                                                );
+                                              },
+                                          "$studentimageurl${UserData.user!.image}",
+                                        ),
+                                ),
                               ),
                             ),
                             Container(

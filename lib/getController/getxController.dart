@@ -139,4 +139,5 @@ class GetController extends GetxController {
   //=======================
 
   RxString appVersion = "".obs;
+  RxBool imageloading=false.obs;
 }
