@@ -213,9 +213,15 @@ class _SettingState extends State<Setting> {
                                 child: ClipOval(
                                   child: UserData.user!.image == "no image"
                                       ? Image.asset(
+                                          fit: BoxFit.cover,
+                                          width: double.infinity,
+                                          height: double.infinity,
                                           "Assets/images/defaultProfileImg.png",
                                         )
                                       : Image.network(
+                                          fit: BoxFit.cover,
+                                          width: double.infinity,
+                                          height: double.infinity,
                                           loadingBuilder:
                                               (
                                                 context,

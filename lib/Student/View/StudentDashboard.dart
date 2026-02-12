@@ -67,7 +67,6 @@ class _StudentDashboardState extends State<StudentDashboard> {
         UserData.token.toString(),
       );
       // log("att:${attendanceData}");
-      
     } catch (e) {
       debugPrint('Attendance error: $e');
     } finally {
@@ -393,40 +392,46 @@ class _StudentDashboardState extends State<StudentDashboard> {
                           child: CircleAvatar(
                             radius: 30,
                             backgroundColor: const Color(0xFF1E3A8A),
-                            child: ClipOval(
-                              child: UserData.user!.image == "no image"
-                                  ? Image.asset(
-                                      "Assets/images/defaultProfileImg.png",
-                                      width: 60,
-                                      height: 60,
-                                      fit: BoxFit.cover,
-                                    )
-                                  : CachedNetworkImage(
-                                      imageUrl:
-                                          "$studentimageurl${UserData.user!.image}",
-                                      width: 60,
-                                      height: 60,
-                                      fit: BoxFit.cover,
-                                      placeholder: (context, url) => Center(
-                                        child: SizedBox(
-                                          height: 20,
-                                          width: 20,
-                                          child: CircularProgressIndicator(
-                                            strokeWidth: 4,
-                                            color: Theme.of(
-                                              context,
-                                            ).colorScheme.onTertiary,
+                            child: Padding(
+                              padding: const EdgeInsets.all(2.0),
+                              child: ClipOval(
+                                child: UserData.user!.image == "no image"
+                                    ? Image.asset(
+                                        "Assets/images/defaultProfileImg.png",
+
+                                        fit: BoxFit.cover,
+                                        width: double.infinity,
+                                        height: double.infinity,
+                                      )
+                                    : CachedNetworkImage(
+                                        imageUrl:
+                                            "$studentimageurl${UserData.user!.image}",
+
+                                        fit: BoxFit.cover,
+                                        width: double.infinity,
+                                        height: double.infinity,
+                                        placeholder: (context, url) => Center(
+                                          child: SizedBox(
+                                            height: 20,
+                                            width: 20,
+                                            child: CircularProgressIndicator(
+                                              strokeWidth: 4,
+                                              color: Theme.of(
+                                                context,
+                                              ).colorScheme.onTertiary,
+                                            ),
                                           ),
                                         ),
+                                        errorWidget: (context, url, error) =>
+                                            Image.asset(
+                                              "Assets/images/defaultProfileImg.png",
+
+                                              fit: BoxFit.cover,
+                                              width: double.infinity,
+                                              height: double.infinity,
+                                            ),
                                       ),
-                                      errorWidget: (context, url, error) =>
-                                          Image.asset(
-                                            "Assets/images/defaultProfileImg.png",
-                                            width: 60,
-                                            height: 60,
-                                            fit: BoxFit.cover,
-                                          ),
-                                    ),
+                              ),
                             ),
                           ),
                         ),

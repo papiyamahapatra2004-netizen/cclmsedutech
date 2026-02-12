@@ -38,7 +38,7 @@ class _CertificateScreenState extends State<CertificateScreen> {
         ),
 
         centerTitle: true,
-        backgroundColor: Colors.transparent,
+        // backgroundColor: Colors.transparent,
         elevation: 0,
       ),
       body: FutureBuilder<Map<String, dynamic>>(
@@ -98,15 +98,18 @@ class _CertificateScreenState extends State<CertificateScreen> {
                             child: ClipOval(
                               child: UserData.user!.image == "no image"
                                   ? Image.asset(
-                                      "Assets/images/defaultProfileImg.png",
-
                                       fit: BoxFit.cover,
+                                      width: double.infinity,
+                                      height: double.infinity,
+                                      "Assets/images/defaultProfileImg.png",
                                     )
                                   : CachedNetworkImage(
+                                      fit: BoxFit.cover,
+                                      width: double.infinity,
+                                      height: double.infinity,
                                       imageUrl:
                                           "$studentimageurl${UserData.user!.image}",
 
-                                      fit: BoxFit.cover,
                                       placeholder: (context, url) => Center(
                                         child: SizedBox(
                                           height: 20,
