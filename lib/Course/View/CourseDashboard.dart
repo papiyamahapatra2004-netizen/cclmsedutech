@@ -167,9 +167,34 @@ class _CourseDashboardState extends State<CourseDashboard> {
               ),
               child: CircleAvatar(
                 radius: 20,
-                backgroundImage: UserData.user!.image == "no image"
-                    ? AssetImage("Assets/images/defaultProfileImg.png")
-                    : NetworkImage("$studentimageurl${UserData.user!.image}"),
+                child: ClipOval(
+                  child: UserData.user!.image == "no image"
+                      ? Image.asset(
+                          "Assets/images/defaultProfileImg.png",
+                          width: 60,
+                          height: 60,
+                          fit: BoxFit.cover,
+                        )
+                      : CachedNetworkImage(
+                          imageUrl: "$studentimageurl${UserData.user!.image}",
+                          width: 60,
+                          height: 60,
+                          fit: BoxFit.cover,
+                          placeholder: (context, url) => const Center(
+                            child: SizedBox(
+                              height: 20,
+                              width: 20,
+                              child: CircularProgressIndicator(strokeWidth: 2),
+                            ),
+                          ),
+                          errorWidget: (context, url, error) => Image.asset(
+                            "Assets/images/defaultProfileImg.png",
+                            width: 60,
+                            height: 60,
+                            fit: BoxFit.cover,
+                          ),
+                        ),
+                ),
               ),
             ),
           ),
@@ -618,21 +643,71 @@ class _CourseDashboardState extends State<CourseDashboard> {
             height: 110,
             decoration: BoxDecoration(
               color: Colors.black,
-              image: DecorationImage(
-                image:
-                    (all_courses[index]['thumbnail'] == null ||
-                        all_courses[index]['thumbnail'].isBlank)
-                    ? const AssetImage('Assets/images/courseImage.png')
-                    : CachedNetworkImageProvider(
-                        all_courses[index]['thumbnail'],
-                      ),
+              // image: DecorationImage(
+              //   image:
+              //       (all_courses[index]['thumbnail'] == null ||
+              //           all_courses[index]['thumbnail'].isBlank)
+              //       ? const AssetImage('Assets/images/courseImage.png')
+              //       : CachedNetworkImageProvider(
+              //           all_courses[index]['thumbnail'],
+              //         ),
 
-                fit: BoxFit.cover,
-              ),
+              //   fit: BoxFit.cover,
+              // ),
               borderRadius: const BorderRadius.vertical(
                 top: Radius.circular(18),
               ),
             ),
+
+            child:
+                (all_courses[index]['thumbnail'] == null ||
+                    all_courses[index]['thumbnail'].isBlank)
+                ? ClipRRect(
+                    borderRadius: BorderRadiusGeometry.vertical(
+                      top: Radius.circular(18),
+                    ),
+                    child: Image.asset(
+                      'Assets/images/courseImage.png',
+                      fit: BoxFit.cover,
+                    ),
+                  )
+                : ClipRRect(
+                    borderRadius: BorderRadiusGeometry.vertical(
+                      top: Radius.circular(18),
+                    ),
+                    child: Image.network(
+                      all_courses[index]['thumbnail'],
+                      fit: BoxFit.cover,
+                      width: double.infinity,
+                      height: double.infinity,
+
+                      loadingBuilder: (context, child, loadingProgress) {
+                        if (loadingProgress == null) {
+                          return child;
+                        }
+
+                        return Center(
+                          child: SizedBox(
+                            height: 25,
+                            width: 25,
+                            child: CircularProgressIndicator(
+                              strokeWidth: 2,
+                              color: Theme.of(context).colorScheme.onTertiary,
+                            ),
+                          ),
+                        );
+                      },
+                      errorBuilder: (context, error, stackTrace) => ClipRRect(
+                        borderRadius: BorderRadiusGeometry.vertical(
+                          top: Radius.circular(18),
+                        ),
+                        child: Image.asset(
+                          'Assets/images/courseImage.png',
+                          fit: BoxFit.cover,
+                        ),
+                      ),
+                    ),
+                  ),
           ),
           Padding(
             padding: const EdgeInsets.all(12),

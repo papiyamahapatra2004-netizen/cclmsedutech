@@ -1,6 +1,7 @@
 import 'dart:developer';
 
 import 'package:auto_size_text/auto_size_text.dart';
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:edutech/Student/Controller/examController.dart';
 import 'package:edutech/Student/Controller/exam_ResultController.dart';
 import 'package:edutech/Student/Controller/studentResultController.dart';
@@ -81,9 +82,37 @@ class _StudentresultviewState extends State<Studentresultview> {
               ),
               child: CircleAvatar(
                 radius: 20,
-                backgroundImage: UserData.user!.image == "no image"
-                    ? AssetImage("Assets/images/defaultProfileImg.png")
-                    : NetworkImage("$studentimageurl${UserData.user!.image}"),
+                child: ClipOval(
+                  child: UserData.user!.image == "no image"
+                      ? Image.asset(
+                          "Assets/images/defaultProfileImg.png",
+                          width: 60,
+                          height: 60,
+                          fit: BoxFit.cover,
+                        )
+                      : CachedNetworkImage(
+                          imageUrl: "$studentimageurl${UserData.user!.image}",
+                          width: 60,
+                          height: 60,
+                          fit: BoxFit.cover,
+                          placeholder: (context, url) => Center(
+                            child: SizedBox(
+                              height: 20,
+                              width: 20,
+                              child: CircularProgressIndicator(
+                                strokeWidth: 2,
+                                color: Theme.of(context).colorScheme.onTertiary,
+                              ),
+                            ),
+                          ),
+                          errorWidget: (context, url, error) => Image.asset(
+                            "Assets/images/defaultProfileImg.png",
+                            width: 60,
+                            height: 60,
+                            fit: BoxFit.cover,
+                          ),
+                        ),
+                ),
               ),
             ),
           ),

@@ -488,14 +488,41 @@ class _LmsviewState extends State<Lmsview> {
           Container(
             height: 110,
             decoration: const BoxDecoration(
-              color: Colors.black,
-              image: DecorationImage(
-                image: NetworkImage(
-                  'https://img.freepik.com/free-photo/learning-education-ideas-insight-intelligence-study-concept_53876-120116.jpg?semt=ais_hybrid&w=740&q=80',
-                ),
-                fit: BoxFit.cover,
-              ),
               borderRadius: BorderRadius.vertical(top: Radius.circular(18)),
+            ),
+            child: ClipRRect(
+              borderRadius: const BorderRadius.vertical(
+                top: Radius.circular(18),
+              ),
+              child: Image.network(
+                'https://img.freepik.com/free-photo/learning-education-ideas-insight-intelligence-study-concept_53876-120116.jpg?semt=ais_hybrid&w=740&q=80',
+                fit: BoxFit.cover,
+
+                loadingBuilder: (context, child, loadingProgress) {
+                  if (loadingProgress == null) {
+                    return child;
+                  }
+
+                  return Center(
+                    child: SizedBox(
+                      height: 25,
+                      width: 25,
+                      child: CircularProgressIndicator(
+                        strokeWidth: 2,
+                        color: Theme.of(context).colorScheme.onTertiary,
+                      ),
+                    ),
+                  );
+                },
+
+                errorBuilder: (context, error, stackTrace) => Container(
+                  child: const Icon(
+                    Icons.broken_image,
+                    size: 40,
+                    color: Colors.grey,
+                  ),
+                ),
+              ),
             ),
           ),
           Padding(

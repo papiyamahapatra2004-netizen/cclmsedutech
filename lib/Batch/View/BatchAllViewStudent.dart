@@ -1,3 +1,4 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:edutech/Batch/controller/batchController.dart';
 import 'package:edutech/Batch/model/batchModel.dart';
 import 'package:edutech/Student/View/examportal.dart';
@@ -97,9 +98,37 @@ class _AllBatchesPageState extends State<AllBatchesPage> {
               ),
               child: CircleAvatar(
                 radius: 20,
-                backgroundImage: UserData.user!.image == "no image"
-                    ? AssetImage("Assets/images/defaultProfileImg.png")
-                    : NetworkImage("$studentimageurl${UserData.user!.image}"),
+                child: ClipOval(
+                  child: UserData.user!.image == "no image"
+                      ? Image.asset(
+                          "Assets/images/defaultProfileImg.png",
+                          width: 60,
+                          height: 60,
+                          fit: BoxFit.cover,
+                        )
+                      : CachedNetworkImage(
+                          imageUrl: "$studentimageurl${UserData.user!.image}",
+                          width: 60,
+                          height: 60,
+                          fit: BoxFit.cover,
+                          placeholder: (context, url) => Center(
+                            child: SizedBox(
+                              height: 20,
+                              width: 20,
+                              child: CircularProgressIndicator(
+                                strokeWidth: 2,
+                                color: Theme.of(context).colorScheme.onTertiary,
+                              ),
+                            ),
+                          ),
+                          errorWidget: (context, url, error) => Image.asset(
+                            "Assets/images/defaultProfileImg.png",
+                            width: 60,
+                            height: 60,
+                            fit: BoxFit.cover,
+                          ),
+                        ),
+                ),
               ),
             ),
           ),
@@ -191,7 +220,6 @@ class _AllBatchesPageState extends State<AllBatchesPage> {
 
                           const SizedBox(height: 16),
 
-                          /// ACTIVE CARD
                           Container(
                             decoration: BoxDecoration(
                               color: Theme.of(
@@ -203,68 +231,97 @@ class _AllBatchesPageState extends State<AllBatchesPage> {
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                /// GRADIENT IMAGE
                                 Container(
                                   height: 155,
-
-                                  decoration: BoxDecoration(
-                                    image: DecorationImage(
-                                      image:
-                                          batchData
-                                                      .currentBatchLearning
-                                                      .course
-                                                      .thumbnail !=
-                                                  null &&
-                                              batchData
-                                                  .currentBatchLearning
-                                                  .course
-                                                  .thumbnail!
-                                                  .isNotEmpty
-                                          ? NetworkImage(
-                                              batchData
-                                                  .currentBatchLearning
-                                                  .course
-                                                  .thumbnail!,
-                                            )
-                                          : AssetImage(
-                                                  "Assets/images/courseImage.avif",
-                                                )
-                                                as ImageProvider,
-                                      fit: BoxFit.cover,
+                                  decoration: const BoxDecoration(
+                                    borderRadius: BorderRadius.vertical(
+                                      top: Radius.circular(22),
                                     ),
-
+                                  ),
+                                  child: ClipRRect(
                                     borderRadius: const BorderRadius.vertical(
                                       top: Radius.circular(22),
                                     ),
-                                    gradient: LinearGradient(
-                                      begin: Alignment.topLeft,
-                                      end: Alignment.bottomRight,
-                                      colors: [
-                                        Color(0xFFE7BBA8),
-                                        Color(0xFF8A5A52),
+                                    child: Stack(
+                                      fit: StackFit.expand,
+                                      children: [
+                                        batchData
+                                                        .currentBatchLearning
+                                                        .course
+                                                        .thumbnail !=
+                                                    null &&
+                                                batchData
+                                                    .currentBatchLearning
+                                                    .course
+                                                    .thumbnail!
+                                                    .isNotEmpty
+                                            ? CachedNetworkImage(
+                                                imageUrl: batchData
+                                                    .currentBatchLearning
+                                                    .course
+                                                    .thumbnail!,
+                                                fit: BoxFit.cover,
+
+                                                placeholder: (context, url) => Center(
+                                                  child: SizedBox(
+                                                    height: 25,
+                                                    width: 25,
+                                                    child:
+                                                        CircularProgressIndicator(
+                                                          strokeWidth: 2,
+                                                          color:
+                                                              Theme.of(context)
+                                                                  .colorScheme
+                                                                  .onTertiary,
+                                                        ),
+                                                  ),
+                                                ),
+
+                                                errorWidget:
+                                                    (
+                                                      context,
+                                                      url,
+                                                      error,
+                                                    ) => Image.asset(
+                                                      "Assets/images/courseImage.avif",
+                                                      fit: BoxFit.cover,
+                                                    ),
+                                              )
+                                            : Image.asset(
+                                                "Assets/images/courseImage.avif",
+                                                fit: BoxFit.cover,
+                                              ),
+
+                                        Container(
+                                          decoration: const BoxDecoration(
+                                            gradient: LinearGradient(
+                                              begin: Alignment.topLeft,
+                                              end: Alignment.bottomRight,
+                                              colors: [
+                                                Color(0x66E7BBA8),
+                                                Color(0x998A5A52),
+                                              ],
+                                            ),
+                                          ),
+                                        ),
+
+                                        Padding(
+                                          padding: const EdgeInsets.all(14),
+                                          child: Align(
+                                            alignment: Alignment.bottomLeft,
+                                            child: Text(
+                                              "CURRENT BATCH",
+                                              style: TextStyle(
+                                                fontSize: 12,
+                                                fontWeight: FontWeight.w700,
+                                                color: Colors.white,
+                                              ),
+                                            ),
+                                          ),
+                                        ),
                                       ],
                                     ),
                                   ),
-                                  padding: const EdgeInsets.all(14),
-                                  alignment: Alignment.bottomLeft,
-                                  // child: Container(
-                                  //   padding: const EdgeInsets.symmetric(
-                                  //     horizontal: 14,
-                                  //     vertical: 6,
-                                  //   ),
-                                  //   decoration: BoxDecoration(
-                                  //     color: accentGreen,
-                                  //     borderRadius: BorderRadius.circular(20),
-                                  //   ),
-                                  //   child:  Text(
-                                  //     "CURRENT BATCH",
-                                  //     style: TextStyle(
-                                  //       fontSize: 12,
-                                  //       fontWeight: FontWeight.w700,
-                                  //       color: Colors.black,
-                                  //     ),
-                                  //   ),
-                                  // ),
                                 ),
 
                                 const SizedBox(height: 16),
@@ -788,18 +845,49 @@ class _AllBatchesPageState extends State<AllBatchesPage> {
                 width: 60,
                 height: 60,
                 decoration: BoxDecoration(
-                  image: thumbnail.isNotEmpty
-                      ? DecorationImage(
-                          image: NetworkImage(thumbnail),
-                          fit: BoxFit.cover,
-                        )
-                      : DecorationImage(
-                          image: AssetImage("Assets/images/courseImage.avif"),
-                          fit: BoxFit.cover,
-                        ),
                   borderRadius: BorderRadius.circular(14),
-                  gradient: const LinearGradient(
-                    colors: [Color(0xFFE7BBA8), Color(0xFF8A5A52)],
+                ),
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(14),
+                  child: Stack(
+                    fit: StackFit.expand,
+                    children: [
+                      thumbnail.isNotEmpty
+                          ? CachedNetworkImage(
+                              imageUrl: thumbnail,
+                              fit: BoxFit.cover,
+
+                              placeholder: (context, url) => Center(
+                                child: SizedBox(
+                                  height: 18,
+                                  width: 18,
+                                  child: CircularProgressIndicator(
+                                    strokeWidth: 2,
+                                    color: Theme.of(
+                                      context,
+                                    ).colorScheme.onTertiary,
+                                  ),
+                                ),
+                              ),
+
+                              errorWidget: (context, url, error) => Image.asset(
+                                "Assets/images/courseImage.avif",
+                                fit: BoxFit.cover,
+                              ),
+                            )
+                          : Image.asset(
+                              "Assets/images/courseImage.avif",
+                              fit: BoxFit.cover,
+                            ),
+
+                      Container(
+                        decoration: const BoxDecoration(
+                          gradient: LinearGradient(
+                            colors: [Color(0x66E7BBA8), Color(0x998A5A52)],
+                          ),
+                        ),
+                      ),
+                    ],
                   ),
                 ),
               ),

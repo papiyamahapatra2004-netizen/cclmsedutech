@@ -1,5 +1,6 @@
 import 'dart:developer';
 import 'dart:io';
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:dio/dio.dart';
 import 'package:edutech/Course/controller/courseController.dart';
 import 'package:edutech/Course/model/courseModel.dart';
@@ -158,9 +159,34 @@ class _CourseDetailsPageState extends State<CourseDetailsPage> {
               ),
               child: CircleAvatar(
                 radius: 20,
-                backgroundImage: UserData.user!.image == "no image"
-                    ? AssetImage("Assets/images/defaultProfileImg.png")
-                    : NetworkImage("$studentimageurl${UserData.user!.image}"),
+                child: ClipOval(
+                  child: UserData.user!.image == "no image"
+                      ? Image.asset(
+                          "Assets/images/defaultProfileImg.png",
+                          width: 60,
+                          height: 60,
+                          fit: BoxFit.cover,
+                        )
+                      : CachedNetworkImage(
+                          imageUrl: "$studentimageurl${UserData.user!.image}",
+                          width: 60,
+                          height: 60,
+                          fit: BoxFit.cover,
+                          placeholder: (context, url) => const Center(
+                            child: SizedBox(
+                              height: 20,
+                              width: 20,
+                              child: CircularProgressIndicator(strokeWidth: 2),
+                            ),
+                          ),
+                          errorWidget: (context, url, error) => Image.asset(
+                            "Assets/images/defaultProfileImg.png",
+                            width: 60,
+                            height: 60,
+                            fit: BoxFit.cover,
+                          ),
+                        ),
+                ),
               ),
             ),
           ),

@@ -387,7 +387,6 @@ class _StudentDashboardState extends State<StudentDashboard> {
             physics: const AlwaysScrollableScrollPhysics(),
             padding: const EdgeInsets.all(16),
             children: [
-              // 1. Profile Card
               if (UserData.user != null)
                 Row(
                   children: [
@@ -401,19 +400,41 @@ class _StudentDashboardState extends State<StudentDashboard> {
                           ),
                           child: CircleAvatar(
                             radius: 30,
-
-                            backgroundColor: Color(0xFF1E3A8A),
-                            child: CircleAvatar(
-                              radius: 27,
-                              backgroundImage:
-                                  UserData.user!.image == "no image"
-                                  ? const AssetImage(
+                            backgroundColor: const Color(0xFF1E3A8A),
+                            child: ClipOval(
+                              child: UserData.user!.image == "no image"
+                                  ? Image.asset(
                                       "Assets/images/defaultProfileImg.png",
+                                      width: 60,
+                                      height: 60,
+                                      fit: BoxFit.cover,
                                     )
-                                  : CachedNetworkImageProvider(
+                                  : CachedNetworkImage(
+                                      imageUrl:
                                           "$studentimageurl${UserData.user!.image}",
-                                        )
-                                        as ImageProvider,
+                                      width: 60,
+                                      height: 60,
+                                      fit: BoxFit.cover,
+                                      placeholder: (context, url) => Center(
+                                        child: SizedBox(
+                                          height: 20,
+                                          width: 20,
+                                          child: CircularProgressIndicator(
+                                            strokeWidth: 4,
+                                            color: Theme.of(
+                                              context,
+                                            ).colorScheme.onTertiary,
+                                          ),
+                                        ),
+                                      ),
+                                      errorWidget: (context, url, error) =>
+                                          Image.asset(
+                                            "Assets/images/defaultProfileImg.png",
+                                            width: 60,
+                                            height: 60,
+                                            fit: BoxFit.cover,
+                                          ),
+                                    ),
                             ),
                           ),
                         ),
