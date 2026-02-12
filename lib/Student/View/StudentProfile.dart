@@ -186,7 +186,7 @@ class _StudentprofileState extends State<Studentprofile> {
                   Obx(() {
                     final expiry = getx.two_factor_expires_at.value;
 
-                    if (expiry == null || expiry.isEmpty) {
+                    if (expiry == null || expiry.isEmpty || isExpired(expiry)) {
                       return ElevatedButton(
                         style: ElevatedButton.styleFrom(
                           backgroundColor: Color(0xFF6AD100),
@@ -202,26 +202,6 @@ class _StudentprofileState extends State<Studentprofile> {
                           style: TextStyle(
                             fontSize: 15,
                             color: Theme.of(context).colorScheme.onTertiary,
-                          ),
-                        ),
-                      );
-                    }
-
-                    if (isExpired(expiry)) {
-                      return ElevatedButton(
-                        style: ElevatedButton.styleFrom(
-                          backgroundColor: const Color(0xFF1D4ED8),
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(14),
-                          ),
-                        ),
-                        onPressed: () {},
-                        child: const Text(
-                          "Enable 2FA",
-                          style: TextStyle(
-                            fontSize: 18,
-                            fontWeight: FontWeight.w600,
-                            color: Color(0xFF16A34A),
                           ),
                         ),
                       );
