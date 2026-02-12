@@ -24,7 +24,7 @@ class _SyllabusViewState extends State<SyllabusView> {
   void initState() {
     // TODO: implement initState
     super.initState();
-    _futureCourseData = Controller.fetchData();
+    _futureCourseData = Controller.fetchData("");
   }
 
   @override

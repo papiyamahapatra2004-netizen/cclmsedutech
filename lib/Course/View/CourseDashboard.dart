@@ -30,7 +30,7 @@ class _CourseDashboardState extends State<CourseDashboard> {
   @override
   void initState() {
     super.initState();
-    _futureCourseData = courseController.fetchData();
+    _futureCourseData = courseController.fetchData("");
     filteredCourses = allCourses;
   }
 

@@ -137,24 +137,27 @@ class AttendanceModel {
   // =====================================================================
 
   factory AttendanceModel.fromJson(Map<String, dynamic> json) {
-    var dateList = json['dates'] as List;
-    List<AttendanceDate> dates = dateList
-        .map((e) => AttendanceDate.fromJson(e))
-        .toList();
+    List<AttendanceDate> dates = [];
+
+    if (json['dates'] != null) {
+      dates = List<AttendanceDate>.from(
+        json['dates'].map((x) => AttendanceDate.fromJson(x)),
+      );
+    }
 
     return AttendanceModel(
-      status: json['status'],
-      studentId: json['student_id'],
-      studentName: json['student_name'],
-      batchId: json['batch_id'],
-      selectedMonth: json['selected_month'],
-      monthTotalClasses: json['month_total_classes'],
-      monthTotalPresent: json['month_total_present'],
-      monthExtraClasses: json['month_extra_classes'],
-      batchStartDate: json['batch_start_date'],
-      batchEndDate: json['batch_end_date'],
-      batchTotalClasses: json['batch_total_classes'],
-      batchTotalPresent: json['batch_total_present'],
+      status: json['status'] ?? false,
+      studentId: json['student_id'] ?? 0,
+      studentName: json['student_name'] ?? "",
+      batchId: json['batch_id'].toString(),
+      selectedMonth: json['selected_month'] ?? "",
+      monthTotalClasses: json['month_total_classes'] ?? 0,
+      monthTotalPresent: json['month_total_present'] ?? 0,
+      monthExtraClasses: json['month_extra_classes'] ?? 0,
+      batchStartDate: json['batch_start_date'] ?? "",
+      batchEndDate: json['batch_end_date'] ?? "",
+      batchTotalClasses: json['batch_total_classes'] ?? 0,
+      batchTotalPresent: json['batch_total_present'] ?? 0,
       batchAttendancePercentage: (json['batch_attendance_percentage'] ?? 0)
           .toDouble(),
       dates: dates,

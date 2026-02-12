@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:developer';
 
+import 'package:edutech/Course/controller/courseController.dart';
 import 'package:edutech/core/User_data.dart';
 import 'package:edutech/url.dart';
 import 'package:http/http.dart' as http;
@@ -50,6 +51,14 @@ class LmsController {
   }
 
   Future<List<dynamic>> fetchAllData() async {
-    return await Future.wait([getCurrentBatchLearning(), getHolidays()]);
+    final courseDetails = Coursecontroller();
+
+    final results = await Future.wait([
+      getCurrentBatchLearning(),
+      getHolidays(),
+      courseDetails.fetchData("lms"),
+    ]);
+
+    return results;
   }
 }
