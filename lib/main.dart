@@ -1,3 +1,4 @@
+import 'dart:developer';
 import 'dart:io';
 import 'package:device_preview/device_preview.dart';
 import 'package:edutech/Course/controller/courseController.dart';
@@ -61,10 +62,13 @@ class _MyAppState extends State<MyApp> {
         ),
       );
     } else {
+      log("message");
       return Obx(
         () => GetMaterialApp(
           theme: Appcolor.lightthem,
           darkTheme: Appcolor.darkthem,
+          defaultTransition: Transition.fadeIn,
+          transitionDuration: const Duration(milliseconds: 500),
 
           themeMode: getx.isdarkMode.value ? ThemeMode.dark : ThemeMode.light,
           debugShowCheckedModeBanner: false,

@@ -119,6 +119,7 @@ class _AttendanceviewState extends State<Attendanceview> {
       // backgroundColor: Color.fromARGB(255, 241, 248, 244),
       body: SafeArea(
         child: RefreshIndicator(
+          color: const Color(0xFF1E3A8A),
           backgroundColor: Colors.white,
           onRefresh: loadAttendance,
           child: SingleChildScrollView(

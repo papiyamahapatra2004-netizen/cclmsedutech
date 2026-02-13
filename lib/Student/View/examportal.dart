@@ -116,101 +116,112 @@ class _ExamPortalScreenState extends State<ExamPortalScreen> {
           ),
           centerTitle: true,
         ),
-        body: isLoad
-            ? Center(
-                child: CircularProgressIndicator(
-                  color: Theme.of(context).colorScheme.onTertiary,
-                ),
-              )
-            : Column(
-                children: [
-                  Container(
-                    // color: Theme.of(context).colorScheme.primaryContainer,
-                    padding: const EdgeInsets.symmetric(horizontal: 15.0),
-                    child: TextFormField(
-                      style: TextStyle(
-                        color: Theme.of(context).colorScheme.onTertiary,
-                      ),
-                      cursorColor: Theme.of(context).colorScheme.onTertiary,
-                      onChanged: (value) {
-                        ExamController.search(value);
-                      },
-                      onTapOutside: (event) =>
-                          FocusManager.instance.primaryFocus!.unfocus(),
-                      decoration: InputDecoration(
-                        prefixIcon: Icon(
-                          Icons.search,
+        body: RefreshIndicator(
+          onRefresh: () async {
+            await getData();
+          },
+          color: const Color(0xFF1E3A8A),
+          backgroundColor: Colors.white,
+          child: isLoad
+              ? Center(
+                  child: CircularProgressIndicator(
+                    color: Theme.of(context).colorScheme.onTertiary,
+                  ),
+                )
+              : Column(
+                  children: [
+                    Container(
+                      // color: Theme.of(context).colorScheme.primaryContainer,
+                      padding: const EdgeInsets.symmetric(horizontal: 15.0),
+                      child: TextFormField(
+                        style: TextStyle(
                           color: Theme.of(context).colorScheme.onTertiary,
                         ),
-                        hintText: 'Search by Exam Subjects',
-                        hintStyle: TextStyle(
-                          color: Theme.of(context).colorScheme.onTertiary,
-                        ),
-                        fillColor: Theme.of(
-                          context,
-                        ).colorScheme.primaryContainer,
-                        filled: true,
-                        border: OutlineInputBorder(
-                          borderSide: BorderSide(
+                        cursorColor: Theme.of(context).colorScheme.onTertiary,
+                        onChanged: (value) {
+                          ExamController.search(value);
+                        },
+                        onTapOutside: (event) =>
+                            FocusManager.instance.primaryFocus!.unfocus(),
+                        decoration: InputDecoration(
+                          prefixIcon: Icon(
+                            Icons.search,
                             color: Theme.of(context).colorScheme.onTertiary,
                           ),
-                          borderRadius: BorderRadius.circular(15),
-                        ),
-                        enabledBorder: OutlineInputBorder(
-                          borderSide: BorderSide(
+                          hintText: 'Search by Exam Subjects',
+                          hintStyle: TextStyle(
                             color: Theme.of(context).colorScheme.onTertiary,
                           ),
-                          borderRadius: BorderRadius.circular(15),
-                        ),
-                        focusedBorder: OutlineInputBorder(
-                          borderSide: BorderSide(color: Colors.blue),
-                          borderRadius: BorderRadius.circular(15),
+                          fillColor: Theme.of(
+                            context,
+                          ).colorScheme.primaryContainer,
+                          filled: true,
+                          border: OutlineInputBorder(
+                            borderSide: BorderSide(
+                              color: Theme.of(context).colorScheme.onTertiary,
+                            ),
+                            borderRadius: BorderRadius.circular(15),
+                          ),
+                          enabledBorder: OutlineInputBorder(
+                            borderSide: BorderSide(
+                              color: Theme.of(context).colorScheme.onTertiary,
+                            ),
+                            borderRadius: BorderRadius.circular(15),
+                          ),
+                          focusedBorder: OutlineInputBorder(
+                            borderSide: BorderSide(color: Colors.blue),
+                            borderRadius: BorderRadius.circular(15),
+                          ),
                         ),
                       ),
                     ),
-                  ),
-                  Expanded(
-                    child: Obx(() {
-                      if (getx.getxExamList.isEmpty) {
-                        return Center(
-                          child: Text(
-                            "No exams found",
-                            style: TextStyle(
-                              fontSize: 14,
-                              fontWeight: FontWeight.w600,
-                              color: Theme.of(context).colorScheme.onTertiary,
-                            ),
-                          ),
-                        );
-                      }
+                    Expanded(
+                      child: Obx(() {
+                        if (getx.getxExamList.isEmpty) {
+                          return ListView(
+                            physics: const AlwaysScrollableScrollPhysics(),
+                            children: [
+                              SizedBox(
+                                height:
+                                    MediaQuery.of(context).size.height * 0.35,
+                              ),
+                              Center(
+                                child: Text(
+                                  "No exams found",
+                                  style: TextStyle(
+                                    fontSize: 14,
+                                    fontWeight: FontWeight.w600,
+                                    color: Theme.of(
+                                      context,
+                                    ).colorScheme.onTertiary,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          );
+                        }
 
-                      return _buildActiveTab(getx.getxExamList);
-                    }),
-                  ),
-                ],
-              ),
+                        return _buildActiveTab(getx.getxExamList);
+                      }),
+                    ),
+                  ],
+                ),
+        ),
       ),
     );
   }
 
   Widget _buildActiveTab(examLists) {
     // --- ADDED REFRESH INDICATOR HERE ---
-    return RefreshIndicator(
-      onRefresh: () async {
-        await getData();
+    return ListView.builder(
+      // Added physics to ensure pull-to-refresh works even if list is short
+      physics: const AlwaysScrollableScrollPhysics(),
+      itemCount: examLists.length,
+      itemBuilder: (context, index) {
+        Widget exam = ExamCard(examLists[index], context);
+        return exam;
       },
-      color: Theme.of(context).colorScheme.primary,
-      backgroundColor: Colors.white,
-      child: ListView.builder(
-        // Added physics to ensure pull-to-refresh works even if list is short
-        physics: const AlwaysScrollableScrollPhysics(),
-        itemCount: examLists.length,
-        itemBuilder: (context, index) {
-          Widget exam = ExamCard(examLists[index], context);
-          return exam;
-        },
-        padding: const EdgeInsets.all(16),
-      ),
+      padding: const EdgeInsets.all(16),
     );
   }
 }
@@ -415,12 +426,19 @@ Widget ExamCard(Map data, BuildContext context) {
         const SizedBox(height: 22),
 
         /// ACTION BUTTON
+        /// if
         if (!(isCompleted || isUpcoming || isAbsent))
           SizedBox(
             width: double.infinity,
             height: 52,
             child: _actionButton(status, context, data),
           ),
+        // if (!(isCompleted || isUpcoming || isAbsent))
+        //   SizedBox(
+        //     width: double.infinity,
+        //     height: 52,
+        //     child: _actionButton(status, context, data),
+        //   ),
         SizedBox(),
       ],
     ),

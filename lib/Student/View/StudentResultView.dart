@@ -30,7 +30,10 @@ class _StudentresultviewState extends State<Studentresultview> {
 
   @override
   void initState() {
-    // log(Examportaldata.expamportaldatas!.exams.toString());
+    // log(
+    //   Studentresultdata.studentResult!.overall["overall_rank"]
+    //       .toString(),
+    // );
     getData();
     // TODO: implement initState
     super.initState();
@@ -236,9 +239,9 @@ class _StudentresultviewState extends State<Studentresultview> {
                                         .overall["overall_rank"] ==
                                     null ||
                                 Studentresultdata
-                                    .studentResult!
-                                    .overall["overall_rank"]
-                                    .isBlank
+                                        .studentResult!
+                                        .overall["overall_rank"] !=
+                                    0
                             ? statCard("RANKING", "No Rank", "", 16.0)
                             : statCard(
                                 "RANKING",
@@ -424,7 +427,6 @@ class _StudentresultviewState extends State<Studentresultview> {
   Widget statCard(String title, String value, String suffix, double fontsize) {
     return Expanded(
       child: Container(
-        height: 100,
         padding: const EdgeInsets.all(14),
         decoration: BoxDecoration(
           color: Theme.of(context).colorScheme.primaryContainer,
@@ -445,23 +447,33 @@ class _StudentresultviewState extends State<Studentresultview> {
               ),
             ),
             const SizedBox(height: 10),
-            AutoSizeText(
-              value,
-              maxLines: 1,
-              style: TextStyle(
-                overflow: TextOverflow.ellipsis,
-                fontSize: fontsize,
-                fontWeight: FontWeight.w700,
-                color: Theme.of(context).colorScheme.onTertiary,
-              ),
-            ),
-            AutoSizeText(
-              suffix,
-              maxLines: 2,
-              style: TextStyle(
-                fontSize: 13,
-                color: Theme.of(context).colorScheme.onTertiary,
-              ),
+            Row(
+              children: [
+                AutoSizeText(
+                  value,
+                  maxLines: 1,
+                  style: TextStyle(
+                    overflow: TextOverflow.ellipsis,
+                    fontSize:
+                        value == "No Percentage" ||
+                            value == "No Rank" ||
+                            value == "No Points"
+                        ? 10
+                        : fontsize,
+                    fontWeight: FontWeight.w700,
+                    color: Theme.of(context).colorScheme.onTertiary,
+                  ),
+                ),
+                AutoSizeText(
+                  suffix,
+                  maxLines: 2,
+                  style: TextStyle(
+                    fontSize: fontsize,
+                    fontWeight: FontWeight.bold,
+                    color: Theme.of(context).colorScheme.onTertiary,
+                  ),
+                ),
+              ],
             ),
           ],
         ),

@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:developer';
 import 'package:edutech/Student/Controller/examController.dart';
+import 'package:edutech/Student/View/Student_main_layout.dart';
 import 'package:edutech/Student/widget/examScreenWiget/autoSubmitTimesUpDialog.dart';
 import 'package:edutech/core/ExamQuestion_data.dart';
 import 'package:edutech/getController/getxController.dart';
@@ -65,7 +66,7 @@ class TimerController extends GetxController {
     showAutoSubmitAnimation(
       context,
       () {
-        Get.back();
+        StudentMainLayout();
       },
       totalQuestion,
       examId,
