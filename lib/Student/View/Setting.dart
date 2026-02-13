@@ -1,6 +1,7 @@
 import 'package:edutech/Student/Controller/settingsScreenController.dart';
 import 'package:edutech/Student/View/SecurityPage.dart';
 import 'package:edutech/Student/View/StudentLogin.dart';
+import 'package:edutech/Student/View/aboutScreen.dart';
 import 'package:edutech/Student/View/devlopersScreen.dart';
 import 'package:edutech/Student/widget/otpDialog.dart';
 import 'package:edutech/core/User_data.dart';
@@ -384,22 +385,6 @@ class _SettingState extends State<Setting> {
                     ),
                   ),
 
-                  // SettingsTile(
-                  //   icon: Icons.help_outline,
-                  //   title: "Knowledge Base",
-                  //   trailing: Icon(
-                  //     Icons.open_in_new,
-                  //     size: 18,
-                  //     color: colorScheme.onTertiary,
-                  //   ),
-                  // ),
-                  Obx(
-                    () => SettingsTile(
-                      icon: Icons.info_outline,
-                      title: "Platform Version",
-                      subtitle: "V${controller.appVersion.value.toString()}",
-                    ),
-                  ),
                   InkWell(
                     onTap: () {
                       Get.to(() => DevelopersTeamScreen());
@@ -412,6 +397,28 @@ class _SettingState extends State<Setting> {
                   ),
 
                   const SizedBox(height: 2),
+                  InkWell(
+                    onTap: () {
+                      Get.to(() => AboutAppScreen());
+                    },
+                    child: SettingsTile(
+                      icon: Icons.help_outline,
+                      title: "About US",
+                      subtitle: "App information",
+                      trailing: Icon(
+                        Icons.open_in_new,
+                        size: 18,
+                        color: colorScheme.onTertiary,
+                      ),
+                    ),
+                  ),
+                  Obx(
+                    () => SettingsTile(
+                      icon: Icons.info_outline,
+                      title: "Platform Version",
+                      subtitle: "V${controller.appVersion.value.toString()}",
+                    ),
+                  ),
 
                   InkWell(
                     onTap: () async {

@@ -1,5 +1,8 @@
+import 'package:edutech/Student/View/Student_main_layout.dart';
 import 'package:edutech/Student/widget/examScreenWiget/examScreenWidgets.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get_core/src/get_main.dart';
+import 'package:get/get_navigation/src/extension_navigation.dart';
 import 'package:get/get_state_manager/get_state_manager.dart';
 
 class AutoSubmitDialog extends StatefulWidget {
@@ -122,7 +125,7 @@ class _AutoSubmitDialogState extends State<AutoSubmitDialog> {
                 width: double.infinity,
                 child: ElevatedButton(
                   onPressed: () {
-                    Navigator.pop(context);
+                    Get.offAll(() => StudentMainLayout());
                     widget.onGoHome();
                   },
                   style: ElevatedButton.styleFrom(

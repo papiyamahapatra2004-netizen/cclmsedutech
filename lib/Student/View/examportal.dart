@@ -257,14 +257,23 @@ Widget _infoRow(
 }
 
 Widget _actionButton(String status, context, data) {
+  final ButtonStyle commonStyle = ButtonStyle(
+    padding: WidgetStateProperty.all(
+      const EdgeInsets.symmetric(vertical: 14, horizontal: 12),
+    ),
+    tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+    shape: WidgetStateProperty.all(
+      RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+    ),
+  );
+
   if (status == "start") {
     return ElevatedButton(
       onPressed: () => showAnimatedKeyInput(context, data),
-      style: ElevatedButton.styleFrom(
-        backgroundColor: const Color(0xFF9AF04D),
-        foregroundColor: Colors.black,
-        elevation: 0,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+      style: commonStyle.copyWith(
+        backgroundColor: WidgetStateProperty.all(const Color(0xFF9AF04D)),
+        foregroundColor: WidgetStateProperty.all(Colors.black),
+        elevation: WidgetStateProperty.all(0),
       ),
       child: const Text(
         "Start Exam",
@@ -276,9 +285,7 @@ Widget _actionButton(String status, context, data) {
   if (status == "upcoming") {
     return OutlinedButton(
       onPressed: null,
-      style: OutlinedButton.styleFrom(
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
-      ),
+      style: commonStyle,
       child: const Text("Upcoming"),
     );
   }
@@ -286,15 +293,20 @@ Widget _actionButton(String status, context, data) {
   if (status == "absent") {
     return OutlinedButton(
       onPressed: null,
-      style: OutlinedButton.styleFrom(
-        foregroundColor: Colors.red,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+      style: commonStyle.copyWith(
+        foregroundColor: MaterialStateProperty.all(Colors.red),
       ),
       child: const Text("Absent"),
     );
   }
 
-  return const SizedBox.shrink();
+  return OutlinedButton(
+    onPressed: null,
+    style: commonStyle.copyWith(
+      foregroundColor: MaterialStateProperty.all(Colors.green),
+    ),
+    child: const Text("Completed"),
+  );
 }
 
 Widget _statusChip(String status) {
