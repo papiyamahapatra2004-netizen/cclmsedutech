@@ -36,12 +36,6 @@ class SplashScreenController {
         Get.offAll(() => Studentlogin());
         return;
       }
-      // Token mismatch
-      if (data["token"].toString() != token) {
-        prefs.clear();
-        Get.offAll(() => Studentlogin());
-        return;
-      }
 
       // Not approved user
       if (data['info']["approve_status"].toString() != "1") {
@@ -50,6 +44,12 @@ class SplashScreenController {
         return;
       }
 
+      // Token mismatch
+      if (data["token"].toString() != token) {
+        prefs.clear();
+        Get.offAll(() => Studentlogin());
+        return;
+      }
       /// =============================
       /// SAVE API DATA
       /// =============================
@@ -67,20 +67,6 @@ class SplashScreenController {
 
       getx.two_factor_expires_at.value = data['info']['two_factor_expires_at']
           .toString();
-
-      /// =============================
-      /// ATTENDANCE SAVE
-      /// =============================
-      // if (data['attendance'] != null) {
-      //   AttendanceData.userAttendance = AttendanceModel.fromJson(
-      //     data['attendance'],
-      //   );
-
-      //   await prefs.setString(
-      //     "attendence_info",
-      //     jsonEncode(data['attendance']),
-      //   );
-      // }
 
       /// =============================
       /// NAVIGATE DASHBOARD

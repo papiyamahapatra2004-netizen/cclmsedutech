@@ -68,7 +68,7 @@ class _MyAppState extends State<MyApp> {
           theme: Appcolor.lightthem,
           darkTheme: Appcolor.darkthem,
           defaultTransition: Transition.fadeIn,
-          transitionDuration: const Duration(milliseconds: 500),
+          transitionDuration: const Duration(milliseconds: 200),
 
           themeMode: getx.isdarkMode.value ? ThemeMode.dark : ThemeMode.light,
           debugShowCheckedModeBanner: false,

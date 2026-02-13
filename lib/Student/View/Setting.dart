@@ -1,7 +1,5 @@
 import 'package:edutech/Student/Controller/settingsScreenController.dart';
 import 'package:edutech/Student/View/SecurityPage.dart';
-import 'package:edutech/Student/View/StudentLogin.dart';
-import 'package:edutech/Student/View/aboutScreen.dart';
 import 'package:edutech/Student/View/devlopersScreen.dart';
 import 'package:edutech/Student/widget/otpDialog.dart';
 import 'package:edutech/core/User_data.dart';
@@ -10,7 +8,6 @@ import 'package:edutech/url.dart';
 import 'package:edutech/util/Theme.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:package_info_plus/package_info_plus.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class Setting extends StatefulWidget {
@@ -397,21 +394,7 @@ class _SettingState extends State<Setting> {
                   ),
 
                   const SizedBox(height: 2),
-                  InkWell(
-                    onTap: () {
-                      Get.to(() => AboutAppScreen());
-                    },
-                    child: SettingsTile(
-                      icon: Icons.help_outline,
-                      title: "About US",
-                      subtitle: "App information",
-                      trailing: Icon(
-                        Icons.open_in_new,
-                        size: 18,
-                        color: colorScheme.onTertiary,
-                      ),
-                    ),
-                  ),
+                  
                   Obx(
                     () => SettingsTile(
                       icon: Icons.info_outline,

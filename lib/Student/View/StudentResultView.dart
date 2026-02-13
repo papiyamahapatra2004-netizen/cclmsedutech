@@ -449,19 +449,21 @@ class _StudentresultviewState extends State<Studentresultview> {
             const SizedBox(height: 10),
             Row(
               children: [
-                AutoSizeText(
-                  value,
-                  maxLines: 1,
-                  style: TextStyle(
-                    overflow: TextOverflow.ellipsis,
-                    fontSize:
-                        value == "No Percentage" ||
-                            value == "No Rank" ||
-                            value == "No Points"
-                        ? 10
-                        : fontsize,
-                    fontWeight: FontWeight.w700,
-                    color: Theme.of(context).colorScheme.onTertiary,
+                Expanded(
+                  child: AutoSizeText(
+                    value,
+                    maxLines: 1,
+                    style: TextStyle(
+                      overflow: TextOverflow.ellipsis,
+                      fontSize:
+                          value == "No Percentage" ||
+                              value == "No Rank" ||
+                              value == "No Points"
+                          ? 10
+                          : fontsize,
+                      fontWeight: FontWeight.w700,
+                      color: Theme.of(context).colorScheme.onTertiary,
+                    ),
                   ),
                 ),
                 AutoSizeText(
