@@ -28,13 +28,19 @@ class _CourseDashboardState extends State<CourseDashboard> {
   late List<dynamic> all_courses;
 
   @override
+  void dispose() {
+    _searchController.dispose();
+    courseController.searchItems("");
+    super.dispose();
+  }
+
+  @override
   void initState() {
     super.initState();
     _futureCourseData = courseController.fetchData("");
     filteredCourses = allCourses;
   }
 
-  // COURSE DATA
   final List<String> allCourses = [
     "Mastering Fintech UI",
     "Quantum Algorithms",
