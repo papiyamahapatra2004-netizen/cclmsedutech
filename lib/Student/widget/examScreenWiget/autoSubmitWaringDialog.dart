@@ -1,3 +1,4 @@
+import 'package:edutech/Student/View/Student_main_layout.dart';
 import 'package:edutech/getController/getxController.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -119,7 +120,7 @@ class ViolationSubmitDialog extends StatelessWidget {
                 width: double.infinity,
                 child: ElevatedButton(
                   onPressed: () {
-                    Navigator.pop(context);
+                    Get.offAll(() => StudentMainLayout());
                     onRedirect();
                   },
                   style: ElevatedButton.styleFrom(
