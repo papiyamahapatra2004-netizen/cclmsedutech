@@ -1,6 +1,7 @@
 import 'dart:io';
 import 'dart:typed_data';
 import 'dart:ui';
+import 'package:edutech/getController/getxController.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:get/get.dart';
@@ -28,7 +29,7 @@ class Qrcodedisplay extends StatefulWidget {
 
 class _QrcodedisplayState extends State<Qrcodedisplay> {
   final GlobalKey qrKey = GlobalKey();
-
+  final getx = Get.find<GetController>();
   String getUPIUrl() {
     return "upi://pay?pa=${widget.upiId}"
         "&pn="
@@ -65,8 +66,8 @@ class _QrcodedisplayState extends State<Qrcodedisplay> {
     final qrData = getUPIUrl();
 
     return Scaffold(
-      backgroundColor: theme.background,
       appBar: AppBar(
+        elevation: 0,
         centerTitle: true,
         leading: InkWell(onTap: Get.back, child: const Icon(Icons.close)),
         title: Text(
@@ -76,8 +77,6 @@ class _QrcodedisplayState extends State<Qrcodedisplay> {
             fontWeight: FontWeight.w700,
           ),
         ),
-        elevation: 0,
-        backgroundColor: Colors.transparent,
       ),
       body: Center(
         child: Padding(
