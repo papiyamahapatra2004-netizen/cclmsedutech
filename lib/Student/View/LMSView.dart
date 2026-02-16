@@ -157,9 +157,23 @@ class _LmsviewState extends State<Lmsview> {
                     ],
                   );
                 } else if (snapshot.hasError) {
-                  return const Center(child: Text("Something went wrong"));
+                  return Center(
+                    child: Text(
+                      "Something went wrong",
+                      style: TextStyle(
+                        color: Theme.of(context).colorScheme.onTertiary,
+                      ),
+                    ),
+                  );
                 } else if (!snapshot.hasData || snapshot.data == null) {
-                  return const Center(child: Text("No data found"));
+                  return Center(
+                    child: Text(
+                      "No data found",
+                      style: TextStyle(
+                        color: Theme.of(context).colorScheme.onTertiary,
+                      ),
+                    ),
+                  );
                 }
                 var Data = snapshot.data![0];
                 final CourseModel courseModel =
@@ -271,10 +285,25 @@ class _LmsviewState extends State<Lmsview> {
                       },
                     );
                   } else if (snapshot.hasError) {
-                    return Center(child: Text("Something went wrong"));
+                    return Center(
+                      child: Text(
+                        "Something went wrong",
+                        style: TextStyle(
+                          color: Theme.of(context).colorScheme.onTertiary,
+                        ),
+                      ),
+                    );
                   } else if (!snapshot.hasData) {
                     return Center(
-                      child: SizedBox(height: 50, child: Text("No data found")),
+                      child: SizedBox(
+                        height: 50,
+                        child: Text(
+                          "No data found",
+                          style: TextStyle(
+                            color: Theme.of(context).colorScheme.onTertiary,
+                          ),
+                        ),
+                      ),
                     );
                   }
                   final data = snapshot.data!;
@@ -335,17 +364,21 @@ class _LmsviewState extends State<Lmsview> {
                   return Center(
                     child: Text(
                       "Something went wrong",
-                      style: TextStyle(color: Colors.red),
+                      style: TextStyle(
+                        color: Theme.of(context).colorScheme.onTertiary,
+                      ),
                     ),
                   );
                 }
                 if (!snapshot.hasData || snapshot.data == null) {
-                  return const Center(
+                  return Center(
                     child: SizedBox(
                       height: 100,
                       child: Text(
                         "No Holidays",
-                        style: TextStyle(color: Colors.grey),
+                        style: TextStyle(
+                          color: Theme.of(context).colorScheme.onTertiary,
+                        ),
                       ),
                     ),
                   );

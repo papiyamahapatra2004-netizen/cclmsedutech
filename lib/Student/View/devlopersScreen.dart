@@ -86,7 +86,7 @@ class _DevelopersTeamScreenState extends State<DevelopersTeamScreen>
       'image': 'Assets/images/pritam.png',
       'batch': 'BCA-24',
       'bio':
-          'A Flutter Developer builds and maintains cross-platform mobile applications using Flutter and Dart. They focus on creating responsive UI, integrating APIs, and ensuring smooth performance across Android and iOS devices.',
+          'A passionate app developer focused on building clean, user-friendly, and high-performance mobile applications. A dedicated mobile app developer who turns ideas into smooth and scalable digital experiences.',
     },
     {
       'name': 'Gourab Giri',
@@ -94,7 +94,7 @@ class _DevelopersTeamScreenState extends State<DevelopersTeamScreen>
       'image': 'Assets/images/gourab.png',
       'batch': 'BCA-24',
       'bio':
-          'A Flutter Developer builds and maintains cross-platform mobile applications using Flutter and Dart. They focus on creating responsive UI, integrating APIs, and ensuring smooth performance across Android and iOS devices.',
+          'A passionate app developer focused on building clean, user-friendly, and high-performance mobile applications. A dedicated mobile app developer who turns ideas into smooth and scalable digital experiences.',
     },
     {
       'name': 'Chandan Das',
@@ -102,7 +102,7 @@ class _DevelopersTeamScreenState extends State<DevelopersTeamScreen>
       'image': 'Assets/images/chandan.png',
       'batch': 'BCA-24',
       'bio':
-          'A Flutter Developer builds and maintains cross-platform mobile applications using Flutter and Dart. They focus on creating responsive UI, integrating APIs, and ensuring smooth performance across Android and iOS devices.',
+          'A passionate app developer focused on building clean, user-friendly, and high-performance mobile applications. A dedicated mobile app developer who turns ideas into smooth and scalable digital experiences.',
     },
     {
       'name': 'Abhinandan Gayen',
@@ -110,7 +110,7 @@ class _DevelopersTeamScreenState extends State<DevelopersTeamScreen>
       'image': 'Assets/images/abhinandan.png',
       'batch': 'BCA-24',
       'bio':
-          'A Flutter Developer builds and maintains cross-platform mobile applications using Flutter and Dart. They focus on creating responsive UI, integrating APIs, and ensuring smooth performance across Android and iOS devices.',
+          'A passionate app developer focused on building clean, user-friendly, and high-performance mobile applications. A dedicated mobile app developer who turns ideas into smooth and scalable digital experiences.',
     },
     {
       'name': 'Madhab Shit',
@@ -118,7 +118,7 @@ class _DevelopersTeamScreenState extends State<DevelopersTeamScreen>
       'image': 'Assets/images/madhab.png',
       'batch': 'BCA-24',
       'bio':
-          'A Flutter Developer builds and maintains cross-platform mobile applications using Flutter and Dart. They focus on creating responsive UI, integrating APIs, and ensuring smooth performance across Android and iOS devices.',
+          'A passionate app developer focused on building clean, user-friendly, and high-performance mobile applications. A dedicated mobile app developer who turns ideas into smooth and scalable digital experiences.',
     },
     {
       'name': 'Sudip Shit',
@@ -126,7 +126,7 @@ class _DevelopersTeamScreenState extends State<DevelopersTeamScreen>
       'image': 'Assets/images/sudip.png',
       'batch': 'BCA-24',
       'bio':
-          'A Flutter Developer builds and maintains cross-platform mobile applications using Flutter and Dart. They focus on creating responsive UI, integrating APIs, and ensuring smooth performance across Android and iOS devices.',
+          'A passionate app developer focused on building clean, user-friendly, and high-performance mobile applications. A dedicated mobile app developer who turns ideas into smooth and scalable digital experiences.',
     },
   ];
 

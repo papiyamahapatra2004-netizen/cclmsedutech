@@ -232,7 +232,14 @@ class _CourseDashboardState extends State<CourseDashboard> {
               ),
             );
           } else if (!snapshot.hasData) {
-            return const Center(child: Text("No data found"));
+            return Center(
+              child: Text(
+                "No data found",
+                style: TextStyle(
+                  color: Theme.of(context).colorScheme.onTertiary,
+                ),
+              ),
+            );
           }
 
           final data = snapshot.data!;

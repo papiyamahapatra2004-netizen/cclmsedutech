@@ -223,9 +223,23 @@ class _CourseDetailsPageState extends State<CourseDetailsPage> {
               ),
             );
           } else if (snapshot.hasError) {
-            return Center(child: Text("Something went wrong"));
+            return Center(
+              child: Text(
+                "Something went wrong",
+                style: TextStyle(
+                  color: Theme.of(context).colorScheme.onTertiary,
+                ),
+              ),
+            );
           } else if (!snapshot.hasData) {
-            return Center(child: Text("No data found"));
+            return Center(
+              child: Text(
+                "No data found",
+                style: TextStyle(
+                  color: Theme.of(context).colorScheme.onTertiary,
+                ),
+              ),
+            );
           }
           final data = snapshot.data!;
           final courseInfo = data.course;
