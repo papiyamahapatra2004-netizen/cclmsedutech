@@ -42,6 +42,7 @@ class Coursecontroller extends GetxController {
         throw Exception('Failed to load data');
       }
     } catch (e) {
+      
       throw Exception('Error: $e');
     }
   }
@@ -110,7 +111,7 @@ class Coursecontroller extends GetxController {
         throw Exception('Failed to load data');
       }
     } catch (e) {
-      throw Exception('Error: $e');
+      throw Exception(' Error: $e');
     }
   }
 

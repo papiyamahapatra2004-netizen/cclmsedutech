@@ -193,7 +193,8 @@ class ExamController {
 
   static List upComming() {
     List upCommingExam = [];
-    for (var exam in Examportaldata.expamportaldatas!.exams) {
+    if(Examportaldata.expamportaldatas != null){
+      for (var exam in Examportaldata.expamportaldatas!.exams) {
       DateTime examDate = DateTime.parse(
         '${exam['start_date']} ${exam['start_time']}',
       );
@@ -202,6 +203,8 @@ class ExamController {
         upCommingExam.add(exam);
       }
     }
+    }
+    
     return upCommingExam;
   }
 

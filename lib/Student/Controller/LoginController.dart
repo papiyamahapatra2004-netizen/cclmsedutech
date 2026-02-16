@@ -151,7 +151,7 @@ class LoginController {
         await prefs.setString("token", data['token'].toString());
         await prefs.setString("user_info", jsonEncode(data['info']));
 
-        // log("Token: ${data['token']?.toString()}");
+        log("Token: ${data['token']?.toString()}");
         // await saveUserSession(
         //   data['token']?.toString() ?? "",
         //   data['info'] ?? {},
@@ -170,7 +170,7 @@ class LoginController {
         return false;
       }
     } catch (e) {
-      _showError(context, e.toString());
+      _showError(context, "Invalid response from server");
       return false;
     } finally {
       isLoading = false;

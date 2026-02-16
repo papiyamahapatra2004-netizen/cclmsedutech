@@ -12,7 +12,10 @@ class Studentresultcontroller {
     try {
       final response = await http.post(
         Uri.parse("${studenturl}exam/result/all"),
-        headers: {'Authorization': 'Bearer ${UserData.token.toString()}'},
+        headers: {
+          'Authorization': 'Bearer ${UserData.token.toString()}',
+          'Accept': 'application/json',
+        },
         body: {'student_id': UserData.user!.id.toString()},
       );
       if (response.statusCode == 200) {
@@ -22,7 +25,9 @@ class Studentresultcontroller {
         throw Exception('Error: ${response.statusCode}');
       }
     } catch (err) {
-      throw Exception('Error: $err');
+      log("Pritam");
+      log('message Error: $err');
+      // throw Exception('Error: $err');
     }
   }
 
